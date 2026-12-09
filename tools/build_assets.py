@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
-SRC, OUT = sys.argv[1], sys.argv[2]
+SRC, OUT = (sys.argv[1], sys.argv[2]) if __name__ == '__main__' else (None, None)
 
 def slug(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
@@ -43,6 +43,7 @@ VIEWS = {  # images plein ecran (documents, vues d'objets)
     'Personnages/Profs/vieil photo groupe profs.webp', 'Blason Porkribs.webp', 'Blason Porkribs 3.webp',
     'écran de personnage/écran persos crystal cards.png', 'Maps/Porte salle fermée chateau.png',
 }
+VIEWS_KEEP_BG = {'Blason Porkribs.webp', 'Blason Porkribs 3.webp'}  # vraie scène en fond : ne rien détourer
 SPRITE_GROUPS = [
     ('Personnages joueurs', ['Personnages/Personages joueurs', 'Personnages/00']),
     ('Élèves et rivaux', ['Personnages/élèves']),
@@ -174,7 +175,7 @@ def main():
         if rel in VIEWS:
             sid = slug(base)
             im = img.convert('RGBA') if img.mode in ('RGBA', 'LA', 'P') else img.convert('RGB')
-            if im.mode == 'RGB':  # faux damier « transparent » incrusté : on le retire
+            if im.mode == 'RGB' and rel not in VIEWS_KEEP_BG:  # faux damier « transparent » incrusté : on le retire
                 arr = np.array(im)
                 border = np.concatenate([arr[:3].reshape(-1, 3), arr[-3:].reshape(-1, 3), arr[:, :3].reshape(-1, 3), arr[:, -3:].reshape(-1, 3)]).astype(int)
                 if border.min() >= 240:  # fond blanc uni (pas de damier) : détourage serré

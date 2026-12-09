@@ -64,6 +64,16 @@ Bouton **📱 Téléphones** : un QR code s'affiche. Les joueurs le scannent ave
 
 ## Ajouter des images pour de bon
 
+**Le plus simple :** dépose tes nouvelles images dans le dossier [`nouveautes/`](nouveautes/LISEZMOI.md) (lieux, personnages, objets, documents) depuis GitHub (**Add file → Upload files**). Elles sont ensuite intégrées avec :
+
+```bash
+python3 tools/add_new.py
+```
+
+qui détoure, découpe, range, ajoute au catalogue sans toucher au reste, puis vide `nouveautes/`. Le même dossier contient des modèles de prompts dans le style de la table.
+
+**Tout regénérer** depuis ton dossier source :
+
 Les images sources (PNG) restent sur ton ordinateur. Le dossier `assets/` contient les versions WebP légères générées à partir d'elles.
 
 Pour regénérer après avoir ajouté des images dans ton dossier `PNG` :
@@ -92,5 +102,6 @@ assets/views/       documents plein écran (fresque, album, blasons…)
 assets/sprites/     personnages et objets découpés (WebP transparents)
 assets/thumbs/      vignettes
 assets/manifest.js  catalogue généré
-tools/              script de conversion
+nouveautes/         boîte de dépôt des nouvelles images
+tools/              scripts de conversion (build_assets.py : tout ; add_new.py : nouveautés)
 ```
