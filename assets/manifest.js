@@ -1,4 +1,4 @@
-// Genere par tools/build_assets.py
+// Genere par tools/build_assets.py, complete par tools/add_new.py
 window.HSM_ASSETS = {
  "maps": [
   {
@@ -9755,6 +9755,27 @@ window.HSM_ASSETS = {
      "src": "assets/sprites/decor/lock-01.webp",
      "w": 250,
      "h": 350
+    }
+   ]
+  },
+  {
+   "id": "s-blason-ecole",
+   "name": "Blason de l'école",
+   "group": "Blasons des cours",
+   "items": [
+    {
+     "id": "s-blason-ecole-01",
+     "name": "Blason de l'école",
+     "src": "assets/sprites/blasons-des-cours/blason-ecole-01.webp",
+     "w": 472,
+     "h": 512
+    },
+    {
+     "id": "s-blason-ecole-02",
+     "name": "Blason de l'école (doré)",
+     "src": "assets/sprites/blasons-des-cours/blason-ecole-02.webp",
+     "w": 512,
+     "h": 459
     }
    ]
   }
