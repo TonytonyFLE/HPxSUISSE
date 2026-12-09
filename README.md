@@ -1,0 +1,66 @@
+# Hörnli School Magical : table de jeu
+
+Table de jeu pour le JDR « HP × Suisse ». Elle remplace le Google Slides : une scène en plein écran, des personnages à glisser, des ambiances, de la météo et des états, pensée pour être partagée en visio ou sur un écran.
+
+## Ouvrir la table
+
+1. Sur GitHub : bouton vert **Code** puis **Download ZIP** (ou `git clone`).
+2. Dézipper le dossier.
+3. Double-cliquer sur `index.html`. Ça s'ouvre dans le navigateur, sans internet ni installation.
+
+Chrome, Edge, Firefox et Safari fonctionnent.
+
+## Jouer
+
+| Action | Comment |
+|---|---|
+| Choisir une scène | Onglet **Scènes**, clic sur une carte |
+| Ajouter un personnage ou un objet | Onglet **Personnages & objets** : glisser sur la scène, ou cliquer |
+| Déplacer | Glisser le personnage |
+| Taille | Molette sur le personnage, ou touches `+` / `-` |
+| États, PV, nom, miroir, caché… | Clic droit sur le personnage |
+| Retirer | Touche `Suppr` |
+| Ambiance (nuit, hiver, souvenir, poison…) | Menu **Ambiance** |
+| Météo (neige, pluie, étincelles, feuilles) | Menu **Météo** |
+| Dés | Boutons d4, d6, d20 (le résultat s'affiche en grand sur la scène) |
+| Carton de chapitre | **Carton titre** |
+| Partage d'écran | **Mode joueurs** ou touche `F` : plein écran, interface masquée, éléments « cachés aux joueurs » invisibles. `Échap` pour revenir |
+
+Chaque scène garde ses personnages, son ambiance et sa météo. Tout est enregistré automatiquement dans le navigateur.
+
+- **Sauvegarder** télécharge un fichier `.json` de la partie (à garder entre deux sessions ou pour changer d'ordinateur).
+- **Charger** recharge ce fichier.
+- **+ Images** ajoute des images de ton ordinateur à la bibliothèque (elles restent dans le navigateur et sont incluses dans la sauvegarde).
+
+## Ajouter des images pour de bon
+
+Les images sources (PNG) restent sur ton ordinateur. Le dossier `assets/` contient les versions WebP légères générées à partir d'elles.
+
+Pour regénérer après avoir ajouté des images dans ton dossier `PNG` :
+
+```bash
+pip install pillow numpy scipy
+python3 tools/build_assets.py "/chemin/vers/RPG HP X Suisse/PNG" assets
+```
+
+Le script :
+- range les cartes par lieu selon leur nom (Bâle, Lörrach, Donjon, Forêt…) ;
+- retire le faux fond en damier des planches de personnages ;
+- découpe chaque planche en personnages séparés ;
+- écrit `assets/manifest.js`, la liste que lit la table.
+
+Les catégories se règlent en haut du script (mots-clés et dossiers).
+
+## Structure
+
+```
+index.html          la table
+app/app.js          logique (scènes, jetons, états, météo, dés, sauvegarde)
+app/app.css         style
+assets/maps/        décors (WebP)
+assets/views/       documents plein écran (fresque, album, blasons…)
+assets/sprites/     personnages et objets découpés (WebP transparents)
+assets/thumbs/      vignettes
+assets/manifest.js  catalogue généré
+tools/              script de conversion
+```

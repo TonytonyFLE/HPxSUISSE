@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hörnli School Magical · Table de jeu</title>
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <header class="brand">
+      <div class="brand-title">Hörnli School Magical</div>
+      <div class="brand-sub">Table du MJ</div>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="maps">Scènes</button>
+      <button class="tab" data-tab="sprites">Personnages &amp; objets</button>
+      <button class="tab" data-tab="views">Documents</button>
+    </nav>
+    <input id="search" type="search" placeholder="Rechercher…" autocomplete="off">
+    <div id="library"></div>
+    <footer class="side-foot">
+      <button id="btn-save" title="Télécharger un fichier de sauvegarde de la partie">Sauvegarder</button>
+      <label class="btn-like" title="Recharger une sauvegarde">Charger<input id="file-load" type="file" accept=".json" hidden></label>
+      <label class="btn-like" title="Ajouter des images depuis ton ordinateur">+ Images<input id="file-add" type="file" accept="image/*" multiple hidden></label>
+    </footer>
+  </aside>
+
+  <main id="main">
+    <div id="toolbar">
+      <div class="tb-group">
+        <span class="tb-label">Ambiance</span>
+        <select id="scene-filter"></select>
+      </div>
+      <div class="tb-group">
+        <span class="tb-label">Météo</span>
+        <select id="scene-weather">
+          <option value="">Aucune</option>
+          <option value="snow">Neige</option>
+          <option value="rain">Pluie</option>
+          <option value="sparkles">Paillettes magiques</option>
+          <option value="leaves">Feuilles d'automne</option>
+        </select>
+      </div>
+      <div class="tb-group dice">
+        <span class="tb-label">Dés</span>
+        <button data-die="4">d4</button><button data-die="6">d6</button><button data-die="20">d20</button>
+      </div>
+      <div class="tb-group">
+        <button id="btn-title" title="Afficher un carton de chapitre">Carton titre</button>
+        <button id="btn-clear" title="Retirer tous les éléments de la scène">Vider la scène</button>
+        <button id="btn-players" class="primary" title="Masquer l'interface pour le partage d'écran (touche F)">Mode joueurs</button>
+      </div>
+    </div>
+    <div id="stage-wrap">
+      <div id="stage">
+        <img id="map" alt="">
+        <div id="map-tint"></div>
+        <div id="tokens"></div>
+        <canvas id="weather"></canvas>
+        <div id="title-card" hidden><div class="tc-inner"><div id="tc-title"></div><div id="tc-sub"></div></div></div>
+        <div id="dice-result" hidden></div>
+        <div id="empty-hint">Choisis une scène à gauche, puis glisse des personnages dessus.</div>
+      </div>
+    </div>
+    <div id="status">
+      <span id="scene-name"></span>
+      <span class="hint">Glisser : déplacer · Molette : taille · Clic droit : états et options · Suppr : retirer · F : mode joueurs</span>
+    </div>
+  </main>
+</div>
+
+<div id="ctx" class="ctx" hidden></div>
+
+<dialog id="title-dialog">
+  <form method="dialog">
+    <h3>Carton de chapitre</h3>
+    <label>Titre <input id="td-title" placeholder="Chapitre 1 — L'Appel de la Hörnli School Magical"></label>
+    <label>Sous-titre <input id="td-sub" placeholder="Bâle, un matin de septembre"></label>
+    <menu><button value="hide">Masquer</button><button value="show" class="primary">Afficher</button></menu>
+  </form>
+</dialog>
+
+<script src="assets/manifest.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>
