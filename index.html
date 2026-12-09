@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta name="hsm-public-url" content="https://tonytonyfle.github.io/HPxSUISSE/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hörnli School Magical · Table de jeu</title>
@@ -51,6 +52,7 @@
       <div class="tb-group">
         <button id="btn-title" title="Afficher un carton de chapitre">Carton titre</button>
         <button id="btn-clear" title="Retirer tous les éléments de la scène">Vider la scène</button>
+        <button id="btn-live" title="Afficher un QR code pour suivre la scène sur téléphone">📱 Téléphones</button>
         <button id="btn-players" class="primary" title="Masquer l'interface pour le partage d'écran (touche F)">Mode joueurs</button>
       </div>
     </div>
@@ -74,6 +76,15 @@
 
 <div id="ctx" class="ctx" hidden></div>
 
+<dialog id="live-dialog">
+  <h3>Suivre la scène sur téléphone</h3>
+  <p class="live-help">Les joueurs scannent ce QR code avec l'appareil photo. Leur écran suit ta scène en direct (sans l'interface ni les éléments cachés).</p>
+  <div id="live-qr"></div>
+  <p class="live-url"><a id="live-link" target="_blank" rel="noopener"></a></p>
+  <p id="live-status" class="live-help">Connexion…</p>
+  <form method="dialog"><button value="close" class="primary">Fermer</button></form>
+</dialog>
+<div id="viewer-status" hidden></div>
 <dialog id="title-dialog">
   <form method="dialog">
     <h3>Carton de chapitre</h3>
@@ -85,5 +96,8 @@
 
 <script src="assets/manifest.js"></script>
 <script src="app/app.js"></script>
+<script src="app/vendor/peerjs.min.js"></script>
+<script src="app/vendor/qrcode.js"></script>
+<script src="app/live.js"></script>
 </body>
 </html>

@@ -32,6 +32,15 @@ Chaque scène garde ses personnages, son ambiance et sa météo. Tout est enregi
 - **Charger** recharge ce fichier.
 - **+ Images** ajoute des images de ton ordinateur à la bibliothèque (elles restent dans le navigateur et sont incluses dans la sauvegarde).
 
+## Suivre la scène sur téléphone
+
+Bouton **📱 Téléphones** : un QR code s'affiche. Les joueurs le scannent avec l'appareil photo et leur téléphone montre la scène en direct (sans l'interface ni les éléments « cachés aux joueurs »). Les lancers de dés et le carton titre apparaissent aussi chez eux. Mieux vaut tenir le téléphone à l'horizontale.
+
+- La connexion passe de navigateur à navigateur (PeerJS) : rien n'est stocké en ligne, mais il faut internet des deux côtés.
+- Les téléphones chargent les images depuis la version publiée sur GitHub Pages (`https://tonytonyfle.github.io/HPxSUISSE/`). Si l'adresse change, modifie la balise `hsm-public-url` dans `index.html`.
+- Les images ajoutées avec « + Images » sont envoyées directement aux téléphones.
+- Certains réseaux d'entreprise bloquent les connexions pair à pair : dans ce cas, le partage d'écran reste la solution.
+
 ## Ajouter des images pour de bon
 
 Les images sources (PNG) restent sur ton ordinateur. Le dossier `assets/` contient les versions WebP légères générées à partir d'elles.

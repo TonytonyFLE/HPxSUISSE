@@ -45,7 +45,7 @@ button.primary{background:var(--accent);color:#231a05;border-color:var(--accent)
 .tb-group{display:flex;gap:6px;align-items:center}
 .tb-label{font-size:12px;color:var(--muted)}
 #stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:10px;background:#0b0a0f}
-#stage{position:relative;aspect-ratio:16/9;width:100%;max-height:100%;background:#000;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 10px 40px rgba(0,0,0,.6);container-type:size}
+#stage{position:relative;isolation:isolate;aspect-ratio:16/9;width:100%;max-height:100%;background:#000;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 10px 40px rgba(0,0,0,.6);container-type:size}
 #map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;transition:filter .6s}
 #map[src=""],#map:not([src]){display:none}
 #map-tint{position:absolute;inset:0;pointer-events:none;transition:background .6s, opacity .6s}
@@ -101,7 +101,7 @@ body.players #stage-wrap{padding:0}
 body.players .token.selected{outline:none}
 
 /* Menu contextuel */
-.ctx{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;width:340px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:13px}
+.ctx{position:fixed;z-index:5000;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;width:340px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:13px}
 .ctx h4{margin:4px 6px 6px;font-size:12px;color:var(--muted);font-weight:normal}
 .ctx .row{display:flex;gap:4px;flex-wrap:wrap;padding:2px 4px}
 .ctx button{font-size:12px;padding:4px 7px}
@@ -114,3 +114,16 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog label{display:block;margin:8px 0;font-size:13px;color:var(--muted)}
 dialog input{width:100%;margin-top:4px;padding:6px}
 dialog menu{display:flex;justify-content:flex-end;gap:8px;padding:0;margin-top:14px}
+/* Partage téléphones */
+#live-dialog{background:var(--panel);color:var(--ink,#eee);border:1px solid var(--line);border-radius:12px;padding:18px 22px;max-width:420px;text-align:center}
+#live-dialog::backdrop{background:rgba(0,0,0,.6)}
+#live-dialog h3{margin:0 0 6px}
+#live-qr{background:#fff;display:inline-block;padding:10px;border-radius:8px;margin:8px 0}
+#live-qr img{display:block;width:260px;height:260px;image-rendering:pixelated}
+.live-help{font-size:13px;color:var(--muted);margin:6px 0}
+.live-url{font-size:12px;word-break:break-all;margin:4px 0}
+.live-url a{color:var(--accent)}
+#btn-live.on{border-color:var(--accent);color:var(--accent)}
+body.viewer #tokens{pointer-events:none}
+body.viewer{background:#000}
+#viewer-status{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(0,0,0,.75);color:#fff;padding:8px 14px;border-radius:20px;font-size:14px}

@@ -44,13 +44,18 @@ const STATES = [
 ];
 
 /* ---------- État ---------- */
+const VIEWER = new URLSearchParams(location.search).get('table');
+const live = () => window.HSM_live;
 let state = loadState();
 function loadState() {
+  if (VIEWER) return { current: null, scenes: {}, custom: [] };
   try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.scenes) return s; } catch (e) {}
   return { current: null, scenes: {}, custom: [] };
 }
 let saveTimer = null;
 function save() {
+  if (VIEWER) return;
+  if (live()) live().changed();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { console.warn('Sauvegarde locale impossible', e); }
@@ -247,6 +252,7 @@ tokensEl.addEventListener('pointermove', e => {
   t.x = clamp((e.clientX - drag.dx - r.left) / r.width * 100, 0, 100);
   t.y = clamp((e.clientY - drag.dy - r.top) / r.height * 100, 2, 110);
   el.style.left = t.x + '%'; el.style.top = t.y + '%'; el.style.zIndex = Math.round(t.y * 10) + (t.z || 0) * 1000;
+  if (live()) live().changed();
 });
 const endDrag = () => { if (!drag) return; drag.el.classList.remove('dragging'); drag = null; save(); };
 tokensEl.addEventListener('pointerup', endDrag); tokensEl.addEventListener('pointercancel', endDrag);
@@ -329,6 +335,7 @@ document.addEventListener('pointerdown', e => { if (!ctx.hidden && !ctx.contains
 
 /* ---------- Clavier ---------- */
 document.addEventListener('keydown', e => {
+  if (VIEWER) return;
   if (e.target.matches('input, textarea, select')) return;
   const t = selected && tokenById(selected);
   if (e.key === 'f' || e.key === 'F') { togglePlayers(); }
@@ -357,8 +364,9 @@ dlg.addEventListener('close', () => {
   const card = $('#title-card');
   if (dlg.returnValue === 'show') { $('#tc-title').textContent = $('#td-title').value || 'Chapitre'; $('#tc-sub').textContent = $('#td-sub').value; card.hidden = false; }
   else if (dlg.returnValue === 'hide') card.hidden = true;
+  if (live()) live().changed();
 });
-$('#title-card').onclick = () => { $('#title-card').hidden = true; };
+$('#title-card').onclick = () => { if (VIEWER) return; $('#title-card').hidden = true; if (live()) live().changed(); };
 
 /* ---------- Dés ---------- */
 let diceTimer = null;
@@ -368,7 +376,13 @@ $$('[data-die]').forEach(b => b.onclick = () => {
   box.hidden = true; void box.offsetWidth;
   box.innerHTML = `${v}<small>d${n}${n === 20 && v === 20 ? ' · réussite critique !' : n === 20 && v === 1 ? ' · échec critique…' : ''}</small>`;
   box.hidden = false; clearTimeout(diceTimer); diceTimer = setTimeout(() => box.hidden = true, 5000);
+  if (live()) live().dice(n, v);
 });
+function showDice(n, v) {
+  const box = $('#dice-result'); box.hidden = true; void box.offsetWidth;
+  box.innerHTML = `${+v}<small>d${+n}${n === 20 && v === 20 ? ' · réussite critique !' : n === 20 && v === 1 ? ' · échec critique…' : ''}</small>`;
+  box.hidden = false; clearTimeout(diceTimer); diceTimer = setTimeout(() => box.hidden = true, 5000);
+}
 $('#dice-result').onclick = () => $('#dice-result').hidden = true;
 
 /* ---------- Vider / sauvegarder / charger ---------- */
@@ -430,4 +444,27 @@ function tick() {
   if (state.current && !scenesById.has(state.current)) state.current = null;
   renderLibrary(); renderScene();
 })();
+
+/* ---------- Partage en direct (voir live.js) ---------- */
+window.HSM = {
+  viewer: VIEWER,
+  snapshot() {
+    const s = state.current ? scene() : null; const card = $('#title-card');
+    const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => (t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t)) : [];
+    return { current: state.current, scene: s ? { ...s, tokens } : null,
+      title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent } };
+  },
+  apply(snap) {
+    if (!snap || typeof snap !== 'object') return;
+    state.current = snap.current && scenesById.has(snap.current) ? snap.current : null;
+    state.scenes = {};
+    if (state.current && snap.scene) state.scenes[state.current] = { filter: String(snap.scene.filter || 'normal'), weather: String(snap.scene.weather || ''), tokens: Array.isArray(snap.scene.tokens) ? snap.scene.tokens : [] };
+    for (const t of (state.scenes[state.current] || { tokens: [] }).tokens) if (t.src && /^data:image\//.test(t.src)) customUrls.set(t.ref, t.src);
+    renderScene();
+    const card = $('#title-card');
+    if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
+  },
+  dice: (n, v) => showDice(+n, +v),
+};
+if (VIEWER) document.body.classList.add('players', 'viewer');
 })();
