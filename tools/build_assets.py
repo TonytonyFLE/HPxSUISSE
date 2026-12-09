@@ -175,7 +175,16 @@ def main():
             sid = slug(base)
             im = img.convert('RGBA') if img.mode in ('RGBA', 'LA', 'P') else img.convert('RGB')
             if im.mode == 'RGB':  # faux damier « transparent » incrusté : on le retire
-                bg = remove_checker(np.array(im))
+                arr = np.array(im)
+                border = np.concatenate([arr[:3].reshape(-1, 3), arr[-3:].reshape(-1, 3), arr[:, :3].reshape(-1, 3), arr[:, -3:].reshape(-1, 3)]).astype(int)
+                if border.min() >= 240:  # fond blanc uni (pas de damier) : détourage serré
+                    a16 = arr.astype(np.int16)
+                    cand = (a16.min(2) >= 243) & ((a16.max(2) - a16.min(2)) < 6)
+                    lab, _ = ndi.label(cand)
+                    edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+                    bg = np.isin(lab, edge[edge > 0])
+                else:
+                    bg = remove_checker(arr)
                 if bg.mean() > 0.03:
                     rgba = np.dstack([np.array(im), np.where(bg, 0, 255).astype(np.uint8)])
                     im = Image.fromarray(rgba, 'RGBA')

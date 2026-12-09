@@ -54,7 +54,7 @@ function loadState() {
 }
 let saveTimer = null;
 const undoStack = [], redoStack = [];
-let committed = null, lastPush = 0;
+let committed = JSON.stringify(state), lastPush = 0;
 function save() {
   if (VIEWER) return;
   const now = JSON.stringify(state);
