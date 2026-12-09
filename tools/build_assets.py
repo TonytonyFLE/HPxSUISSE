@@ -174,6 +174,11 @@ def main():
         if rel in VIEWS:
             sid = slug(base)
             im = img.convert('RGBA') if img.mode in ('RGBA', 'LA', 'P') else img.convert('RGB')
+            if im.mode == 'RGB':  # faux damier « transparent » incrusté : on le retire
+                bg = remove_checker(np.array(im))
+                if bg.mean() > 0.03:
+                    rgba = np.dstack([np.array(im), np.where(bg, 0, 255).astype(np.uint8)])
+                    im = Image.fromarray(rgba, 'RGBA')
             save_webp(im, f'{OUT}/views/{sid}.webp')
             thumb(im, f'{OUT}/thumbs/views/{sid}.webp')
             manifest['views'].append({'id': 'v-' + sid, 'name': base, 'src': f'assets/views/{sid}.webp',

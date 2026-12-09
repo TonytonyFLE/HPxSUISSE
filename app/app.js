@@ -443,7 +443,12 @@ function showDice(n, v) {
 $('#dice-result').onclick = () => $('#dice-result').hidden = true;
 
 /* ---------- Vider / sauvegarder / charger ---------- */
-$('#btn-clear').onclick = () => { const s = scene(); if (!s || !s.tokens.length) return; if (confirm('Retirer tous les éléments de cette scène ?')) { s.tokens = []; save(); renderTokens(); } };
+$('#btn-clear').onclick = () => {
+  // Retire les personnages puis le décor (écran noir). ⌘Z pour revenir en arrière.
+  const s = scene(); if (s) s.tokens = [];
+  state.current = null; selected = null; hideCtx(); $('#title-card').hidden = true;
+  save(); renderScene(); renderLibrary();
+};
 $('#btn-save').onclick = async () => {
   const custom = [];
   for (const c of state.custom) { const b = await idbGet(c.id).catch(() => null); if (b) custom.push({ ...c, data: await blobToDataUrl(b) }); }
