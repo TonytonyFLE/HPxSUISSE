@@ -46,18 +46,33 @@ const STATES = [
 /* ---------- État ---------- */
 const VIEWER = new URLSearchParams(location.search).get('table');
 const live = () => window.HSM_live;
+function withTables(st) {
+  // 3 tables : chacune a son décor affiché et ses scènes préparées. state.current/state.scenes = table en cours d'édition.
+  if (!Array.isArray(st.tables) || st.tables.length !== 3) {
+    st.tables = [{ current: st.current || null, scenes: st.scenes || {} }, { current: null, scenes: {} }, { current: null, scenes: {} }];
+    st.edit = 0; st.live = 0;
+  }
+  st.edit = [0, 1, 2].includes(st.edit) ? st.edit : 0; st.live = [0, 1, 2].includes(st.live) ? st.live : 0;
+  st.current = st.tables[st.edit].current; st.scenes = st.tables[st.edit].scenes;
+  return st;
+}
+function syncTable() { if (state.tables) { state.tables[state.edit].current = state.current; state.tables[state.edit].scenes = state.scenes; } }
 let state = loadState();
 function loadState() {
   if (VIEWER) return { current: null, scenes: {}, custom: [] };
-  try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.scenes) return s; } catch (e) {}
-  return { current: null, scenes: {}, custom: [] };
+  let st = null;
+  try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.scenes) st = s; } catch (e) {}
+  return withTables(st || { current: null, scenes: {}, custom: [] });
 }
 let saveTimer = null;
 const undoStack = [], redoStack = [];
-let committed = JSON.stringify(state), lastPush = 0;
+function histJSON() { const { edit: _e, live: _l, current: _c, scenes: _s, ...rest } = state; return JSON.stringify(rest); }
+syncTable();
+let committed = histJSON(), lastPush = 0;
 function save() {
   if (VIEWER) return;
-  const now = JSON.stringify(state);
+  syncTable();
+  const now = histJSON();
   if (committed === null) committed = now;
   if (now !== committed) {
     if (Date.now() - lastPush > 600) { undoStack.push(committed); if (undoStack.length > 80) undoStack.shift(); }
@@ -75,10 +90,11 @@ function scene() {
   return state.scenes[state.current];
 }
 function restore(json) {
-  state = JSON.parse(json); committed = json; lastPush = 0;
-  try { localStorage.setItem(STORE_KEY, json); } catch (e) {}
+  const r = JSON.parse(json); r.edit = state.edit; r.live = state.live;
+  state = withTables(r); committed = json; lastPush = 0;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   if (selected && !tokenById(selected)) selected = null;
-  hideCtx(); renderScene(); renderLibrary(); updateUndoBtns();
+  hideCtx(); renderScene(); renderLibrary(); updateUndoBtns(); renderTables();
   if (window.HSM_nb) window.HSM_nb.render();
   if (live()) live().changed();
 }
@@ -186,7 +202,7 @@ const filterSel = $('#scene-filter'), weatherSel = $('#scene-weather');
 filterSel.innerHTML = Object.entries(FILTERS).map(([k, f]) => `<option value="${k}">${f.label}</option>`).join('');
 
 function setScene(id) {
-  state.current = id; save();
+  state.current = id; save(); renderTables();
   renderScene(); renderLibrary();
 }
 function renderScene() {
@@ -402,9 +418,36 @@ document.addEventListener('keydown', e => {
   else if (t && (e.key === 'h' || e.key === 'H')) { t.flip = !t.flip; refresh(t); }
 });
 
+/* ---------- Trois tables ---------- */
+const TABLE_NAMES = ['Table 1', 'Table 2', 'Table 3'];
+function switchTable(i) {
+  if (VIEWER || i === state.edit) return;
+  syncTable(); state.edit = i; state.current = state.tables[i].current; state.scenes = state.tables[i].scenes;
+  selected = null; hideCtx(); save(); renderScene(); renderLibrary(); renderTables();
+}
+function goLive() {
+  if (state.live === state.edit) return;
+  state.live = state.edit; save(); renderTables();
+  if (live()) live().changed();
+}
+function renderTables() {
+  const bar = $('#tables'); if (!bar || !state.tables) return;
+  bar.innerHTML = state.tables.map((tb, i) => {
+    const m = tb.current && scenesById.get(tb.current);
+    return `<button class="tbl${i === state.edit ? ' active' : ''}${i === state.live ? ' live' : ''}" data-tbl="${i}" title="${i === state.live ? 'Table montrée aux joueurs' : 'Table de préparation'}">` +
+      `<span class="tbl-dot"></span><b>${TABLE_NAMES[i]}</b><small>${i === state.live ? 'En direct · ' : 'Préparation · '}${esc(m ? m.name : 'vide')}</small></button>`;
+  }).join('') + `<button id="btn-golive" class="primary"${state.live === state.edit ? ' disabled' : ''}>📡 Montrer aux joueurs</button>`;
+  document.body.classList.toggle('editing-prep', state.live !== state.edit);
+}
+$('#tables').addEventListener('click', e => {
+  if (e.target.closest('#btn-golive')) { goLive(); return; }
+  const b = e.target.closest('[data-tbl]'); if (b) switchTable(+b.dataset.tbl);
+});
+
 /* ---------- Mode joueurs ---------- */
 function togglePlayers(force) {
   const on = force === undefined ? !document.body.classList.contains('players') : force;
+  if (on && state.tables && state.edit !== state.live) switchTable(state.live);
   document.body.classList.toggle('players', on);
   hideCtx();
   if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
@@ -447,7 +490,7 @@ $('#btn-clear').onclick = () => {
   // Retire les personnages puis le décor (écran noir). ⌘Z pour revenir en arrière.
   const s = scene(); if (s) s.tokens = [];
   state.current = null; selected = null; hideCtx(); $('#title-card').hidden = true;
-  save(); renderScene(); renderLibrary();
+  save(); renderScene(); renderLibrary(); renderTables();
 };
 $('#btn-save').onclick = async () => {
   const custom = [];
@@ -461,7 +504,7 @@ $('#file-load').onchange = async e => {
   try {
     const data = JSON.parse(await f.text());
     for (const c of data.custom || []) { const b = await (await fetch(c.data)).blob(); await idbPut(c.id, b); customUrls.set(c.id, URL.createObjectURL(b)); }
-    state = data.state; save(); renderLibrary(); renderScene();
+    state = withTables(data.state); save(); renderLibrary(); renderScene(); renderTables(); if (window.HSM_nb) window.HSM_nb.render();
   } catch (err) { alert('Fichier de sauvegarde illisible.'); }
   e.target.value = '';
 };
@@ -504,7 +547,7 @@ function tick() {
 (async () => {
   await loadCustom().catch(() => {});
   if (state.current && !scenesById.has(state.current)) state.current = null;
-  renderLibrary(); renderScene();
+  renderLibrary(); renderScene(); renderTables();
 })();
 
 /* ---------- Partage en direct (voir live.js) ---------- */
@@ -517,9 +560,11 @@ window.HSM = {
   spriteSrc: ref => srcOf(ref),
   hasSprite: ref => spritesById.has(ref) || state.custom.some(c => c.id === ref),
   snapshot() {
-    const s = state.current ? scene() : null; const card = $('#title-card');
+    syncTable();
+    const tb = state.tables ? state.tables[state.live] : { current: state.current, scenes: state.scenes };
+    const s = tb.current ? (tb.scenes[tb.current] || { filter: 'normal', weather: '', tokens: [] }) : null; const card = $('#title-card');
     const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => (t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t)) : [];
-    return { current: state.current, scene: s ? { ...s, tokens } : null,
+    return { current: tb.current, scene: s ? { ...s, tokens } : null,
       title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent } };
   },
   apply(snap) {

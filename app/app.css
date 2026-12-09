@@ -181,3 +181,18 @@ body.players #notebook{display:none}
 #toolbar{gap:8px;padding:6px 10px}
 #toolbar button,#toolbar select{font-size:13px;padding:4px 8px}
 #toolbar .tb-group{gap:4px}
+
+/* Trois tables */
+#tables{display:flex;gap:6px;align-items:stretch;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+body.players #tables, body.viewer #tables{display:none}
+.tbl{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex:1;max-width:240px;padding:4px 10px 5px 24px;position:relative;text-align:left}
+.tbl b{font-size:13px}
+.tbl small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tbl.active{border-color:var(--accent);background:rgba(224,180,76,.12)}
+.tbl-dot{position:absolute;left:9px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tbl.live .tbl-dot{background:#e5484d;box-shadow:0 0 6px #e5484d}
+.tbl.live small{color:#ff8a8d}
+#btn-golive{margin-left:auto;font-size:13px}
+#btn-golive:disabled{opacity:.35;cursor:default}
+body.editing-prep #stage{outline:3px dashed #5b8def;outline-offset:3px}
+body.editing-prep #stage::before{content:"Préparation : les joueurs ne voient pas cette table";position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:20;background:rgba(40,70,140,.85);color:#fff;font-size:12px;padding:3px 10px;border-radius:12px;pointer-events:none}

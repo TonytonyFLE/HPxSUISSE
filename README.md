@@ -33,6 +33,14 @@ Chaque scène garde ses personnages, son ambiance et sa météo. Tout est enregi
 - **Charger** recharge ce fichier.
 - **+ Images** ajoute des images de ton ordinateur à la bibliothèque (elles restent dans le navigateur et sont incluses dans la sauvegarde).
 
+## Trois tables
+
+Au-dessus de la scène : **Table 1**, **Table 2**, **Table 3**. Chacune a son propre décor et ses propres personnages.
+
+- La table marquée d'un point rouge est **en direct** : c'est elle que voient le mode joueurs et les téléphones.
+- Les deux autres servent à **préparer** la suite pendant que les joueurs regardent la table en direct (bordure bleue pointillée = les joueurs ne la voient pas).
+- **📡 Montrer aux joueurs** fait passer la table que tu prépares en direct, d'un coup.
+
 ## Carnet du MJ
 
 Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seul.
