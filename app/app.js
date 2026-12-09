@@ -565,7 +565,8 @@ window.HSM = {
     const s = tb.current ? (tb.scenes[tb.current] || { filter: 'normal', weather: '', tokens: [] }) : null; const card = $('#title-card');
     const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => (t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t)) : [];
     return { current: tb.current, scene: s ? { ...s, tokens } : null,
-      title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent } };
+      title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent },
+      sheets: window.HSM_nb ? window.HSM_nb.publicSheets() : [] };
   },
   apply(snap) {
     if (!snap || typeof snap !== 'object') return;
@@ -575,6 +576,7 @@ window.HSM = {
     for (const t of (state.scenes[state.current] || { tokens: [] }).tokens) if (t.src && /^data:image\//.test(t.src)) customUrls.set(t.ref, t.src);
     renderScene();
     const card = $('#title-card');
+    if (window.HSM_sheetView) window.HSM_sheetView.update(Array.isArray(snap.sheets) ? snap.sheets : []);
     if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
   },
   dice: (n, v) => showDice(+n, +v),

@@ -59,6 +59,7 @@ Bouton **📱 Téléphones** : un QR code s'affiche. Les joueurs le scannent ave
 - La connexion passe de navigateur à navigateur (PeerJS) : rien n'est stocké en ligne, mais il faut internet des deux côtés.
 - Les téléphones chargent les images depuis la version publiée sur GitHub Pages (`https://tonytonyfle.github.io/HPxSUISSE/`). Si l'adresse change, modifie la balise `hsm-public-url` dans `index.html`.
 - Les images ajoutées avec « + Images » sont envoyées directement aux téléphones.
+- Bouton **📜 Ma fiche** sur le téléphone : chaque joueur choisit son personnage une fois, puis voit sa carte (PV, niveau, sorts débloqués ou 🔒, objet magique, compétences, stats, inventaire). Elle se met à jour dès que tu modifies la fiche dans le Carnet. Les notes MJ et les PNJ ne sont jamais envoyés.
 - Certains réseaux d'entreprise bloquent les connexions pair à pair : dans ce cas, le partage d'écran reste la solution.
 
 ## Ajouter des images pour de bon

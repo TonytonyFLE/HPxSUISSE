@@ -9,6 +9,46 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10);
 const STATS = [['int', 'INT'], ['cha', 'CHA'], ['agi', 'AGI'], ['vol', 'VOL']];
+/* Spécialités (document « Projet Dnd ») */
+const ROLES = {
+  financier: { label: 'Financier 💰', skills: 'Audit Magique (INT+CHA) : identifier la valeur ou le risque.\nNégociation Helvétique (CHA) : réduire un prix, influencer un PNJ.\nOptimisation Fiscale (INT) : détourner ou économiser une ressource.',
+    item: 'Sac magique', itemDesc: 'Récupéré au coffre UBS. Starter : Livre de comptes magiques.' },
+  cuisinier: { label: 'Cuisinier magique 🍝', skills: 'Maître Tupperware (INT) : conserver un objet ou une potion.\nAlchimie CulinR (INT + d6) : créer une potion ou un plat à effet fun.\nGoût Infini (INT) : identifier ingrédients et potions.',
+    item: 'Tupperware magique', itemDesc: 'Peut contenir une ressource ou une potion et la conserver pour toujours. Parfois, le contenu prend un goût de plastique.' },
+  stickers: { label: 'Collectionneur de stickers 🃏', skills: 'Application précise (AGI) : coller un effet d\'état sur un ennemi ou un objet.\nŒil du Collectionneur (INT) : repérer les stickers rares.\nCatalogue mental (INT) : connaître les effets déjà vus.',
+    item: 'Classeur à stickers', itemDesc: 'Organise et protège les stickers magiques. Un sticker rangé dure 1 tour de plus.' },
+};
+const COLORS = { bleu: 'Bleu', violet: 'Violet', vert: 'Vert', or: 'Or', rouge: 'Rouge' };
+const PJ_DEFAULTS = {
+  laura: { role: 'stickers', color: 'bleu', slots: [0, 2, 4, 0] },
+  delia: { role: 'financier', color: 'violet', slots: [0, 2, 3, 0] },
+  bjorn: { role: 'cuisinier', color: 'vert', slots: [0, 3, 5, 0] },
+  'björn': { role: 'cuisinier', color: 'vert', slots: [0, 3, 5, 0] },
+};
+function fillSheet(c) {
+  const d = PJ_DEFAULTS[(c.name || '').trim().toLowerCase()] || {};
+  if (c.level == null) c.level = 1;
+  if (c.role == null) c.role = d.role || '';
+  if (c.color == null) c.color = d.color || 'or';
+  if (!Array.isArray(c.slots) || c.slots.length !== 4) c.slots = (d.slots || [0, 2, 3, 0]).map(l => ({ name: '', desc: '', lvl: l, open: false }));
+  const R = ROLES[c.role];
+  if (c.skills == null) c.skills = R ? R.skills : '';
+  if (c.item == null) c.item = R ? R.item : '';
+  if (c.itemDesc == null) c.itemDesc = R ? R.itemDesc : '';
+  if (c.inventory == null) c.inventory = 'Baguette de pain\n50 pièces d\'or';
+  return c;
+}
+const slotOpen = (c, sl) => sl.open || (sl.lvl > 0 && c.level >= sl.lvl);
+function publicSheets() {
+  const n = H.state.notebook; if (!n) return [];
+  return n.sheets.filter(c => c.kind === 'PJ').map(c => { fillSheet(c); return {
+    id: c.id, name: c.name, house: c.house, level: c.level, color: c.color, hp: c.hp, hpMax: c.hpMax,
+    role: ROLES[c.role] ? ROLES[c.role].label : '', skills: c.skills, item: c.item, itemDesc: c.itemDesc, inventory: c.inventory,
+    int: c.int, cha: c.cha, agi: c.agi, vol: c.vol, fetish: c.fetish,
+    portrait: c.portrait && H.hasSprite(c.portrait) ? H.spriteSrc(c.portrait) : '',
+    slots: c.slots.map(sl => slotOpen(c, sl) ? { open: true, name: sl.name || 'Sort', desc: sl.desc } : { open: false, lvl: sl.lvl }),
+  }; });
+}
 
 const STORY = `LE MONDE
 - La magie suisse coule en 7 flux. Helvetia en est la gardienne.
@@ -35,6 +75,7 @@ function nb() {
     { id: uid(), name: 'Delia', kind: 'PJ', house: '', player: '', portrait: '', int: 0, cha: 0, agi: 0, vol: 0, hp: 10, hpMax: 10, spells: '', fetish: '', notes: '' },
     { id: uid(), name: 'Laura', kind: 'PJ', house: '', player: '', portrait: '', int: 0, cha: 0, agi: 0, vol: 0, hp: 10, hpMax: 10, spells: '', fetish: '', notes: '' },
   ] };
+  st.notebook.sheets.forEach(fillSheet);
   return st.notebook;
 }
 
@@ -93,9 +134,27 @@ function renderSheets(n) {
         <label>PV<span class="stepper"><button data-a="hp-">−</button><b>${c.hp}/${c.hpMax}</b><button data-a="hp+">+</button></span><button class="roll" data-a="hpmax" title="PV max +1">max+</button></label>
       </div>
       <div class="sh-roll" hidden></div>
-      <textarea data-sf="spells" rows="2" placeholder="Sorts (4 maximum, débloqués par niveau)">${esc(c.spells)}</textarea>
+      ${c.kind === 'PJ' ? `<div class="sh-row sh-lv">
+        <label>Niveau<span class="stepper"><button data-a="lv-">−</button><b>${c.level}</b><button data-a="lv+">+</button></span></label>
+        <select data-sf="role"><option value="">Spécialité…</option>${Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${c.role === k ? ' selected' : ''}>${r.label}</option>`).join('')}</select>
+        <select data-sf="color" title="Couleur de la carte">${Object.entries(COLORS).map(([k, l]) => `<option value="${k}"${c.color === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      </div>
+      <div class="sh-slots"><div class="sh-sub">Sorts (débloqués au niveau indiqué ; vide = ???)</div>${c.slots.map((sl, i) => `<div class="slot${slotOpen(c, sl) ? ' open' : ''}" data-slot="${i}">
+        <span class="slot-ic">${slotOpen(c, sl) ? '✨' : '🔒'}</span>
+        <input data-slf="name" value="${esc(sl.name)}" placeholder="Nom du sort">
+        <input data-slf="lvl" type="number" min="0" max="20" value="${sl.lvl || ''}" placeholder="???" title="Niveau de déblocage (vide = ???)">
+        <label title="Débloquer maintenant"><input type="checkbox" data-a="slot-open" ${sl.open ? 'checked' : ''}>ouvert</label>
+        <input class="slot-desc" data-slf="desc" value="${esc(sl.desc)}" placeholder="Effet du sort (vu par le joueur une fois débloqué)">
+      </div>`).join('')}</div>
+      <div class="sh-sub">Objet magique</div>
+      <input data-sf="item" value="${esc(c.item)}" placeholder="Objet magique">
+      <textarea data-sf="itemDesc" rows="2" placeholder="Ce que fait l'objet">${esc(c.itemDesc)}</textarea>
+      <div class="sh-sub">Compétences de spécialité</div>
+      <textarea data-sf="skills" rows="3">${esc(c.skills)}</textarea>
+      <div class="sh-sub">Inventaire (visible par le joueur)</div>
+      <textarea data-sf="inventory" rows="2">${esc(c.inventory)}</textarea>` : `<textarea data-sf="spells" rows="2" placeholder="Sorts, attaques">${esc(c.spells)}</textarea>`}
       <input data-sf="fetish" value="${esc(c.fetish)}" placeholder="Objet fétiche (1 fois par scène)">
-      <textarea data-sf="notes" rows="2" placeholder="Notes, secrets, liens…">${esc(c.notes)}</textarea>
+      <textarea data-sf="notes" rows="2" placeholder="Notes MJ, secrets (jamais montrés au joueur)">${esc(c.notes)}</textarea>
       <div class="sh-foot"><button data-a="sh-place" ${c.portrait ? '' : 'disabled title="Ajoute d\'abord un portrait"'}>Poser sur la scène</button><button data-a="sh-del" class="danger">Supprimer</button></div>
     </div>`;
   }).join('');
@@ -109,14 +168,26 @@ body.addEventListener('input', e => {
   const n = nb(), t = e.target;
   if (t.dataset.f) n[t.dataset.f] = t.value;
   else if (t.dataset.ef) { const ev = n.events.find(x => x.id === t.closest('[data-ev]').dataset.ev); if (ev) ev[t.dataset.ef] = t.value; }
+  else if (t.dataset.slf) {
+    const c = n.sheets.find(x => x.id === t.closest('[data-sh]').dataset.sh); if (!c) return;
+    const sl = c.slots[+t.closest('[data-slot]').dataset.slot];
+    sl[t.dataset.slf] = t.dataset.slf === 'lvl' ? Math.max(0, parseInt(t.value, 10) || 0) : t.value;
+  }
   else if (t.dataset.sf) {
     const c = n.sheets.find(x => x.id === t.closest('[data-sh]').dataset.sh); if (!c) return;
     c[t.dataset.sf] = t.value;
-    if (t.dataset.sf === 'kind') { H.save(); render(); return; }
+    if (t.dataset.sf === 'role') { const R = ROLES[c.role]; if (R) { if (!c.skills || Object.values(ROLES).some(r => r.skills === c.skills)) c.skills = R.skills; if (!c.item || Object.values(ROLES).some(r => r.item === c.item)) { c.item = R.item; c.itemDesc = R.itemDesc; } } H.save(); render(); return; }
+    if (t.dataset.sf === 'kind') { fillSheet(c); H.save(); render(); return; }
   } else return;
   H.save();
 });
 body.addEventListener('change', e => {
+  if (e.target.dataset.a === 'slot-open') {
+    const c = nb().sheets.find(x => x.id === e.target.closest('[data-sh]').dataset.sh);
+    if (c) { c.slots[+e.target.closest('[data-slot]').dataset.slot].open = e.target.checked; H.save(); render(); }
+    return;
+  }
+  if (e.target.dataset.slf === 'lvl') { render(); return; }
   if (e.target.dataset.a !== 'ev-done') return;
   const ev = nb().events.find(x => x.id === e.target.closest('[data-ev]').dataset.ev);
   if (ev) { ev.done = e.target.checked; H.save(); render(); }
@@ -135,13 +206,15 @@ body.addEventListener('click', e => {
     case 'ev-link': if (ev && H.state.current) ev.scene = H.state.current; break;
     case 'ev-unlink': if (ev) ev.scene = null; break;
     case 'ev-go': if (ev && ev.scene) { H.setScene(ev.scene); render(); } return;
-    case 'sh-add': n.sheets.push({ id: uid(), name: '', kind: b.dataset.kind, house: '', player: '', portrait: '', int: 0, cha: 0, agi: 0, vol: 0, hp: 10, hpMax: 10, spells: '', fetish: '', notes: '' }); break;
+    case 'sh-add': n.sheets.push(fillSheet({ id: uid(), name: '', kind: b.dataset.kind, house: '', player: '', portrait: '', int: 0, cha: 0, agi: 0, vol: 0, hp: 10, hpMax: 10, spells: '', fetish: '', notes: '' })); break;
     case 'sh-del': if (!confirm(`Supprimer la fiche ${c.name || ''} ?`)) return; n.sheets = n.sheets.filter(x => x !== c); break;
     case 'st-': c[b.dataset.k] = Math.max(-1, c[b.dataset.k] - 1); break;
     case 'st+': c[b.dataset.k] = Math.min(5, c[b.dataset.k] + 1); break;
     case 'hp-': c.hp = Math.max(0, c.hp - 1); break;
     case 'hp+': c.hp = Math.min(c.hpMax, c.hp + 1); break;
     case 'hpmax': c.hpMax += 1; break;
+    case 'lv-': c.level = Math.max(1, c.level - 1); break;
+    case 'lv+': c.level = Math.min(20, c.level + 1); break;
     case 'roll': {
       const a32 = new Uint32Array(1); crypto.getRandomValues(a32);
       const d = 1 + (a32[0] % 20), mod = c[b.dataset.k], tot = d + mod;
@@ -179,6 +252,6 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey) { btn.click(); }
 });
 
-window.HSM_nb = { render };
+window.HSM_nb = { render, publicSheets };
 render();
 })();
