@@ -53,8 +53,16 @@ function loadState() {
   return { current: null, scenes: {}, custom: [] };
 }
 let saveTimer = null;
+const undoStack = [], redoStack = [];
+let committed = null, lastPush = 0;
 function save() {
   if (VIEWER) return;
+  const now = JSON.stringify(state);
+  if (committed === null) committed = now;
+  if (now !== committed) {
+    if (Date.now() - lastPush > 600) { undoStack.push(committed); if (undoStack.length > 80) undoStack.shift(); }
+    redoStack.length = 0; committed = now; lastPush = Date.now(); updateUndoBtns();
+  }
   if (live()) live().changed();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
@@ -66,6 +74,17 @@ function scene() {
   if (!state.scenes[state.current]) state.scenes[state.current] = { filter: 'normal', weather: '', tokens: [] };
   return state.scenes[state.current];
 }
+function restore(json) {
+  state = JSON.parse(json); committed = json; lastPush = 0;
+  try { localStorage.setItem(STORE_KEY, json); } catch (e) {}
+  if (selected && !tokenById(selected)) selected = null;
+  hideCtx(); renderScene(); renderLibrary(); updateUndoBtns();
+  if (window.HSM_nb) window.HSM_nb.render();
+  if (live()) live().changed();
+}
+function undo() { if (!undoStack.length) return; redoStack.push(committed); restore(undoStack.pop()); }
+function redo() { if (!redoStack.length) return; undoStack.push(committed); restore(redoStack.pop()); }
+function updateUndoBtns() { const u = document.getElementById('btn-undo'), r = document.getElementById('btn-redo'); if (u) u.disabled = !undoStack.length; if (r) r.disabled = !redoStack.length; }
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 /* ---------- Images perso (IndexedDB) ---------- */
@@ -201,6 +220,7 @@ function addToken(ref, x, y) {
   const t = { id: uid(), ref, name: meta ? meta.name.replace(/ \d+$/, '').replace(/^0+\s*/, '') : 'Élément', x, y, h: defaultHeight(ref), flip: false,
               states: [], showLabel: false, hp: 10, hpMax: 10, showHp: false, hidden: false, z: 0 };
   s.tokens.push(t); save(); renderTokens(); select(t.id);
+  return t;
 }
 function tokenById(id) { const s = scene(); return s && s.tokens.find(t => t.id === id); }
 function renderTokens() {
@@ -227,18 +247,46 @@ function updateTokenEl(el, t) {
   $$('.label,.hp,.badges', el).forEach(n => n.remove());
   if (t.showHp) { const hp = document.createElement('div'); hp.className = 'hp'; hp.innerHTML = `<i style="width:${Math.max(0, Math.min(100, 100 * t.hp / (t.hpMax || 1)))}%"></i>`; el.appendChild(hp); }
   if (t.states.length) { const b = document.createElement('div'); b.className = 'badges'; b.textContent = t.states.map(id => (STATES.find(s => s.id === id) || {}).icon || '').join(''); el.appendChild(b); }
+  $$('.handle,.tokbar', el).forEach(n => n.remove());
+  if (selected === t.id && !VIEWER) {
+    const hd = document.createElement('div'); hd.className = 'handle'; hd.title = 'Glisser pour agrandir ou rétrécir'; el.appendChild(hd);
+    const bar = document.createElement('div'); bar.className = 'tokbar';
+    bar.innerHTML = '<button data-b="small" title="Plus petit">−</button><button data-b="big" title="Plus grand">+</button><button data-b="flip" title="Miroir">⇋</button><button data-b="menu" title="États et options">⋯</button><button data-b="del" title="Supprimer" class="danger">🗑</button>';
+    el.appendChild(bar);
+  }
   if (t.showLabel || t.showHp) { const l = document.createElement('div'); l.className = 'label'; l.textContent = (t.showLabel ? t.name : '') + (t.showHp ? `${t.showLabel ? ' · ' : ''}${t.hp}/${t.hpMax} PV` : ''); el.appendChild(l); }
 }
 function refresh(t) { const el = tokensEl.querySelector(`[data-id="${t.id}"]`); if (el) updateTokenEl(el, t); save(); }
 function select(id) {
-  selected = id;
-  $$('.token', tokensEl).forEach(el => el.classList.toggle('selected', el.dataset.id === id));
+  const prev = selected; selected = id;
+  for (const tid of new Set([prev, id])) { if (!tid) continue; const t = tokenById(tid); const el = t && tokensEl.querySelector(`[data-id="${tid}"]`); if (el) updateTokenEl(el, t); }
 }
 
 /* Déplacement */
 let drag = null;
 tokensEl.addEventListener('pointerdown', e => {
   const el = e.target.closest('.token'); if (!el || e.button !== 0) return;
+  const bb = e.target.closest('.tokbar button');
+  if (bb) {
+    e.stopPropagation(); e.preventDefault();
+    const t = tokenById(el.dataset.id); const s = scene(); if (!t) return;
+    const a = bb.dataset.b;
+    if (a === 'small') { t.h = clamp(t.h / 1.15, 3, 250); refresh(t); }
+    else if (a === 'big') { t.h = clamp(t.h * 1.15, 3, 250); refresh(t); }
+    else if (a === 'flip') { t.flip = !t.flip; refresh(t); }
+    else if (a === 'menu') { const r = bb.getBoundingClientRect(); openCtx(t, r.left, r.bottom + 6); }
+    else if (a === 'del') { s.tokens = s.tokens.filter(x => x.id !== t.id); selected = null; hideCtx(); save(); renderTokens(); }
+    return;
+  }
+  if (e.target.closest('.tokbar')) return;
+  if (e.target.classList.contains('handle')) {
+    e.stopPropagation(); e.preventDefault();
+    const t = tokenById(el.dataset.id); if (!t) return;
+    const r = stage.getBoundingClientRect();
+    const ax = r.left + t.x / 100 * r.width, ay = r.top + t.y / 100 * r.height;
+    resize = { t, el, ax, ay, d0: Math.hypot(e.clientX - ax, e.clientY - ay) || 1, h0: t.h };
+    el.setPointerCapture(e.pointerId); return;
+  }
   hideCtx();
   const t = tokenById(el.dataset.id); if (!t) return;
   select(t.id);
@@ -246,7 +294,13 @@ tokensEl.addEventListener('pointerdown', e => {
   drag = { t, el, dx: e.clientX - (r.left + t.x / 100 * r.width), dy: e.clientY - (r.top + t.y / 100 * r.height), r };
   el.setPointerCapture(e.pointerId); el.classList.add('dragging');
 });
+let resize = null;
 tokensEl.addEventListener('pointermove', e => {
+  if (resize) {
+    const { t, el } = resize;
+    t.h = clamp(resize.h0 * Math.hypot(e.clientX - resize.ax, e.clientY - resize.ay) / resize.d0, 3, 250);
+    updateTokenEl(el, t); if (live()) live().changed(); return;
+  }
   if (!drag) return;
   const { t, el, r } = drag;
   t.x = clamp((e.clientX - drag.dx - r.left) / r.width * 100, 0, 100);
@@ -254,7 +308,7 @@ tokensEl.addEventListener('pointermove', e => {
   el.style.left = t.x + '%'; el.style.top = t.y + '%'; el.style.zIndex = Math.round(t.y * 10) + (t.z || 0) * 1000;
   if (live()) live().changed();
 });
-const endDrag = () => { if (!drag) return; drag.el.classList.remove('dragging'); drag = null; save(); };
+const endDrag = () => { if (resize) { resize = null; save(); return; } if (!drag) return; drag.el.classList.remove('dragging'); drag = null; save(); };
 tokensEl.addEventListener('pointerup', endDrag); tokensEl.addEventListener('pointercancel', endDrag);
 stage.addEventListener('pointerdown', e => { if (!e.target.closest('.token')) { select(null); hideCtx(); } });
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -264,7 +318,7 @@ tokensEl.addEventListener('wheel', e => {
   const el = e.target.closest('.token'); if (!el) return;
   e.preventDefault();
   const t = tokenById(el.dataset.id); if (!t) return;
-  t.h = clamp(t.h * (e.deltaY < 0 ? 1.07 : 1 / 1.07), 3, 120); refresh(t);
+  t.h = clamp(t.h * Math.exp(-clamp(e.deltaY, -50, 50) * (e.ctrlKey ? 0.012 : 0.004)), 3, 250); refresh(t);
 }, { passive: false });
 
 /* Dépôt sur la scène (bibliothèque ou fichiers de l'ordinateur) */
@@ -320,8 +374,8 @@ ctx.addEventListener('click', e => {
     case 'hp+': t.hp = Math.min(t.hpMax, t.hp + 1); t.showHp = true; break;
     case 'max-': t.hpMax = Math.max(1, t.hpMax - 1); t.hp = Math.min(t.hp, t.hpMax); break;
     case 'max+': t.hpMax += 1; break;
-    case 'small': t.h = clamp(t.h / 1.15, 3, 120); break;
-    case 'big': t.h = clamp(t.h * 1.15, 3, 120); break;
+    case 'small': t.h = clamp(t.h / 1.15, 3, 250); break;
+    case 'big': t.h = clamp(t.h * 1.15, 3, 250); break;
     case 'flip': t.flip = !t.flip; break;
     case 'front': t.z = (t.z || 0) + 1; break;
     case 'back': t.z = (t.z || 0) - 1; break;
@@ -337,12 +391,14 @@ document.addEventListener('pointerdown', e => { if (!ctx.hidden && !ctx.contains
 document.addEventListener('keydown', e => {
   if (VIEWER) return;
   if (e.target.matches('input, textarea, select')) return;
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'y' || e.key === 'Y')) { e.preventDefault(); redo(); return; }
   const t = selected && tokenById(selected);
   if (e.key === 'f' || e.key === 'F') { togglePlayers(); }
   else if (e.key === 'Escape') { if (document.body.classList.contains('players')) togglePlayers(false); hideCtx(); }
-  else if (t && (e.key === 'Delete' || e.key === 'Backspace')) { const s = scene(); s.tokens = s.tokens.filter(x => x.id !== t.id); selected = null; save(); renderTokens(); }
-  else if (t && (e.key === '+' || e.key === '=')) { t.h = clamp(t.h * 1.1, 3, 120); refresh(t); }
-  else if (t && (e.key === '-' || e.key === '_')) { t.h = clamp(t.h / 1.1, 3, 120); refresh(t); }
+  else if (t && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); const s = scene(); s.tokens = s.tokens.filter(x => x.id !== t.id); selected = null; save(); renderTokens(); }
+  else if (t && (e.key === '+' || e.key === '=')) { t.h = clamp(t.h * 1.1, 3, 250); refresh(t); }
+  else if (t && (e.key === '-' || e.key === '_')) { t.h = clamp(t.h / 1.1, 3, 250); refresh(t); }
   else if (t && (e.key === 'h' || e.key === 'H')) { t.flip = !t.flip; refresh(t); }
 });
 
@@ -354,6 +410,7 @@ function togglePlayers(force) {
   if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
   if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
+$('#btn-undo').onclick = undo; $('#btn-redo').onclick = redo; updateUndoBtns();
 $('#btn-players').onclick = () => togglePlayers(true);
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('players'); });
 
@@ -448,6 +505,12 @@ function tick() {
 /* ---------- Partage en direct (voir live.js) ---------- */
 window.HSM = {
   viewer: VIEWER,
+  get state() { return state; },
+  save, setScene, renderTokens,
+  addToken: (ref, x, y) => addToken(ref, x, y),
+  sceneLabel: id => { const m = scenesById.get(id); return m ? `${m.group} · ${m.name}` : ''; },
+  spriteSrc: ref => srcOf(ref),
+  hasSprite: ref => spritesById.has(ref) || state.custom.some(c => c.id === ref),
   snapshot() {
     const s = state.current ? scene() : null; const card = $('#title-card');
     const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => (t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t)) : [];

@@ -17,9 +17,10 @@ Chrome, Edge, Firefox et Safari fonctionnent.
 | Choisir une scène | Onglet **Scènes**, clic sur une carte |
 | Ajouter un personnage ou un objet | Onglet **Personnages & objets** : glisser sur la scène, ou cliquer |
 | Déplacer | Glisser le personnage |
-| Taille | Molette sur le personnage, ou touches `+` / `-` |
+| Taille | Poignée dorée du personnage sélectionné, pincement du trackpad, molette, boutons − / + ou touches `+` / `-` |
 | États, PV, nom, miroir, caché… | Clic droit sur le personnage |
-| Retirer | Touche `Suppr` |
+| Retirer | Touche `⌫` (ou `Suppr`), ou 🗑 sous le personnage |
+| Annuler / rétablir | **↶ Annuler** et **↷**, ou `⌘Z` / `⇧⌘Z` |
 | Ambiance (nuit, hiver, souvenir, poison…) | Menu **Ambiance** |
 | Météo (neige, pluie, étincelles, feuilles) | Menu **Météo** |
 | Dés | Boutons d4, d6, d20 (le résultat s'affiche en grand sur la scène) |
@@ -31,6 +32,17 @@ Chaque scène garde ses personnages, son ambiance et sa météo. Tout est enregi
 - **Sauvegarder** télécharge un fichier `.json` de la partie (à garder entre deux sessions ou pour changer d'ordinateur).
 - **Charger** recharge ce fichier.
 - **+ Images** ajoute des images de ton ordinateur à la bibliothèque (elles restent dans le navigateur et sont incluses dans la sauvegarde).
+
+## Carnet du MJ
+
+Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seul.
+
+- **Notes** : notes libres de la séance.
+- **Histoire** : lore, intrigue, secrets, fils en suspens (pré-rempli avec le lore du document).
+- **Événements** : la liste du chapitre, à cocher. Un événement peut être lié à une scène : un clic l'affiche.
+- **Fiches** : PJ et PNJ avec portrait (glisse un personnage de la bibliothèque sur la fiche), maison, INT/CHA/AGI/VOL, PV, sorts, objet fétiche, notes. 🎲 lance d20 + stat et donne le seuil atteint (10/13/16). « Poser sur la scène » ajoute le personnage avec son nom et ses PV.
+
+Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
 
 ## Suivre la scène sur téléphone
 

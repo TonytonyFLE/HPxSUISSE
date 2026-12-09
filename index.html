@@ -32,6 +32,9 @@
   <main id="main">
     <div id="toolbar">
       <div class="tb-group">
+        <button id="btn-undo" title="Annuler (⌘Z)">↶ Annuler</button><button id="btn-redo" title="Rétablir (⇧⌘Z)">↷</button>
+      </div>
+      <div class="tb-group">
         <span class="tb-label">Ambiance</span>
         <select id="scene-filter"></select>
       </div>
@@ -52,6 +55,7 @@
       <div class="tb-group">
         <button id="btn-title" title="Afficher un carton de chapitre">Carton titre</button>
         <button id="btn-clear" title="Retirer tous les éléments de la scène">Vider la scène</button>
+        <button id="btn-notebook" title="Notes, histoire, événements et fiches (N)">📖 Carnet</button>
         <button id="btn-live" title="Afficher un QR code pour suivre la scène sur téléphone">📱 Téléphones</button>
         <button id="btn-players" class="primary" title="Masquer l'interface pour le partage d'écran (touche F)">Mode joueurs</button>
       </div>
@@ -69,9 +73,23 @@
     </div>
     <div id="status">
       <span id="scene-name"></span>
-      <span class="hint">Glisser : déplacer · Molette : taille · Clic droit : états et options · Suppr : retirer · F : mode joueurs</span>
+      <span class="hint">Glisser : déplacer · Poignée ou pincement : taille · Clic droit : états et options · ⌫ : retirer · ⌘Z : annuler · N : carnet · F : mode joueurs</span>
     </div>
   </main>
+
+  <aside id="notebook" hidden>
+    <div class="nb-header">
+      <strong>📖 Carnet du MJ</strong>
+      <button id="nb-close" title="Fermer (N)">✕</button>
+    </div>
+    <div class="nb-tabs">
+      <button class="nb-tab" data-tab="notes">Notes</button>
+      <button class="nb-tab" data-tab="story">Histoire</button>
+      <button class="nb-tab" data-tab="events">Événements</button>
+      <button class="nb-tab" data-tab="sheets">Fiches</button>
+    </div>
+    <div id="nb-body"></div>
+  </aside>
 </div>
 
 <div id="ctx" class="ctx" hidden></div>
@@ -99,5 +117,6 @@
 <script src="app/vendor/peerjs.min.js"></script>
 <script src="app/vendor/qrcode.js"></script>
 <script src="app/live.js"></script>
+<script src="app/notebook.js"></script>
 </body>
 </html>
