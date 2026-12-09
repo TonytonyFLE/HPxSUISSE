@@ -1026,6 +1026,15 @@ window.HSM_ASSETS = {
    "thumb": "assets/thumbs/maps/donjon/carrefour-souterrain.webp",
    "w": 2048,
    "h": 1152
+  },
+  {
+   "id": "m-bibliotheque",
+   "name": "Bibliothèque",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/bibliotheque.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/bibliotheque.webp",
+   "w": 2048,
+   "h": 1152
   }
  ],
  "sprites": [
