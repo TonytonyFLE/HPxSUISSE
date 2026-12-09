@@ -309,12 +309,12 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-salle-chateau-porte-au-fond-couloir-horizontal",
-   "name": "Salle chateau porte au fond couloir horizontal",
+   "name": "Salle château porte au fond",
    "group": "Donjon",
    "src": "assets/maps/donjon/salle-chateau-porte-au-fond-couloir-horizontal.webp",
    "thumb": "assets/thumbs/maps/donjon/salle-chateau-porte-au-fond-couloir-horizontal.webp",
-   "w": 1344,
-   "h": 768
+   "w": 2048,
+   "h": 1152
   },
   {
    "id": "m-salle-chateau-chemin-en-croix",
@@ -363,7 +363,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-salle-fermee-chateau",
-   "name": "Salle fermée chateau",
+   "name": "Salle château fermée cul-de sac",
    "group": "Donjon",
    "src": "assets/maps/donjon/salle-fermee-chateau.webp",
    "thumb": "assets/thumbs/maps/donjon/salle-fermee-chateau.webp",
@@ -399,7 +399,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-salle-tresor",
-   "name": "Salle trésor",
+   "name": "Salle du trésor",
    "group": "Donjon",
    "src": "assets/maps/donjon/salle-tresor.webp",
    "thumb": "assets/thumbs/maps/donjon/salle-tresor.webp",
@@ -714,7 +714,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-salle-chateau-fin-de-couloir-porte-a-gauche",
-   "name": "Salle chateau Fin de couloir porte à gauche",
+   "name": "Fin de couloir avec passage à droite",
    "group": "Donjon",
    "src": "assets/maps/donjon/salle-chateau-fin-de-couloir-porte-a-gauche.webp",
    "thumb": "assets/thumbs/maps/donjon/salle-chateau-fin-de-couloir-porte-a-gauche.webp",
@@ -732,16 +732,16 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-salle-chateau-couloir-trois-portes",
-   "name": "Salle chateau couloir trois portes",
+   "name": "Couloir aux trois portes",
    "group": "Donjon",
    "src": "assets/maps/donjon/salle-chateau-couloir-trois-portes.webp",
    "thumb": "assets/thumbs/maps/donjon/salle-chateau-couloir-trois-portes.webp",
-   "w": 1344,
-   "h": 768
+   "w": 2048,
+   "h": 1152
   },
   {
    "id": "m-salle-chateau-couloir-vertical",
-   "name": "Salle chateau couloir vertical",
+   "name": "Couloir vertical",
    "group": "Donjon",
    "src": "assets/maps/donjon/salle-chateau-couloir-vertical.webp",
    "thumb": "assets/thumbs/maps/donjon/salle-chateau-couloir-vertical.webp",
@@ -898,6 +898,132 @@ window.HSM_ASSETS = {
    "group": "Village alpin",
    "src": "assets/maps/village-alpin/epicerie-magique.webp",
    "thumb": "assets/thumbs/maps/village-alpin/epicerie-magique.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-bureau-de-la-directrice",
+   "name": "Bureau de la directrice",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/bureau-de-la-directrice.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/bureau-de-la-directrice.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-grande-salle",
+   "name": "Grande salle",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/grande-salle.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/grande-salle.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-hall-de-la-coupole",
+   "name": "Hall de la coupole",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/hall-de-la-coupole.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/hall-de-la-coupole.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-hall-des-fondations",
+   "name": "Hall des fondations",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/hall-des-fondations.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/hall-des-fondations.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-palier-de-l-etage-1",
+   "name": "Palier de l'étage 1",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/palier-de-l-etage-1.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/palier-de-l-etage-1.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-palier-de-l-etage-2",
+   "name": "Palier de l'étage 2",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/palier-de-l-etage-2.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/palier-de-l-etage-2.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-toilettes-du-hall",
+   "name": "Toilettes du hall",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/toilettes-du-hall.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/toilettes-du-hall.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-toilettes-hantes",
+   "name": "Toilettes hantés",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/toilettes-hantes.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/toilettes-hantes.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-caves-d-affinage",
+   "name": "Caves d'affinage",
+   "group": "Donjon",
+   "src": "assets/maps/donjon/caves-d-affinage.webp",
+   "thumb": "assets/thumbs/maps/donjon/caves-d-affinage.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-embarcadere-souterrain",
+   "name": "Embarcadère souterrain",
+   "group": "Donjon",
+   "src": "assets/maps/donjon/embarcadere-souterrain.webp",
+   "thumb": "assets/thumbs/maps/donjon/embarcadere-souterrain.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-palier-des-caves",
+   "name": "Palier des caves",
+   "group": "Donjon",
+   "src": "assets/maps/donjon/palier-des-caves.webp",
+   "thumb": "assets/thumbs/maps/donjon/palier-des-caves.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-passage-secret",
+   "name": "Passage secret",
+   "group": "Donjon",
+   "src": "assets/maps/donjon/passage-secret.webp",
+   "thumb": "assets/thumbs/maps/donjon/passage-secret.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-porte-des-flux",
+   "name": "Porte des flux",
+   "group": "Donjon",
+   "src": "assets/maps/donjon/porte-des-flux.webp",
+   "thumb": "assets/thumbs/maps/donjon/porte-des-flux.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-carrefour-souterrain",
+   "name": "Carrefour souterrain",
+   "group": "Donjon",
+   "src": "assets/maps/donjon/carrefour-souterrain.webp",
+   "thumb": "assets/thumbs/maps/donjon/carrefour-souterrain.webp",
    "w": 2048,
    "h": 1152
   }
@@ -9778,6 +9904,48 @@ window.HSM_ASSETS = {
      "h": 459
     }
    ]
+  },
+  {
+   "id": "s-blason-hms-2",
+   "name": "Blason HMS 2",
+   "group": "Blasons des cours",
+   "items": [
+    {
+     "id": "s-blason-hms-2-01",
+     "name": "Blason HMS 2",
+     "src": "assets/sprites/blasons-des-cours/blason-hms-2-01.webp",
+     "w": 429,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-blason-hms-pixel-art",
+   "name": "Blason HMS pixel art",
+   "group": "Blasons des cours",
+   "items": [
+    {
+     "id": "s-blason-hms-pixel-art-01",
+     "name": "Blason HMS pixel art",
+     "src": "assets/sprites/blasons-des-cours/blason-hms-pixel-art-01.webp",
+     "w": 408,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-blason-hms",
+   "name": "Blason HMS",
+   "group": "Blasons des cours",
+   "items": [
+    {
+     "id": "s-blason-hms-01",
+     "name": "Blason HMS",
+     "src": "assets/sprites/blasons-des-cours/blason-hms-01.webp",
+     "w": 476,
+     "h": 512
+    }
+   ]
   }
  ],
  "views": [
@@ -9852,6 +10020,14 @@ window.HSM_ASSETS = {
    "thumb": "assets/thumbs/views/ecran-persos-crystal-cards.webp",
    "w": 1794,
    "h": 870
+  },
+  {
+   "id": "v-blason-hms-scene",
+   "name": "Blason HMS scène",
+   "src": "assets/views/blason-hms-scene.webp",
+   "thumb": "assets/thumbs/views/blason-hms-scene.webp",
+   "w": 1024,
+   "h": 1024
   }
  ]
 };
