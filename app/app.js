@@ -96,9 +96,11 @@ async function addCustomFiles(files) {
   return added;
 }
 function imgSize(src) { return new Promise(r => { const i = new Image(); i.onload = () => r({ w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => r({ w: 1, h: 1 }); i.src = src; }); }
+const PACK = window.HSM_PACK || {};
+const u = path => PACK[path] || path;
 function srcOf(ref) {
   if (ref.startsWith('c-')) return customUrls.get(ref) || '';
-  const s = spritesById.get(ref); return s ? s.src : '';
+  const s = spritesById.get(ref); return s ? u(s.src) : '';
 }
 
 /* ---------- Bibliothèque ---------- */
@@ -119,7 +121,7 @@ function renderLibrary() {
     const list = (tab === 'maps' ? A.maps : A.views.map(v => ({ ...v, group: 'Documents et vues' }))).filter(m => match(m.name + ' ' + m.group));
     for (const [g, items] of groupBy(list, 'group')) {
       html += `<details class="group" open><summary>${esc(g)} (${items.length})</summary><div class="grid-maps">` +
-        items.map(m => `<div class="map-card${m.id === state.current ? ' active' : ''}" data-scene="${m.id}" title="${esc(m.name)}"><img loading="lazy" src="${m.thumb}" alt=""><span>${esc(m.name)}</span></div>`).join('') +
+        items.map(m => `<div class="map-card${m.id === state.current ? ' active' : ''}" data-scene="${m.id}" title="${esc(m.name)}"><img loading="lazy" src="${u(m.thumb)}" alt=""><span>${esc(m.name)}</span></div>`).join('') +
         `</div></details>`;
     }
   } else {
@@ -137,7 +139,7 @@ function renderLibrary() {
       const open = q || g === 'Personnages joueurs' ? ' open' : '';
       html += `<details class="group"${open}><summary>${esc(g)} (${shown.reduce((n, s) => n + s.items.length, 0)})</summary>` +
         shown.map(sh => `<div class="sheet"><div class="sheet-name">${esc(sh.name.replace(/^0+\s*/, ''))}</div><div class="grid-sprites">` +
-          sh.items.map(it => spriteCard(it.id, it.name, it.src)).join('') + `</div></div>`).join('') + `</details>`;
+          sh.items.map(it => spriteCard(it.id, it.name, u(it.src))).join('') + `</div></div>`).join('') + `</details>`;
     }
   }
   lib.innerHTML = html || '<p style="color:var(--muted);font-size:13px">Rien ne correspond.</p>';
