@@ -1,0 +1,3 @@
+# Documents → onglet Documents et vues
+
+Dépose ici les **images à montrer en plein écran** : lettre, affiche, carte au trésor, photo, intérieur d'un objet…
