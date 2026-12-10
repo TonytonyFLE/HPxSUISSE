@@ -93,6 +93,7 @@ function publicSheets() {
     equip: EQUIP.map(q => { const it = eqItem(c, q.k); return { k: q.k, ic: q.ic, n: q.n, src: c[q.k] && H.hasSprite(c[q.k]) ? H.publicSrc(c[q.k]) : '', name: eqName(c, q.k),
       rar: it ? (EQ.RARITY[it.r] || EQ.RARITY.commun).n : '', col: it ? (EQ.RARITY[it.r] || EQ.RARITY.commun).c : '', desc: it ? EQ.parts(it) : [] }; }),
     portrait: portraitOf(c) ? H.spriteSrc(portraitOf(c)) : '',
+    pockets: window.HSM_inv ? window.HSM_inv.publicPockets(c) : [], bag: window.HSM_inv ? window.HSM_inv.publicBag() : null,
     slots: c.slots.map(sl => slotOpen(c, sl) ? { open: true, name: sl.name || 'Sort', desc: sl.desc } : { open: false, lvl: sl.lvl }),
   }; });
 }
@@ -140,6 +141,7 @@ function render() {
     <textarea class="nb-big" data-f="story">${esc(n.story)}</textarea>`;
   else if (n.tab === 'events') body.innerHTML = renderEvents(n);
   else if (n.tab === 'items') body.innerHTML = EQ ? EQ.renderEditor() : '';
+  else if (n.tab === 'inv') body.innerHTML = window.HSM_inv ? window.HSM_inv.render() : '';
   else body.innerHTML = renderSheets(n);
   if (sc != null) body.scrollTop = sc;
   if (H.refreshWardrobe) H.refreshWardrobe();
@@ -209,7 +211,7 @@ function renderSheets(n) {
       }).join('')}</div>
       <div class="sh-sub">Compétences de spécialité</div>
       <textarea data-sf="skills" rows="3">${esc(c.skills)}</textarea>
-      <div class="sh-sub">Inventaire (visible par le joueur)</div>
+      <div class="sh-sub">Bourse et divers (texte libre, visible par le joueur ; poches et sac : onglet Inventaire)</div>
       <textarea data-sf="inventory" rows="2">${esc(c.inventory)}</textarea>` : `<textarea data-sf="spells" rows="2" placeholder="Sorts, attaques">${esc(c.spells)}</textarea>`}
       <input data-sf="fetish" value="${esc(c.fetish)}" placeholder="Objet fétiche (1 fois par scène)">
       <textarea data-sf="notes" rows="2" placeholder="Notes MJ, secrets (jamais montrés au joueur)">${esc(c.notes)}</textarea>

@@ -41,6 +41,17 @@ function render() {
     `<div class="ms-eq${safeSrc(q.src) ? '' : ' empty'}"${col(q.col) ? ` style="border-color:${col(q.col)}"` : ''}>${safeSrc(q.src) ? `<img src="${esc(safeSrc(q.src))}" alt="">` : `<span class="ms-eq-ic">${esc(q.ic)}</span>`}
       <div class="ms-eq-txt"><b>${esc(q.n)}${q.rar ? ` · <i${col(q.col) ? ` style="color:${col(q.col)}"` : ''}>${esc(q.rar)}</i>` : ''}</b>${q.name ? `<strong>${esc(q.name)}</strong>` : ''}${Array.isArray(q.desc) ? q.desc.slice(0, 6).map(l => `<small>${esc(l)}</small>`).join('') : ''}</div></div>`).join('')}</div>` : '';
   const lines = t => esc(t).split('\n').filter(Boolean).map(l => `<li>${l}</li>`).join('');
+  /* Poches (3, + la poche secrète d'une robe) et Sac magique du groupe (voir app/inventory.js). */
+  const invItem = x => `${safeSrc(x.src) ? `<img src="${esc(safeSrc(x.src))}" alt="">` : `<span class="ms-inv-ic">${esc(x.ic)}</span>`}${+x.qty > 1 ? `<i class="ms-inv-qty">×${+x.qty}</i>` : ''}`;
+  const pockets = Array.isArray(c.pockets) && c.pockets.length ? `<div class="ms-pockets"><h4>👝 Mes poches</h4><div class="ms-pk-row">${c.pockets.slice(0, 6).map(p => {
+    const x = p && p.item && typeof p.item === 'object' ? p.item : null;
+    return `<div class="ms-pk${x ? '' : ' empty'}${p && p.secret ? ' secret' : ''}"${x && col(x.col) ? ` style="border-color:${col(x.col)}"` : ''}>${x ? invItem(x) : `<span class="ms-inv-ic">${p && p.secret ? '🤫' : '👝'}</span>`}
+      <small>${x ? esc(x.name) : p && p.secret ? 'Poche secrète' : 'vide'}</small>${x && x.desc ? `<em>${esc(x.desc)}</em>` : ''}</div>`; }).join('')}</div></div>` : '';
+  const bg = c.bag && typeof c.bag === 'object' && Array.isArray(c.bag.items) ? c.bag : null;
+  const mineBag = bg && bg.holder === c.id;
+  const bagHtml = bg && (bg.holder || bg.items.length) ? `<h4>🎒 Sac magique${bg.holderName ? ' de ' + esc(bg.holderName) : ''}${+bg.cap > 0 ? ` <small>(${bg.items.length}/${+bg.cap})</small>` : ''}</h4>
+      <p class="ms-rule">${bg.access === 'all' ? 'Tout le groupe peut y prendre un objet.' : mineBag ? 'C\'est toi qui le portes : personne d\'autre n\'y fouille. En combat, sortir un objet prend ton action.' : `Seul·e ${esc(bg.holderName || 'son porteur')} y fouille : demande ! En combat, sortir un objet lui prend son action.`}</p>
+      ${bg.items.length ? `<div class="ms-bag">${bg.items.slice(0, 200).filter(x => x && typeof x === 'object').map(x => `<div class="ms-bag-it"${col(x.col) ? ` style="border-color:${col(x.col)}"` : ''}><div class="ms-bag-img">${invItem(x)}</div><div><b>${esc(x.name)}</b>${x.desc ? `<small>${esc(x.desc)}</small>` : ''}</div></div>`).join('')}</div>` : '<p>Vide pour l\'instant.</p>'}` : '';
   ov.innerHTML = `<div class="ms-card ms-${COLORS.includes(c.color) ? c.color : 'or'}">
     <div class="ms-top">
       <div class="ms-head"><span class="ms-name">${esc(c.name)}</span><span class="ms-bar"><i style="width:${pct}%"></i></span></div>
@@ -50,6 +61,7 @@ function render() {
       </div>
     </div>
     ${equip}
+    ${pockets}
     ${slots}
     <div class="ms-item"><b>${esc(c.item || 'Magical item')}</b>${c.itemDesc ? `<small>${esc(c.itemDesc)}</small>` : ''}</div>
     <div class="ms-more">
@@ -57,7 +69,8 @@ function render() {
       <p class="ms-rule">Jet = d20 + stat · Facile 10 · Moyen 13 · Difficile 16</p>
       ${c.skills ? `<h4>Compétences</h4><ul>${lines(c.skills)}</ul>` : ''}
       ${c.fetish ? `<h4>Objet fétiche</h4><p>${esc(c.fetish)} <small>(1 fois par scène)</small></p>` : ''}
-      ${c.inventory ? `<h4>Inventaire</h4><ul>${lines(c.inventory)}</ul>` : ''}
+      ${bagHtml}
+      ${c.inventory ? `<h4>Bourse et divers</h4><ul>${lines(c.inventory)}</ul>` : ''}
     </div>
     <div class="ms-actions"><button data-change>Changer de personnage</button><button class="ms-close" data-close>Retour à la scène</button></div>
   </div>`;
