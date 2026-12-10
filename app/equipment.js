@@ -59,13 +59,24 @@ const ITEMS = [
   { slot: 'outfit', id: 's-tenue-1-09', alias: ['s-tenues-2-09', 's-tenues-de-sorciers-09'], name: 'Robe étoilée de l\'Observatoire', r: 'legend', prot: 2, bonus: { s: 'vol', v: 2 },
     fx: 'Voile de nuit', use: '1×/séance', txt: 'invisible jusqu\'à la fin du tour suivant.' },
 
-  // 🧣 Par-dessus : se porte sur la robe (pull, tablier, gilet)
+  // 🧣 Par-dessus : se porte sur la robe (pull, tablier, gilet, écharpes)
   { slot: 'layer', id: 's-tenue-pull-de-ski-01', name: 'Pull de ski à edelweiss', r: 'peu', bonus: { s: 'vol', v: 1 },
     fx: 'Douillet', txt: 'ignore le froid et la neige ; 1×/scène, +2 au prochain jet de VOL d\'un allié.' },
   { slot: 'layer', id: 's-tenue-tablier-de-fromager-01', name: 'Tablier de fromager', r: 'peu', bonus: { s: 'int', v: 1 },
     fx: 'Anti-taches', use: '1×/scène', txt: 'annule une potion, un poison ou une éclaboussure reçue.' },
   { slot: 'layer', id: 's-tenue-gilet-de-banquier-01', name: 'Gilet de banquier', r: 'rare', bonus: { s: 'cha', v: 1 },
     fx: 'Secret bancaire', use: '1×/scène', txt: 'réussit d\'office un jet de CHA contre 13 (négocier, mentir, convaincre).' },
+  // Écharpes : une par maison, même effet, seules les couleurs changent
+  { slot: 'layer', id: 's-echarpe-schmitelingrrr-01', name: 'Écharpe Schmitelingrrr', house: 'Schmitelingrrr', r: 'peu', bonus: { s: 'vol', v: 1, si: 'contre la peur' },
+    fx: 'Esprit de maison', use: '1×/scène', txt: '+2 à un jet d\'un allié de la même maison.' },
+  { slot: 'layer', id: 's-echarpe-pescolupi-01', name: 'Écharpe Pescolupi', house: 'Pescolupi', r: 'peu', bonus: { s: 'vol', v: 1, si: 'contre la peur' },
+    fx: 'Esprit de maison', use: '1×/scène', txt: '+2 à un jet d\'un allié de la même maison.' },
+  { slot: 'layer', id: 's-echarpe-zurichatt-01', name: 'Écharpe Zurichatt', house: 'Zurichatt', r: 'peu', bonus: { s: 'vol', v: 1, si: 'contre la peur' },
+    fx: 'Esprit de maison', use: '1×/scène', txt: '+2 à un jet d\'un allié de la même maison.' },
+  { slot: 'layer', id: 's-echarpe-barryland-01', name: 'Écharpe Barryland', house: 'Barryland', r: 'peu', bonus: { s: 'vol', v: 1, si: 'contre la peur' },
+    fx: 'Esprit de maison', use: '1×/scène', txt: '+2 à un jet d\'un allié de la même maison.' },
+  { slot: 'layer', id: 's-echarpe-de-laine-des-alpes-01', name: 'Écharpe de laine des Alpes', r: 'commun',
+    fx: 'Bien au chaud', txt: 'ignore le froid, le vent et la neige.' },
 
   // 🪄 Baguettes : un pain (le bois) et une mie (le cœur), bonus aux sorts
   { slot: 'wand', id: 's-baguettes-magiques-07', name: 'Baguette tradition', coeur: 'mie de chêne', r: 'commun',
