@@ -236,6 +236,7 @@ weatherSel.onchange = () => { const s = scene(); if (!s) return; s.weather = wea
 let selected = null;
 function defaultHeight(ref) {
   const s = spritesById.get(ref);
+  if (s && s.pj) return 24 * (W.pjs[s.pj].scale || 1);
   if (s && /forêt|Créatures/.test(s.group) && /dragon|ent|gardien/i.test(s.name)) return 45;
   if (s && /Objets|Tupperware|Stickers|Blasons|Tenues/.test(s.group)) return 12;
   return 24;
@@ -272,7 +273,7 @@ function dressToken(t) {
   const layer = d && W.pjs[m.pj].layers.includes(d.layer) ? d.layer : (d ? 'socle' : m.layer);
   const pose = W.poses.includes(t.pose) ? t.pose : m.pose;
   const ref = `s-pj-${m.pj}-${layer}-${pose}`;
-  const fx = d ? { robe: d.robe || '', wand: d.wand || 'blanc', rar: d.rar || '' } : (t.fx || null);
+  const fx = d ? { robe: d.robe || '', wand: d.wand || 'blanc', rar: d.rar || '' } : (t.fx || (W.pjs[m.pj].wand ? { robe: '', wand: W.pjs[m.pj].wand, rar: '' } : null));
   const changed = (spritesById.has(ref) && ref !== t.ref) || JSON.stringify(fx) !== JSON.stringify(t.fx || null);
   if (spritesById.has(ref)) t.ref = ref;
   t.pose = pose; t.fx = fx;
@@ -417,7 +418,7 @@ function openCtx(t, x, y) {
     <h4>Nom affiché</h4><div class="row"><input data-k="name" value="${esc(t.name)}"></div>
     <div class="row"><button data-a="label" class="${t.showLabel ? 'on' : ''}">Afficher le nom</button><button data-a="hidden" class="${t.hidden ? 'on' : ''}">Caché aux joueurs</button></div>
     ${wardMeta(t) ? `<hr><h4>Pose</h4><div class="row">${W.poses.map(p => `<button data-pose="${p}" class="${wardMeta(t).pose === p ? 'on' : ''}">${{ face: '🧍 De face', dos: '🔙 De dos', sort: '🪄 Sort', combat: '⚔️ Combat' }[p]}</button>`).join('')}</div>
-      <div class="row"><button data-a="all-combat">⚔️ Tous les PJ en combat</button><button data-a="all-calm">🕊 Tous les PJ au repos</button><button data-a="fx" class="${t.noFx ? '' : 'on'}">✨ Effets de tenue</button></div>` : ''}
+      <div class="row"><button data-a="all-combat">⚔️ Tout le monde en combat</button><button data-a="all-calm">🕊 Tout le monde au repos</button><button data-a="fx" class="${t.noFx ? '' : 'on'}">✨ Effets de tenue</button></div>` : ''}
     <hr><h4>États</h4><div class="row">${STATES.map(s => `<button data-st="${s.id}" class="${t.states.includes(s.id) ? 'on' : ''}" title="${s.label}">${s.icon} ${s.label}</button>`).join('')}</div>
     <hr><h4>Points de vie</h4><div class="row"><button data-a="hp">${t.showHp ? 'Masquer' : 'Afficher'} les PV</button><button data-a="hp-">−1</button><button data-a="hp+">+1</button><button data-a="max-">max −</button><button data-a="max+">max +</button><span style="align-self:center;padding:0 4px">${t.hp}/${t.hpMax}</span></div>
     <hr><div class="row"><button data-a="small">Plus petit</button><button data-a="big">Plus grand</button><button data-a="flip">Miroir</button><button data-a="front">Devant</button><button data-a="back">Derrière</button></div>

@@ -83,6 +83,8 @@ Laura, Delia et Björn ont chacun un jeton par **par-dessus** (robe seule, pull,
 - La **baguette** dessinée est la même pour tous : sa lueur et les étincelles (poses sort et combat) prennent la couleur de la baguette équipée (braises, gouttelettes, paillettes dorées, fumée violette…).
 - Tout se règle dans Carnet → **Objets** : « Effet sur le sprite » pour une robe, « Étincelles » pour une baguette, « Sprite des PJ » pour un par-dessus.
 
+Le trio rival (**Mara, Mattia, Jonas**) a aussi ses 4 poses (dans *Élèves et rivaux*) : même clic droit pour la pose, et « Tout le monde en combat » les inclut. Mattia et Jonas sont un peu plus grands par défaut.
+
 Pour refaire ou ajouter des variantes : planches ChatLLM de 4 poses sur fond blanc, nommées `Laura socle.png`, `Delia pull.png`, `Bjorn écharpe Pescolupi.png`…, puis `python3 tools/pj_wardrobe.py "dossier des planches"` (détourage, calage sur le socle, calques robe, `assets/wardrobe.js`).
 
 ## Plan de l'école
