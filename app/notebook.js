@@ -50,7 +50,7 @@ const EQUIP = [
 /* Objets proposés pour un emplacement : ceux du catalogue (app/equipment.js) dont l'image est dans la bibliothèque. */
 const EQ = window.HSM_EQUIP;
 function equipItems(slot) {
-  return EQ ? EQ.list(slot.k).filter(it => H.hasSprite(it.id)) : [];
+  return EQ ? EQ.list(slot.k).filter(it => it.img && H.hasSprite(it.img)) : [];
 }
 /* Objet du catalogue équipé dans un emplacement (null pour un objet libre glissé depuis la bibliothèque). */
 const eqItem = (c, k) => (EQ && c[k] ? EQ.get(c[k]) : null);
@@ -65,7 +65,7 @@ function publicSheets() {
     int: c.int, cha: c.cha, agi: c.agi, vol: c.vol, fetish: c.fetish,
     watch: c.watch && H.hasSprite(c.watch) ? H.publicSrc(c.watch) : '',
     equip: EQUIP.map(q => { const it = eqItem(c, q.k); return { k: q.k, ic: q.ic, n: q.n, src: c[q.k] && H.hasSprite(c[q.k]) ? H.publicSrc(c[q.k]) : '', name: eqName(c, q.k),
-      rar: it ? EQ.RARITY[it.r].n : '', col: it ? EQ.RARITY[it.r].c : '', desc: it ? EQ.parts(it) : [] }; }),
+      rar: it ? (EQ.RARITY[it.r] || EQ.RARITY.commun).n : '', col: it ? (EQ.RARITY[it.r] || EQ.RARITY.commun).c : '', desc: it ? EQ.parts(it) : [] }; }),
     portrait: c.portrait && H.hasSprite(c.portrait) ? H.spriteSrc(c.portrait) : '',
     slots: c.slots.map(sl => slotOpen(c, sl) ? { open: true, name: sl.name || 'Sort', desc: sl.desc } : { open: false, lvl: sl.lvl }),
   }; });
@@ -113,6 +113,7 @@ function render() {
   else if (n.tab === 'story') body.innerHTML = `<p class="nb-help">Histoire, secrets et intrigue. Visible par toi seul.</p>
     <textarea class="nb-big" data-f="story">${esc(n.story)}</textarea>`;
   else if (n.tab === 'events') body.innerHTML = renderEvents(n);
+  else if (n.tab === 'items') body.innerHTML = EQ ? EQ.renderEditor() : '';
   else body.innerHTML = renderSheets(n);
   if (sc != null) body.scrollTop = sc;
 }
@@ -173,11 +174,11 @@ function renderSheets(n) {
       <div class="sh-sub">Équipement (visible par le joueur ; la montre affiche l'heure sur son téléphone)</div>
       <div class="sh-equip">${EQUIP.map(q => {
         const cur = c[q.k] && H.hasSprite(c[q.k]) ? H.spriteSrc(c[q.k]) : '';
-        const open = eqOpen === c.id + ':' + q.k, it = eqItem(c, q.k), rar = it ? EQ.RARITY[it.r] : null;
+        const open = eqOpen === c.id + ':' + q.k, it = eqItem(c, q.k), rar = it ? EQ.RARITY[it.r] || EQ.RARITY.commun : null;
         return `<div class="eq-slot${open ? ' open' : ''}" data-eq-k="${q.k}" title="Clique pour choisir, ou glisse un objet de la bibliothèque ici"${rar ? ` style="border-left:4px solid ${rar.c}"` : ''}>
           <button data-eq-open="${q.k}" class="eq-cur">${cur ? `<img src="${esc(cur)}" alt="">` : `<span>${q.ic}</span>`}</button>
           <div class="eq-txt"><b>${q.ic} ${q.n}${rar ? ` · <i style="color:${rar.c}">${rar.n}</i>` : ''}</b><input data-sf="${q.k}Name" value="${esc(c[q.k + 'Name'] || '')}" placeholder="${esc(it ? it.name : q.ph)}">${it ? `<small class="eq-desc">${EQ.parts(it).map(esc).join('<br>')}</small>` : ''}${it && it.resist ? `<button class="roll eq-res" data-a="resist" title="Jet de résistance : d20 + VOL contre ${EQ.resistDC(it)}">🛡 Résister (${esc(it.resist)})</button>` : ''}</div>
-        </div>` + (open ? `<div class="eq-pick">${equipItems(q).map(x => `<button data-eq-set="${esc(x.id)}" class="${c[q.k] === x.id || (EQ.get(c[q.k]) === x) ? 'on' : ''}" title="${esc(x.name + ' · ' + EQ.RARITY[x.r].n + '\n' + EQ.describe(x))}" style="border-color:${EQ.RARITY[x.r].c}"><img src="${esc(H.spriteSrc(x.id))}" alt="" loading="lazy"></button>`).join('')}<button data-eq-set="" class="eq-none${c[q.k] ? '' : ' on'}">Aucune</button></div>` : '');
+        </div>` + (open ? `<div class="eq-pick">${equipItems(q).map(x => `<button data-eq-set="${esc(x.img)}" class="${it && it.key === x.key ? 'on' : ''}" title="${esc(x.name + ' · ' + (EQ.RARITY[x.r] || EQ.RARITY.commun).n + '\n' + EQ.describe(x))}" style="border-color:${(EQ.RARITY[x.r] || EQ.RARITY.commun).c}"><img src="${esc(H.spriteSrc(x.img))}" alt="" loading="lazy"></button>`).join('')}<button data-eq-set="" class="eq-none${c[q.k] ? '' : ' on'}">Aucune</button></div>` : '');
       }).join('')}</div>
       <div class="sh-sub">Compétences de spécialité</div>
       <textarea data-sf="skills" rows="3">${esc(c.skills)}</textarea>

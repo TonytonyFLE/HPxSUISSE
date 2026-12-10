@@ -492,3 +492,31 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .ms-eq strong{font-size:14px;color:#222}
 .ms-eq small{font-size:12px;color:#333;line-height:1.25}
 .ms-eq.empty{opacity:.7}
+
+/* ---------- Catalogue d'équipement (Carnet, onglet Objets) ---------- */
+.qe-slot{margin-bottom:12px}
+.qe-head{display:flex;align-items:center;gap:8px;margin:6px 0}
+.qe-head strong{margin-right:auto;color:var(--accent)}
+.qe-item{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:4px;margin-bottom:4px}
+.qe-item.drop{outline:2px dashed var(--accent)}
+.qe-row{display:flex;gap:6px;align-items:flex-start}
+.qe-img{width:48px;height:48px;flex:none;padding:2px;display:flex;align-items:center;justify-content:center}
+.qe-img img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.qe-img span{font-size:9px;line-height:1.1;opacity:.6}
+.qe-sum{flex:1;font-size:12px;min-width:0}
+.qe-sum i{font-style:normal;font-weight:bold;font-size:11px}
+.qe-sum em{font-size:10px;opacity:.6}
+.qe-sum small{display:block;opacity:.85;line-height:1.3;margin-top:2px}
+.qe-form{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12px}
+.qe-form label{display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.qe-form input,.qe-form select,.qe-form textarea{font-size:12px;padding:3px 6px}
+.qe-inline{display:flex;gap:4px}
+.qe-inline select{flex:none;width:80px}
+.qe-inline input:last-child{flex:1;min-width:0}
+.qe-actions{display:flex;gap:6px;justify-content:flex-end}
+.qe-pick{margin-top:4px;padding:4px;background:var(--panel2);border-radius:6px}
+.qe-pick input{width:100%;font-size:12px;padding:3px 6px;margin-bottom:4px}
+.qe-pick-list{display:flex;flex-wrap:wrap;gap:3px;max-height:200px;overflow:auto}
+.qe-pick-list button{width:44px;height:44px;padding:2px;display:flex;align-items:center;justify-content:center}
+.qe-pick-list button.on{background:var(--accent)}
+.qe-pick-list img{max-width:100%;max-height:100%;image-rendering:pixelated}

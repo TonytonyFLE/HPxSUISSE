@@ -64,6 +64,15 @@ Chaque fiche PJ du Carnet a un bloc **Équipement** avec quatre emplacements : �
 - Sur le téléphone, **📜 Ma fiche** montre l'équipement sous le portrait, avec rareté et effets. La montre sert aussi de skin à l'horloge.
 - Le catalogue est dans `app/equipment.js`. Les par-dessus et la Tresse apparaissent dès que leur image est déposée dans `nouveautes/objets/` avec le bon nom (`Tenue pull de ski.png`, `Tenue tablier de fromager.png`, `Tenue gilet de banquier.png`, `Echarpe Schmitelingrrr.png`, `Echarpe Pescolupi.png`, `Echarpe Zurichatt.png`, `Echarpe Barryland.png`, `Echarpe de laine des Alpes.png`, `Baguette tresse.png`).
 
+### Modifier le catalogue (onglet Objets du Carnet)
+
+Carnet → **Objets** : tout le catalogue, rangé par emplacement.
+
+- **✎** ouvre un objet : nom, rareté, bonus (stat, valeur, condition), protection, cœur, coup spécial et résistance pour les montres, effet et fréquence. La description se réécrit en direct.
+- **Clic sur l'image** : choisis une autre image de la bibliothèque (recherche par nom), y compris tes images ajoutées avec « + Images ». Tu peux aussi glisser une image de la bibliothèque sur l'objet.
+- **✚ Nouvel objet** crée un objet dans l'emplacement ; **🗑 Retirer** le sort du catalogue ; **↺ Valeurs d'origine** annule tes changements sur un objet de base.
+- Les changements sont enregistrés avec la partie (Sauvegarder / Charger), annulables (⌘Z), et arrivent tout de suite sur les fiches et les téléphones.
+
 ## Plan de l'école
 
 Bouton **🗺 Plan** (ou touche `P`) : le plan complet de l'école s'ouvre, pour toi seul.
