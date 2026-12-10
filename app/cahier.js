@@ -7,6 +7,8 @@
    - Le MJ voit les cahiers (bouton 📓 Cahiers ou touche C), écrit dedans, y glisse des
      images (bibliothèque ou fichiers de l'ordinateur) et peut verrouiller une page
      (lecture seule pour le joueur).
+   Tant que le MJ n'a pas donné le cahier au joueur (dans l'histoire), le téléphone ne
+   montre que ses notes personnelles (section « libre »), sans couverture ni notes partagées.
    Tout est rangé dans state.cahiers : enregistré avec la partie, mais pas dans ⌘Z,
    pour qu'une annulation du MJ n'efface jamais les notes des joueurs.
 
@@ -35,7 +37,7 @@ const COURSES = [
   { id: 'astronomie', n: 'Astronomie', ic: '🔭' },
   { id: 'vol', n: 'Vol sur balai', ic: '🧹' },
 ];
-const EXTRA = [{ id: 'libre', n: 'Notes libres', ic: '🖋️' }, { id: 'partage', n: 'Notes partagées', ic: '🤝', sub: 'tout le groupe les voit et peut y écrire' }];
+const EXTRA = [{ id: 'libre', n: 'Notes personnelles', ic: '🖋️' }, { id: 'partage', n: 'Notes partagées', ic: '🤝', sub: 'tout le groupe les voit et peut y écrire' }];
 const SECS = [...COURSES, ...EXTRA];
 const secById = new Map(SECS.map(s => [s.id, s]));
 const MAX_TEXT = 3000, MAX_TITLE = 80, MAX_IMGS = 8;
@@ -46,7 +48,7 @@ const MAX_TEXT = 3000, MAX_TITLE = 80, MAX_IMGS = 8;
    Les valeurs des champs ne sont pas dans le HTML : elles sont posées ensuite
    (on peut ainsi redessiner sans perdre ce que la personne est en train d'écrire). */
 function pagesIn(m, sec) { return sec === 'partage' ? m.shared : m.pages.filter(p => p.sec === sec); }
-function drawBook(m, nav, { gm = false, offline = false } = {}) {
+function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) {
   const color = ['bleu', 'violet', 'vert', 'or', 'rouge'].includes(m.color) ? m.color : 'or';
   const toc = `<nav class="ck-toc">
       <button class="ck-toc-cover${nav.view === 'cover' ? ' on' : ''}" data-go="cover">📕 Couverture</button>
@@ -74,8 +76,8 @@ function drawBook(m, nav, { gm = false, offline = false } = {}) {
     const p = list[nav.i];
     const ro = !p || offline || (p.lock && !gm);
     main = `<div class="ck-sec-head">
-        ${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}
-        <span class="ck-sec-title">${s.ic} ${esc(s.n)}</span>
+        ${gm || simple ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}
+        <span class="ck-sec-title">${simple ? '📝' : s.ic} ${esc(s.n)}</span>
         ${s.sub ? `<small>${esc(s.sub)}</small>` : ''}
       </div>
       ${p ? `<div class="ck-page${p.lock ? ' locked' : ''}" data-pg="${esc(p.id)}">
@@ -102,7 +104,7 @@ function drawBook(m, nav, { gm = false, offline = false } = {}) {
           <button data-a="lock" class="${p.lock ? 'on' : ''}" title="Lecture seule pour le joueur">${p.lock ? '🔒 Verrouillée' : '🔓 Verrouiller'}</button>` : ''}
       </div>`;
   }
-  return `<div class="ck-book${gm ? ' gm' : ''} v-${nav.view}">${offline ? '<div class="ck-offline">Hors connexion : reconnexion à la table… (tes notes ne peuvent pas être enregistrées pour l’instant)</div>' : ''}${toc}<main class="ck-main">${main}</main></div>`;
+  return `<div class="ck-book${gm ? ' gm' : ''}${simple ? ' simple' : ''} v-${nav.view}">${offline ? '<div class="ck-offline">Hors connexion : reconnexion à la table… (tes notes ne peuvent pas être enregistrées pour l’instant)</div>' : ''}${toc}<main class="ck-main">${main}</main></div>`;
 }
 function tocLine(m, c, nav) {
   const n = pagesIn(m, c.id).filter(p => p.text || p.title || p.imgs.length).length;
@@ -157,7 +159,7 @@ function zoom(src) {
 if (H.viewer) {
   const KEY = 'hsm-my-pj';
   const btn = document.createElement('button');
-  btn.id = 'my-cahier-btn'; btn.textContent = '📓 Cahier'; btn.hidden = true;
+  btn.id = 'my-cahier-btn'; btn.textContent = '📝 Notes'; btn.hidden = true;
   const ov = document.createElement('div');
   ov.id = 'my-cahier'; ov.hidden = true;
   document.body.append(btn, ov);
@@ -168,6 +170,7 @@ if (H.viewer) {
 
   function render() {
     btn.hidden = !sheets.length;
+    btn.textContent = m && m.given ? '📓 Cahier' : '📝 Notes';
     if (m && !ov.hidden) { try { localStorage.setItem(seenKey(), String(m.rev || 0)); } catch (e) {} btn.classList.remove('new'); }
     else if (m) { let seen = 0; try { seen = +localStorage.getItem(seenKey()) || 0; } catch (e) {} btn.classList.toggle('new', (m.rev || 0) > seen); }
     if (ov.hidden) return;
@@ -180,7 +183,8 @@ if (H.viewer) {
       return;
     }
     if (!m || m.pj !== pj) { ov._html = ''; ov.innerHTML = `<div class="ck-wait">Ouverture du cahier…<button data-close>Fermer</button></div>`; return; }
-    paint(ov, drawBook(m, nav, { offline: !online }) + '<button class="ck-close" data-close>✕</button>', m);
+    if (!m.given) { nav.view = 'sec'; nav.sec = 'libre'; }
+    paint(ov, drawBook(m, nav, { offline: !online, simple: !m.given }) + '<button class="ck-close" data-close>✕</button>', m);
   }
   function send(msg) { msg.type = 'cahier'; const ok = H.toGM && H.toGM(msg); if (!ok) { online = false; render(); } return ok; }
 
@@ -258,9 +262,12 @@ function model(pj, srcOf) {
   const sheet = pjs().find(c => c.id === pj); if (!sheet) return null;
   const b = book(pj), r = root();
   const pub = p => ({ id: p.id, sec: p.sec, title: p.title || '', text: p.text || '', lock: !!p.lock, by: p.by || '', imgs: (p.imgs || []).map(ref => srcOf(ref) || '') });
-  return { pj, owner: sheet.name || '', name: b.name || '', color: sheet.color || 'or', rev: b.rev || 0,
+  const given = !!b.given, forPhone = srcOf !== H.imageSrc;
+  // Avant le cahier magique, le téléphone ne reçoit que les notes personnelles.
+  const pages = given || !forPhone ? b.pages : b.pages.filter(p => p.sec === 'libre');
+  return { pj, owner: sheet.name || '', name: b.name || '', color: sheet.color || 'or', rev: b.rev || 0, given,
     portrait: sheet.portrait && H.hasSprite(sheet.portrait) ? srcOf(sheet.portrait) : '',
-    crest: srcOf(CREST), pages: b.pages.map(pub), shared: r.shared.pages.map(pub) };
+    crest: srcOf(CREST), pages: pages.map(pub), shared: given || !forPhone ? r.shared.pages.map(pub) : [] };
 }
 function findPage(pj, id) {
   const b = book(pj), r = root();
@@ -278,6 +285,11 @@ const nameOf = pj => { const s = pjs().find(c => c.id === pj); return s ? s.name
 /* Modifications envoyées par un téléphone. */
 function fromPlayer(pj, msg) {
   if (!pjs().some(c => c.id === pj)) return;
+  // Sans cahier magique, le joueur n'a accès qu'à ses notes personnelles.
+  if (!book(pj).given) {
+    if (msg.op === 'name' || (msg.op === 'add' && msg.sec !== 'libre')) return;
+    if (msg.op !== 'add') { const p = findPage(pj, String(msg.pg || '')); if (!p || p.sec !== 'libre') return; }
+  }
   if (msg.op === 'name') { book(pj).name = String(msg.v || '').slice(0, 40); }
   else if (msg.op === 'add') { if (!secById.has(msg.sec)) return; addPage(pj, msg.sec); }
   else if (msg.op === 'edit' || msg.op === 'del') {
@@ -306,8 +318,14 @@ function render() {
   const tabs = list.map(c => `<button class="ck-tab${c.id === ui.pj ? ' on' : ''}" data-pj="${esc(c.id)}">${esc(c.name || 'Sans nom')}</button>`).join('');
   const head = `<div class="ck-head"><strong>📓 Cahiers magiques</strong><span class="ck-tabs">${tabs}</span><button data-close class="primary">Fermer</button></div>`;
   if (!ui.pj) { dlg._html = ''; dlg.innerHTML = head + '<p class="ck-empty">Crée d’abord des fiches PJ dans le 📖 Carnet (onglet Fiches) : chaque PJ a son cahier.</p>'; return; }
-  const m = model(ui.pj, H.imageSrc);
-  paint(dlg, head + drawBook(m, navOf(ui.pj), { gm: true }), m);
+  const m = model(ui.pj, H.imageSrc), who = esc(list.find(c => c.id === ui.pj).name || 'ce joueur');
+  const allGiven = list.every(c => book(c.id).given);
+  const give = `<div class="ck-give${m.given ? ' on' : ''}">
+      ${m.given ? `<span>✅ ${who} a reçu son cahier magique.</span><button data-a="give" data-v="0" title="Le joueur ne verra plus que ses notes personnelles (rien n'est effacé)">Reprendre le cahier</button>`
+        : `<span>📝 ${who} n'a pas encore le cahier magique : sur son téléphone, seulement les <b>notes personnelles</b>.</span><button class="primary" data-a="give" data-v="1">🎁 Donner le cahier magique</button>`}
+      ${allGiven ? '' : '<button data-a="give-all">🎁 Le donner aux trois</button>'}
+    </div>`;
+  paint(dlg, head + give + drawBook(m, navOf(ui.pj), { gm: true }), m);
 }
 function changed(touchRev = true) { if (touchRev && ui.pj) { const b = book(ui.pj); b.rev = (b.rev || 0) + 1; } H.save(); render(); }
 function curPage() { const el = $('[data-pg]', dlg); return el && ui.pj ? findPage(ui.pj, el.dataset.pg) : null; }
@@ -325,6 +343,8 @@ dlg.addEventListener('click', e => {
     case 'add': addPage(ui.pj, nav.sec); nav.i = pagesIn(model(ui.pj, H.imageSrc), nav.sec).length - 1; changed(); break;
     case 'del': if (p && confirm('Supprimer cette page ? Son contenu sera perdu.')) { delPage(ui.pj, p.id); changed(); } break;
     case 'lock': if (p) { p.lock = !p.lock; changed(); } break;
+    case 'give': book(ui.pj).given = a.dataset.v === '1'; changed(); break;
+    case 'give-all': for (const c of pjs()) { const b = book(c.id); if (!b.given) { b.given = true; b.rev = (b.rev || 0) + 1; } } H.save(); render(); break;
     case 'img-del': if (p) { p.imgs.splice(+a.dataset.k, 1); changed(); } break;
   }
 });

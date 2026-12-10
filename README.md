@@ -78,10 +78,12 @@ Chaque personnage joueur (fiche PJ du Carnet) a son **cahier magique** :
 
 - **Couverture** avec le blason de l'école et l'étiquette « Ce cahier appartient à… » où le joueur écrit son nom.
 - **Sommaire**, puis **une section par cours** (Sortilèges, Métamorphose, Potions, Défense contre les forces du mal, Histoire de la magie, Droit magique, Soins aux créatures, Cuisine magique, Botanique, Astronomie, Vol sur balai).
-- **Notes libres**, et **Notes partagées** : une section commune aux trois cahiers, où tout le groupe lit et écrit.
+- **Notes personnelles**, et **Notes partagées** : une section commune aux trois cahiers, où tout le groupe lit et écrit.
 - Chaque section commence avec une page ; **✚ Page** en ajoute autant qu'il en faut, 🗑 en retire une.
 
-Sur le téléphone, bouton **📓 Cahier** (le joueur choisit son personnage la première fois, comme pour « Ma fiche »). Ce qu'il écrit part vers ta table et y est enregistré ; un téléphone ne reçoit que le cahier de son personnage et les notes partagées. Le bouton clignote « nouveau ! » quand tu as écrit ou glissé quelque chose dans son cahier.
+**Avant de recevoir le cahier dans l'histoire**, le joueur n'a qu'un bouton **📝 Notes** sur son téléphone : ses notes personnelles, sans couverture, cours ni notes partagées. Dans **📓 Cahiers**, le bouton **🎁 Donner le cahier magique** (par joueur, ou « Le donner aux trois ») lui ouvre le cahier complet ; ses notes personnelles y sont déjà. **Reprendre le cahier** revient en arrière sans rien effacer.
+
+Une fois le cahier donné, bouton **📓 Cahier** (le joueur choisit son personnage la première fois, comme pour « Ma fiche »). Ce qu'il écrit part vers ta table et y est enregistré ; un téléphone ne reçoit que le cahier de son personnage et les notes partagées. Le bouton clignote « nouveau ! » quand tu as écrit ou glissé quelque chose dans son cahier.
 
 De ton côté, bouton **📓 Cahiers** (ou touche `C`) : un onglet par joueur. Tu peux lire et écrire partout, et **glisser une image** sur une page (personnage, objet, décor ou document de la bibliothèque, ou image de ton ordinateur ; bouton **🖼 Image** aussi). **🔒 Verrouiller** rend une page lisible mais non modifiable par le joueur : c'est ce qui servira plus tard à ranger les livres de cours dans le cahier.
 
