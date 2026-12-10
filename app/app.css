@@ -282,6 +282,7 @@ body.editing-prep #stage::before{content:"Préparation : les joueurs ne voient p
 .ms-hp{color:#c8241c;font-weight:bold;font-size:22px}
 .ms-role,.ms-house{font-size:13px;color:#555}
 .ms-lv{font-size:24px;font-weight:bold;text-decoration:underline;color:#555;margin-top:6px}
+.ms-gold{font-size:18px;font-weight:bold;color:#8a6a10;margin-top:4px}
 .ms-slot{background:#d9d9d9;border:2px solid #9a9a9a;border-radius:6px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px;color:#666;padding:6px 10px}
 .ms-slot.open{background:#fffaf0;border-color:#e0b44c;justify-content:flex-start;color:#333}
 .ms-slot.open b{font-size:18px;display:block}
@@ -789,6 +790,10 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .iv-acts select{max-width:150px}
 .iv-form{display:flex;flex-direction:column;gap:4px}
 .iv-pockets{display:flex;flex-direction:column;gap:5px}
+.iv-purse{display:flex;align-items:center;gap:4px;margin:2px 0 6px;font-size:13px}
+.iv-purse input{width:64px!important;flex:0 0 64px;text-align:right}
+.iv-purse b{margin-left:auto}
+.iv-purse button{padding:1px 6px}
 .iv-pocket{border:1px dashed var(--line);border-radius:6px;padding:3px;min-height:34px;display:flex;flex-direction:column;justify-content:center}
 .iv-pocket.secret{border-color:#6c5a9c;background:rgba(108,90,156,.12)}
 .iv-pocket .iv-item{border-style:solid}

@@ -100,7 +100,7 @@ function publicSheets() {
   const n = H.state.notebook; if (!n) return [];
   return n.sheets.filter(c => c.kind === 'PJ').map(c => { fillSheet(c); return {
     id: c.id, name: c.name, house: c.house, level: c.level, color: c.color, hp: c.hp, hpMax: c.hpMax,
-    role: ROLES[c.role] ? ROLES[c.role].label : '', skills: c.skills, item: c.item, itemDesc: c.itemDesc, inventory: c.inventory,
+    role: ROLES[c.role] ? ROLES[c.role].label : '', skills: c.skills, item: c.item, itemDesc: c.itemDesc, inventory: c.inventory, gold: Math.max(0, +c.gold || 0),
     int: c.int, cha: c.cha, agi: c.agi, vol: c.vol, fetish: c.fetish,
     medals: hasMedals(c) ? Math.max(0, Math.min(MEDAL_MAX, +c.medals || 0)) : null, medalMax: MEDAL_MAX,
     watch: c.watch && H.hasSprite(c.watch) ? H.publicSrc(c.watch) : '',
