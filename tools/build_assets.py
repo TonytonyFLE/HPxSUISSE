@@ -17,7 +17,7 @@ def slug(s):
 
 # Pas de vraies marques dans le jeu : mêmes remplacements que BRANDS dans app/app.js.
 BRANDS = [
-    (r'\bSwatch', 'Swotch', re.I), (r'\bUBS\b', 'UMS', re.I), (r'\bBCG\b', 'BCM', 0),
+    (r'\bSwatch', 'Swotch', re.I), (r'\bUBS\b', 'UMS', re.I), (r'\bBCM\b', 'BCG', 0),
     (r'\bPost ?Finance\b', 'PostFinancium', re.I), (r'\bOrell F[üu]ssli\b', 'Orell Füsslium', re.I),
     (r'\bTupperwares? magiques?\b', 'Tuppermagie', re.I), (r'\bTupperwares?\b', 'Tuppermagie', re.I),
     (r'\bRivella\b', 'Rivellum', re.I), (r'\bRicola\b', 'Ricolum', re.I), (r'\bAromat\b', 'Aromagik', re.I),
@@ -25,6 +25,11 @@ BRANDS = [
     (r'\bbalai Mini\b', 'Minibrum', re.I), (r'\b(balai )?Ferrari\b', 'Scopa Ferraria', re.I),
     (r'\b(balai )?Tesla\b', 'CyberBroom Teslum', re.I), (r'\bPorsche\b', 'Porschum', re.I),
     (r'\bJaguar\b', 'Jaguarus', re.I), (r'\bHerbie\b', 'Coccinelle', re.I), (r'\bRolex', 'Rolax', re.I),
+    (r'\bBanque Cantonale de Gringotts?\b', 'Banque Cantonale Gobeline', re.I), (r'\bGringotts?\b', 'BCG', re.I),
+    (r'\bDiagon ?alley\b', 'Schräggässli', re.I), (r'\bChemin de Traverse\b', 'Schräggässli', re.I),
+    (r'\bOvomaltine\b', 'Ovomagic', re.I), (r'\bRagusa\b', 'Raguzette', re.I), (r'\bEmmi\b', 'Emmagie', 0), (r'\bCremo\b', 'Crémorium', 0),
+    (r'\bGruy[eè]re\b', 'Grimoyère', re.I), (r'\bEmmentale?r?\b', 'Enchantal', re.I), (r'\bAppenzeller\b', 'Appenzauber', re.I),
+    (r"\bT[eê]te de Moine\b", 'Tête de Mage', re.I), (r"\bVacherin (du )?Mont[- ]d'Or\b", 'Vacherin du Mont-Sortilège', re.I), (r'\bSbrinz\b', 'Brinzelor', re.I),
     (r'\bK[äa]rcher', 'Kärchum', re.I), (r'\bPrimark\b', 'la grande friperie', re.I), (r'\bH ?& ?M\b', 'la boutique de mode', 0),
 ]
 
