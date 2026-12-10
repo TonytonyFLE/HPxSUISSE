@@ -28,15 +28,20 @@ if (H.viewer) {
     if (!peer.id) return;
     say('Connexion à la table…');
     conn = peer.connect(PREFIX + code, { reliable: true });
-    conn.on('open', () => say(''));
+    conn.on('open', () => { say(''); H.hello(); });
     conn.on('data', msg => {
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'state') H.apply(msg.data);
       else if (msg.type === 'dice') H.dice(msg.n, msg.v);
     });
+    conn.on('close', () => { if (window.HSM_cahier) window.HSM_cahier.online(false); });
     conn.on('close', () => { say('Connexion perdue… nouvel essai.'); reconnect(); });
     conn.on('error', () => reconnect());
   }
+  // Message vers le MJ (cahier magique) ; false si la connexion est coupée.
+  H.toGM = msg => { if (!conn || !conn.open) return false; try { conn.send(msg); return true; } catch (e) { return false; } };
+  // Dit au MJ quel personnage joue ce téléphone (pour lui envoyer son cahier, et à lui seul).
+  H.hello = () => { let pj = null; try { pj = localStorage.getItem('hsm-my-pj'); } catch (e) {} H.toGM({ type: 'hello', pj }); if (window.HSM_cahier) window.HSM_cahier.online(!!(conn && conn.open)); };
   say('Connexion à la table…');
   connect();
   // Plein écran au premier toucher (les navigateurs l'exigent).
@@ -63,7 +68,9 @@ function setStatus() {
   btn.textContent = n > 0 ? `📱 Téléphones (${n})` : '📱 Téléphones';
 }
 function send(msg) { for (const c of conns) if (c.open) { try { c.send(msg); } catch (e) {} } }
-function sendState() { send({ type: 'state', data: H.snapshot() }); }
+// Chaque téléphone reçoit la scène + le cahier de son personnage (jamais celui des autres).
+function stateFor(c) { return { type: 'state', data: H.snapshot(c.pj) }; }
+function sendState() { for (const c of conns) if (c.open) { try { c.send(stateFor(c)); } catch (e) {} } }
 
 function open() {
   if (peer) return;
@@ -73,7 +80,12 @@ function open() {
   peer.on('open', setStatus);
   peer.on('connection', c => {
     conns.add(c);
-    c.on('open', () => { c.send({ type: 'state', data: H.snapshot() }); setStatus(); });
+    c.on('open', () => { c.send(stateFor(c)); setStatus(); });
+    c.on('data', msg => {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'hello') { c.pj = typeof msg.pj === 'string' ? msg.pj.slice(0, 40) : null; try { c.send(stateFor(c)); } catch (e) {} }
+      else if (msg.type === 'cahier' && c.pj && window.HSM_cahier) window.HSM_cahier.fromPlayer(c.pj, msg);
+    });
     c.on('close', () => { conns.delete(c); setStatus(); });
     c.on('error', () => { conns.delete(c); setStatus(); });
   });

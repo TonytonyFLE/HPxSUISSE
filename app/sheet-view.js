@@ -61,8 +61,8 @@ btn.onclick = e => { e.stopPropagation(); open = true; render(); };
 ov.addEventListener('click', e => {
   e.stopPropagation();
   const p = e.target.closest('[data-pick]');
-  if (p) { try { localStorage.setItem(KEY, p.dataset.pick); } catch (x) {} render(); return; }
-  if (e.target.closest('[data-change]')) { try { localStorage.removeItem(KEY); } catch (x) {} render(); return; }
+  if (p) { try { localStorage.setItem(KEY, p.dataset.pick); } catch (x) {} if (H.hello) H.hello(); render(); return; }
+  if (e.target.closest('[data-change]')) { try { localStorage.removeItem(KEY); } catch (x) {} if (H.hello) H.hello(); render(); return; }
   if (e.target.closest('[data-close]')) { open = false; render(); }
 });
 window.HSM_sheetView = { update(list) { sheets = list.filter(s => s && typeof s === 'object' && typeof s.id === 'string'); render(); } };
