@@ -33,12 +33,13 @@ const C = {
   astronomie: ['Astronomie', 'astro'], vol: ['Vol sur balai', 'cour'],
 };
 // Emploi du temps de départ, une version par année d'études (voir le plan de campagne) :
-// 5 matières jouées par année, chacune deux fois par semaine, en gros blocs de 2 h 30
-// (un le matin, un l'après-midi). Une séance de jeu couvre en général un ou deux blocs.
+// 5 matières jouées par année, en gros blocs de 2 h 30 (un le matin, un l'après-midi).
+// Une séance de jeu couvre en général un ou deux blocs. En 1re année, chaque matière n'a qu'un bloc par semaine.
 C.etude = ['Étude libre', 'biblio'];
 C.option = ['Option (au choix de chaque PJ)', ''];
 const YEARS = {
-  1: { name: '1re année', week: [['sortileges', 'histoire'], ['defense', 'cuisine'], ['vol', 'sortileges'], ['histoire', 'defense'], ['cuisine', 'vol']] },
+  // 1re année : seulement les cours joués dans les chapitres 1 à 7 de l'onglet Séance (lundi, mardi, mercredi matin).
+  1: { name: '1re année', week: [['sortileges', 'histoire'], ['defense', 'cuisine'], ['vol', null], [null, null], [null, null]] },
   2: { name: '2e année', week: [['sortileges', 'botanique'], ['potions', 'soins'], ['metamorphose', 'sortileges'], ['botanique', 'potions'], ['soins', 'metamorphose']] },
   3: { name: '3e année', week: [['defense', 'histoire'], ['potions', 'droit'], ['etude', 'defense'], ['histoire', 'potions'], ['droit', 'etude']] },
   4: { name: '4e année', week: [['sortileges', 'metamorphose'], ['defense', 'option'], ['etude', 'sortileges'], ['metamorphose', 'defense'], ['option', 'etude']], nights: [0, 2] },

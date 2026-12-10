@@ -30,7 +30,14 @@ const PRESETS = [
   { name: 'Chocolat suisse', kind: 'food', desc: 'Rend 1 PV et chasse la peur.' },
   { name: 'Pièces d\'or', kind: 'money', qty: 10, desc: '' },
 ];
-const RULE = `<b>👝 Poches</b> : ${POCKETS} par élève (les poches de la robe), une pile de ${POCKET_STACK} objets identiques au plus. Utiliser un objet de sa poche = son action.
+/* Bourse : les pièces d'or de chaque PJ (fiche.gold), un compteur à part des poches. */
+function purse(c, v) {
+  if (!c) return 0;
+  if (v != null) c.gold = Math.max(0, Math.min(99999, Math.round(+v || 0)));
+  return Math.max(0, +c.gold || 0);
+}
+const RULE = `<b>🪙 Bourse</b> : les pièces d'or de chaque PJ, à part des poches. Les balises 🪙 de l'onglet Séance la remplissent (banques) et la vident (achats).
+  <b>👝 Poches</b> : ${POCKETS} par élève (les poches de la robe), une pile de ${POCKET_STACK} objets identiques au plus. Utiliser un objet de sa poche = son action.
   <b>🎒 Sac magique</b> : le groupe y range tout ce qu'il trouve. Seul celui ou celle qui le porte y fouille : en combat, sortir un objet lui prend son action (elle peut le tendre à un allié à côté). Hors combat, c'est libre.`;
 
 /* ---------- Données ---------- */
@@ -194,6 +201,16 @@ function pickup(t) {
   return true;
 }
 
+/* Une trouvaille (balise objet de l'onglet Séance) : dans les poches d'un PJ, ou dans le sac si elles sont pleines. */
+function pickupTo(t, c) {
+  if (!c) return pickup(t);
+  const x = fromSprite(t.ref, t.name);
+  if (!toBag(x)) { say('Le sac est plein.'); return false; }
+  const m = bag().items.find(y => same(y, x));
+  if (m && toPockets('bag', m.id, c)) { say(`${x.name} dans les poches de ${pjName(c)}.`); return 'poches'; }
+  say(`Les poches de ${pjName(c)} sont pleines : ${x.name} est dans le sac.`); return 'sac';
+}
+
 /* ---------- Rendu (onglet « Inventaire » du Carnet) ---------- */
 let editId = null, addOpen = false, addImg = '', pickQ = '';
 const kindOf = x => KINDS[x.kind] || KINDS.obj;
@@ -269,6 +286,8 @@ function render() {
     </div>
     ${P.map(c => { const PK = pockets(c); return `<div class="nb-card iv-pj" data-iv-pj="${esc(c.id)}">
       <div class="iv-head"><strong>${esc(pjName(c))}</strong><span class="iv-count">${PK.filter(Boolean).length}/${PK.length} poches${b.holder === c.id ? ' · porte le sac 🎒' : ''}</span></div>
+      <div class="iv-purse" title="Bourse : pièces d'or de ${esc(pjName(c))}">🪙 <button data-iv-a="g-" data-n="5">−5</button><button data-iv-a="g-" data-n="1">−1</button>
+        <input type="number" min="0" max="99999" data-iv-gold value="${purse(c)}"> Or<button data-iv-a="g+" data-n="1">+1</button><button data-iv-a="g+" data-n="5">+5</button></div>
       <div class="iv-pockets">${PK.map((_, i) => pocketHtml(c, i)).join('')}</div>
       <div class="iv-eq">${EQ_SLOTS.map(([k, ic, n]) => { const it = c[k] && EQ() ? EQ().get(c[k]) : null; return c[k] ? `<span class="iv-eqs" title="${esc(n + ' : ' + ((it && it.name) || c[k + 'Name'] || ''))}">${H.hasSprite(c[k]) ? `<img src="${esc(H.spriteSrc(c[k]))}" alt="">` : ic}<button data-iv-a="unequip" data-k="${k}" title="Retirer et ranger dans le sac">→🎒</button></span>` : ''; }).join('')}
         <small class="nb-help">Équipé (→🎒 le range dans le sac)</small></div>
@@ -310,6 +329,7 @@ if (body) {
       case 'add-toggle': addOpen = !addOpen; NB().render(); return;
       case 'preset': { const p = PRESETS[+b.dataset.i]; if (p) addTo({ id: uid(), name: p.name, img: '', kind: p.kind, qty: p.qty || 1, desc: p.desc }, 'bag'); break; }
       case 'create': newFromForm(); addImg = ''; break;
+      case 'g-': case 'g+': { const c = pjs().find(y => y.id === b.closest('[data-iv-pj]').dataset.ivPj); if (c) purse(c, purse(c) + (a === 'g+' ? 1 : -1) * (+b.dataset.n || 1)); break; }
       case 'unequip': { const c = pjs().find(y => y.id === b.closest('[data-iv-pj]').dataset.ivPj); if (c) unequip(c, b.dataset.k); break; }
       default: return;
     }
@@ -327,6 +347,7 @@ if (body) {
       else if (v === 'drop') { if (!confirm(`Retirer ${x.name}${(+x.qty || 1) > 1 ? ' (×' + x.qty + ')' : ''} de l'inventaire ?`)) { t.value = ''; return; } take(loc, id); }
       rerender(); return;
     }
+    if (t.matches('[data-iv-gold]')) { const c = pjs().find(y => y.id === t.closest('[data-iv-pj]').dataset.ivPj); if (c) purse(c, t.value); rerender(); return; }
     if (t.dataset.ivBag) {
       const b = bag(), k = t.dataset.ivBag;
       b[k] = k === 'cap' ? Math.max(0, Math.min(99, parseInt(t.value, 10) || 0)) : t.value;
@@ -396,5 +417,5 @@ function publicBag() {
   return { holder: hd ? hd.id : '', holderName: hd ? pjName(hd) : '', access: b.access, cap: +b.cap || 0, items: b.items.map(pub) };
 }
 
-window.HSM_inv = { render, pickup, publicPockets, publicBag, flash: () => flash };
+window.HSM_inv = { render, pickup, pickupTo, purse, publicPockets, publicBag, flash: () => flash };
 })();

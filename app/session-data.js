@@ -19,6 +19,7 @@ Décor : [[lieu:nom du décor|]] · [[ambiance:jour|normal]] · [[heure:lundi 09
 **Ce qui se passe** : …
 **Jets** : [[jet:CHA 13]] pour …
 **Ce qu'on y trouve** : [[objet:un objet|]]
+**À fouiller** : le tiroir du bureau [[jet:INT 12]] : [[objet:un sticker|]] · sous le banc : [[or:une pièce|+1]]
 
 ## PNJ
 - **Nom** : ce qu'il veut. Comment il parle.
@@ -143,7 +144,28 @@ Coche ce qui s'est passé. Ce qui n'est pas coché reste disponible : les joueur
 - **Carton d'ouverture** : [[titre:Chapitre 1 — La Convocation|Mi-août, quelque part en Suisse]]
 > Mi-août. Les vacances touchent à leur fin et la Suisse fait ce qu'elle fait chaque été : elle attend la rentrée en silence. Les piscines se vident, les trains se remplissent, les listes de fournitures arrivent par la poste.
 > Ce matin-là, trois lettres partent d'un bureau de Berne que personne ne connaît. Elles ne passent par aucun centre de tri. Elles arrivent pourtant à l'heure. Elles arrivent toujours à l'heure.
+! **À fouiller** : chaque scène, dans tous les chapitres, a ses cachettes liées au mobilier. Quand un PJ curieux s'approche d'un meuble, il tente le jet indiqué (sans jet, il trouve). Un clic sur l'objet te demande qui le prend : les poches d'un PJ ou le Sac magique. Les stickers sont pour Laura, les plats pour la Tuppermagie de Björn, mais tout le monde peut ramasser.
 ! L'Éveil : le flux d'un sorcier se stabilise vers 15 ans, et le Bureau des manifestations à Berne le sait depuis l'enfance. La bourse est répartie entre trois banques par souci de neutralité : d'où la tournée.
+
+## L'argent de la journée
+! Chaque PJ a une **bourse** (onglet 🎒 Inventaire, et sur sa fiche de téléphone). Elle commence à 0. Les balises 🪙 de ce chapitre la remplissent dans les banques et la vident dans les boutiques : un clic sur une balise sans nom te demande qui paie. Si la bourse ne suffit pas, la table le dit, et c'est le moment de marchander.
+- **La bourse** : 50 Or par élève, retirés dans les trois banques (20 à l'UMS, 15 à la BCG, 15 à PostFinancium). Les objets fétiches (Sac magique, Tuppermagie, Classeur) ne coûtent rien.
+- **La liste de l'école**, au Schräggässli :
+  - Une baguette (Brot & Zauber) : **10 Or**, non négociable.
+  - Un balai homologué (Broom Broom Garage) : Minibrum **12 Or**, Scopa **18 Or**, CyberBroom **20 Or**. D'occasion : un Minibrum à **6 Or**, −1 au décollage tant qu'un PJ habile ne l'a pas réglé ([[jet:AGI 12]]).
+  - Trois robes de travail (boutiques de vêtements) : **9 Or** (3 chacune). À la friperie du fond de la ruelle : **1 Or** chacune, rapiécées.
+  - Les manuels de 1re année (Orell Füsslium) : **8 Or** le lot. D'occasion : **4 Or**, annotés au crayon par un ancien élève.
+  - Les ingrédients de base pour la Cuisine magique : **3 Or**.
+  - Le cahier magique et la montre : déjà payés par l'école.
+- **Le compte** : la liste coûte de 42 Or (Minibrum neuf) à 50 Or (CyberBroom). Il reste au mieux 8 Or pour les friandises du train (1 Or) et les extras : un paquet de stickers (2 Or), un Rivellum (1 Or).
+
+### Si l'argent manque
+- **Marchander** : [[jet:CHA 13]] pour −2 Or, une fois par boutique. Delia a l'avantage (Négociation helvétique). Kessler refuse : « On ne marchande pas un levain de trois siècles. »
+- **L'occasion** : le Minibrum, les robes et les manuels d'occasion ci-dessus. Les manuels d'occasion portent les initiales **S. K.** sur la page de garde : ce sont ceux de Samuel.
+- **Travailler** : Kessler paie [[or:une heure au four, 3 Or|+3]] à qui sait pétrir ([[jet:INT 11]], Björn a l'avantage). Au Broom Broom Garage, nettoyer les balais d'exposition rapporte [[or:2 Or|+2]].
+- **Vendre** : Laura peut revendre un sticker en double à un enfant collectionneur, [[or:2 Or|+2 Laura]] sur [[jet:CHA 12]].
+- **Emprunter** : PostFinancium fait un « Prêt étudiant » de 15 Or au plus, à rendre avec 10 % de plus à la fin de l'année. Note la dette dans « Bourse et divers » sur la fiche. Les PJ peuvent aussi se prêter entre eux.
+- **Le rôle de Delia, la Financière** : elle peut tenir la caisse du groupe (les pièces mises en commun vont dans le Sac magique). Avec **Audit magique** [[jet:INT 14]], elle repère une erreur sur l'addition d'Orell Füsslium : [[or:1 Or rendu|+1]]. Avec **Optimisation fiscale** [[jet:INT 13]], elle pense à la détaxe : Lörrach est en Allemagne, et le formulaire vert tamponné à la douane de la gare rend [[or:la détaxe, 2 Or|+2 chacun]]. Avec le coupon de bienvenue de sa lettre, le prêt de PostFinancium est à 0 %.
 
 ## Scène 1a — Delia, Zurich : la lettre recommandée
 Décor : [[lieu:la cuisine de Delia|Maison Delia]] · [[ambiance:petit matin|normal]] · [[heure:8 h|samedi 08:00]]
@@ -153,6 +175,7 @@ Décor : [[lieu:la cuisine de Delia|Maison Delia]] · [[ambiance:petit matin|nor
 **Décision** : réveiller sa mère ou garder la lettre. Si elle la montre, sa mère pâlit : « Je pensais qu'ils avaient oublié. » Et rien de plus.
 **Jets** : [[jet:INT 13]] sur la lettre : sous la croix blanche, sept traits gravés dans le papier (les 7 flux).
 **Ce qu'elle emporte** : [[objet:la convocation de Delia|]], [[objet:un jeton de banque en laiton|]], et une question : qui est A. R. ?
+**À fouiller** : le tiroir à couverts, sous les factures [[jet:INT 11]] : [[objet:un ticket de tram zurichois avec un numéro griffonné|]] · sous le paillasson [[jet:AGI 12]] : [[or:une pièce d'or oubliée|+1 Delia]] · le frigo : [[objet:un cordon bleu de la veille|s-cordon-bleu-01]].
 
 ## Scène 1b — Björn, Valais : la grand-mère qui savait
 Décor : [[lieu:la cuisine de l'auberge|Maison Björn Valais]] · [[ambiance:l'aube|crepuscule]] · [[heure:5 h 30|samedi 05:30]]
@@ -162,6 +185,7 @@ Décor : [[lieu:la cuisine de l'auberge|Maison Björn Valais]] · [[ambiance:l'a
 **Décision** : Ida demande de ne rien dire aux parents : « Ils me prendraient pour une folle, ou pire, ils me croiraient. »
 **Jets** : [[jet:CHA 13]] pour qu'Ida en raconte un peu plus.
 **Ce qu'il emporte** : [[objet:la convocation de Björn|]], [[objet:le carnet de recettes d'Ida|]] (des pages dans une langue qu'il ne sait pas lire), [[objet:la clé du compte BCG d'Ida|]].
+**À fouiller** : le garde-manger : [[objet:une part de raclette|s-raclette-01]] · la boîte à biscuits d'Ida, sur le buffet [[jet:INT 12]] : [[objet:un sticker « Concours de Fondue 1983 »|s-sticker-communs-01]] · sous l'horloge de la cuisine [[jet:INT 14]] : [[objet:une photo d'Ida jeune, en robe de sorcière|]].
 
 ## Scène 1c — Laura, Lausanne : la visite
 Décor : [[lieu:le salon de Laura|Maison Laura]] · [[ambiance:après-midi|normal]]
@@ -170,6 +194,7 @@ Décor : [[lieu:le salon de Laura|Maison Laura]] · [[ambiance:après-midi|norma
 **Ce qui se passe** : Gerber présente l'école comme un internat fédéral pour élèves à haut potentiel. Les papiers sont parfaits. Laura remarque que le cachet de cire a la forme d'un petit papillon, et qu'il a bougé.
 **Moment clé** : quand les parents sortent chercher un stylo, Gerber parle plus bas : « Ton papillon, l'an dernier, c'était toi. Ce n'est pas grave. Mais à partir de maintenant, il faut apprendre. »
 **Ce qu'elle emporte** : [[objet:la convocation de Laura|]], [[objet:le cachet-papillon vivant|s-stickers-holo-01]], son premier sticker « vivant ».
+**À fouiller** : l'étagère de la chambre : [[objet:un sticker commun|s-sticker-communs-02]] · le porte-documents de Gerber, laissé ouvert pendant que les parents cherchent un stylo [[jet:AGI 13]] : [[objet:une liste de trois noms, ceux des PJ, avec un petit point devant chacun|]] · la corbeille de fruits : [[objet:une tarte aux pommes|s-tarte-aux-pommes-02]].
 
 ## Scène 2 — Le rendez-vous de Bâle
 Décor : [[lieu:Schützenmattpark|Meeting point park]] · [[ambiance:jour|normal]] · [[heure:samedi 9 h|samedi 09:00]]
@@ -179,29 +204,34 @@ Décor : [[lieu:Schützenmattpark|Meeting point park]] · [[ambiance:jour|normal
 **La confrontation** : Mara s'approche de Laura sans se presser : « Ils t'ont envoyé la dame en tailleur, hein ? Elle t'a dit que c'était une bonne nouvelle. Elle dit ça à tout le monde. » Pendant ce temps, Jonas ramasse une feuille de stickers tombée de Laura.
 **Jets** : répondre à Mara [[jet:CHA 13]] · remarquer Jonas [[jet:INT 11]] · récupérer la feuille sans esclandre [[jet:AGI 10]].
 ! Samuel est le vrai antagoniste. Glisse un détail, pas plus : il appelle Laura par son prénom avant de regarder sa liste ; les noms des PJ ont un petit point sur son porte-bloc (« Les dossiers complets ») ; il dit « Ce n'est rien, suivez le panneau » ; il regarde Mara un instant de trop.
+**À fouiller** : sous le comptoir du kiosque fermé [[jet:AGI 11]] : [[objet:un Rivellum oublié|s-rivella-jaune-01]] · la fontaine du parc : [[or:des pièces au fond|+2]] (Samuel regarde : « Ce n'est rien. ») · sous le banc où attendait Jonas [[jet:INT 12]] : [[objet:un sticker holo tombé d'une autre feuille|s-stickers-holo-02]].
 
 ## Scène 3 — La rue des banques
 Décor : [[lieu:la rue cachée des banques|Quartiers des banques]] · [[heure:9 h 40|samedi 09:40]]
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]]
 > Une ruelle derrière l'Aeschenplatz, entre deux immeubles de bureaux. Une porte sans plaque. Derrière, la même rue, mais plus ancienne : façades de grès, enseignes en laiton, et trois bâtiments qui se font face comme s'ils ne se parlaient plus depuis longtemps. Au fond, un vieux composteur orange boulonné au mur.
-**Ordre libre**, 10 à 20 minutes en tout. Total de la journée : **50 Or par élève**, juste assez pour la liste.
+**Ordre libre**, 10 à 20 minutes en tout. Total de la journée : **50 Or par élève**, juste assez pour la liste (voir « L'argent de la journée »).
+**À fouiller** : le vieux composteur orange : [[objet:un billet composté en 1985|s-carte-cff-07]] (l'année où Ida a fermé son compte) · la gouttière entre les deux banques [[jet:AGI 12]] : [[objet:un sticker maudit qui grimace|s-stickers-maudits-02]].
 
 ### UMS : le coffre de Delia
 Décor : [[lieu:le guichet de l'UMS|UMS Guichet]] puis [[lieu:le coffre n°3|Coffre 3 UMS]] · Présente : [[pnj:Frau Vogel|s-employes-de-gare-02]]
-Marbre, silence, des employés qui parlent bas. Frau Vogel vérifie chaque document deux fois. Bourse : **20 Or**. Négocier un geste de bienvenue : [[jet:CHA 14]] pour +10 Or.
+Marbre, silence, des employés qui parlent bas. Frau Vogel vérifie chaque document deux fois. Bourse : [[or:20 Or chacun|+20 chacun]]. Négocier un geste de bienvenue : [[jet:CHA 14]] pour [[or:+10 Or|+10]] à qui a négocié.
 **Dans le coffre n°3** : le **Sac magique** (le sac du groupe, déjà dans l'onglet Inventaire : Delia le porte), [[objet:un livre de comptes vierge|]], [[objet:une photo pliée « A. R., 2011 »|]].
 **Indice** : le [[lieu:coffre n°13|Coffre 13 UMS]] voisin est scellé de l'edelweiss à sept pétales. « Ce coffre n'est pas ouvert à la clientèle », répond Vogel, un peu trop vite.
+**À fouiller** : le présentoir de brochures : [[objet:la brochure « Prêt étudiant 10 % »|]] · la corbeille sous le guichet de Frau Vogel [[jet:AGI 14]] : [[objet:un brouillon de lettre au filigrane d'edelweiss|]].
 
 ### BCG : le compte d'Ida
 Décor : [[lieu:le guichet de la BCG|BCG guichet]] puis [[lieu:le coffre|Coffre 3 BCG]] · Présent : [[pnj:Maître Kragg|s-gobelins-banquiers-01]]
-Une banque vieille de quatre siècles, tenue par des gobelins courtois, précis, qui n'oublient rien. Bourse : **15 Or**.
+Une banque vieille de quatre siècles, tenue par des gobelins courtois, précis, qui n'oublient rien. Bourse : [[or:15 Or chacun|+15 chacun]].
 **Épreuve de goût** : Kragg ne remet la [[objet:Tuppermagie|s-tupperware-magique-01]] qu'à qui saura dire ce qu'Ida y a laissé. [[jet:INT 13]], Björn a l'avantage grâce au carnet.
 **Indice** : Ida avait un associé au conseil des gobelins, **Ozrik**, « qui siège toujours ». Sur [[jet:CHA 15]], Kragg ajoute que le Conseil fédéral pose beaucoup de questions sur les anciens comptes depuis le printemps.
+**À fouiller** : le bol de bonbons du guichet (Kragg en offre un, pas deux) : [[objet:un Ricolum|s-ricola-02]] · le registre ouvert sur le comptoir [[jet:INT 15]] : le nom d'Ozrik, en marge, à côté du compte d'Ida.
 
 ### PostFinancium : le compte de Laura
 Décor : [[lieu:le guichet PostFinancium|PostFinancium guichet]] · Présent : [[pnj:le fonctionnaire|s-sprite-jobs-3-03]]
-Bornes, file numérotée, un fonctionnaire derrière une vitre. Bourse : **15 Or**, et [[objet:le Classeur à stickers|]] de l'école.
+Bornes, file numérotée, un fonctionnaire derrière une vitre. Bourse : [[or:15 Or chacun|+15 chacun]], et [[objet:le Classeur à stickers|]] de l'école. Au guichet 3, le « Prêt étudiant » : [[or:emprunt de 15 Or|+15]] au plus, à rendre avec 10 % de plus en juin.
 **Jets** : la phrase-code au dos de la convocation [[jet:INT 12]]. Pour Delia, comprendre les transferts [[jet:INT 15]] : un virement mensuel de la Confédération arrive sur le coffre n°13.
+**À fouiller** : la borne n°13, en panne : [[objet:un ticket de file n°13|]] · le bac de la machine à café [[jet:AGI 11]] : [[or:une pièce coincée|+1]].
 
 ## Scène 4 — Lörrach et le Schräggässli
 Décor : [[lieu:le Schräggässli|Schräggässli]] · [[heure:10 h 30|samedi 10:30]]
@@ -211,18 +241,20 @@ Décor : [[lieu:le Schräggässli|Schräggässli]] · [[heure:10 h 30|samedi 10:
 
 ### Brot & Zauber : la baguette
 Décor : [[lieu:la boulangerie|Brot & Zauber intérieur]] · Présent : [[pnj:Herr Albrecht Kessler|s-sprite-jobs-5-05]]
-La scène la plus importante du chapitre, à jouer lentement. La baguette naît d'une farine choisie, d'un levain de plusieurs siècles et d'un four enchanté. C'est la baguette qui choisit : la bonne se réchauffe dans la main. Prix : **10 Or**.
+La scène la plus importante du chapitre, à jouer lentement. La baguette naît d'une farine choisie, d'un levain de plusieurs siècles et d'un four enchanté. C'est la baguette qui choisit : la bonne se réchauffe dans la main. Prix : [[or:la baguette, 10 Or|-10]] par élève.
 - [[objet:Tradition|s-baguettes-magiques-07]] : curieux, lumineux, un peu dispersé. Premier sort : Poussière d'Étoile (aveugle 1d4 tours).
 - [[objet:Complète|]] : patient, solide. Premier sort : Terre Ferme (colle le sol sur 1 m²).
 - [[objet:Seigle|s-baguettes-magiques-05]] : ardent, impulsif. Premier sort : Chaleur de Four (1d4 dégâts de chaleur).
 - [[objet:Multicéréales|s-baguettes-fines-04]] : adaptable, imprévisible. Premier sort : Eau de Source (déséquilibre).
 Une quatrième baguette reste sur le comptoir : elle attend « quelqu'un d'autre ».
 **Jets** : si Björn parle levain [[jet:INT 12]], Kessler lui montre [[lieu:l'arrière-salle et le four|Brot & Zauber arrière-salle]]. Il devient un contact.
+**À fouiller** : le panier des invendus (Kessler l'offre si on lui parle de levain, [[jet:CHA 11]]) : [[objet:une tarte aux pommes de la veille|s-tarte-aux-pommes-01]] · derrière le comptoir, la boîte à farine [[jet:INT 13]] : [[objet:un sticker en forme d'épi qui bouge|s-sticker-communs-03]].
 
 ### Le reste de la liste
-- [[lieu:Broom Broom Garage|Broom broom garage intérieur]] : balais homologués ([[objet:un balai|s-balais-mix-01]]). Minibrum (stable, lent), Scopa (rapide, bruyant), CyberBroom (rapide, capricieux par temps froid). Un balai non homologué est saisi à la gare.
-- [[lieu:Boutiques de vêtements|Boutiques vêtements]] : trois robes de travail. Scène calme pour que les PJ se parlent.
-- [[lieu:Orell Füsslium|Orell Füsslium]] : manuels de première année. Laura tombe sur *Histoire de la magie helvétique*, ouvert à une page sur le Cervin et le Cor des Alpes.
+- [[lieu:Broom Broom Garage|Broom broom garage intérieur]] : balais homologués ([[objet:un balai|s-balais-mix-01]]). [[or:Minibrum, 12 Or|-12]] (stable, lent), [[or:Scopa, 18 Or|-18]] (rapide, bruyant), [[or:CyberBroom, 20 Or|-20]] (rapide, capricieux par temps froid), ou un [[or:Minibrum d'occasion, 6 Or|-6]]. Un balai non homologué est saisi à la gare.
+- [[lieu:Boutiques de vêtements|Boutiques vêtements]] : [[or:trois robes, 9 Or|-9]], ou [[or:trois robes rapiécées, 3 Or|-3]] à la friperie. Scène calme pour que les PJ se parlent.
+- [[lieu:Orell Füsslium|Orell Füsslium]] : [[or:les manuels, 8 Or|-8]] ou [[or:les manuels d'occasion, 4 Or|-4]], et [[or:les ingrédients de cuisine, 3 Or|-3]] au rayon du fond. Laura tombe sur *Histoire de la magie helvétique*, ouvert à une page sur le Cervin et le Cor des Alpes.
+**À fouiller** : Broom Broom Garage, le bac à pièces détachées [[jet:INT 12]] : [[objet:un couteau suisse de réglage|s-couteau-suisse-01]] · boutiques, la poche d'une robe d'essayage : [[objet:un sticker maudit|s-stickers-maudits-01]] (pour Laura) · Orell Füsslium, dans le manuel d'occasion [[jet:INT 13]] : [[objet:un marque-page en forme d'edelweiss à sept pétales|]].
 
 ### Le cahier magique et la montre
 Deux objets à retirer, déjà payés par l'école.
@@ -232,6 +264,7 @@ Deux objets à retirer, déjà payés par l'école.
 - **La montre** ([[lieu:Horlogerie Grünwald|Horlogerie Grünwald]], [[pnj:Herr Grünwald|s-sprite-jobs-1-06]]) : [[objet:une Swotch Classique par élève|s-swatch-magique-06]] (un clic par élève, puis Inventaire → Équiper).
 > « Elle n'indique pas l'heure de Bâle, ni celle de Berlin, dit Grünwald sans lever les yeux. Elle indique l'heure de l'école. » Il remonte la tienne et te la tend. L'aiguille des secondes hésite, puis repart.
 **Jets** : le cadran porte sept petits traits au lieu de douze chiffres [[jet:INT 13]] pour faire le lien avec la lettre. Un point vert sur le cadran indique que le composteur est ouvert : c'est la montre qui dit quand rentrer, [[heure:entre 16 h 00 et 16 h 15|samedi 16:00]].
+**À fouiller** : le tiroir des bracelets de Grünwald (il en donne un à qui lui demande poliment, [[jet:CHA 12]]) : [[objet:un bracelet de rechange pour la montre|]] · l'établi : [[objet:un petit ressort qui tourne tout seul|]].
 
 ## Scène 5 — Voie 35,5
 Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · [[ambiance:fin d'après-midi|crepuscule]] · [[heure:17 h|samedi 17:00]]
@@ -246,6 +279,7 @@ Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · 
 **Fin du duel** : le trio recule dès que Mara tombe à 6 PV ou que Jonas abandonne. Mara laisse tomber [[objet:une page du Magische Bund|]] : le vote du Conseil « concernant le Cervin », reporté « pour raisons de sécurité ».
 ! La femme en gris, sur son banc, n'intervient pas. Elle ne regarde pas le combat : elle regarde Samuel, qui revient juste après. Puis elle monte en première classe.
 > Le train quitte Bâle en fin d'après-midi. Dans le compartiment, personne ne parle beaucoup. Vous avez une baguette qui vous a choisis ce matin, un compte en banque que vous ne compreniez pas hier, et un ennemi qui connaît votre nom. Dehors, la plaine du Rhin cède la place aux premiers contreforts. Quelque part devant, au bout des rails, il y a une école qui vous attend depuis quinze ans.
+**À fouiller** : le distributeur de la gare : [[objet:une barre de chocolat|s-chocolats-mix-02]] ([[or:1 Or|-1]]) · sous le banc de la femme en gris, après son départ [[jet:INT 13]] : [[objet:un ticket de première classe au nom de « E. A. »|]].
 
 ## PNJ
 - **[[pnj:Samuel Kägi|s-planche-0-11]]**, 19 ans, accompagnant bénévole. *Veut* repérer les élèves au flux le plus fort, sans se faire remarquer. *Parle* calmement, poli, un peu fatigué : « Ce n'est rien, suivez le panneau. »
@@ -274,7 +308,7 @@ Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · 
 
 ## À la fin
 - **Points de maison** : aucun, la répartition a lieu au Chapitre 2. Note qui a brillé : ça peut compter dans le choix.
-- **Objets gagnés** : 50 Or chacun, le Sac magique, [[objet:la Tuppermagie|s-tupperware-magique-01]], [[objet:le Classeur à stickers|]], une baguette, un balai, trois robes, les manuels, le cahier magique, la montre.
+- **Objets gagnés** : 50 Or chacun (ce qui reste est dans la bourse de chaque PJ), le Sac magique, [[objet:la Tuppermagie|s-tupperware-magique-01]], [[objet:le Classeur à stickers|]], une baguette, un balai, trois robes, les manuels, le cahier magique, la montre.
 - **Stickers** : le cachet-papillon de Laura ; un [[objet:sticker rare|s-stickers-holo-02]] si les PJ ont gagné le duel.
 - **Médaille** : Delia gagne la [[objet:Médaille du Quai 35,5|]] (une par affrontement, quel que soit le vainqueur).
 - **Secrets révélés** : A. R. existe ; le coffre n°13 est scellé de l'edelweiss ; Ozrik siège au conseil des gobelins ; un virement fédéral alimente le n°13 ; le vote sur le Cervin est reporté.
@@ -300,10 +334,11 @@ Décor : [[lieu:le compartiment du Zug|Train compartiment]] · [[ambiance:fin de
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:Kofi Mensah-Huber|kofi]], [[pnj:Noémie Favre|noemie]], [[pnj:la vendeuse du chariot|s-employes-de-gare-05]]
 > Le compartiment sent le velours chaud et le métal. Les banquettes sont vert sombre, les lampes bleues, comme sur le quai. Le train ne fait presque aucun bruit, il glisse. Vous êtes enfin assis, et vous avez le temps de vous regarder.
 **Ce qui se passe** : c'est le premier vrai moment calme entre les trois PJ. Laisse-les parler de ce qu'ils ont acheté, de leur baguette, du duel. Deux élèves de 1re année frappent à la porte : Kofi, qui a lu tous les manuels pendant l'été et veut comparer ses notes, et Noémie, qui cherche son crapaud.
-**Le chariot** : la vendeuse propose des [[objet:chocolats qui fondent à la bonne température|s-chocolats-mix-01]], du [[objet:Rivellum rouge|s-rivella-rouge-01]] et des [[objet:Ricolum|s-ricola-01]] qui débouchent le nez et les oreilles. Chaque friandise coûte 1 Or.
+**Le chariot** : la vendeuse propose des [[objet:chocolats qui fondent à la bonne température|s-chocolats-mix-01]], du [[objet:Rivellum rouge|s-rivella-rouge-01]] et des [[objet:Ricolum|s-ricola-01]] qui débouchent le nez et les oreilles. Chaque friandise coûte [[or:1 Or|-1]].
 **La rumeur** : Kofi raconte ce que dit son oncle : « Le Conseil a peur du Cervin. Il paraît que la montagne a craqué l'hiver dernier, et que personne n'a le droit d'en parler. »
 **Jets** : retrouver le crapaud de Noémie dans le couloir [[jet:AGI 11]] · se souvenir de la page sur le Cor des Alpes lue à Orell Füsslium [[jet:INT 12]].
 ! Si Mara a pris un objet aux PJ sur le quai, joue la Scène 2 comme une poursuite à travers les wagons. Sinon, la Scène 2 est une simple rencontre dans le couloir.
+**À fouiller** : sous la banquette [[jet:AGI 10]] : [[objet:un sticker oublié par un élève de l'an dernier|s-sticker-communs-04]] · le filet à bagages : [[objet:un journal Magische Bund de la veille|]] · le chariot, quand la vendeuse a le dos tourné (Laura y voit une feuille de stickers offerte avec les chocolats) : [[objet:un sticker chocolat|s-sticker-communs-05]].
 
 ## Scène 2 — Le couloir des wagons
 Décor : [[lieu:le couloir du Zug|Train couloir]] · [[ambiance:nuit tombante|nuit]]
@@ -315,6 +350,7 @@ Décor : [[lieu:le couloir du Zug|Train couloir]] · [[ambiance:nuit tombante|nu
 - Le contrôleur qui demande les billets : [[jet:CHA 11]], ou on perd un tour.
 - Le fourgon, entre les malles qui glissent : [[jet:VOL 12]].
 **Jonas** : si un PJ a été gentil avec lui sur le quai, il laisse la porte du fourgon ouverte derrière lui.
+**À fouiller** : le fourgon à bagages, une malle sans nom [[jet:INT 13]] : [[objet:une Tuppermagie de soupe encore chaude|s-soupe-01]] · le cendrier condamné du couloir : [[objet:un billet de zone plié en sept|s-carte-cff-04]].
 
 ## Scène 3 — L'arrivée sur le lac
 Décor : [[lieu:l'embarcadère souterrain|Embarcadère souterrain]] puis [[lieu:le lac de nuit|Lac nuit]] · [[ambiance:nuit|nuit]] · [[heure:samedi 21 h|samedi 21:00]]
@@ -323,6 +359,7 @@ Décor : [[lieu:l'embarcadère souterrain|Embarcadère souterrain]] puis [[lieu:
 **Ce qui se passe** : Herr Furrer répartit les élèves par quatre dans les barques, qui avancent seules. La grotte s'ouvre sur le lac, et l'école apparaît, avec la coupole éclairée au-dessus de l'eau. Samuel, dans la barque de tête, se retourne pour vérifier que tout le monde suit.
 **Jets** : rester sec quand la barque touche le quai [[jet:AGI 10]] · remarquer que l'eau du lac reflète sept lumières alors qu'il n'y a que six fenêtres allumées [[jet:INT 14]].
 > Les barques accostent au pied d'un grand escalier. En haut, les portes s'ouvrent sur un hall rond, sous une coupole de verre. Quatre portes, quatre couleurs. Un silence de bibliothèque.
+**À fouiller** : le fond de la barque [[jet:AGI 11]] : [[objet:une pierre lisse qui brille sous l'eau|s-pierre-des-flux-01]] · la niche du quai, derrière la lanterne de Furrer : [[objet:un os à mâcher pour Bäri|]] (Bäri devient un ami).
 
 ## Scène 4 — La répartition
 Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soirée aux chandelles|normal]]
@@ -341,6 +378,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soirée aux chandel
 - La femme en gris du quai est assise à la table des profs. Elle ne mange presque rien, et elle regarde Mara.
 **Le banquet** : fondue moitié-moitié, raclette et papet vaudois, servis par le chef Lurati qui passe derrière chaque table. Il s'arrête derrière Björn : « Tu as les mains de ta grand-mère. »
 **Jets** : reconnaître la sténo de cuisine sur le tablier de Lurati, la même que dans le carnet d'Ida [[jet:INT 13]] (Björn seulement).
+**À fouiller** : sous la table de sa maison, à la fin du banquet : [[objet:un sticker de la maison|s-sticker-communs-06]] · le plat de Lurati (Björn peut emporter les restes) : [[objet:une Tuppermagie de papet vaudois|s-papet-vaudois-01]] · la table des profs, la serviette de l'Infirmière [[jet:AGI 15]] : [[objet:une page du carnet des baguettes|]].
 
 ## Scène 5 — La salle commune et le dortoir
 Décor : [[lieu:le hub des salles communes|Hub salles communes nocturne]] puis la salle commune de la maison du PJ ([[lieu:Barryland|Salle commune saint bernard cozy]], [[lieu:Schmitelingrrr|Salle commune papillon cozy]], [[lieu:Pescolupi|Salle commune loup cozy]] ou [[lieu:Zurichatt|Salle commune suricate]]) · [[heure:samedi 22 h 30|samedi 22:30]]
@@ -349,6 +387,7 @@ Décor : [[lieu:le hub des salles communes|Hub salles communes nocturne]] puis l
 **Ce qui se passe** : si les PJ sont dans des maisons différentes, c'est la première séparation. Laisse-leur un moment pour se donner rendez-vous. Samuel donne à chacun écharpe de sa maison ([[objet:Écharpe Barryland]], [[objet:Écharpe Schmitelingrrr]], [[objet:Écharpe Pescolupi]] ou [[objet:Écharpe Zurichatt]]) et ajoute 5 points à la maison de chaque PJ « pour être arrivés à l'heure ».
 **La première nuit** : sur la table de nuit, la montre des PJ brille doucement. Les sept traits du cadran s'allument un à un, puis s'éteignent. Le cachet-papillon de Laura se décolle du classeur et se pose contre un mur de la salle commune, toujours le même pan de mur.
 **Jets** : retenir le mot de passe sans l'écrire [[jet:INT 10]] · comprendre que le papillon montre quelque chose derrière le mur [[jet:INT 13]].
+**À fouiller** : la cheminée de la salle commune [[jet:INT 11]] : [[objet:un mot d'un ancien élève : « Le mur ment »|]] · le coffre au pied du lit : [[objet:un chocolat de bienvenue|s-chocolats-mix-03]] · derrière la tapisserie, là où se pose le papillon [[jet:INT 14]] : [[objet:un sticker holo collé dans une fente|s-stickers-holo-03]].
 
 ## PNJ
 - **[[pnj:Professeure Hortense Grison|s-directrice-01]]**, la directrice. *Veut* que l'école reste neutre, et elle surveille les PJ sans le dire. *Parle* peu, d'une voix qui porte, avec des phrases qui ont l'air d'être des règles.
@@ -393,6 +432,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:matin|normal]] · [
 **Ce qui se passe** : Björn reçoit un mot d'Ida, écrit dans la même sténo que le carnet : il ne peut en lire que la signature. Delia reçoit un relevé de l'UMS qui indique que son coffre n°3 « a été consulté » le samedi, à une heure où elle était déjà à Lörrach. Laura reçoit un sticker de ses parents, un vrai sticker de supermarché, qui ne bouge pas.
 **Jets** : sur le relevé de Delia, l'heure de la consultation est 10 h 30 pile, l'heure d'ouverture du composteur [[jet:INT 13]].
 ! Personne n'a rien volé dans le coffre n°3. Quelqu'un a seulement regardé ce qu'il contenait. Si les joueurs veulent un nom, le registre de l'UMS indique « accompagnant agréé », sans plus.
+**À fouiller** : le tube de laiton coincé au-dessus de la table [[jet:AGI 12]] : [[objet:une lettre pour un élève qui n'existe pas|]] · la corbeille de pain : [[objet:un croissant au beurre|]].
 
 ## Scène 2 — Sortilèges
 Décor : [[lieu:la salle de sortilèges|Salle de sortilège]] · [[heure:lundi 9 h|lundi 09:00]]
@@ -406,6 +446,7 @@ Décor : [[lieu:la salle de sortilèges|Salle de sortilège]] · [[heure:lundi 9
 **À la fin du cours** : Ammann compte ses plumes de démonstration, un jeu de sept plumes argentées rangées dans un écrin. Il en manque une. Elle ne dit rien, mais elle regarde Mara longtemps.
 **Jets** : voir Mattia glisser quelque chose dans sa manche [[jet:INT 14]].
 ! Ammann est la femme en gris. Elle a témoigné contre le père de Mara, sur la foi de documents qu'elle croit aujourd'hui truqués. Sur le quai, elle surveillait Samuel, parce qu'il était là le jour où les documents sont arrivés au Conseil. Elle ne le dira pas avant longtemps.
+**À fouiller** : le pupitre d'un élève de 4e année, gravé de noms [[jet:INT 12]] : « S. K. était là » · l'armoire à plumes, laissée entrouverte [[jet:AGI 13]] : [[objet:une plume blanche d'exercice|]] · sous l'estrade d'Ammann : [[objet:un sticker en forme de métronome|s-sticker-communs-07]].
 
 ## Scène 3 — Le déjeuner : Mara recrute
 Décor : [[lieu:la cour en automne|Académie cour automne]] · [[heure:lundi 12 h|lundi 12:00]]
@@ -414,6 +455,7 @@ Décor : [[lieu:la cour en automne|Académie cour automne]] · [[heure:lundi 12 
 **Ce qui se passe** : Mara recrute. Elle cherche des élèves « qui veulent savoir ce que le Conseil cache ». Elle offre une place dans son groupe d'étude du jeudi soir, à la bibliothèque. Timo accepte. Chiara hésite.
 **Si Mara s'adresse à un PJ** : elle choisit celui qui a été le plus froid avec Samuel. « Tu as vu comment il vous regarde ? Moi, je ne vous mens pas. Je vous dis que je veux quelque chose. »
 **Jets** : convaincre Chiara de ne pas y aller [[jet:CHA 13]] · comprendre ce que Mara cherche vraiment, son père [[jet:INT 14]].
+**À fouiller** : le bord de la fontaine : [[or:pièces de vœux|+1]] (−5 points si un prof voit) · le banc des grands, sous une pile de sacs [[jet:AGI 13]] : [[objet:un Rivellum bleu|s-rivella-bleue-01]] · la liste de Mara, tombée de son livre [[jet:AGI 15]] : [[objet:la liste de recrutement de Mara|]].
 
 ## Scène 4 — Histoire de la magie
 Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · [[ambiance:après-midi poussiéreux|souvenir]] · [[heure:lundi 14 h|lundi 14:00]]
@@ -425,6 +467,7 @@ Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · 
 - Faire le lien entre les sept symboles de la tapisserie, les sept traits de la lettre et ceux de la montre [[jet:INT 13]]. Coche l'événement de l'année.
 - Poser une question qu'il n'attend pas [[jet:INT 15]] : +5 points, et il ajoute : « Les symboles ne sont pas des dessins, mon petit. Ce sont des choses, quelque part. »
 **Le chapitre arraché** : en rangeant ses notes, Meylan soupire qu'il manque un chapitre à son manuscrit, « celui des symboles, justement », arraché il y a des années et jamais retrouvé. Il pense qu'il est encore dans la bibliothèque. C'est sa quête (Chapitre 6).
+**À fouiller** : la vitrine des vieilles pièces [[jet:INT 13]] : [[objet:une pièce frappée d'un edelweiss|]] (Meylan la reprend en souriant) · sous le banc du fond, où tout le monde dort : [[objet:un Ricolum|s-ricola-03]] · derrière la tapisserie du Cervin [[jet:INT 15]] : [[objet:un fil d'or arraché à un des sept symboles|]].
 
 ## Scène 5 — La bibliothèque, le soir
 Décor : [[lieu:la bibliothèque|Bibliothèque]] · [[ambiance:soir|crepuscule]] · [[heure:lundi 19 h 30|lundi 19:30]]
@@ -435,6 +478,7 @@ Décor : [[lieu:la bibliothèque|Bibliothèque]] · [[ambiance:soir|crepuscule]]
 **Zgraggen** : il rappelle que la bibliothèque ferme à 21 h, et que les livres en retard coûtent 5 points. Sur son registre, un nom revient quatre fois dans la colonne « jamais rendu » : S. Kägi.
 **Jets** : lire le registre à l'envers depuis le comptoir [[jet:INT 14]] · faire rire Zgraggen [[jet:CHA 15]], qui laisse alors voir la porte de la réserve.
 ! Le livre qui vole (EV-COUL-04) marche très bien ici, si la scène manque de rythme.
+**À fouiller** : la table de Jonas, quand il s'en va : [[objet:un sticker qu'il a dessiné à la main|s-sticker-communs-08]] (il le laisse exprès pour Laura) · le chariot des retours [[jet:INT 12]] : [[objet:un livre en retard au nom de S. Kägi|]] · le tiroir de Zgraggen [[jet:AGI 15]] : [[objet:la clé de la réserve|]].
 
 ## PNJ
 - **[[pnj:Professeure Elsbeth Ammann|s-civils-03]]**, Sortilèges, la femme en gris. *Veut* que les sorts soient propres, et savoir ce que prépare Samuel. *Parle* bas et net, bat la mesure avec sa baguette.
@@ -476,6 +520,7 @@ Décor : [[lieu:la salle de défense|Sal de défense contre les forces du mal]] 
 > Les pupitres sont poussés contre les murs. Au milieu, des mannequins de paille portent de vieilles cloches de vache. Au fond, une vitrine contient une ombre, une vraie, qui bouge contre la vitre comme un insecte contre une lampe. Le professeur a une corde enroulée à la ceinture et une cicatrice sur la main. « Personne ne touche à la vitrine. »
 **Le cours** : Tscharner apprend à se protéger avant d'attaquer. Exercice par deux : parer un sort de bousculade lancé par un mannequin. [[jet:AGI 11]] pour parer ; +10 points pour qui protège un camarade.
 **Ce qui tourne mal** : Mattia, pour impressionner Mara, lance un sort sur la vitrine. Elle se fend. L'ombre sort.
+**À fouiller** : les mannequins de paille, dans la cloche d'un des mannequins [[jet:AGI 11]] : [[objet:une cloche de vache miniature|]] · les éclats de la vitrine : [[objet:un fragment d'ombre figée dans le verre|]] · le râtelier des boucliers [[jet:INT 13]] : [[objet:une vieille carte de garde du Gothard au nom de Tscharner|]].
 
 ### Combat : l'ombre captive
 Initiative [[jet:AGI]]. Tscharner protège les élèves les plus jeunes et laisse les PJ gérer l'ombre « pour voir ».
@@ -496,6 +541,7 @@ Décor : [[lieu:la cuisine magique|Salle cuisine magique]] · [[heure:mardi 14 h
 **La sténo d'Ida** : si Björn montre le carnet, Lurati se tait. Il essuie ses mains, prend le carnet, et lit à voix basse la première page : « Quand le lait tourne dans toutes les casseroles le même soir, c'est que le Sceau a soif. » Il referme le carnet. « Ta grand-mère et moi, on a fait le Concours ensemble, en 1983. On a perdu. »
 **Le Concours** : Lurati recrute une équipe de trois pour le Concours de Fondue Étudiante de fin d'année. Il veut Björn, et deux autres. C'est sa quête de l'année (Chapitre 7).
 **Jets** : convaincre Lurati d'apprendre la sténo à Björn [[jet:CHA 13]] : il propose une leçon par semaine, le vendredi soir.
+**À fouiller** : le garde-manger de Lurati : [[objet:une Tuppermagie de fondue moitié-moitié|s-fondue-01]] · l'étagère des épices lumineuses [[jet:INT 12]] : [[objet:un bocal de poivre qui chante|]] · sous le grand chaudron [[jet:AGI 12]] : [[objet:un sticker « Concours 1983 » collé là depuis quarante ans|s-sticker-communs-09]].
 
 ## Scène 3 — Les plumes de démonstration
 Décor : [[lieu:le couloir aux trois portes|Couloir aux trois portes]] · [[heure:mardi 17 h|mardi 17:00]]
@@ -507,6 +553,7 @@ Décor : [[lieu:le couloir aux trois portes|Couloir aux trois portes]] · [[heur
 - Jonas, à la bibliothèque le lundi soir : il sait où est la plume. Il peut la rendre en cachette, sur le bureau d'Ammann, si un PJ le lui demande [[jet:CHA 12]].
 - Samuel « passe par là » et propose son aide : « Laissez-moi m'en occuper, je suis préfet. » Le lendemain, la plume est revenue, et il reçoit les remerciements d'Ammann. Elle ne le remercie pas très chaleureusement.
 ! Si les PJ laissent faire Samuel, il gagne leur reconnaissance et Ammann gagne une raison de plus de se méfier. Si Jonas rend la plume, coche l'événement « Jonas devient un allié possible ».
+**À fouiller** : le rebord de la fenêtre du couloir : [[objet:une plume argentée tombée|]] (une fausse, en papier d'aluminium : Mattia fait diversion) · le seau du concierge [[jet:INT 11]] : [[objet:un Rivellum rouge vide|s-rivella-rouge-02]].
 
 ## Scène 4 — Le colis pour l'infirmerie
 Décor : [[lieu:l'infirmerie|Salle infirmerie]] · [[ambiance:soir|crepuscule]] · [[heure:mercredi 18 h|mercredi 18:00]]
@@ -515,6 +562,7 @@ Décor : [[lieu:l'infirmerie|Salle infirmerie]] · [[ambiance:soir|crepuscule]] 
 **Ce qui se passe** : Schwester Hauser reçoit le colis avec un grand sourire et offre un bonbon à chaque PJ. Elle demande, comme à la répartition : « Et votre baguette, elle vous obéit bien ? » Elle note la réponse. Au fond de l'infirmerie, une porte fermée à clé.
 **Jets** : identifier l'odeur amère, une herbe à mémoire [[jet:INT 15]] · voir le carnet de l'Infirmière, une liste de noms avec une colonne « flux » [[jet:AGI 14]] pour s'approcher sans être vu.
 ! C'est la première quête piégée de Samuel : les PJ lui rendent un service, ils se sentent liés. Rien de grave ne se passe encore. Ne dévoile rien : la scène doit paraître gentille.
+**À fouiller** : le bocal à bonbons de l'Infirmière : [[objet:un bonbon à la camomille|]] · le chariot de soins [[jet:AGI 13]] : [[objet:une potion de soin|]] · sous la porte fermée du fond [[jet:INT 15]] : [[objet:un pétale d'edelweiss séché|]].
 
 ## PNJ
 - **[[pnj:Professeur Gian-Reto Tscharner|s-prof-defense-01]]**, Défense. *Veut* que les élèves sachent se défendre avant d'en avoir besoin. *Parle* court, comme à la montagne. Ment mal.
@@ -539,7 +587,7 @@ Décor : [[lieu:l'infirmerie|Salle infirmerie]] · [[ambiance:soir|crepuscule]] 
 - **Secrets révélés** : le message 777 et les initiales des flux ; Ida et Lurati se connaissent ; l'Infirmière tient une liste avec une colonne « flux ».
 - **Fils posés** : l'équipe du Concours ; les leçons de sténo ; la porte fermée de l'infirmerie ; Tscharner sait quelque chose.
 - **Événements secondaires possibles** : EV-COUL-05 (le duel improvisé, si le trio cherche sa revanche), EV-COMM-03 (la soirée jeux du vendredi), EV-DEH-01 (le balai fou, le vendredi après le Vol).
-- **À préparer pour la suite** : sauter jusqu'à fin octobre. Halloween tombe un jeudi : Histoire le matin, Défense l'après-midi, banquet le soir.
+- **À préparer pour la suite** : sauter jusqu'à fin octobre. Halloween tombe un jeudi, un jour sans cours en 1re année : le chapitre commence au banquet du soir.
 ` },
 
 /* ================================================================ CHAPITRE 5 */
@@ -560,6 +608,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soir de fête|crepu
 **Ce qui se passe** : une ambiance de fête. Laisse les PJ profiter. Pendant le dessert, un billet glissé sous l'assiette d'un PJ : « La professeure Bärtschi cherche des volontaires pour nourrir les plantes de nuit. Serre, 21 h. Venez à trois. » L'écriture imite celle d'un prof.
 **Jets** : voir que le billet est un faux, l'encre est encore fraîche [[jet:INT 13]] · voir Timo glisser le billet [[jet:INT 15]].
 **Le concours de courges** : Lurati organise un vote. +5 points à la maison qui a la plus belle courge. Björn peut participer [[jet:INT 12]].
+**À fouiller** : les courges sculptées, dans la plus grosse [[jet:AGI 11]] : [[objet:un sticker citrouille qui rit|s-stickers-maudits-03]] · la table du dessert : [[objet:une tarte aux pommes entière|s-tarte-aux-pommes-03]] (Lurati : « Pour Ida. ») · sous l'assiette de Timo [[jet:INT 14]] : [[objet:le brouillon du faux billet|]].
 
 ## Scène 2 — La serre de nuit
 Décor : [[lieu:la serre de nuit|Serre nuit]] · [[ambiance:nuit|nuit]] · [[heure:jeudi 21 h|jeudi 21:00]]
@@ -568,10 +617,13 @@ Décor : [[lieu:la serre de nuit|Serre nuit]] · [[ambiance:nuit|nuit]] · [[heu
 **Ce qui se passe** : c'est la farce. Mattia a verrouillé la porte de l'extérieur. Le plan de Mara : enfermer les PJ, qu'ils se fassent prendre par Herr Furrer après le couvre-feu, et perdre des points. Pendant ce temps, Mara et Jonas sont dans l'aile des edelweiss, au fond de la serre, avec un sac.
 **Ce qui tourne mal** : Mattia a aussi ouvert le grand pot pour faire peur. Dedans, une [[pnj:plante carnivore|]] de la professeure Bärtschi, qu'on appelle « Gloria ». Elle a faim.
 **Jets** : ouvrir la porte sans clé [[jet:INT 13]] ou [[jet:AGI 14]] · voir Mara et Jonas au fond, avec les edelweiss [[jet:INT 12]].
+**À fouiller** : les champignons bleus [[jet:INT 12]] : [[objet:un champignon lumineux|]] (éclaire comme une lampe pendant une heure) · l'établi de Bärtschi : [[objet:un sécateur enchanté|]] · l'aiguille de la serre où dort une chenille [[jet:AGI 13]] : [[objet:un sticker-papillon de nuit|s-stickers-holo-04]] (Laura).
 
 ## Scène 3 — Gloria
 Décor : [[lieu:la serre d'Halloween|Serre halloween]] · [[ambiance:danger|danger]]
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:Jonas|jonas]], [[pnj:Mara|mara]]
+**À fouiller** : le pot vide de Gloria, une fois le combat fini : [[objet:une graine de Gloria|]] · la plate-bande des edelweiss [[jet:INT 12]] : [[objet:un edelweiss à sept pétales oublié par Mara|]].
+
 ### Combat : Gloria la plante
 Initiative [[jet:AGI]]. Gloria est lente, mais elle a de l'allonge.
 - **Gloria**, 18 PV. Lianes : une attaque sur deux PJ par tour ([[jet:AGI 12]] ou agrippé, 1d4 PV par tour jusqu'à un jet de [[jet:VOL 12]]). Une fois par combat, elle crache un nuage de pollen ([[jet:VOL 13]] ou endormi 1 tour).
@@ -588,6 +640,7 @@ Décor : [[lieu:la cour de nuit|Académie cour nuit]] · [[heure:jeudi 21 h 45|j
 **Ce qui se passe** : Furrer retire 10 points par élève, sans exception. La professeure Bärtschi constate le désastre, et surtout qu'il manque une quarantaine d'edelweiss. Tscharner arrive en dernier, regarde les traces de lianes, puis les PJ.
 **Se défendre** : expliquer la farce sans dénoncer Jonas [[jet:CHA 14]]. Tscharner rend la moitié des points si les PJ ont protégé quelqu'un.
 **Jets** : convaincre Bärtschi que ce n'est pas eux [[jet:CHA 13]]. Elle note leur nom pour plus tard, en bien.
+**À fouiller** : la lanterne de Furrer, posée par terre : [[objet:un trousseau de clés oublié|]] (il le cherche le lendemain, +10 points si on le rend) · le gravier de la cour [[jet:INT 13]] : [[objet:l'insigne de Pescolupi arraché à la robe de Mattia|]].
 
 ## Scène 5 — Le matin de l'edelweiss
 Décor : [[lieu:le hall de la coupole|Hall de la coupole]] · [[ambiance:matin froid|hiver]] · [[heure:vendredi 7 h|vendredi 07:00]]
@@ -597,6 +650,7 @@ Décor : [[lieu:le hall de la coupole|Hall de la coupole]] · [[ambiance:matin f
 **Mara** : elle est blanche. Elle n'avait pas prévu ça. Un PJ qui l'observe voit qu'elle a peur [[jet:INT 12]]. Si un PJ lui parle seul à seule [[jet:CHA 15]], elle lâche : « On m'a dit que c'était pour une collection. »
 **Jets** : compter les pétales, sept, comme les traits de la montre [[jet:INT 10]] · entendre Ammann dire « le cercle » à Tscharner [[jet:AGI 13]] pour s'approcher sans être vu.
 ! C'est la première apparition du cercle de l'edelweiss dans l'école. Les élèves vont en parler pendant des semaines. Personne, chez les profs, ne donnera d'explication.
+**À fouiller** : le sol du hall, sous la coupole [[jet:INT 13]] : [[objet:des cristaux de givre qui ne fondent pas|]] · le panneau d'affichage : [[objet:une affiche « Sortie interdite après le couvre-feu »|]].
 
 ## PNJ
 - **[[pnj:Professeure Annemarie Bärtschi|]]**, Botanique (pas d'image pour l'instant). *Veut* sauver ses edelweiss. *Parle* avec un accent de l'Emmental, appelle ses plantes « ma belle ».
@@ -645,6 +699,7 @@ Décor : [[lieu:le terrain de vol|Salle cours de vol]] · [[ambiance:hiver|hiver
 **Le sauvetage** : Ladina, une élève de Zurichatt, décroche au-dessus du lac. Un PJ qui la rattrape [[jet:AGI 14]] gagne +10 points et une place d'office dans l'équipe.
 **L'équipe** : Imboden prend les trois meilleurs. Mattia et Fabian sont pris aussi, quoi qu'il arrive. La course aura lieu en juin.
 ! Imboden soupçonne qu'on a saboté son balai le jour de sa chute, il y a des années. Si un PJ lui pose la question, elle répond seulement : « Vérifiez toujours votre balai vous-même. Toujours. »
+**À fouiller** : la cabane à matériel [[jet:INT 11]] : [[objet:un Ricolum contre le froid|s-ricola-04]] · la neige sous les cerceaux [[jet:AGI 13]] : [[objet:une paire de lunettes de vol d'Imboden, fêlées|]] · le thermos de la coach : [[objet:une Tuppermagie de soupe chaude|s-soupe-02]].
 
 ## Scène 2 — Le courrier de décembre
 Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:hiver|hiver]] · [[heure:jeudi 7 h 30|jeudi 07:30]]
@@ -654,6 +709,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:hiver|hiver]] · [[
 **Les autres lettres** : Ida écrit à Björn, en sténo. Avec les leçons de Lurati, il déchiffre : « Ne laisse personne goûter ce qu'il y a dans la Tuppermagie. Personne. » Les parents de Laura envoient une photo de son chat.
 **Samuel** : il remarque l'enveloppe de l'UMS. « Ah, la banque. Ils sont toujours en retard d'une lettre. » Il a l'air de savoir ce qu'elle contient.
 **Jets** : voir le filigrane [[jet:INT 12]] · voir Samuel regarder l'enveloppe une seconde de trop [[jet:INT 15]].
+**À fouiller** : les tubes de laiton, une lettre retombée [[jet:AGI 12]] : [[objet:une carte de Noël sans signature avec sept traits dorés|]] · la table de Björn : [[objet:une Tuppermagie de rösti envoyée par Ida|s-rosti-01]].
 
 ## Scène 3 — La bibliothèque, la nuit
 Décor : [[lieu:la bibliothèque de nuit|Bibliothèque]] · [[ambiance:obscurité|sombre]] · [[heure:jeudi 22 h|jeudi 22:00]]
@@ -665,6 +721,7 @@ Décor : [[lieu:la bibliothèque de nuit|Bibliothèque]] · [[ambiance:obscurit�
 - Chercher sans faire tomber de livre : [[jet:AGI 12]]. Chaque échec réveille un livre qui crie (EV-COUL-04).
 - Le papillon de Laura vole vers un livre précis : *Les Sceaux de 777*, celui que Samuel n'a jamais rendu. Il est là, revenu tout seul, avec des pages en moins.
 **La ronde** : au troisième bruit, Herr Furrer entre avec son chien. Se cacher [[jet:AGI 13]] (EV-NUIT-01).
+**À fouiller** : le bureau de Zgraggen : [[objet:une lampe de lecture|]] · les livres enchaînés, un livre qui s'ouvre tout seul [[jet:INT 13]] : [[objet:un sticker ancien collé en ex-libris|s-stickers-holo-01]] · le coin de lecture de Samuel, sous un coussin [[jet:INT 15]] : [[objet:une liste de baguettes recopiée de l'écriture de Samuel|]].
 
 ## Scène 4 — Le passage secret
 Décor : [[lieu:le passage secret|Passage secret]] puis [[lieu:le carrefour souterrain|Carrefour souterrain]] · [[ambiance:obscurité|sombre]] · [[heure:jeudi 22 h 40|jeudi 22:40]]
@@ -674,9 +731,10 @@ Décor : [[lieu:le passage secret|Passage secret]] puis [[lieu:le carrefour sout
 **Jonas** (seulement s'il est devenu un allié) : il est déjà là, une lampe à la main. Il a suivi Mara la semaine dernière jusqu'à ce carrefour. « Elle cherchait la même chose que vous. Elle ne l'a pas trouvée. »
 **Jets** : trouver la niche [[jet:INT 13]] · comprendre que la porte aux sept rainures mène au donjon [[jet:INT 15]].
 Coche l'événement « Les PJ trouvent un premier passage secret sur le plan ».
+**À fouiller** : les marches de l'escalier, une marche creuse [[jet:INT 13]] : [[objet:une carte CFZ d'un ancien élève, 1985|s-carte-cff-08]] · le carrefour : [[objet:la lampe de Jonas|]] (s'il est là) · la porte aux sept rainures, la poussière au pied [[jet:INT 14]] : des traces de pas récentes, en pointure de grand.
 
 ## Scène 5 — Le chapitre
-Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · [[heure:vendredi 9 h|vendredi 09:00]]
+Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · [[heure:lundi 14 h|lundi 14:00]]
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Meylan|s-historien-magique-01]]
 > Meylan prend les pages avec des mains qui tremblent. Il les pose sur la tapisserie du Cervin, et les sept symboles brillent un peu plus fort. Il lit longtemps sans rien dire.
 **Ce que dit le chapitre** (à lire aux joueurs) :
@@ -684,6 +742,7 @@ Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · 
 **Ce qui se passe** : Meylan remercie les PJ, donne +20 points à chacun, et leur demande de ne parler du chapitre à personne. Il range les pages dans sa veste, pas dans sa vitrine.
 ! Meylan sait où sont deux des symboles (Fromage et Air) et a juré de ne jamais le dire. Il ne le dira pas cette année. Mais il sait maintenant que les PJ cherchent.
 **Jets** : demander à Meylan qui sont « ceux qui portaient la fleur » [[jet:CHA 14]] : « Un cercle. Il y a cent ans, on les croyait morts. »
+**À fouiller** : la vitrine de Meylan, maintenant ouverte : [[objet:un mini cor des alpes de démonstration|s-mini-cor-des-alpes-01]] (il le prête jusqu'à la fin de l'année).
 
 ## PNJ
 - **[[pnj:Coach Nadia Imboden|s-profs-balai-01]]**, Vol sur balai. *Veut* une équipe qui gagne. *Parle* comme une entraîneuse, avec un sifflet.
@@ -731,6 +790,7 @@ Décor : [[lieu:la cuisine magique|Salle cuisine magique]] · [[heure:vendredi 1
 Deux réussites sur trois : l'équipe gagne. Lurati pleure.
 **L'ingrédient d'Ida** : si Björn ouvre la Tuppermagie pendant le concours, il y trouve une fiole de lait qui ne tourne jamais. Ida lui avait dit de ne laisser personne la goûter. Un juge la remarque, et demande à qui elle appartient.
 ! Cette fiole est une goutte du flux du Lait, gardée par Ida depuis 1985. Elle compte en 3e année, quand le symbole du Lait est volé.
+**À fouiller** : la table des juges : [[objet:un caquelon de fondue gagnante|s-fondue-02]] · le carton des fromages refusés [[jet:INT 12]] : [[objet:un Bleu du Cervin|]] · sous le plan de travail de l'équipe adverse [[jet:AGI 14]] : [[objet:une fiole de vin qui n'est pas de la région|]] (une triche à dénoncer).
 
 ## Scène 2 — La course de balais
 Décor : [[lieu:le lac|Lac suisse]] · [[ambiance:plein soleil|normal]] · [[heure:samedi 10 h|samedi 10:00]]
@@ -744,6 +804,7 @@ Décor : [[lieu:le lac|Lac suisse]] · [[ambiance:plein soleil|normal]] · [[heu
 **Imboden** reconnaît la technique de sabotage : la même que le jour de sa chute. Elle regarde vers la tribune. Mattia est là, mais il n'a pas l'air de savoir.
 **Résultat** : premier = +50 points à la maison, deuxième = +20, troisième = +10.
 **Médaille** : la course compte comme un affrontement pour Delia (si elle court ou si elle parie contre Mara).
+**À fouiller** : le ponton, sous les planches [[jet:AGI 12]] : [[objet:la rune grattée du sabotage, sur un copeau de manche|]] · la tribune, après la course : [[objet:un fanion de la maison gagnante|]] · la buvette : [[objet:un Rivellum jaune|s-rivella-jaune-02]] ([[or:1 Or|-1]]).
 
 ## Scène 3 — Le donjon
 Décor : [[lieu:le carrefour souterrain|Carrefour souterrain]] puis [[lieu:la salle des vitraux|Salle fermée vitraux]] · [[ambiance:torches|sombre]] · [[heure:samedi 21 h|samedi 21:00]]
@@ -756,12 +817,14 @@ Décor : [[lieu:le carrefour souterrain|Carrefour souterrain]] puis [[lieu:la sa
 - **Le vitrail de l'Argent** : une serrure qui demande un paiement. Delia peut négocier avec la porte [[jet:CHA 13]], ou payer 5 Or.
 - **Le vitrail du Roc** : un éboulement à retenir le temps que tout le monde passe [[jet:VOL 14]].
 ! Si la séance est longue, résume les épreuves en un seul jet par PJ.
+**À fouiller** : le vitrail du Lait, la flaque blanche [[jet:INT 13]] : [[objet:une goutte de lait figée en perle|]] · la salle des vitraux, le banc de pierre : [[objet:un sticker vitrail|s-stickers-holo-03]] · les couloirs, une torche éteinte [[jet:AGI 12]] : [[objet:une torche de rechange|]].
 
 ## Scène 4 — La salle au trésor
 Décor : [[lieu:la salle au trésor|Salle du trésor]] · [[ambiance:danger|danger]]
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
 > La salle est ronde, haute, pleine d'or terni et de vieux objets sous des cloches de verre. Au centre, sur un socle de pierre, une montre. Elle est plus grande que les vôtres, son cadran est bleu nuit et plein d'étoiles, et ses sept traits brillent. Mara est devant elle, la main tendue. La montre ne se laisse pas prendre : chaque fois que Mara approche les doigts, les aiguilles reculent, et Mara avec.
 **Ce qui se passe** : Mara se retourne. Elle n'a plus rien à perdre. « Vous ne comprenez pas. S'il n'a pas la montre, il ne me donnera rien. »
+**À fouiller** : les cloches de verre, une seule s'ouvre [[jet:INT 14]] : [[objet:une vieille pièce d'or du trésor|]] ([[or:valeur, 5 Or|+5]]) · le tas d'or terni [[jet:AGI 13]] : [[objet:un sticker maudit enfermé là depuis un siècle|s-stickers-maudits-04]] · le socle de la montre : une inscription, « Je choisis qui sonne l'heure ».
 
 ### Combat : le trio, dernière manche
 Initiative [[jet:AGI]]. Le trio a progressé pendant l'année.
@@ -781,6 +844,7 @@ Décor : [[lieu:le bureau de la directrice|Bureau de la directrice]] · [[heure:
 **La mission d'été** : « Cet été, si vos montres s'arrêtent, même une minute, écrivez-moi. Pas à vos parents, pas à la banque. À moi. » Elle ne dit pas pourquoi.
 **Les points cachés** : la directrice donne des points pour des choses que personne n'a vues (le chapitre, Jonas protégé, la plume rendue). +10 à +30 par PJ, selon ce qu'ils ont fait de discret cette année.
 **Jets** : demander qui a donné la clé à Mara [[jet:CHA 15]]. La directrice répond : « Je le sais. Je ne peux pas encore le prouver. » Ammann, dans le coin de la pièce, ne dit rien.
+**À fouiller** : le bureau de la directrice, quand elle se lève pour regarder le lac [[jet:AGI 15]] : [[objet:une liste de noms, les PJ en tête, avec un point devant chacun|]] (la même que sur le porte-bloc de Samuel) · la coupelle de bonbons : [[objet:un chocolat d'adieu|s-chocolats-mix-04]].
 
 ## Scène 6 — Le quai du retour
 Décor : [[lieu:la Grande salle|Grande salle]] puis [[lieu:le quai 35,5|Quai 35,5]] · [[ambiance:fin de journée|crepuscule]] · [[heure:samedi 16 h|samedi 16:00]]
@@ -792,6 +856,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] puis [[lieu:le quai 35,5|Quai 35,
 > « Tu as bien fait de ne pas ouvrir le n°13. Garde ta montre à l'heure. — A. R. »
 **Jets** : reconnaître l'écriture, la même que sur la photo pliée du coffre n°3 [[jet:INT 12]]. A. R. est vivant, et il l'observe. Coche l'événement de l'année.
 **La médaille** : à la lumière du quai, une des médailles de Delia porte un petit poinçon qu'elle n'avait jamais vu [[jet:INT 15]] : une marque gobeline.
+**À fouiller** : la Grande salle, sous la table après le banquet : [[objet:une Tuppermagie de cordon bleu|s-cordon-bleu-02]] · le quai, la poubelle près du mur [[jet:INT 12]] : [[objet:la clé à sept lames de Mara, brisée|]].
 
 ## PNJ
 - **[[pnj:Chef Lurati|s-cuisinier-09]]**. *Veut* gagner, enfin. *Parle* en tessinois quand il gagne.

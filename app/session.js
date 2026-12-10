@@ -4,13 +4,14 @@
      c'est le texte qui sert de référence).
      lieu      un décor de la bibliothèque (nom ou id)              → la scène change
      pnj       un personnage (nom, id, ou corps « mara », « PJ »)    → il apparaît sur la scène
-     objet     un objet (nom ou id, ou rien pour un objet sans image) → il tombe dans le Sac magique
+     objet     un objet (nom ou id, ou rien pour un objet sans image) → on choisit : les poches d'un PJ ou le Sac magique
      ambiance  nuit, crépuscule, hiver, souvenir…                    → l'ambiance s'applique
      meteo     neige, pluie, paillettes, feuilles, aucune            → la météo s'applique
      heure     « samedi 09:00 », « 17h12 »                           → l'horloge du jeu se règle
      scene     le nom d'une scène prête (🎬 Scènes prêtes)            → elle est posée sur la table
      titre     le titre du carton ; la référence est le sous-titre   → le carton s'affiche
      jet       « CHA 13 », « AGI 10 », « VOL »                       → un d20 pour chaque PJ, avec sa stat
+     or        « +20 chacun », « -10 », « +10 Delia »                → la bourse des PJ (sans nom : on choisit qui paie)
    - Le reste du texte n'est que de la description. Mise en forme légère : « # » titre, « ## » partie
      (une partie « Scène… », ou qui a une ligne « Décor : », a son bouton ▶ Poser la scène), « ### » sous-titre, « > » texte à lire,
      « ! » note pour le MJ seul, « - » liste, « - [ ] » événement à cocher, « **gras** », « *italique* ».
@@ -33,15 +34,16 @@ const DAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dima
 const TYPES = {
   lieu: { ic: '🏞', n: 'Décor', help: 'change le décor de la table' },
   pnj: { ic: '🧑', n: 'Personnage', help: 'pose le personnage sur la scène' },
-  objet: { ic: '🎁', n: 'Objet', help: 'range l’objet dans le Sac magique (⇧ clic : le pose sur la scène)' },
+  objet: { ic: '🎁', n: 'Objet', help: 'donne l’objet à un PJ (poches) ou le range dans le Sac magique (⇧ clic : le pose sur la scène)' },
   ambiance: { ic: '🌗', n: 'Ambiance', help: 'applique l’ambiance' },
   meteo: { ic: '🌨', n: 'Météo', help: 'applique la météo' },
   heure: { ic: '🕰', n: 'Heure', help: 'règle l’horloge du jeu' },
   scene: { ic: '🎬', n: 'Scène prête', help: 'pose la scène prête sur la table' },
   titre: { ic: '🎞', n: 'Carton', help: 'affiche le carton titre' },
   jet: { ic: '🎲', n: 'Jet', help: 'lance un d20 pour chaque PJ, avec sa stat' },
+  or: { ic: '🪙', n: 'Argent', help: 'ajoute ou retire des pièces d’or (bourse de chaque PJ, onglet Inventaire)' },
 };
-const ALIAS = { decor: 'lieu', 'décor': 'lieu', personnage: 'pnj', pj: 'pnj', 'météo': 'meteo', 'scène': 'scene', carton: 'titre', 'dé': 'jet', de: 'jet' };
+const ALIAS = { decor: 'lieu', 'décor': 'lieu', personnage: 'pnj', pj: 'pnj', 'météo': 'meteo', 'scène': 'scene', carton: 'titre', 'dé': 'jet', de: 'jet', argent: 'or', bourse: 'or', prix: 'or' };
 const typeOf = t => { const k = norm(t); return TYPES[k] ? k : ALIAS[k] || ALIAS[t] || null; };
 const WEATHER = { neige: 'snow', snow: 'snow', pluie: 'rain', rain: 'rain', paillettes: 'sparkles', 'paillettes magiques': 'sparkles', sparkles: 'sparkles', feuilles: 'leaves', "feuilles d'automne": 'leaves', leaves: 'leaves', aucune: '', rien: '', 'beau temps': '' };
 const AMB_ALIAS = { jour: 'normal', normale: 'normal', aube: 'crepuscule', soir: 'crepuscule', crepuscule: 'crepuscule', obscurite: 'sombre', torches: 'sombre', 'noir et blanc': 'noirblanc', vision: 'reve', reve: 'reve', brume: 'poison' };
@@ -116,6 +118,13 @@ function parseHour(ref) {
   const d = DAYS.findIndex(x => k.includes(x) || k.includes(x.slice(0, 3) + ' '));
   return { day: d, min };
 }
+/* Balise or : « +20 chacun », « -10 », « +10 Delia ». Sans nom : le MJ choisit qui paie. */
+function parseGold(ref) {
+  const m = /^\s*([+\-−]?)\s*(\d{1,4})\s*(?:or\b)?\s*(.*)$/i.exec(String(ref || '')); if (!m) return null;
+  const amt = (m[1] === '-' || m[1] === '−' ? -1 : 1) * +m[2];
+  const who = norm(m[3]);
+  return { amt, who: !who ? '' : /^(chacun|chacune|tous|toutes|les pj|pj)$/.test(who) ? 'all' : who };
+}
 function resolvePrepared(ref) { const k = norm(ref); return (H.state.prepared || []).find(p => norm(p.name) === k) || null; }
 function parseRoll(ref) {
   const m = /\b(INT|CHA|AGI|VOL)\b\s*(\d{1,2})?/i.exec(ref || ''); if (!m) { const n = /(\d{1,2})/.exec(ref || ''); return { stat: '', dc: n ? +n[1] : 0 }; }
@@ -134,6 +143,7 @@ function resolve(tag) {
     case 'scene': return resolvePrepared(r) ? r : null;
     case 'titre': return tag.text;
     case 'jet': return r;
+    case 'or': return parseGold(r) ? r : null;
     default: return null;
   }
 }
@@ -223,7 +233,7 @@ function render() {
       <button data-sx="edit" class="${editing ? 'on' : ''}" title="Modifier le texte et les balises">${editing ? '✓ Fini' : '✎ Modifier'}</button>
       <button data-sx="wide" class="${s.wide ? 'on' : ''}" title="Élargir le carnet">⤢</button>
       <button data-sx="legend" class="${legendOpen ? 'on' : ''}" title="Les couleurs des balises">?</button>
-    </div>${legendOpen ? legend() : ''}${toastMsg ? `<div class="ss-toast">${esc(toastMsg)}</div>` : '<div class="ss-toast" hidden></div>'}`;
+    </div>${legendOpen ? legend() : ''}${toastMsg ? `<div class="ss-toast">${esc(toastMsg)}</div>` : '<div class="ss-toast" hidden></div>'}<div class="ss-gold-slot">${askHtml()}</div>`;
   if (!d) return head + '<p class="nb-empty">Aucune page.</p>';
   if (editing) return head + renderEditor(d, s);
   const parts = sections(d.text);
@@ -292,8 +302,14 @@ function doObjet(tag, shift) {
     toast(`${tag.text} posé sur la scène.`); return;
   }
   if (!window.HSM_inv) return;
-  if (window.HSM_inv.pickup({ ref, name: tag.text })) { H.save(); toast(`🎒 ${tag.text} rangé dans le Sac magique.`); }
-  else toast('Le sac est plein.');
+  ask = { kind: 'objet', ref, label: tag.text }; rerenderAsk();
+}
+function giveObjet(a, who) {
+  const c = who === 'bag' ? null : (H.state.notebook.sheets || []).find(x => x.id === who);
+  const r = c ? window.HSM_inv.pickupTo({ ref: a.ref, name: a.label }, c) : window.HSM_inv.pickup({ ref: a.ref, name: a.label });
+  if (!r) { toast('Le sac est plein.'); return; }
+  H.save();
+  toast(r === 'poches' ? `👝 ${a.label} dans les poches de ${c.name || 'ce PJ'}.` : c ? `Poches de ${c.name || 'ce PJ'} pleines : 🎒 ${a.label} rangé dans le Sac magique.` : `🎒 ${a.label} rangé dans le Sac magique.`);
 }
 function setFilter(key, label) {
   const cur = current(); if (!cur) { toast('Choisis d’abord un décor.'); return false; }
@@ -329,6 +345,41 @@ function doJet(tag) {
     return `${c.name || 'PJ'} ${tot}${dc ? (d === 20 || (d !== 1 && tot >= dc) ? ' ✓' : ' ✗') : ''}`; }).join(' · ') : '';
   toast(`🎲 d20 = ${d}${d === 20 ? ' (critique !)' : d === 1 ? ' (échec critique)' : ''}${stat ? ` + ${stat.toUpperCase()}` : ''}${dc ? ` contre ${dc}` : ''}${per ? ' → ' + per : ''}`);
 }
+let ask = null; // balise or sans nom, ou objet trouvé : le choix « pour qui » s'affiche en haut de la page
+function goldTargets(who) {
+  const sheets = (H.state.notebook.sheets || []).filter(c => c.kind === 'PJ');
+  if (who === 'all') return sheets;
+  const nb = window.HSM_nb;
+  return sheets.filter(c => norm(c.name) === who || (nb && nb.pjKey && norm(nb.pjKey(c)) === who) || c.id === who);
+}
+function applyGold(amt, label, list) {
+  const inv = window.HSM_inv; if (!inv || !inv.purse) return;
+  const done = [], short = [];
+  for (const c of list) {
+    const have = inv.purse(c);
+    if (amt < 0 && have + amt < 0) { short.push(`${c.name || 'PJ'} n’a que ${have} Or (il manque ${-amt - have})`); continue; }
+    inv.purse(c, have + amt); done.push(`${c.name || 'PJ'} ${have + amt}`);
+  }
+  if (done.length) H.save();
+  toast(`🪙 ${label} : ${amt > 0 ? '+' : '−'}${Math.abs(amt)} Or${done.length ? ' → ' + done.join(' · ') : ''}${short.length ? '. Pas assez : ' + short.join(' ; ') + '. Marchandage, occasion ou emprunt ?' : ''}`);
+}
+function doGold(tag) {
+  const g = parseGold(tag.ref || tag.text); if (!g) { toast('Montant illisible (ex. « -10 », « +20 chacun », « +10 Delia »).'); return; }
+  if (g.who) { const list = goldTargets(g.who); if (!list.length) { toast(`Aucun PJ ne s’appelle « ${g.who} ».`); return; } applyGold(g.amt, tag.text, list); return; }
+  ask = { kind: 'gold', amt: g.amt, label: tag.text }; rerenderAsk();
+}
+function askHtml() {
+  if (!ask) return '';
+  const sheets = (H.state.notebook.sheets || []).filter(c => c.kind === 'PJ');
+  const P = window.HSM_inv && window.HSM_inv.purse;
+  if (ask.kind === 'objet') return `<div class="ss-gold">🎁 <b>${esc(ask.label)}</b> : qui le prend ?
+    ${sheets.map(c => `<button data-sx="ask" data-who="${esc(c.id)}">👝 ${esc(c.name || 'PJ')}</button>`).join('')}
+    <button data-sx="ask" data-who="bag">🎒 Le sac</button><button data-sx="ask" data-who="">Annuler</button></div>`;
+  return `<div class="ss-gold">🪙 <b>${esc(ask.label)}</b> (${ask.amt > 0 ? '+' : '−'}${Math.abs(ask.amt)} Or) : pour qui ?
+    ${sheets.map(c => `<button data-sx="ask" data-who="${esc(c.id)}">${esc(c.name || 'PJ')} <small>${P ? P(c) : 0}</small></button>`).join('')}
+    <button data-sx="ask" data-who="all">Chacun</button><button data-sx="ask" data-who="">Annuler</button></div>`;
+}
+function rerenderAsk() { const el = $('#nb-body .ss-gold-slot'); if (el) el.innerHTML = askHtml(); }
 function runTag(tag, shift) {
   const res = resolve(tag);
   switch (tag.type) {
@@ -342,6 +393,7 @@ function runTag(tag, shift) {
     case 'scene': { const p = resolvePrepared(tag.ref || tag.text); if (p) placePrepared(p); else toast('Scène prête introuvable : importe-la dans 🎬 Scènes prêtes.'); return; }
     case 'titre': showTitle(tag.text, tag.ref); toast('🎞 Carton affiché (clic sur le carton pour le retirer).'); return;
     case 'jet': doJet(tag); return;
+    case 'or': doGold(tag); return;
   }
 }
 /* ▶ Poser la scène : la première scène prête trouvée, sinon le premier décor, avec l'ambiance, la météo,
@@ -393,10 +445,12 @@ body.addEventListener('click', e => {
   switch (b.dataset.sx) {
     case 'edit': editing = !editing; break;
     case 'wide': s.wide = !s.wide; H.save(); break;
+    case 'ask': { const a = ask; ask = null; rerenderAsk(); const who = b.dataset.who; if (!a || !who) return;
+      if (a.kind === 'objet') giveObjet(a, who); else applyGold(a.amt, a.label, goldTargets(who)); return; }
     case 'legend': legendOpen = !legendOpen; break;
     case 'fold': { const k = d.id + ':' + sec.dataset.sec; if (folded.has(k)) folded.delete(k); else folded.add(k); break; }
     case 'place': { const p = sections(d.text)[+sec.dataset.sec]; if (p) placeSection(p.lines.join('\n')); return; }
-    case 'ins': { const ta = body.querySelector('.ss-src'); if (ta) insertAt(ta, b.dataset.type === 'titre' ? '[[titre:Titre|Sous-titre]]' : b.dataset.type === 'jet' ? '[[jet:CHA 13]]' : `[[${b.dataset.type}:${ta.value.slice(ta.selectionStart, ta.selectionEnd) || 'texte'}|]]`); return; }
+    case 'ins': { const ta = body.querySelector('.ss-src'); if (ta) insertAt(ta, b.dataset.type === 'titre' ? '[[titre:Titre|Sous-titre]]' : b.dataset.type === 'jet' ? '[[jet:CHA 13]]' : b.dataset.type === 'or' ? '[[or:achat, 10 Or|-10]]' : `[[${b.dataset.type}:${ta.value.slice(ta.selectionStart, ta.selectionEnd) || 'texte'}|]]`); return; }
     case 'insl': { const ta = body.querySelector('.ss-src'); if (ta) { const a = ta.selectionStart; const sol = ta.value.lastIndexOf('\n', a - 1) + 1; ta.selectionStart = ta.selectionEnd = sol; insertAt(ta, b.dataset.l); } return; }
     case 'reset': if (!confirm('Revenir au texte de départ ? Tes modifications de cette page seront perdues (⌘Z pour annuler).')) return; delete s.edits[d.id]; H.save(); break;
     case 'del': if (!confirm(`Supprimer « ${titleOf(d)} » ?`)) return; s.extra = s.extra.filter(x => x.id !== d.id); s.doc = ''; editing = false; H.save(); break;
