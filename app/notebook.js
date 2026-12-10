@@ -45,6 +45,7 @@ function publicSheets() {
     id: c.id, name: c.name, house: c.house, level: c.level, color: c.color, hp: c.hp, hpMax: c.hpMax,
     role: ROLES[c.role] ? ROLES[c.role].label : '', skills: c.skills, item: c.item, itemDesc: c.itemDesc, inventory: c.inventory,
     int: c.int, cha: c.cha, agi: c.agi, vol: c.vol, fetish: c.fetish,
+    watch: c.watch && H.hasSprite(c.watch) ? H.publicSrc(c.watch) : '',
     portrait: c.portrait && H.hasSprite(c.portrait) ? H.spriteSrc(c.portrait) : '',
     slots: c.slots.map(sl => slotOpen(c, sl) ? { open: true, name: sl.name || 'Sort', desc: sl.desc } : { open: false, lvl: sl.lvl }),
   }; });
@@ -149,6 +150,8 @@ function renderSheets(n) {
       <div class="sh-sub">Objet magique</div>
       <input data-sf="item" value="${esc(c.item)}" placeholder="Objet magique">
       <textarea data-sf="itemDesc" rows="2" placeholder="Ce que fait l'objet">${esc(c.itemDesc)}</textarea>
+      <div class="sh-sub">⌚ Montre équipée (l'heure s'affiche dedans sur le téléphone du joueur)</div>
+      <div class="sh-watches">${(window.HSM_clock && window.HSM_clock.watches ? window.HSM_clock.watches() : []).map(w => `<button data-watch="${esc(w.id)}" class="${c.watch === w.id ? 'on' : ''}" title="${esc(w.name)}"><img src="${esc(H.spriteSrc(w.id))}" alt=""></button>`).join('')}<button data-watch="" class="sh-nowatch${c.watch ? '' : ' on'}" title="Aucune montre">Aucune</button></div>
       <div class="sh-sub">Compétences de spécialité</div>
       <textarea data-sf="skills" rows="3">${esc(c.skills)}</textarea>
       <div class="sh-sub">Inventaire (visible par le joueur)</div>
@@ -194,6 +197,11 @@ body.addEventListener('change', e => {
 });
 
 body.addEventListener('click', e => {
+  const wb = e.target.closest('button[data-watch]');
+  if (wb) { // équiper une montre : elle devient le skin de l'horloge de ce joueur
+    const c = nb().sheets.find(x => x.id === wb.closest('[data-sh]').dataset.sh); if (!c) return;
+    c.watch = wb.dataset.watch; H.save(); render(); if (window.HSM_clock) window.HSM_clock.render(); return;
+  }
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const n = nb(), a = b.dataset.a;
   const evEl = b.closest('[data-ev]'), shEl = b.closest('[data-sh]');
