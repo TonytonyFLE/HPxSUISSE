@@ -47,15 +47,15 @@ for _k, (_s, _w, _h) in {
 
 # Figurants : planches « Figurants N face.png » + « Figurants N dos.png », 4 élèves de gauche à droite, 2 poses.
 FIG_POSES = ['face', 'dos']
-FIG_YEAR = {'1re': 0.84, '2e-3e': 0.92, '4e-5e': 1.0, '6e-7e': 1.08}  # taille par défaut selon l'âge
+FIG_YEAR = {'1re': 0.9, '2e': 0.95, '3e': 1.0, '4e': 1.06}  # 4 années : taille par défaut selon l'année
 FIGURANTS = {
     1: ('1re', [('Zurichatt', 'chignons'), ('Pescolupi', 'robe trop grande'), ('Barryland', 'queue de cheval'), ('Schmitelingrrr', 'crapaud')]),
     2: ('1re', [('Barryland', 'coupe au bol'), ('Schmitelingrrr', 'lunettes roses'), ('Zurichatt', 'cheveux ras'), ('Pescolupi', 'cheveux blancs')]),
-    3: ('2e-3e', [('Pescolupi', 'appareil photo'), ('Barryland', 'mulet'), ('Schmitelingrrr', 'macarons afro'), ('Zurichatt', 'pile de livres')]),
-    4: ('2e-3e', [('Zurichatt', 'tresse rousse'), ('Schmitelingrrr', 'cheveux bleus'), ('Barryland', 'foulard'), ('Pescolupi', 'balai')]),
-    5: ('4e-5e', [('Schmitelingrrr', 'écharpe'), ('Zurichatt', 'bras plâtré'), ('Pescolupi', 'piercing'), ('Barryland', 'guitare')]),
-    6: ('4e-5e', [('Barryland', 'journal'), ('Zurichatt', 'bloc-notes'), ('Schmitelingrrr', 'grand à lunettes'), ('Pescolupi', "boucles d'oreilles")]),
-    7: ('6e-7e', [('Pescolupi', 'préfet barbu'), ('Barryland', 'préfète'), ('Zurichatt', 'pilote de balai'), ('Schmitelingrrr', 'fioles')]),
+    3: ('2e', [('Pescolupi', 'appareil photo'), ('Barryland', 'mulet'), ('Schmitelingrrr', 'macarons afro'), ('Zurichatt', 'pile de livres')]),
+    4: ('2e', [('Zurichatt', 'tresse rousse'), ('Schmitelingrrr', 'cheveux bleus'), ('Barryland', 'foulard'), ('Pescolupi', 'balai')]),
+    5: ('3e', [('Schmitelingrrr', 'écharpe'), ('Zurichatt', 'bras plâtré'), ('Pescolupi', 'piercing'), ('Barryland', 'guitare')]),
+    6: ('3e', [('Barryland', 'journal'), ('Zurichatt', 'bloc-notes'), ('Schmitelingrrr', 'grand à lunettes'), ('Pescolupi', "boucles d'oreilles")]),
+    7: ('4e', [('Pescolupi', 'préfet barbu'), ('Barryland', 'préfète'), ('Zurichatt', 'pilote de balai'), ('Schmitelingrrr', 'fioles')]),
 }
 # mot-clé du fichier -> (clé du calque, nom affiché, id du par-dessus dans le catalogue)
 LAYERS = [
