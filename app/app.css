@@ -604,3 +604,52 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .pl-phone .pl-send{font-size:18px;padding:12px;border-radius:12px}
 .pl-phone .pl-status{text-align:center;min-height:1.2em;margin:0}
 .pl-foot{display:flex;justify-content:space-between;gap:8px}
+
+/* ---------- Trombinoscope ---------- */
+.tb-gm{flex:1;min-height:0;overflow:auto}
+.tb{display:flex;flex-direction:column;gap:8px;min-height:0}
+.ck-main .tb{flex:1;overflow:auto}
+.tb-filters{display:flex;gap:6px;flex-wrap:wrap}
+.tb-f.on{background:var(--accent);color:#231a05;border-color:var(--accent);font-weight:bold}
+.tb-f small{opacity:.7}
+.tb-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tb-hint{font-size:12px;color:var(--muted)}
+.tbk-group{margin-bottom:6px}
+.tb-gh{font-family:Georgia,serif;color:var(--accent);font-size:14px;margin:4px 2px;border-bottom:1px solid var(--line)}
+.tb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.tb-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;background:#fbf4e2;color:#2c1f0c;border:1px solid #d9c9a3;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.35);text-align:center}
+.tb-card:hover{border-color:var(--accent)}
+.tb-ph{width:100%;height:96px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#e8ddc2,#f6eedb);border-radius:4px;overflow:hidden}
+.tb-ph img{height:118%;max-width:100%;object-fit:cover;object-position:top;image-rendering:pixelated;align-self:flex-start}
+.tb-ph i,.tb-big i{font-style:normal;font-size:40px;color:#b9a57d;margin:auto}
+.tb-card b{font-size:13px;line-height:1.15}
+.tb-card small{font-size:11px;color:#7a6440;line-height:1.1}
+.tb-card.unknown{background:#3a3349;border-color:#4a4258;color:#a59cb8}
+.tb-card.unknown .tb-ph{background:#2a2537}
+.tb-gm .tb-card.unknown{opacity:.55;background:#fbf4e2;color:#2c1f0c}
+.tb-gm .tb-card.unknown .tb-ph{background:linear-gradient(#e8ddc2,#f6eedb)}
+.tb-gm .tb-card.unknown .tb-ph img{filter:grayscale(1)}
+.tb-h-schmitelingrrr{border-top:4px solid #3f7a4c}
+.tb-h-zurichatt{border-top:4px solid #2f5aa0}
+.tb-h-pescolupi{border-top:4px solid #c9a42a}
+.tb-h-barryland{border-top:4px solid #a83232}
+.tb-back{align-self:flex-start}
+.tb-sheet{display:flex;gap:16px;flex-wrap:wrap;background:#fbf4e2;color:#2c1f0c;border-radius:6px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.tb-big{position:relative;width:180px;height:240px;display:flex;align-items:center;justify-content:center;background:linear-gradient(#e8ddc2,#f6eedb);border-radius:6px}
+.tb-big img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.tb-drop span{position:absolute;bottom:4px;left:0;right:0;font-size:11px;color:#8a7250;text-align:center}
+.tb-info{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px}
+.tb-info h3{margin:0;font-family:Georgia,serif;font-size:22px}
+.tb-meta{margin:0;color:#7a6440}
+.tb-desc{margin:0}
+.tb-notes{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#7a6440}
+.tb-notes textarea{min-height:110px;background:repeating-linear-gradient(transparent 0 23px,#c8d7ea 23px 24px);background-attachment:local;border:1px solid #d9c9a3;border-radius:4px;color:#1f2a50;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:15px;line-height:24px;padding:0 6px;resize:vertical}
+.tb-notes-ro{font-size:13px;background:#f3ead2;border-radius:4px;padding:6px 8px}
+.tb-notes-ro p{margin:4px 0 0;white-space:pre-wrap}
+.tb-form label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#7a6440}
+.tb-form input,.tb-form select,.tb-form textarea{background:#fff;color:#2c1f0c;border:1px solid #d9c9a3;border-radius:4px;padding:5px 7px;font:inherit;font-size:14px}
+.tb-form .tb-known{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:#2c1f0c;font-weight:bold}
+.tb-form button.danger{align-self:flex-start;background:#c9413b;border-color:#c9413b;color:#fff}
+.tb-empty{color:var(--muted)}
+#my-cahier .tb-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+#my-cahier .tb-big{width:120px;height:170px}
