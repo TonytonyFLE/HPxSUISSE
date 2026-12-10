@@ -1,4 +1,4 @@
-/* Catalogue de l'équipement : montres, tenues, baguettes.
+/* Catalogue de l'équipement : montres, robes, par-dessus, baguettes.
    Chaque objet est relié à une image de la bibliothèque (id du jeton) et porte sa rareté,
    son bonus, son effet. La description affichée dans la table et sur le téléphone est
    fabriquée ici à partir de ces champs (describe), et le bonus s'ajoute aux jets 🎲 du Carnet.
@@ -40,23 +40,29 @@ const ITEMS = [
     fx: 'Ralenti', txt: 'la cible n\'a qu\'une action sur ses 2 prochains tours.', resist: 'magie du temps et magie noire',
     extra: { fx: 'Retourneur de temps', use: '1×/séance', txt: 'recule l\'horloge de jeu d\'1 h, le groupe garde ses souvenirs (coûte 2 PV).' } },
 
-  // 🧥 Tenues : protection + bonus + effet
+  // 🧥 Robes de sorcier : toujours la même robe, seules les finitions changent (plus simple pour les sprites des joueurs)
   { slot: 'outfit', id: 's-tenue-1-01', alias: ['s-tenues-2-01', 's-tenues-de-sorciers-01'], name: 'Robe rapiécée', r: 'commun', prot: 0,
     bonus: { s: 'agi', v: 1, si: 'pour passer inaperçu' }, fx: 'Invisible dans la foule', txt: 'personne ne remarque un élève mal habillé.' },
-  { slot: 'outfit', id: 's-tenue-1-02', alias: ['s-tenues-2-02', 's-tenues-de-sorciers-02'], name: 'Robe d\'élève de Hörnli', r: 'commun', prot: 1,
+  { slot: 'outfit', id: 's-tenue-1-02', alias: ['s-tenues-2-02', 's-tenues-de-sorciers-02', 's-tenue-1-04', 's-tenues-2-04', 's-tenues-de-sorciers-04', 's-tenue-1-07', 's-tenues-2-07', 's-tenues-de-sorciers-07'], name: 'Robe d\'élève de Hörnli', r: 'commun', prot: 1,
     fx: 'Réglementaire', txt: 'les profs le laissent circuler dans les couloirs avant le couvre-feu.' },
-  { slot: 'outfit', id: 's-tenue-pull-de-ski-01', name: 'Pull de ski à edelweiss', r: 'peu', prot: 1, bonus: { s: 'vol', v: 1 },
-    fx: 'Douillet', txt: 'ignore le froid et la neige ; 1×/scène, +2 au prochain jet de VOL d\'un allié.' },
-  { slot: 'outfit', id: 's-tenue-combinaison-de-ski-fluo-01', name: 'Combinaison de ski fluo', r: 'peu', prot: 1, bonus: { s: 'agi', v: 1 },
-    fx: 'Schuss', use: '1×/scène', txt: 'esquive automatiquement une attaque ou un piège.' },
-  { slot: 'outfit', id: 's-tenue-tablier-de-fromager-01', name: 'Tablier de fromager', r: 'peu', prot: 1, bonus: { s: 'int', v: 1 },
-    fx: 'Anti-taches', use: '1×/scène', txt: 'annule une potion, un poison ou une éclaboussure reçue.' },
-  { slot: 'outfit', id: 's-tenue-costume-de-banquier-01', name: 'Costume de banquier', r: 'rare', prot: 1, bonus: { s: 'cha', v: 1 },
-    fx: 'Secret bancaire', use: '1×/scène', txt: 'réussit d\'office un jet de CHA contre 13 (négocier, mentir, convaincre).' },
-  { slot: 'outfit', id: 's-tenue-uniforme-de-garde-suisse-01', name: 'Uniforme de garde suisse', r: 'rare', prot: 2, bonus: { s: 'vol', v: 1 },
-    fx: 'Rempart', use: '1×/scène', txt: 'prend à sa place les dégâts d\'un allié proche.' },
+  { slot: 'outfit', id: 's-tenue-1-03', alias: ['s-tenues-2-03', 's-tenues-de-sorciers-03'], name: 'Robe à liseré tissé', r: 'peu', prot: 1, bonus: { s: 'int', v: 1 },
+    fx: 'Poche secrète', txt: 'un petit objet caché dans la doublure échappe à toute fouille.' },
+  { slot: 'outfit', id: 's-tenue-1-05', alias: ['s-tenues-2-05', 's-tenues-de-sorciers-05'], name: 'Robe de duel surpiquée', r: 'peu', prot: 1, bonus: { s: 'agi', v: 1 },
+    fx: 'Doublure renforcée', use: '1×/scène', txt: 'divise par 2 les dégâts d\'un sort reçu.' },
+  { slot: 'outfit', id: 's-tenue-1-06', alias: ['s-tenues-2-06', 's-tenues-de-sorciers-06'], name: 'Robe de soie d\'aurore', r: 'rare', prot: 2, bonus: { s: 'cha', v: 1 },
+    fx: 'Reflets', use: '1×/scène', txt: 'un sort qui vise le porteur subit −2.' },
+  { slot: 'outfit', id: 's-tenue-1-08', alias: ['s-tenues-2-08', 's-tenues-de-sorciers-08'], name: 'Robe de préfet à liseré d\'argent', r: 'rare', prot: 2, bonus: { s: 'vol', v: 1 },
+    fx: 'Autorité', use: '1×/scène', txt: 'un élève PNJ obéit à un ordre simple.' },
   { slot: 'outfit', id: 's-tenue-1-09', alias: ['s-tenues-2-09', 's-tenues-de-sorciers-09'], name: 'Robe étoilée de l\'Observatoire', r: 'legend', prot: 2, bonus: { s: 'vol', v: 2 },
     fx: 'Voile de nuit', use: '1×/séance', txt: 'invisible jusqu\'à la fin du tour suivant.' },
+
+  // 🧣 Par-dessus : se porte sur la robe (pull, tablier, gilet)
+  { slot: 'layer', id: 's-tenue-pull-de-ski-01', name: 'Pull de ski à edelweiss', r: 'peu', bonus: { s: 'vol', v: 1 },
+    fx: 'Douillet', txt: 'ignore le froid et la neige ; 1×/scène, +2 au prochain jet de VOL d\'un allié.' },
+  { slot: 'layer', id: 's-tenue-tablier-de-fromager-01', name: 'Tablier de fromager', r: 'peu', bonus: { s: 'int', v: 1 },
+    fx: 'Anti-taches', use: '1×/scène', txt: 'annule une potion, un poison ou une éclaboussure reçue.' },
+  { slot: 'layer', id: 's-tenue-gilet-de-banquier-01', name: 'Gilet de banquier', r: 'rare', bonus: { s: 'cha', v: 1 },
+    fx: 'Secret bancaire', use: '1×/scène', txt: 'réussit d\'office un jet de CHA contre 13 (négocier, mentir, convaincre).' },
 
   // 🪄 Baguettes : un pain (le bois) et une mie (le cœur), bonus aux sorts
   { slot: 'wand', id: 's-baguettes-magiques-07', name: 'Baguette tradition', coeur: 'mie de chêne', r: 'commun',
@@ -114,7 +120,7 @@ window.HSM_EQUIP = {
   /* Bonus fixe d'une stat donné par l'équipement d'une fiche (les bonus « si … » ne comptent pas). */
   statBonus(sheet, stat) {
     let t = 0;
-    for (const k of ['watch', 'outfit', 'wand']) { const it = byId.get(sheet[k]); if (it && it.bonus && it.bonus.s === stat && !it.bonus.si) t += it.bonus.v; }
+    for (const k of ['watch', 'outfit', 'layer', 'wand']) { const it = byId.get(sheet[k]); if (it && it.bonus && it.bonus.s === stat && !it.bonus.si) t += it.bonus.v; }
     return t;
   },
 };

@@ -38,12 +38,13 @@ function fillSheet(c) {
   if (c.inventory == null) c.inventory = 'Baguette de pain\n50 pièces d\'or';
   return c;
 }
-/* Équipement : chaque emplacement prend un objet du catalogue (app/equipment.js) : montre, tenue, baguette.
+/* Équipement : chaque emplacement prend un objet du catalogue (app/equipment.js) : montre, robe, par-dessus, baguette.
    Le champ texte sert de surnom facultatif ; vide, c'est le nom du catalogue qui s'affiche.
    La montre sert aussi de skin à l'horloge sur le téléphone du joueur (voir clock.js). */
 const EQUIP = [
   { k: 'watch', ic: '⌚', n: 'Montre', ph: 'Choisis une montre' },
-  { k: 'outfit', ic: '🧥', n: 'Tenue', ph: 'Choisis une tenue' },
+  { k: 'outfit', ic: '🧥', n: 'Robe', ph: 'Choisis une robe' },
+  { k: 'layer', ic: '🧣', n: 'Par-dessus', ph: 'Pull, tablier… (facultatif)' },
   { k: 'wand', ic: '🪄', n: 'Baguette', ph: 'Choisis une baguette' },
 ];
 /* Objets proposés pour un emplacement : ceux du catalogue (app/equipment.js) dont l'image est dans la bibliothèque. */

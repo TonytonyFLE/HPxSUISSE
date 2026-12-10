@@ -54,14 +54,14 @@ Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphone
 
 ## Équipement des personnages
 
-Chaque fiche PJ du Carnet a un bloc **Équipement** avec trois emplacements : ⌚ **Montre**, 🧥 **Tenue** et 🪄 **Baguette**.
+Chaque fiche PJ du Carnet a un bloc **Équipement** avec quatre emplacements : ⌚ **Montre**, 🧥 **Robe** (robe de sorcier, seules les finitions changent), 🧣 **Par-dessus** (pull, tablier, gilet, facultatif) et 🪄 **Baguette**.
 
-- Clic sur la case : la liste du **catalogue** s'ouvre (8 montres, 8 tenues, 11 baguettes, bordure colorée selon la rareté). Survole une image pour voir son effet. Tu peux aussi **glisser n'importe quel objet** de la bibliothèque sur un emplacement.
+- Clic sur la case : la liste du **catalogue** s'ouvre (8 montres, 7 robes, 3 par-dessus, 11 baguettes, bordure colorée selon la rareté). Survole une image pour voir son effet. Tu peux aussi **glisser n'importe quel objet** de la bibliothèque sur un emplacement.
 - Chaque objet du catalogue a une **rareté** (Commun, Peu commun, Rare, Légendaire, Maudit), un **bonus**, un **effet** et, pour les montres, un **coup spécial** sur un dé haut et une **résistance**. La description s'écrit toute seule sous l'emplacement.
 - Le bonus fixe de stat s'ajoute au 🎲 de la fiche, et le coup spécial de la montre s'affiche quand le dé le déclenche.
 - Le champ texte sert de surnom facultatif ; vide, c'est le nom du catalogue qui s'affiche.
 - Sur le téléphone, **📜 Ma fiche** montre l'équipement sous le portrait, avec rareté et effets. La montre sert aussi de skin à l'horloge.
-- Le catalogue est dans `app/equipment.js`. Les tenues suisses et la Tresse apparaissent dès que leur image est déposée dans `nouveautes/objets/` avec le bon nom (`Tenue pull de ski.png`, `Tenue combinaison de ski fluo.png`, `Tenue tablier de fromager.png`, `Tenue costume de banquier.png`, `Tenue uniforme de garde suisse.png`, `Baguette tresse.png`).
+- Le catalogue est dans `app/equipment.js`. Les par-dessus et la Tresse apparaissent dès que leur image est déposée dans `nouveautes/objets/` avec le bon nom (`Tenue pull de ski.png`, `Tenue tablier de fromager.png`, `Tenue gilet de banquier.png`, `Baguette tresse.png`).
 
 ## Plan de l'école
 
