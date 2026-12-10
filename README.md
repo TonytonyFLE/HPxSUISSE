@@ -48,7 +48,7 @@ Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seu
 - **Notes** : notes libres de la séance.
 - **Histoire** : lore, intrigue, secrets, fils en suspens (pré-rempli avec le lore du document).
 - **Événements** : la liste du chapitre, à cocher. Un événement peut être lié à une scène : un clic l'affiche.
-- **Fiches** : PJ et PNJ avec portrait (glisse un personnage de la bibliothèque sur la fiche), maison, INT/CHA/AGI/VOL, PV, sorts, objet fétiche, notes. 🎲 lance d20 + stat et donne le seuil atteint (10/13/16). « Poser sur la scène » ajoute le personnage avec son nom et ses PV.
+- **Fiches** : PJ et PNJ avec portrait (glisse un personnage de la bibliothèque sur la fiche), maison, INT/CHA/AGI/VOL, PV, sorts, objet fétiche, notes. 🎲 lance d20 + stat et donne le seuil atteint (10/13/16). « Poser sur la scène » ajoute le personnage avec son nom et ses PV. Les PV sont partagés entre la fiche et le personnage sur la scène : un changement d'un côté se voit aussitôt de l'autre, et sur les téléphones (les PJ sont reconnus par leur corps ou leur nom).
 
 Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
 

@@ -303,12 +303,13 @@ body.addEventListener('click', e => {
     case 'sh-place': {
       const pr = portraitOf(c); if (!pr) return;
       const t = H.addToken(pr, 50, 85); if (!t) return;
-      t.name = c.name || t.name; t.showLabel = true; t.hp = c.hp; t.hpMax = c.hpMax;
+      t.name = c.name || t.name; t.showLabel = true; t.sheetId = c.id; t.hp = c.hp; t.hpMax = c.hpMax;
       H.save(); H.renderTokens(); return;
     }
     default: return;
   }
   H.save(); render();
+  if (/^hp/.test(a)) H.renderTokens(); // les jetons de ce personnage sur la scène suivent la fiche
 });
 
 /* Glisser un personnage de la bibliothèque sur une fiche = portrait. */
