@@ -15,6 +15,39 @@ def slug(s):
     s = re.sub(r'[^a-zA-Z0-9]+', '-', s).strip('-').lower()
     return s or 'x'
 
+# Pas de vraies marques dans le jeu : mêmes remplacements que BRANDS dans app/app.js.
+BRANDS = [
+    (r'\bSwatch', 'Swotch', re.I), (r'\bUBS\b', 'UMS', re.I), (r'\bBCG\b', 'BCM', 0),
+    (r'\bPost ?Finance\b', 'PostFinancium', re.I), (r'\bOrell F[üu]ssli\b', 'Orell Füsslium', re.I),
+    (r'\bTupperwares? magiques?\b', 'Tuppermagie', re.I), (r'\bTupperwares?\b', 'Tuppermagie', re.I),
+    (r'\bRivella\b', 'Rivellum', re.I), (r'\bRicola\b', 'Ricolum', re.I), (r'\bAromat\b', 'Aromagik', re.I),
+    (r'\bCFF\b', 'CFZ', 0), (r'\bSBB\b', 'CFZ', 0), (r'\b(balai )?Mini Cooper\b', 'Minibrum', re.I),
+    (r'\bbalai Mini\b', 'Minibrum', re.I), (r'\b(balai )?Ferrari\b', 'Scopa Ferraria', re.I),
+    (r'\b(balai )?Tesla\b', 'CyberBroom Teslum', re.I), (r'\bPorsche\b', 'Porschum', re.I),
+    (r'\bJaguar\b', 'Jaguarus', re.I), (r'\bHerbie\b', 'Coccinelle', re.I), (r'\bRolex', 'Rolax', re.I),
+    (r'\bK[äa]rcher', 'Kärchum', re.I), (r'\bPrimark\b', 'la grande friperie', re.I), (r'\bH ?& ?M\b', 'la boutique de mode', 0),
+]
+
+
+def debrand(t):
+    for pat, by, fl in BRANDS:
+        t = re.sub(pat, by, t, flags=fl)
+    return t
+
+
+def debrand_manifest(man):
+    """Remplace les marques dans les noms et catégories affichés (les id et chemins ne changent pas)."""
+    for kind in ('maps', 'views', 'sprites'):
+        for e in man.get(kind, []):
+            for k in ('name', 'group'):
+                if isinstance(e.get(k), str):
+                    e[k] = debrand(e[k])
+            for it in e.get('items', []):
+                if isinstance(it.get('name'), str):
+                    it['name'] = debrand(it['name'])
+    return man
+
+
 def pretty(name):
     n = os.path.splitext(name)[0]
     n = n.replace('-removebg-preview', '').replace('_', ' ').strip()
@@ -224,7 +257,7 @@ def main():
         print(f'{rel}: {len(sprites)} sprites', flush=True)
     with open(f'{OUT}/manifest.js', 'w', encoding='utf-8') as fh:
         fh.write('// Genere par tools/build_assets.py\nwindow.HSM_ASSETS = ')
-        json.dump(manifest, fh, ensure_ascii=False, indent=1)
+        json.dump(debrand_manifest(manifest), fh, ensure_ascii=False, indent=1)
         fh.write(';\n')
     print('maps', len(manifest['maps']), 'views', len(manifest['views']),
           'sheets', len(manifest['sprites']), 'sprites', sum(len(s['items']) for s in manifest['sprites']))

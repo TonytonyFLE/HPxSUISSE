@@ -93,7 +93,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-coffre-3-ubs",
-   "name": "Coffre 3 UBS",
+   "name": "Coffre 3 UMS",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/coffre-3-ubs.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/coffre-3-ubs.webp",
@@ -426,7 +426,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-ubs-guichet",
-   "name": "UBS Guichet",
+   "name": "UMS Guichet",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/ubs-guichet.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/ubs-guichet.webp",
@@ -480,7 +480,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-coffre-13-ubs",
-   "name": "Coffre 13 UBS",
+   "name": "Coffre 13 UMS",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/coffre-13-ubs.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/coffre-13-ubs.webp",
@@ -489,7 +489,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-coffre-3-bcg",
-   "name": "Coffre 3 BCG",
+   "name": "Coffre 3 BCM",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/coffre-3-bcg.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/coffre-3-bcg.webp",
@@ -507,7 +507,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-coffres-ubs",
-   "name": "Coffres ubs",
+   "name": "Coffres UMS",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/coffres-ubs.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/coffres-ubs.webp",
@@ -678,7 +678,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-orell-fussli",
-   "name": "Orell füssli",
+   "name": "Orell Füsslium",
    "group": "Lörrach",
    "src": "assets/maps/lorrach/orell-fussli.webp",
    "thumb": "assets/thumbs/maps/lorrach/orell-fussli.webp",
@@ -687,7 +687,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-postfinance-guichet",
-   "name": "Postfinance guichet",
+   "name": "PostFinancium guichet",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/postfinance-guichet.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/postfinance-guichet.webp",
@@ -1991,82 +1991,82 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-balai-ferrari",
-   "name": "Balai ferrari",
+   "name": "Scopa Ferraria",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-balai-ferrari-01",
-     "name": "Balai ferrari 1",
+     "name": "Scopa Ferraria 1",
      "src": "assets/sprites/objets-magiques/balai-ferrari-01.webp",
      "w": 512,
      "h": 96
     },
     {
      "id": "s-balai-ferrari-02",
-     "name": "Balai ferrari 2",
+     "name": "Scopa Ferraria 2",
      "src": "assets/sprites/objets-magiques/balai-ferrari-02.webp",
      "w": 468,
      "h": 295
     },
     {
      "id": "s-balai-ferrari-03",
-     "name": "Balai ferrari 3",
+     "name": "Scopa Ferraria 3",
      "src": "assets/sprites/objets-magiques/balai-ferrari-03.webp",
      "w": 354,
      "h": 356
     },
     {
      "id": "s-balai-ferrari-04",
-     "name": "Balai ferrari 4",
+     "name": "Scopa Ferraria 4",
      "src": "assets/sprites/objets-magiques/balai-ferrari-04.webp",
      "w": 233,
      "h": 288
     },
     {
      "id": "s-balai-ferrari-05",
-     "name": "Balai ferrari 5",
+     "name": "Scopa Ferraria 5",
      "src": "assets/sprites/objets-magiques/balai-ferrari-05.webp",
      "w": 468,
      "h": 306
     },
     {
      "id": "s-balai-ferrari-06",
-     "name": "Balai ferrari 6",
+     "name": "Scopa Ferraria 6",
      "src": "assets/sprites/objets-magiques/balai-ferrari-06.webp",
      "w": 361,
      "h": 185
     },
     {
      "id": "s-balai-ferrari-07",
-     "name": "Balai ferrari 7",
+     "name": "Scopa Ferraria 7",
      "src": "assets/sprites/objets-magiques/balai-ferrari-07.webp",
      "w": 397,
      "h": 154
     },
     {
      "id": "s-balai-ferrari-08",
-     "name": "Balai ferrari 8",
+     "name": "Scopa Ferraria 8",
      "src": "assets/sprites/objets-magiques/balai-ferrari-08.webp",
      "w": 439,
      "h": 418
     },
     {
      "id": "s-balai-ferrari-09",
-     "name": "Balai ferrari 9",
+     "name": "Scopa Ferraria 9",
      "src": "assets/sprites/objets-magiques/balai-ferrari-09.webp",
      "w": 391,
      "h": 363
     },
     {
      "id": "s-balai-ferrari-10",
-     "name": "Balai ferrari 10",
+     "name": "Scopa Ferraria 10",
      "src": "assets/sprites/objets-magiques/balai-ferrari-10.webp",
      "w": 412,
      "h": 481
     },
     {
      "id": "s-balai-ferrari-11",
-     "name": "Balai ferrari 11",
+     "name": "Scopa Ferraria 11",
      "src": "assets/sprites/objets-magiques/balai-ferrari-11.webp",
      "w": 246,
      "h": 87
@@ -2075,68 +2075,68 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-balai-herbie-53",
-   "name": "Balai herbie 53",
+   "name": "Balai Coccinelle 53",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-balai-herbie-53-01",
-     "name": "Balai herbie 53 1",
+     "name": "Balai Coccinelle 53 1",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-01.webp",
      "w": 386,
      "h": 403
     },
     {
      "id": "s-balai-herbie-53-02",
-     "name": "Balai herbie 53 2",
+     "name": "Balai Coccinelle 53 2",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-02.webp",
      "w": 380,
      "h": 402
     },
     {
      "id": "s-balai-herbie-53-03",
-     "name": "Balai herbie 53 3",
+     "name": "Balai Coccinelle 53 3",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-03.webp",
      "w": 384,
      "h": 404
     },
     {
      "id": "s-balai-herbie-53-04",
-     "name": "Balai herbie 53 4",
+     "name": "Balai Coccinelle 53 4",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-04.webp",
      "w": 384,
      "h": 403
     },
     {
      "id": "s-balai-herbie-53-05",
-     "name": "Balai herbie 53 5",
+     "name": "Balai Coccinelle 53 5",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-05.webp",
      "w": 363,
      "h": 411
     },
     {
      "id": "s-balai-herbie-53-06",
-     "name": "Balai herbie 53 6",
+     "name": "Balai Coccinelle 53 6",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-06.webp",
      "w": 272,
      "h": 373
     },
     {
      "id": "s-balai-herbie-53-07",
-     "name": "Balai herbie 53 7",
+     "name": "Balai Coccinelle 53 7",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-07.webp",
      "w": 384,
      "h": 398
     },
     {
      "id": "s-balai-herbie-53-08",
-     "name": "Balai herbie 53 8",
+     "name": "Balai Coccinelle 53 8",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-08.webp",
      "w": 383,
      "h": 399
     },
     {
      "id": "s-balai-herbie-53-09",
-     "name": "Balai herbie 53 9",
+     "name": "Balai Coccinelle 53 9",
      "src": "assets/sprites/objets-magiques/balai-herbie-53-09.webp",
      "w": 383,
      "h": 400
@@ -2145,75 +2145,75 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-balai-jaguar",
-   "name": "Balai jaguar",
+   "name": "Balai Jaguarus",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-balai-jaguar-01",
-     "name": "Balai jaguar 1",
+     "name": "Balai Jaguarus 1",
      "src": "assets/sprites/objets-magiques/balai-jaguar-01.webp",
      "w": 512,
      "h": 87
     },
     {
      "id": "s-balai-jaguar-02",
-     "name": "Balai jaguar 2",
+     "name": "Balai Jaguarus 2",
      "src": "assets/sprites/objets-magiques/balai-jaguar-02.webp",
      "w": 512,
      "h": 159
     },
     {
      "id": "s-balai-jaguar-03",
-     "name": "Balai jaguar 3",
+     "name": "Balai Jaguarus 3",
      "src": "assets/sprites/objets-magiques/balai-jaguar-03.webp",
      "w": 246,
      "h": 283
     },
     {
      "id": "s-balai-jaguar-04",
-     "name": "Balai jaguar 4",
+     "name": "Balai Jaguarus 4",
      "src": "assets/sprites/objets-magiques/balai-jaguar-04.webp",
      "w": 253,
      "h": 260
     },
     {
      "id": "s-balai-jaguar-05",
-     "name": "Balai jaguar 5",
+     "name": "Balai Jaguarus 5",
      "src": "assets/sprites/objets-magiques/balai-jaguar-05.webp",
      "w": 512,
      "h": 83
     },
     {
      "id": "s-balai-jaguar-06",
-     "name": "Balai jaguar 6",
+     "name": "Balai Jaguarus 6",
      "src": "assets/sprites/objets-magiques/balai-jaguar-06.webp",
      "w": 360,
      "h": 58
     },
     {
      "id": "s-balai-jaguar-07",
-     "name": "Balai jaguar 7",
+     "name": "Balai Jaguarus 7",
      "src": "assets/sprites/objets-magiques/balai-jaguar-07.webp",
      "w": 368,
      "h": 65
     },
     {
      "id": "s-balai-jaguar-08",
-     "name": "Balai jaguar 8",
+     "name": "Balai Jaguarus 8",
      "src": "assets/sprites/objets-magiques/balai-jaguar-08.webp",
      "w": 287,
      "h": 75
     },
     {
      "id": "s-balai-jaguar-09",
-     "name": "Balai jaguar 9",
+     "name": "Balai Jaguarus 9",
      "src": "assets/sprites/objets-magiques/balai-jaguar-09.webp",
      "w": 512,
      "h": 85
     },
     {
      "id": "s-balai-jaguar-10",
-     "name": "Balai jaguar 10",
+     "name": "Balai Jaguarus 10",
      "src": "assets/sprites/objets-magiques/balai-jaguar-10.webp",
      "w": 512,
      "h": 96
@@ -2222,68 +2222,68 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-balai-porsche",
-   "name": "Balai porsche",
+   "name": "Balai Porschum",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-balai-porsche-01",
-     "name": "Balai porsche 1",
+     "name": "Balai Porschum 1",
      "src": "assets/sprites/objets-magiques/balai-porsche-01.webp",
      "w": 512,
      "h": 113
     },
     {
      "id": "s-balai-porsche-02",
-     "name": "Balai porsche 2",
+     "name": "Balai Porschum 2",
      "src": "assets/sprites/objets-magiques/balai-porsche-02.webp",
      "w": 512,
      "h": 80
     },
     {
      "id": "s-balai-porsche-03",
-     "name": "Balai porsche 3",
+     "name": "Balai Porschum 3",
      "src": "assets/sprites/objets-magiques/balai-porsche-03.webp",
      "w": 107,
      "h": 512
     },
     {
      "id": "s-balai-porsche-04",
-     "name": "Balai porsche 4",
+     "name": "Balai Porschum 4",
      "src": "assets/sprites/objets-magiques/balai-porsche-04.webp",
      "w": 512,
      "h": 172
     },
     {
      "id": "s-balai-porsche-05",
-     "name": "Balai porsche 5",
+     "name": "Balai Porschum 5",
      "src": "assets/sprites/objets-magiques/balai-porsche-05.webp",
      "w": 245,
      "h": 240
     },
     {
      "id": "s-balai-porsche-06",
-     "name": "Balai porsche 6",
+     "name": "Balai Porschum 6",
      "src": "assets/sprites/objets-magiques/balai-porsche-06.webp",
      "w": 512,
      "h": 183
     },
     {
      "id": "s-balai-porsche-07",
-     "name": "Balai porsche 7",
+     "name": "Balai Porschum 7",
      "src": "assets/sprites/objets-magiques/balai-porsche-07.webp",
      "w": 512,
      "h": 194
     },
     {
      "id": "s-balai-porsche-08",
-     "name": "Balai porsche 8",
+     "name": "Balai Porschum 8",
      "src": "assets/sprites/objets-magiques/balai-porsche-08.webp",
      "w": 512,
      "h": 151
     },
     {
      "id": "s-balai-porsche-09",
-     "name": "Balai porsche 9",
+     "name": "Balai Porschum 9",
      "src": "assets/sprites/objets-magiques/balai-porsche-09.webp",
      "w": 512,
      "h": 270
@@ -2292,47 +2292,47 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-balai-tesla",
-   "name": "Balai tesla",
+   "name": "CyberBroom Teslum",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-balai-tesla-01",
-     "name": "Balai tesla 1",
+     "name": "CyberBroom Teslum 1",
      "src": "assets/sprites/objets-magiques/balai-tesla-01.webp",
      "w": 512,
      "h": 95
     },
     {
      "id": "s-balai-tesla-02",
-     "name": "Balai tesla 2",
+     "name": "CyberBroom Teslum 2",
      "src": "assets/sprites/objets-magiques/balai-tesla-02.webp",
      "w": 512,
      "h": 165
     },
     {
      "id": "s-balai-tesla-03",
-     "name": "Balai tesla 3",
+     "name": "CyberBroom Teslum 3",
      "src": "assets/sprites/objets-magiques/balai-tesla-03.webp",
      "w": 512,
      "h": 241
     },
     {
      "id": "s-balai-tesla-04",
-     "name": "Balai tesla 4",
+     "name": "CyberBroom Teslum 4",
      "src": "assets/sprites/objets-magiques/balai-tesla-04.webp",
      "w": 507,
      "h": 512
     },
     {
      "id": "s-balai-tesla-05",
-     "name": "Balai tesla 5",
+     "name": "CyberBroom Teslum 5",
      "src": "assets/sprites/objets-magiques/balai-tesla-05.webp",
      "w": 370,
      "h": 166
     },
     {
      "id": "s-balai-tesla-06",
-     "name": "Balai tesla 6",
+     "name": "CyberBroom Teslum 6",
      "src": "assets/sprites/objets-magiques/balai-tesla-06.webp",
      "w": 136,
      "h": 377
@@ -3258,75 +3258,75 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-carte-cff",
-   "name": "Carte CFF",
+   "name": "Carte CFZ",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-carte-cff-01",
-     "name": "Carte CFF 1",
+     "name": "Carte CFZ 1",
      "src": "assets/sprites/objets-magiques/carte-cff-01.webp",
      "w": 249,
      "h": 274
     },
     {
      "id": "s-carte-cff-02",
-     "name": "Carte CFF 2",
+     "name": "Carte CFZ 2",
      "src": "assets/sprites/objets-magiques/carte-cff-02.webp",
      "w": 512,
      "h": 205
     },
     {
      "id": "s-carte-cff-03",
-     "name": "Carte CFF 3",
+     "name": "Carte CFZ 3",
      "src": "assets/sprites/objets-magiques/carte-cff-03.webp",
      "w": 331,
      "h": 209
     },
     {
      "id": "s-carte-cff-04",
-     "name": "Carte CFF 4",
+     "name": "Carte CFZ 4",
      "src": "assets/sprites/objets-magiques/carte-cff-04.webp",
      "w": 188,
      "h": 157
     },
     {
      "id": "s-carte-cff-05",
-     "name": "Carte CFF 5",
+     "name": "Carte CFZ 5",
      "src": "assets/sprites/objets-magiques/carte-cff-05.webp",
      "w": 307,
      "h": 203
     },
     {
      "id": "s-carte-cff-06",
-     "name": "Carte CFF 6",
+     "name": "Carte CFZ 6",
      "src": "assets/sprites/objets-magiques/carte-cff-06.webp",
      "w": 332,
      "h": 511
     },
     {
      "id": "s-carte-cff-07",
-     "name": "Carte CFF 7",
+     "name": "Carte CFZ 7",
      "src": "assets/sprites/objets-magiques/carte-cff-07.webp",
      "w": 485,
      "h": 253
     },
     {
      "id": "s-carte-cff-08",
-     "name": "Carte CFF 8",
+     "name": "Carte CFZ 8",
      "src": "assets/sprites/objets-magiques/carte-cff-08.webp",
      "w": 407,
      "h": 280
     },
     {
      "id": "s-carte-cff-09",
-     "name": "Carte CFF 9",
+     "name": "Carte CFZ 9",
      "src": "assets/sprites/objets-magiques/carte-cff-09.webp",
      "w": 246,
      "h": 255
     },
     {
      "id": "s-carte-cff-10",
-     "name": "Carte CFF 10",
+     "name": "Carte CFZ 10",
      "src": "assets/sprites/objets-magiques/carte-cff-10.webp",
      "w": 241,
      "h": 260
@@ -3643,33 +3643,33 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-ricola",
-   "name": "Ricola",
+   "name": "Ricolum",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-ricola-01",
-     "name": "Ricola 1",
+     "name": "Ricolum 1",
      "src": "assets/sprites/objets-magiques/ricola-01.webp",
      "w": 507,
      "h": 512
     },
     {
      "id": "s-ricola-02",
-     "name": "Ricola 2",
+     "name": "Ricolum 2",
      "src": "assets/sprites/objets-magiques/ricola-02.webp",
      "w": 337,
      "h": 320
     },
     {
      "id": "s-ricola-03",
-     "name": "Ricola 3",
+     "name": "Ricolum 3",
      "src": "assets/sprites/objets-magiques/ricola-03.webp",
      "w": 273,
      "h": 287
     },
     {
      "id": "s-ricola-04",
-     "name": "Ricola 4",
+     "name": "Ricolum 4",
      "src": "assets/sprites/objets-magiques/ricola-04.webp",
      "w": 297,
      "h": 295
@@ -3678,54 +3678,54 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-rivella-bleue",
-   "name": "Rivella bleue",
+   "name": "Rivellum bleue",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-rivella-bleue-01",
-     "name": "Rivella bleue 1",
+     "name": "Rivellum bleue 1",
      "src": "assets/sprites/objets-magiques/rivella-bleue-01.webp",
      "w": 512,
      "h": 304
     },
     {
      "id": "s-rivella-bleue-02",
-     "name": "Rivella bleue 2",
+     "name": "Rivellum bleue 2",
      "src": "assets/sprites/objets-magiques/rivella-bleue-02.webp",
      "w": 395,
      "h": 327
     },
     {
      "id": "s-rivella-bleue-03",
-     "name": "Rivella bleue 3",
+     "name": "Rivellum bleue 3",
      "src": "assets/sprites/objets-magiques/rivella-bleue-03.webp",
      "w": 161,
      "h": 323
     },
     {
      "id": "s-rivella-bleue-04",
-     "name": "Rivella bleue 4",
+     "name": "Rivellum bleue 4",
      "src": "assets/sprites/objets-magiques/rivella-bleue-04.webp",
      "w": 132,
      "h": 104
     },
     {
      "id": "s-rivella-bleue-05",
-     "name": "Rivella bleue 5",
+     "name": "Rivellum bleue 5",
      "src": "assets/sprites/objets-magiques/rivella-bleue-05.webp",
      "w": 512,
      "h": 224
     },
     {
      "id": "s-rivella-bleue-06",
-     "name": "Rivella bleue 6",
+     "name": "Rivellum bleue 6",
      "src": "assets/sprites/objets-magiques/rivella-bleue-06.webp",
      "w": 261,
      "h": 295
     },
     {
      "id": "s-rivella-bleue-07",
-     "name": "Rivella bleue 7",
+     "name": "Rivellum bleue 7",
      "src": "assets/sprites/objets-magiques/rivella-bleue-07.webp",
      "w": 352,
      "h": 512
@@ -3734,54 +3734,54 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-rivella-jaune",
-   "name": "Rivella jaune",
+   "name": "Rivellum jaune",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-rivella-jaune-01",
-     "name": "Rivella jaune 1",
+     "name": "Rivellum jaune 1",
      "src": "assets/sprites/objets-magiques/rivella-jaune-01.webp",
      "w": 148,
      "h": 366
     },
     {
      "id": "s-rivella-jaune-02",
-     "name": "Rivella jaune 2",
+     "name": "Rivellum jaune 2",
      "src": "assets/sprites/objets-magiques/rivella-jaune-02.webp",
      "w": 512,
      "h": 334
     },
     {
      "id": "s-rivella-jaune-03",
-     "name": "Rivella jaune 3",
+     "name": "Rivellum jaune 3",
      "src": "assets/sprites/objets-magiques/rivella-jaune-03.webp",
      "w": 149,
      "h": 368
     },
     {
      "id": "s-rivella-jaune-04",
-     "name": "Rivella jaune 4",
+     "name": "Rivellum jaune 4",
      "src": "assets/sprites/objets-magiques/rivella-jaune-04.webp",
      "w": 184,
      "h": 152
     },
     {
      "id": "s-rivella-jaune-05",
-     "name": "Rivella jaune 5",
+     "name": "Rivellum jaune 5",
      "src": "assets/sprites/objets-magiques/rivella-jaune-05.webp",
      "w": 103,
      "h": 83
     },
     {
      "id": "s-rivella-jaune-06",
-     "name": "Rivella jaune 6",
+     "name": "Rivellum jaune 6",
      "src": "assets/sprites/objets-magiques/rivella-jaune-06.webp",
      "w": 147,
      "h": 369
     },
     {
      "id": "s-rivella-jaune-07",
-     "name": "Rivella jaune 7",
+     "name": "Rivellum jaune 7",
      "src": "assets/sprites/objets-magiques/rivella-jaune-07.webp",
      "w": 512,
      "h": 345
@@ -3790,54 +3790,54 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-rivella-rouge",
-   "name": "Rivella rouge",
+   "name": "Rivellum rouge",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-rivella-rouge-01",
-     "name": "Rivella rouge 1",
+     "name": "Rivellum rouge 1",
      "src": "assets/sprites/objets-magiques/rivella-rouge-01.webp",
      "w": 170,
      "h": 342
     },
     {
      "id": "s-rivella-rouge-02",
-     "name": "Rivella rouge 2",
+     "name": "Rivellum rouge 2",
      "src": "assets/sprites/objets-magiques/rivella-rouge-02.webp",
      "w": 128,
      "h": 209
     },
     {
      "id": "s-rivella-rouge-03",
-     "name": "Rivella rouge 3",
+     "name": "Rivellum rouge 3",
      "src": "assets/sprites/objets-magiques/rivella-rouge-03.webp",
      "w": 131,
      "h": 95
     },
     {
      "id": "s-rivella-rouge-04",
-     "name": "Rivella rouge 4",
+     "name": "Rivellum rouge 4",
      "src": "assets/sprites/objets-magiques/rivella-rouge-04.webp",
      "w": 282,
      "h": 512
     },
     {
      "id": "s-rivella-rouge-05",
-     "name": "Rivella rouge 5",
+     "name": "Rivellum rouge 5",
      "src": "assets/sprites/objets-magiques/rivella-rouge-05.webp",
      "w": 194,
      "h": 512
     },
     {
      "id": "s-rivella-rouge-06",
-     "name": "Rivella rouge 6",
+     "name": "Rivellum rouge 6",
      "src": "assets/sprites/objets-magiques/rivella-rouge-06.webp",
      "w": 169,
      "h": 353
     },
     {
      "id": "s-rivella-rouge-07",
-     "name": "Rivella rouge 7",
+     "name": "Rivellum rouge 7",
      "src": "assets/sprites/objets-magiques/rivella-rouge-07.webp",
      "w": 266,
      "h": 367
@@ -3846,68 +3846,68 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-swatch-magique",
-   "name": "Swatch magique",
+   "name": "Swotch magique",
    "group": "Objets magiques",
    "items": [
     {
      "id": "s-swatch-magique-01",
-     "name": "Swatch magique 1",
+     "name": "Swotch magique 1",
      "src": "assets/sprites/objets-magiques/swatch-magique-01.webp",
      "w": 281,
      "h": 339
     },
     {
      "id": "s-swatch-magique-02",
-     "name": "Swatch magique 2",
+     "name": "Swotch magique 2",
      "src": "assets/sprites/objets-magiques/swatch-magique-02.webp",
      "w": 282,
      "h": 336
     },
     {
      "id": "s-swatch-magique-03",
-     "name": "Swatch magique 3",
+     "name": "Swotch magique 3",
      "src": "assets/sprites/objets-magiques/swatch-magique-03.webp",
      "w": 279,
      "h": 338
     },
     {
      "id": "s-swatch-magique-04",
-     "name": "Swatch magique 4",
+     "name": "Swotch magique 4",
      "src": "assets/sprites/objets-magiques/swatch-magique-04.webp",
      "w": 282,
      "h": 334
     },
     {
      "id": "s-swatch-magique-05",
-     "name": "Swatch magique 5",
+     "name": "Swotch magique 5",
      "src": "assets/sprites/objets-magiques/swatch-magique-05.webp",
      "w": 280,
      "h": 335
     },
     {
      "id": "s-swatch-magique-06",
-     "name": "Swatch magique 6",
+     "name": "Swotch magique 6",
      "src": "assets/sprites/objets-magiques/swatch-magique-06.webp",
      "w": 276,
      "h": 332
     },
     {
      "id": "s-swatch-magique-07",
-     "name": "Swatch magique 7",
+     "name": "Swotch magique 7",
      "src": "assets/sprites/objets-magiques/swatch-magique-07.webp",
      "w": 289,
      "h": 334
     },
     {
      "id": "s-swatch-magique-08",
-     "name": "Swatch magique 8",
+     "name": "Swotch magique 8",
      "src": "assets/sprites/objets-magiques/swatch-magique-08.webp",
      "w": 288,
      "h": 337
     },
     {
      "id": "s-swatch-magique-09",
-     "name": "Swatch magique 9",
+     "name": "Swotch magique 9",
      "src": "assets/sprites/objets-magiques/swatch-magique-09.webp",
      "w": 280,
      "h": 335
@@ -7458,54 +7458,54 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-robots-postfinance",
-   "name": "Robots postfinance",
+   "name": "Robots PostFinancium",
    "group": "PNJ divers",
    "items": [
     {
      "id": "s-robots-postfinance-01",
-     "name": "Robots postfinance 1",
+     "name": "Robots PostFinancium 1",
      "src": "assets/sprites/pnj-divers/robots-postfinance-01.webp",
      "w": 211,
      "h": 276
     },
     {
      "id": "s-robots-postfinance-02",
-     "name": "Robots postfinance 2",
+     "name": "Robots PostFinancium 2",
      "src": "assets/sprites/pnj-divers/robots-postfinance-02.webp",
      "w": 137,
      "h": 265
     },
     {
      "id": "s-robots-postfinance-03",
-     "name": "Robots postfinance 3",
+     "name": "Robots PostFinancium 3",
      "src": "assets/sprites/pnj-divers/robots-postfinance-03.webp",
      "w": 140,
      "h": 323
     },
     {
      "id": "s-robots-postfinance-04",
-     "name": "Robots postfinance 4",
+     "name": "Robots PostFinancium 4",
      "src": "assets/sprites/pnj-divers/robots-postfinance-04.webp",
      "w": 134,
      "h": 276
     },
     {
      "id": "s-robots-postfinance-05",
-     "name": "Robots postfinance 5",
+     "name": "Robots PostFinancium 5",
      "src": "assets/sprites/pnj-divers/robots-postfinance-05.webp",
      "w": 175,
      "h": 294
     },
     {
      "id": "s-robots-postfinance-06",
-     "name": "Robots postfinance 6",
+     "name": "Robots PostFinancium 6",
      "src": "assets/sprites/pnj-divers/robots-postfinance-06.webp",
      "w": 165,
      "h": 227
     },
     {
      "id": "s-robots-postfinance-07",
-     "name": "Robots postfinance 7",
+     "name": "Robots PostFinancium 7",
      "src": "assets/sprites/pnj-divers/robots-postfinance-07.webp",
      "w": 353,
      "h": 284
@@ -9321,7 +9321,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-carbo-a-la-creme",
    "name": "Carbo à la crème",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-carbo-a-la-creme-01",
@@ -9342,7 +9342,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-rosti",
    "name": "Rösti?",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-rosti-01",
@@ -9384,7 +9384,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-soupe",
    "name": "Soupe",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-soupe-01",
@@ -9425,61 +9425,61 @@ window.HSM_ASSETS = {
   },
   {
    "id": "s-tupperware-magique",
-   "name": "Tupperware magique",
-   "group": "Tupperware",
+   "name": "Tuppermagie",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-tupperware-magique-01",
-     "name": "Tupperware magique 1",
+     "name": "Tuppermagie 1",
      "src": "assets/sprites/tupperware/tupperware-magique-01.webp",
      "w": 316,
      "h": 251
     },
     {
      "id": "s-tupperware-magique-02",
-     "name": "Tupperware magique 2",
+     "name": "Tuppermagie 2",
      "src": "assets/sprites/tupperware/tupperware-magique-02.webp",
      "w": 453,
      "h": 512
     },
     {
      "id": "s-tupperware-magique-03",
-     "name": "Tupperware magique 3",
+     "name": "Tuppermagie 3",
      "src": "assets/sprites/tupperware/tupperware-magique-03.webp",
      "w": 316,
      "h": 252
     },
     {
      "id": "s-tupperware-magique-04",
-     "name": "Tupperware magique 4",
+     "name": "Tuppermagie 4",
      "src": "assets/sprites/tupperware/tupperware-magique-04.webp",
      "w": 332,
      "h": 512
     },
     {
      "id": "s-tupperware-magique-05",
-     "name": "Tupperware magique 5",
+     "name": "Tuppermagie 5",
      "src": "assets/sprites/tupperware/tupperware-magique-05.webp",
      "w": 318,
      "h": 333
     },
     {
      "id": "s-tupperware-magique-06",
-     "name": "Tupperware magique 6",
+     "name": "Tuppermagie 6",
      "src": "assets/sprites/tupperware/tupperware-magique-06.webp",
      "w": 315,
      "h": 257
     },
     {
      "id": "s-tupperware-magique-07",
-     "name": "Tupperware magique 7",
+     "name": "Tuppermagie 7",
      "src": "assets/sprites/tupperware/tupperware-magique-07.webp",
      "w": 342,
      "h": 320
     },
     {
      "id": "s-tupperware-magique-08",
-     "name": "Tupperware magique 8",
+     "name": "Tuppermagie 8",
      "src": "assets/sprites/tupperware/tupperware-magique-08.webp",
      "w": 365,
      "h": 410
@@ -9489,7 +9489,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-arrabiatta",
    "name": "Arrabiatta",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-arrabiatta-01",
@@ -9552,7 +9552,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-cordon-bleu",
    "name": "Cordon bleu",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-cordon-bleu-01",
@@ -9608,7 +9608,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-currywurst",
    "name": "Currywurst",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-currywurst-01",
@@ -9692,7 +9692,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-fondue",
    "name": "Fondue",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-fondue-01",
@@ -9741,7 +9741,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-papet-vaudois",
    "name": "Papet vaudois",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-papet-vaudois-01",
@@ -9776,7 +9776,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-raclette",
    "name": "Raclette",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-raclette-01",
@@ -9846,7 +9846,7 @@ window.HSM_ASSETS = {
   {
    "id": "s-tarte-aux-pommes",
    "name": "Tarte aux pommes",
-   "group": "Tupperware",
+   "group": "Tuppermagie",
    "items": [
     {
      "id": "s-tarte-aux-pommes-01",
@@ -10169,7 +10169,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "v-tupperware-magique-interieur",
-   "name": "Tupperware magique intérieur",
+   "name": "Tuppermagie intérieur",
    "src": "assets/views/tupperware-magique-interieur.webp",
    "thumb": "assets/thumbs/views/tupperware-magique-interieur.webp",
    "w": 2048,

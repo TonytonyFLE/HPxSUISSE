@@ -12,9 +12,9 @@ const STATS = [['int', 'INT'], ['cha', 'CHA'], ['agi', 'AGI'], ['vol', 'VOL']];
 /* Spécialités (document « Projet Dnd ») */
 const ROLES = {
   financier: { label: 'Financier 💰', skills: 'Audit Magique (INT+CHA) : identifier la valeur ou le risque.\nNégociation Helvétique (CHA) : réduire un prix, influencer un PNJ.\nOptimisation Fiscale (INT) : détourner ou économiser une ressource.',
-    item: 'Sac magique', itemDesc: 'Récupéré au coffre UBS. Starter : Livre de comptes magiques.' },
-  cuisinier: { label: 'Cuisinier magique 🍝', skills: 'Maître Tupperware (INT) : conserver un objet ou une potion.\nAlchimie CulinR (INT + d6) : créer une potion ou un plat à effet fun.\nGoût Infini (INT) : identifier ingrédients et potions.',
-    item: 'Tupperware magique', itemDesc: 'Peut contenir une ressource ou une potion et la conserver pour toujours. Parfois, le contenu prend un goût de plastique.' },
+    item: 'Sac magique', itemDesc: 'Récupéré au coffre UMS. Starter : Livre de comptes magiques.' },
+  cuisinier: { label: 'Cuisinier magique 🍝', skills: 'Maître Tuppermagie (INT) : conserver un objet ou une potion.\nAlchimie CulinR (INT + d6) : créer une potion ou un plat à effet fun.\nGoût Infini (INT) : identifier ingrédients et potions.',
+    item: 'Tuppermagie', itemDesc: 'Peut contenir une ressource ou une potion et la conserver pour toujours. Parfois, le contenu prend un goût de plastique.' },
   stickers: { label: 'Collectionneur de stickers 🃏', skills: 'Application précise (AGI) : coller un effet d\'état sur un ennemi ou un objet.\nŒil du Collectionneur (INT) : repérer les stickers rares.\nCatalogue mental (INT) : connaître les effets déjà vus.',
     item: 'Classeur à stickers', itemDesc: 'Organise et protège les stickers magiques. Un sticker rangé dure 1 tour de plus.' },
 };
