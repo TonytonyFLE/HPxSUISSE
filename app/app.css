@@ -849,3 +849,10 @@ body.players .mood.hidden-mood{display:none}
 .ms-md-pips{font-size:28px;text-align:center;letter-spacing:6px}
 .ms-coin{display:block;width:100%;margin-top:6px;padding:10px;font-size:16px;border-radius:10px}
 .ms-coin:disabled{opacity:.45}
+
+/* ---------- Langue (app/i18n.js) ---------- */
+.hsm-lang-pick{font-size:12px;padding:2px 4px;border-radius:6px;background:var(--panel);color:var(--text);border:1px solid var(--line);cursor:pointer}
+#sidebar .brand{position:relative}
+.lp-gm{position:absolute;bottom:6px;right:10px}
+.lp-phone{position:fixed;left:10px;top:10px;z-index:70;font-size:14px;padding:6px 8px;border-radius:18px;background:rgba(20,18,30,.75);border:1px solid var(--accent);color:var(--accent);opacity:.8}
+body.players:not(.viewer) .lp-phone{display:none}
