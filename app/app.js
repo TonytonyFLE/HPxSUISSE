@@ -12,6 +12,10 @@ const STORE_KEY = 'hsm-table-v1';
 const scenesById = new Map();
 A.maps.forEach(m => scenesById.set(m.id, m));
 A.views.forEach(v => scenesById.set(v.id, { ...v, group: 'Documents' }));
+/* Garde-robe des PJ (assets/wardrobe.js) : un jeton par PJ, par par-dessus et par pose.
+   Les socles vont dans la bibliothèque, les variantes restent cachées et sont choisies toutes seules. */
+const W = window.HSM_WARDROBE || null;
+if (W) A.sprites.unshift(...W.sheets);
 const spritesById = new Map();
 A.sprites.forEach(sh => sh.items.forEach(it => spritesById.set(it.id, { ...it, group: sh.group, sheet: sh.name })));
 
@@ -178,7 +182,7 @@ function renderLibrary() {
     const rank = g => { const i = ORDER.indexOf(g); return i < 0 ? 99 : i; };
     const groups = [...groupBy(A.sprites, 'group')].sort((a, b) => rank(a[0]) - rank(b[0]));
     for (const [g, sheets] of groups) {
-      const shown = sheets.map(sh => ({ ...sh, items: sh.items.filter(it => match(it.name + ' ' + g)) })).filter(sh => sh.items.length);
+      const shown = sheets.filter(sh => !sh.hidden).map(sh => ({ ...sh, items: sh.items.filter(it => match(it.name + ' ' + g)) })).filter(sh => sh.items.length);
       if (!shown.length) continue;
       const open = q || g === 'Personnages joueurs' ? ' open' : '';
       html += `<details class="group"${open}><summary>${esc(g)} (${shown.reduce((n, s) => n + s.items.length, 0)})</summary>` +
@@ -239,7 +243,7 @@ function defaultHeight(ref) {
 function addToken(ref, x, y) {
   const s = scene(); if (!s) { flashHint('Choisis d\'abord une scène.'); return; }
   const meta = spritesById.get(ref) || state.custom.find(c => c.id === ref);
-  const t = { id: uid(), ref, name: meta ? meta.name.replace(/ \d+$/, '').replace(/^0+\s*/, '') : 'Élément', x, y, h: defaultHeight(ref), flip: false,
+  const t = { id: uid(), ref, name: meta && meta.pj ? W.pjs[meta.pj].name : meta ? meta.name.replace(/ \d+$/, '').replace(/^0+\s*/, '') : 'Élément', x, y, h: defaultHeight(ref), flip: false,
               states: [], showLabel: false, hp: 10, hpMax: 10, showHp: false, hidden: false, z: 0 };
   s.tokens.push(t); save(); renderTokens(); select(t.id);
   return t;
@@ -257,7 +261,45 @@ function tokenEl(t) {
   updateTokenEl(el, t);
   return el;
 }
+/* ---------- Garde-robe des PJ ----------
+   Un jeton de PJ (s-pj-<pj>-<par-dessus>-<pose>) suit la fiche du Carnet : par-dessus équipé,
+   finition de la robe et effet de la baguette (calculés côté MJ par notebook.js, puis rangés dans t.fx
+   pour que les téléphones les affichent aussi). */
+const wardMeta = t => { const m = spritesById.get(t.ref); return m && m.pj ? m : null; };
+function dressToken(t) {
+  const m = wardMeta(t); if (!m || VIEWER) return false;
+  const d = window.HSM_nb && window.HSM_nb.dress ? window.HSM_nb.dress(m.pj) : null;
+  const layer = d && W.pjs[m.pj].layers.includes(d.layer) ? d.layer : (d ? 'socle' : m.layer);
+  const pose = W.poses.includes(t.pose) ? t.pose : m.pose;
+  const ref = `s-pj-${m.pj}-${layer}-${pose}`;
+  const fx = d ? { robe: d.robe || '', wand: d.wand || 'blanc', rar: d.rar || '' } : (t.fx || null);
+  const changed = (spritesById.has(ref) && ref !== t.ref) || JSON.stringify(fx) !== JSON.stringify(t.fx || null);
+  if (spritesById.has(ref)) t.ref = ref;
+  t.pose = pose; t.fx = fx;
+  return changed;
+}
+const HALO = { peu: '#5fd36c', rare: '#5aa0ff', legend: '#ffc93a', maudit: '#ff4a3a' };
+const AURA = [[8, 30], [88, 22], [14, 62], [92, 55], [30, 12], [72, 8], [4, 88], [96, 84], [50, 2], [2, 45], [97, 40], [22, 6], [80, 4], [10, 75], [90, 70], [30, 96], [70, 96]];
+function wardrobeFx(t, el) {
+  $$('.wr-fx', el).forEach(n => n.remove());
+  el.style.removeProperty('--halo'); el.classList.remove('wr-halo');
+  const m = wardMeta(t); if (!m || t.noFx) return;
+  const f = W.fx[t.ref] || {}, fx = t.fx || {};
+  const box = document.createElement('div'); box.className = `wr-fx wand-${fx.wand || 'blanc'}`;
+  let h = '';
+  if (fx.robe && f.robe) {
+    const edge = /lisere|surpique/.test(fx.robe);
+    const mk = edge ? f.edge : f.robe;
+    h += `<div class="wr-robe look-${fx.robe}" style="-webkit-mask-image:url('${mk}');mask-image:url('${mk}')"></div>`;
+  }
+  if (f.tip && (m.pose === 'sort' || m.pose === 'combat')) h += `<div class="wr-tip" style="left:${f.tip[0] * 100}%;top:${f.tip[1] * 100}%"><i></i><b></b><b></b><b></b></div>`;
+  if (m.pose === 'combat') h += `<div class="wr-aura">${AURA.map(([x, y], i) => `<b style="left:${x}%;top:${y}%;animation-delay:${((i * 0.53) % 2.2).toFixed(2)}s"></b>`).join('')}</div>`;
+  box.innerHTML = h; el.insertBefore(box, el.querySelector('img').nextSibling);
+  if (HALO[fx.rar]) { el.style.setProperty('--halo', HALO[fx.rar]); el.classList.add('wr-halo'); }
+}
 function updateTokenEl(el, t) {
+  dressToken(t);
+  const im = el.querySelector('img'), src = srcOf(t.ref); if (im && im.getAttribute('src') !== src) im.setAttribute('src', src);
   const meta = spritesById.get(t.ref) || state.custom.find(c => c.id === t.ref) || { w: 1, h: 1 };
   const ratio = (meta.w || 1) / (meta.h || 1);
   el.style.left = t.x + '%'; el.style.top = t.y + '%';
@@ -265,7 +307,7 @@ function updateTokenEl(el, t) {
   el.style.width = `calc(${t.h}cqh * ${ratio})`;
   el.style.zIndex = Math.round(t.y * 10) + (t.z || 0) * 1000;
   el.className = 'token' + (t.flip ? ' flip' : '') + (t.hidden ? ' hidden-token' : '') + (selected === t.id ? ' selected' : '') +
-    t.states.map(s => ' st-' + s).join('');
+    t.states.map(s => ' st-' + s).join('') + (wardMeta(t) ? ' wr-pj' : '');
   $$('.label,.hp,.badges', el).forEach(n => n.remove());
   if (t.showHp) { const hp = document.createElement('div'); hp.className = 'hp'; hp.innerHTML = `<i style="width:${Math.max(0, Math.min(100, 100 * t.hp / (t.hpMax || 1)))}%"></i>`; el.appendChild(hp); }
   if (t.states.length) { const b = document.createElement('div'); b.className = 'badges'; b.textContent = t.states.map(id => (STATES.find(s => s.id === id) || {}).icon || '').join(''); el.appendChild(b); }
@@ -276,6 +318,7 @@ function updateTokenEl(el, t) {
     bar.innerHTML = '<button data-b="small" title="Plus petit">−</button><button data-b="big" title="Plus grand">+</button><button data-b="flip" title="Miroir">⇋</button><button data-b="menu" title="États et options">⋯</button><button data-b="del" title="Supprimer" class="danger">🗑</button>';
     el.appendChild(bar);
   }
+  wardrobeFx(t, el);
   if (t.showLabel || t.showHp) { const l = document.createElement('div'); l.className = 'label'; l.textContent = (t.showLabel ? t.name : '') + (t.showHp ? `${t.showLabel ? ' · ' : ''}${t.hp}/${t.hpMax} PV` : ''); el.appendChild(l); }
 }
 function refresh(t) { const el = tokensEl.querySelector(`[data-id="${t.id}"]`); if (el) updateTokenEl(el, t); save(); }
@@ -373,6 +416,8 @@ function openCtx(t, x, y) {
   ctx.innerHTML = `
     <h4>Nom affiché</h4><div class="row"><input data-k="name" value="${esc(t.name)}"></div>
     <div class="row"><button data-a="label" class="${t.showLabel ? 'on' : ''}">Afficher le nom</button><button data-a="hidden" class="${t.hidden ? 'on' : ''}">Caché aux joueurs</button></div>
+    ${wardMeta(t) ? `<hr><h4>Pose</h4><div class="row">${W.poses.map(p => `<button data-pose="${p}" class="${wardMeta(t).pose === p ? 'on' : ''}">${{ face: '🧍 De face', dos: '🔙 De dos', sort: '🪄 Sort', combat: '⚔️ Combat' }[p]}</button>`).join('')}</div>
+      <div class="row"><button data-a="all-combat">⚔️ Tous les PJ en combat</button><button data-a="all-calm">🕊 Tous les PJ au repos</button><button data-a="fx" class="${t.noFx ? '' : 'on'}">✨ Effets de tenue</button></div>` : ''}
     <hr><h4>États</h4><div class="row">${STATES.map(s => `<button data-st="${s.id}" class="${t.states.includes(s.id) ? 'on' : ''}" title="${s.label}">${s.icon} ${s.label}</button>`).join('')}</div>
     <hr><h4>Points de vie</h4><div class="row"><button data-a="hp">${t.showHp ? 'Masquer' : 'Afficher'} les PV</button><button data-a="hp-">−1</button><button data-a="hp+">+1</button><button data-a="max-">max −</button><button data-a="max+">max +</button><span style="align-self:center;padding:0 4px">${t.hp}/${t.hpMax}</span></div>
     <hr><div class="row"><button data-a="small">Plus petit</button><button data-a="big">Plus grand</button><button data-a="flip">Miroir</button><button data-a="front">Devant</button><button data-a="back">Derrière</button></div>
@@ -387,6 +432,12 @@ ctx.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = tokenById(ctx.dataset.id); if (!t) return;
   const s = scene();
+  if (b.dataset.pose) { t.pose = b.dataset.pose; }
+  if (b.dataset.a === 'all-combat' || b.dataset.a === 'all-calm') {
+    for (const x of s.tokens) if (wardMeta(x)) { x.pose = b.dataset.a === 'all-combat' ? 'combat' : 'face'; dressToken(x); }
+    save(); renderTokens(); select(t.id); openCtx(t, parseInt(ctx.style.left), parseInt(ctx.style.top)); return;
+  }
+  if (b.dataset.a === 'fx') t.noFx = !t.noFx;
   if (b.dataset.st) { const i = t.states.indexOf(b.dataset.st); i < 0 ? t.states.push(b.dataset.st) : t.states.splice(i, 1); }
   switch (b.dataset.a) {
     case 'label': t.showLabel = !t.showLabel; break;
@@ -572,6 +623,9 @@ window.HSM = {
   addToken: (ref, x, y) => addToken(ref, x, y),
   sceneLabel: id => { const m = scenesById.get(id); return m ? `${m.group} · ${m.name}` : ''; },
   spriteSrc: ref => srcOf(ref),
+  wardrobe: W,
+  // Après un changement d'équipement dans le Carnet : les jetons des PJ changent de tenue.
+  refreshWardrobe() { const s = scene(); if (!s) return; let ch = false; for (const t of s.tokens) if (wardMeta(t) && dressToken(t)) ch = true; if (ch) { renderTokens(); save(); } },
   hasSprite: ref => spritesById.has(ref) || state.custom.some(c => c.id === ref),
   // Image d'un personnage, d'un objet, d'un décor ou d'un document (pour l'écran du MJ).
   imageSrc: ref => { const m = scenesById.get(ref); return m ? u(m.src) : srcOf(ref); },
