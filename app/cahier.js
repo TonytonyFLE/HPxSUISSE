@@ -56,8 +56,9 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
       ${COURSES.map(c => tocLine(m, c, nav)).join('')}
       <div class="ck-toc-h">Notes</div>
       ${EXTRA.map(c => tocLine(m, c, nav)).join('')}
-      ${m.trombi || m.codex ? '<div class="ck-toc-h">Références</div>' : ''}
+      ${m.trombi || m.codex || m.potions ? '<div class="ck-toc-h">Références</div>' : ''}
       ${m.codex ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'codex' ? ' on' : ''}" data-go="sec" data-sec="codex"><span>📖</span><b>Codex des sorts</b><small>${m.codex.spells.filter(s => s.known).length}</small></button>` : ''}
+      ${m.potions ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'registre' ? ' on' : ''}" data-go="sec" data-sec="registre"><span>🧪</span><b>Registre des potions</b><small>${m.potions.recipes.filter(r => r.known).length}</small></button>` : ''}
       ${m.trombi ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'trombi' ? ' on' : ''}" data-go="sec" data-sec="trombi"><span>👥</span><b>Trombinoscope</b><small>${m.trombi.people.filter(p => p.known).length}</small></button>` : ''}
     </nav>`;
   let main;
@@ -74,6 +75,8 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
   } else if (nav.sec === 'codex' && m.codex && window.HSM_codex) {
     if (!nav.cf) nav.cf = 'all';
     main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">📖 Codex des sorts</span>${gm ? '<small>ce que voit ce joueur (✨ = dans sa fiche)</small>' : ''}</div>` + window.HSM_codex.draw(m.codex, nav, { gm: false });
+  } else if (nav.sec === 'registre' && m.potions && window.HSM_potions) {
+    main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">🧪 Registre des potions</span>${gm ? '<small>ce que voit ce joueur, et ses ingrédients</small>' : ''}</div>` + window.HSM_potions.draw(m.potions, nav, {});
   } else if (nav.sec === 'trombi' && m.trombi && window.HSM_trombi) {
     main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">👥 Trombinoscope</span>${gm ? '<small>ce que voit ce joueur, et ses notes</small>' : ''}</div>` + window.HSM_trombi.draw(m.trombi, nav, { gm });
   } else {
@@ -148,10 +151,13 @@ function paint(root, html, m) {
 /* Clics communs (navigation). Renvoie true si traité. */
 function navClick(e, nav, m) {
   const g = e.target.closest('[data-go]');
-  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; nav.person = null; nav.spell = null; } return true; }
+  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; nav.person = null; nav.spell = null; nav.recipe = null; } return true; }
   const cf = e.target.closest('[data-cf]'); if (cf) { nav.cf = cf.dataset.cf; nav.spell = null; return true; }
   const sp = e.target.closest('[data-spell]'); if (sp) { nav.spell = sp.dataset.spell; return true; }
   if (e.target.closest('[data-cx="back"]')) { nav.spell = null; return true; }
+  const pf = e.target.closest('[data-pf]'); if (pf) { nav.pf = pf.dataset.pf; nav.recipe = null; return true; }
+  const rc = e.target.closest('[data-recipe]'); if (rc) { nav.recipe = rc.dataset.recipe; return true; }
+  if (e.target.closest('[data-pt="back"]')) { nav.recipe = null; return true; }
   const tf = e.target.closest('[data-tf]'); if (tf) { nav.tf = tf.dataset.tf; nav.person = null; return true; }
   const pe = e.target.closest('[data-person]'); if (pe && !pe.matches('textarea')) { nav.person = pe.dataset.person; return true; }
   if (e.target.closest('[data-tb="back"]')) { nav.person = null; return true; }
@@ -210,6 +216,12 @@ if (H.viewer) {
     if (e.target.closest('[data-close]')) { ov.hidden = true; return; }
     const z = e.target.closest('[data-zoom]'); if (z) { zoom(z.src); return; }
     if (!m) return;
+    const tk = e.target.closest('[data-ptick]');
+    if (tk) { // ingrédient coché : tout de suite ici, puis chez le MJ
+      const rid = tk.closest('[data-recipe-page]').dataset.recipePage, r = m.potions && m.potions.recipes.find(x => x.id === rid), k = +tk.dataset.ptick;
+      if (r && r.ingr[k] && r.ingr[k].have !== 'inv') { r.ingr[k].have = tk.checked ? 'tick' : ''; r.ready = r.ingr.every(i => i.have); send({ op: 'ptick', recipe: rid, k, v: tk.checked }); render(); }
+      return;
+    }
     if (navClick(e, nav, m)) { render(); return; }
     const a = e.target.closest('[data-a]'); if (!a) return;
     const pg = $('[data-pg]', ov), list = pagesIn(m, nav.sec);
@@ -294,7 +306,8 @@ function model(pj, srcOf) {
     crest: srcOf(CREST), pages: pages.map(pub), shared: given || !forPhone ? r.shared.pages.map(pub) : [],
     trombi: !window.HSM_trombi || !given ? null : forPhone ? window.HSM_trombi.public(srcOf, b.tnotes) : window.HSM_trombi.forGM(b.tnotes),
     // Le MJ voit ici ce que voit le joueur (sorts révélés + ceux de sa fiche), le codex complet est dans l'onglet 📖 Codex.
-    codex: !window.HSM_codex || !given ? null : window.HSM_codex.public(pj) };
+    codex: !window.HSM_codex || !given ? null : window.HSM_codex.public(pj),
+    potions: !window.HSM_potions || !given ? null : window.HSM_potions.public(pj, b.ptick) };
 }
 function findPage(pj, id) {
   const b = book(pj), r = root();
@@ -316,6 +329,10 @@ function fromPlayer(pj, msg) {
   if (!book(pj).given) {
     if (msg.op === 'name' || (msg.op === 'add' && msg.sec !== 'libre')) return;
     if (msg.op !== 'add') { const p = findPage(pj, String(msg.pg || '')); if (!p || p.sec !== 'libre') return; }
+  }
+  if (msg.op === 'ptick') {
+    if (!window.HSM_potions || !window.HSM_potions.tick(book(pj), String(msg.recipe || ''), +msg.k, !!msg.v)) return;
+    H.save(); render(); return;
   }
   if (msg.op === 'tnote') {
     if (!window.HSM_trombi || !window.HSM_trombi.isOpen()) return;
@@ -344,15 +361,18 @@ dlg.id = 'cahier-dialog';
 document.body.appendChild(dlg);
 const TB = '__trombi'; // onglet du trombinoscope dans la fenêtre du MJ
 const CX = '__codex'; // onglet du codex des sorts
-const ui = { pj: null, navs: {}, tbnav: { tf: 'eleve', person: null }, cxnav: { cf: 'all', spell: null } };
+const PT = '__potions'; // onglet du registre des potions
+const REF = [TB, CX, PT];
+const ui = { pj: null, navs: {}, tbnav: { tf: 'eleve', person: null }, cxnav: { cf: 'all', spell: null }, ptnav: { pf: 'all', recipe: null } };
 const navOf = pj => ui.navs[pj] || (ui.navs[pj] = { view: 'cover', sec: 'sortileges', i: 0, expect: 0 });
 
 function render() {
   if (!dlg.open) return;
   const list = pjs();
-  if (ui.pj !== TB && ui.pj !== CX && !list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
+  if (!REF.includes(ui.pj) && !list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
   const tabs = list.map(c => `<button class="ck-tab${c.id === ui.pj ? ' on' : ''}" data-pj="${esc(c.id)}">${esc(c.name || 'Sans nom')}</button>`).join('') +
     (window.HSM_codex ? `<button class="ck-tab tb-tab${ui.pj === CX ? ' on' : ''}" data-pj="${CX}">📖 Codex</button>` : '') +
+    (window.HSM_potions ? `<button class="ck-tab tb-tab${ui.pj === PT ? ' on' : ''}" data-pj="${PT}">🧪 Potions</button>` : '') +
     (window.HSM_trombi ? `<button class="ck-tab tb-tab${ui.pj === TB ? ' on' : ''}" data-pj="${TB}">👥 Trombinoscope</button>` : '');
   const head = `<div class="ck-head"><strong>📓 Cahiers magiques</strong><span class="ck-tabs">${tabs}</span><button data-close class="primary">Fermer</button></div>`;
   if (ui.pj === TB) {
@@ -371,6 +391,15 @@ function render() {
         <button data-cx="open" class="${open ? '' : 'primary'}">${open ? 'Le cacher aux joueurs' : 'Le montrer aux joueurs'}</button>
       </div>`;
     paint(dlg, head + bar + `<div class="tb-gm">${C.draw(C.forGM(), ui.cxnav, { gm: true, editor: true, sheets: ui.cxnav.spell ? C.sheetsFor(ui.cxnav.spell) : [] })}</div>`, { pages: [], shared: [], name: '' });
+    return;
+  }
+  if (ui.pj === PT) {
+    const P = window.HSM_potions, open = P.isOpen();
+    const bar = `<div class="ck-give${open ? ' on' : ''}">
+        <span>${open ? '✅ Les joueurs voient le registre dans leur cahier (s’ils ont reçu le cahier), avec seulement les recettes révélées.' : '🧪 Le registre des potions est caché aux joueurs.'}</span>
+        <button data-pt="open" class="${open ? '' : 'primary'}">${open ? 'Le cacher aux joueurs' : 'Le montrer aux joueurs'}</button>
+      </div>`;
+    paint(dlg, head + bar + `<div class="tb-gm">${P.draw(P.forGM(), ui.ptnav, { gm: true, editor: true })}</div>`, { pages: [], shared: [], name: '' });
     return;
   }
   if (!ui.pj) { dlg._html = ''; dlg.innerHTML = head + '<p class="ck-empty">Crée d’abord des fiches PJ dans le 📖 Carnet (onglet Fiches) : chaque PJ a son cahier.</p>'; return; }
@@ -392,7 +421,10 @@ dlg.addEventListener('click', e => {
   const z = e.target.closest('[data-zoom]'); if (z) { zoom(z.src); return; }
   if (ui.pj === TB) { window.HSM_trombi.gmClick(e, ui.tbnav, render); return; }
   if (ui.pj === CX) { window.HSM_codex.gmClick(e, ui.cxnav, render); return; }
+  if (ui.pj === PT) { window.HSM_potions.gmClick(e, ui.ptnav, render); return; }
   if (!ui.pj) return;
+  const tk = e.target.closest('[data-ptick]');
+  if (tk && window.HSM_potions) { if (window.HSM_potions.tick(book(ui.pj), tk.closest('[data-recipe-page]').dataset.recipePage, +tk.dataset.ptick, tk.checked)) { H.save(); render(); } return; }
   const nav = navOf(ui.pj), m = model(ui.pj, H.imageSrc);
   if (navClick(e, nav, m)) { render(); return; }
   const a = e.target.closest('[data-a]'); if (!a) return;
@@ -408,6 +440,7 @@ dlg.addEventListener('click', e => {
 });
 dlg.addEventListener('change', async e => {
   if (ui.pj === CX) { if (window.HSM_codex.gmInput(e, ui.cxnav) === 'redraw') render(); return; }
+  if (ui.pj === PT) { if (window.HSM_potions.gmInput(e, ui.ptnav) === 'redraw') render(); return; }
   if (e.target.dataset.a !== 'img-file') return;
   const p = curPage(); const files = [...e.target.files]; e.target.value = '';
   if (p && files.length) await addImages(p, files);
@@ -416,6 +449,7 @@ const typing = new Map();
 dlg.addEventListener('input', e => {
   if (ui.pj === TB) { if (window.HSM_trombi.gmInput(e, ui.tbnav) === 'redraw') render(); return; }
   if (ui.pj === CX) { if (window.HSM_codex.gmInput(e, ui.cxnav) === 'redraw') render(); return; }
+  if (ui.pj === PT) { if (window.HSM_potions.gmInput(e, ui.ptnav) === 'redraw') render(); return; }
   const el = e.target.closest('[data-f]'); if (!el || !ui.pj) return;
   const f = el.dataset.f;
   if (f === 'name') book(ui.pj).name = el.value.slice(0, 40);
@@ -436,7 +470,7 @@ async function addImages(p, files) {
 const dropTypes = e => [...e.dataTransfer.types];
 dlg.addEventListener('dragover', e => {
   if (ui.pj === TB) { if (window.HSM_trombi.canDrop(e)) e.preventDefault(); return; }
-  if (ui.pj === CX) return;
+  if (ui.pj === CX || ui.pj === PT) return;
   const pg = e.target.closest('[data-pg]'); if (!pg) return;
   const t = dropTypes(e);
   if (t.includes('text/hsm-sprite') || t.includes('text/hsm-image') || t.includes('Files')) { e.preventDefault(); pg.classList.add('drop'); }
@@ -444,7 +478,7 @@ dlg.addEventListener('dragover', e => {
 dlg.addEventListener('dragleave', e => { const pg = e.target.closest('[data-pg]'); if (pg && !pg.contains(e.relatedTarget)) pg.classList.remove('drop'); });
 dlg.addEventListener('drop', async e => {
   if (ui.pj === TB) { await window.HSM_trombi.gmDrop(e, ui.tbnav, render); return; }
-  if (ui.pj === CX) return;
+  if (ui.pj === CX || ui.pj === PT) return;
   const pg = e.target.closest('[data-pg]'); if (!pg) return;
   e.preventDefault(); e.stopPropagation(); pg.classList.remove('drop');
   const p = curPage(); if (!p) return;

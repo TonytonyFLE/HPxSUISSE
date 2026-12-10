@@ -183,6 +183,16 @@ Dans **📓 Cahiers**, onglet **📖 Codex** : 22 sorts de départ rangés par c
 - Sur la page d'un sort, tu changes son nom, sa formule, son cours, son jet, son niveau et son effet. **+ Sort** en ajoute un, **Retirer du codex** l'enlève. La liste de départ est dans `app/codex.js` (`SPELLS`).
 - **Dans la fiche d'un PJ** : choisis un emplacement de sort, et la fiche du 📖 Carnet prend le nom et l'effet du sort. Si tu modifies le sort ensuite, la fiche suit. Sur le téléphone, le sort est marqué ✨ dans le codex dès que l'emplacement est débloqué (même s'il n'est pas encore révélé aux autres).
 
+### Registre des potions
+
+Dans **📓 Cahiers**, onglet **🧪 Potions** : 10 recettes de départ (soin, antidote, vigueur, réveil, chaleur, fou rire, sommeil, glu de marmotte, brume d'invisibilité, éclat), chacune avec son effet, le seuil du jet de brassage (INT), le temps, ses ingrédients et la préparation.
+
+- **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
+- Une recette reste **???** tant que tu ne l'as pas révélée (apprise en cours, ou trouvée). **Tout révéler** / **Tout cacher**.
+- Sur la page d'une recette, tu changes tout, y compris les ingrédients (un par ligne : `🌼 Edelweiss séché ×2`). **+ Recette** en ajoute une, **Retirer du registre** l'enlève. La liste de départ est dans `app/potions.js` (`RECIPES`).
+- **🎒 Sac magique** : un clic range un ingrédient (ou une fiole déjà brassée) dans le sac du groupe.
+- Chez le joueur, chaque ingrédient a une case : cochée d'office s'il a un objet du même nom dans ses poches ou dans le sac, sinon il la coche lui-même. Quand tout est coché, la recette passe en **✅ Prête à brasser** (filtre « Prêtes »). Tu vois ses cases dans son onglet.
+
 Les cahiers sont enregistrés avec la partie (navigateur et fichier de sauvegarde). Ils ne sont pas concernés par **↶ Annuler**, pour qu'une annulation n'efface jamais les notes des joueurs.
 
 ## Suivre la scène sur téléphone

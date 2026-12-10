@@ -683,6 +683,22 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .cx-row label{flex:1;min-width:90px}
 #my-cahier .cx-grid{grid-template-columns:1fr}
 
+/* ---------- Registre des potions (app/potions.js) ---------- */
+.pt-card .cx-txt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-card.ready{border:2px solid #3f9a55;box-shadow:0 0 0 2px rgba(63,154,85,.25),0 2px 6px rgba(0,0,0,.35)}
+.pt-sub{font-family:Georgia,serif;font-weight:bold;color:#7a4f10;margin-top:4px}
+.pt-sub small{font-family:system-ui,sans-serif;font-weight:normal;color:#8a7250}
+.pt-ings{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pt-ing{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 8px;border:1px dashed #d9c9a3;border-radius:5px}
+.pt-ing label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.pt-ing.ok{background:#e6f2df;border-style:solid;border-color:#9cc98c}
+.pt-ing small{color:#4f7a3f;font-size:11px;margin-left:auto}
+.pt-ic{font-size:18px}
+.pt-ready{margin:0;color:#2f7a42;font-weight:bold}
+.pt-steps{font-style:italic}
+.pt-bag{align-self:flex-start;text-align:left}
+.pt-bag.done{background:#3f9a55;border-color:#3f9a55;color:#fff}
+
 /* Scènes préparées (app/prepared.js) */
 #prep-dialog{width:min(980px,96vw);max-height:92vh;padding:12px 16px;box-sizing:border-box;display:none;flex-direction:column;gap:8px}
 #prep-dialog[open]{display:flex}
