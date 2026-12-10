@@ -74,6 +74,10 @@ const ROOMS = [
   { id: 'porte-fond', n: 'Couloir, porte au fond', f: 'ss', r: 4, c: 5 },
   { id: 'sept-flux', n: 'Porte des sept flux', f: 'ss', r: 4, c: 6.5 },
   { id: 'cor', n: 'Salle du Cor', s: 'le secret du Cor', f: 'ss', r: 4, c: 8 },
+  // Sorties vers l'extérieur
+  { id: 'fromager', n: 'Village', s: 'chez le fromager magique', f: 'ss', r: 0, c: 8 },
+  { id: 'foret', n: 'Forêt', s: "par la salle d'armes", f: 'ss', r: 1, c: 8 },
+  { id: 'montagnes', n: 'Montagnes', s: 'en traversant le lac', f: 'ss', r: 4, c: 9.5 },
 ];
 // Liaisons : d porte/couloir, e grand escalier, s passage secret.
 const LINKS = [
@@ -87,7 +91,8 @@ const LINKS = [
   ['hall', 'palier-caves', 'e'], ['palier-caves', 'caves'], ['palier-caves', 'fondations'],
   ['fondations', 'potions'], ['fondations', 'armes'], ['fondations', 'couloir3'],
   ['couloir3', 'epreuves'], ['couloir3', 'cachot'], ['couloir3', 'carrefour'],
-  ['carrefour', 'couloir-vertical'], ['couloir-vertical', 'chapelle'], ['carrefour', 'fin-droite'], ['fin-droite', 'embarcadere'], ['embarcadere', 'lac'],
+  ['carrefour', 'couloir-vertical'], ['couloir-vertical', 'chapelle'], ['carrefour', 'fin-droite'], ['fin-droite', 'embarcadere'], ['embarcadere', 'lac'], ['lac', 'montagnes'],
+  ['caves', 'fromager'], ['armes', 'foret'],
   ['carrefour', 'porte-fond'], ['porte-fond', 'sept-flux'], ['sept-flux', 'cor'],
   ['biblio', 'passage', 's'], ['passage', 'fin-gauche', 's'], ['fin-gauche', 'epreuves', 's'],
 ];
