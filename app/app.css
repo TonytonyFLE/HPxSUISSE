@@ -653,3 +653,59 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .tb-empty{color:var(--muted)}
 #my-cahier .tb-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
 #my-cahier .tb-big{width:120px;height:170px}
+
+/* ---------- Inventaire : poches et Sac magique (app/inventory.js) ---------- */
+.iv-rule{line-height:1.45}
+.iv-flash{margin:0;padding:5px 8px;border-radius:6px;background:rgba(224,180,76,.15);border:1px solid var(--accent);font-size:12.5px}
+.iv-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.iv-count{font-size:11.5px;color:var(--muted)}
+.iv-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.iv-set label{display:flex;gap:4px;align-items:center}
+.iv-list{display:flex;flex-direction:column;gap:5px;min-height:40px}
+.iv-bag.iv-over,.iv-pocket.iv-over,.iv-newimg.iv-over{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.iv-item{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:4px;cursor:grab}
+.iv-item.open{cursor:default}
+.iv-row{display:flex;gap:6px;align-items:center}
+.iv-img{position:relative;width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--panel);border-radius:5px;font-size:22px}
+.iv-img img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.iv-qty{position:absolute;right:-3px;bottom:-3px;font-style:normal;font-size:11px;font-weight:700;background:var(--accent);color:#222;border-radius:8px;padding:0 4px}
+.iv-txt{display:flex;flex-direction:column;min-width:0}
+.iv-txt b{font-size:13px}
+.iv-txt small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.iv-acts{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.iv-acts button,.iv-acts select{font-size:11.5px;padding:2px 6px}
+.iv-acts select{max-width:150px}
+.iv-form{display:flex;flex-direction:column;gap:4px}
+.iv-pockets{display:flex;flex-direction:column;gap:5px}
+.iv-pocket{border:1px dashed var(--line);border-radius:6px;padding:3px;min-height:34px;display:flex;flex-direction:column;justify-content:center}
+.iv-pocket.secret{border-color:#6c5a9c;background:rgba(108,90,156,.12)}
+.iv-pocket .iv-item{border-style:solid}
+.iv-empty{font-size:12px;color:var(--muted);text-align:center}
+.iv-eq{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.iv-eqs{display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px}
+.iv-eqs img{width:26px;height:26px;object-fit:contain;image-rendering:pixelated}
+.iv-eqs button{font-size:10.5px;padding:1px 4px}
+.iv-presets{display:flex;flex-wrap:wrap;gap:4px}
+.iv-presets button{font-size:12px}
+.iv-newrow{display:flex;gap:8px;align-items:flex-start}
+.iv-newimg{width:56px;height:56px;border:1px dashed var(--line);font-size:11px;color:var(--muted);text-align:center}
+.iv-newf{flex:1;display:flex;flex-direction:column;gap:4px}
+.iv-pick{max-height:150px}
+/* Téléphone */
+.ms-pockets h4{margin:0 0 4px;font-size:14px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.ms-pk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ms-pk{position:relative;background:rgba(255,255,255,.7);border:2px solid rgba(255,255,255,.85);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#333;text-align:center;min-height:74px}
+.ms-pk.empty{opacity:.6;border-style:dashed}
+.ms-pk.secret{background:rgba(220,205,255,.75)}
+.ms-pk img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+.ms-pk small{font-size:12px;font-weight:600;line-height:1.15}
+.ms-pk em{font-size:10.5px;line-height:1.15;color:#555}
+.ms-inv-ic{font-size:28px;line-height:40px}
+.ms-inv-qty{position:absolute;top:4px;right:6px;font-style:normal;font-weight:700;font-size:12px;background:#e0b44c;color:#222;border-radius:8px;padding:0 5px}
+.ms-bag{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.ms-bag-it{display:flex;gap:8px;align-items:center;border-left:4px solid #bbb;padding-left:6px}
+.ms-bag-it small{display:block;font-size:12px;color:#555}
+.ms-bag-img{position:relative;width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}
+.ms-bag-img img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.ms-bag-img .ms-inv-ic{font-size:24px}
+.ms-bag-img .ms-inv-qty{top:auto;bottom:-2px;right:-4px}
