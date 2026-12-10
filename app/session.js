@@ -207,8 +207,9 @@ let editing = false, folded = new Set(), toastMsg = '', toastTimer = null, legen
 function navSelect(s) {
   const docs = allDocs(s);
   const groups = [['Campagne', docs.filter(d => d.kind === 'campagne')]];
-  for (const y of [1, 2, 3, 4]) groups.push([`${y === 1 ? '1re' : y + 'e'} année`, docs.filter(d => d.kind !== 'campagne' && (+d.year || 1) === y).sort((a, b) => (a.kind === 'annee' ? -1 : 0) - (b.kind === 'annee' ? -1 : 0) || (+a.num || 99) - (+b.num || 99))]);
-  return `<select data-sx="doc" title="Choisir la page">${groups.filter(g => g[1].length).map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(d => `<option value="${esc(d.id)}"${d.id === s.doc ? ' selected' : ''}>${d.kind === 'campagne' ? '🗺' : d.kind === 'annee' ? '📅' : '🎬'} ${esc(titleOf(d))}</option>`).join('')}</optgroup>`).join('')}</select>`;
+  for (const y of [1, 2, 3, 4]) groups.push([`${y === 1 ? '1re' : y + 'e'} année`, docs.filter(d => d.kind !== 'campagne' && d.kind !== 'evenements' && (+d.year || 1) === y).sort((a, b) => (a.kind === 'annee' ? -1 : 0) - (b.kind === 'annee' ? -1 : 0) || (+a.num || 99) - (+b.num || 99))]);
+  groups.push(['Événements secondaires', docs.filter(d => d.kind === 'evenements')]);
+  return `<select data-sx="doc" title="Choisir la page">${groups.filter(g => g[1].length).map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(d => `<option value="${esc(d.id)}"${d.id === s.doc ? ' selected' : ''}>${d.kind === 'campagne' ? '🗺' : d.kind === 'annee' ? '📅' : d.kind === 'evenements' ? '🎲' : '🎬'} ${esc(titleOf(d))}</option>`).join('')}</optgroup>`).join('')}</select>`;
 }
 function legend() {
   return `<div class="ss-legend">${Object.entries(TYPES).map(([k, T]) => `<span class="ss-tag t-${k}" title="${esc(T.help)}">${T.ic} ${esc(T.n)}</span>`).join('')}

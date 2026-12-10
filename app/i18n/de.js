@@ -133,6 +133,7 @@ HSM_i18n.add('de', {
  "Cahier magique": "Zauberheft",
  "Cahiers magiques des joueurs (C)": "Zauberhefte der Spieler (C)",
  "Campagne": "Kampagne",
+ "Événements secondaires": "Nebenereignisse",
  "Capacité": "Kapazität",
  "Carrefour souterrain": "Unterirdische Kreuzung",
  "Carton": "Titelkarte",
