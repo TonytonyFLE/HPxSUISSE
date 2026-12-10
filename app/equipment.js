@@ -103,6 +103,26 @@ const ITEMS = [
     fx: 'Instable', txt: 'sur un 1 ou 2 naturel, elle explose : 1d4 dégâts au lanceur.' },
 ];
 
+/* ---------- Effets sur les sprites des PJ (calques, voir app.js « Garde-robe ») ----------
+   La robe dessinée reste noire unie : la finition se montre par un calque posé sur la robe.
+   La baguette dessinée est la même pour tous : sa lueur et ses étincelles changent de couleur. */
+const ROBE_LOOKS = { '': 'Aucun', rapiece: 'Pièces rapiécées', 'lisere-or': 'Liseré doré', surpique: 'Surpiqûres', aurore: 'Reflets d\'aurore', 'lisere-argent': 'Liseré d\'argent', etoile: 'Ciel étoilé' };
+const WAND_LOOKS = { blanc: 'Étincelles blanches', nacre: 'Lueur nacrée', vent: 'Volutes de vent', eau: 'Gouttelettes', braise: 'Braises', or: 'Paillettes dorées', sel: 'Cristaux de sel', helvetia: 'Or et croix suisses', fumee: 'Fumée et étincelles violettes' };
+const LOOK = {
+  's-tenue-1-01': 'rapiece', 's-tenue-1-03': 'lisere-or', 's-tenue-1-05': 'surpique', 's-tenue-1-06': 'aurore', 's-tenue-1-08': 'lisere-argent', 's-tenue-1-09': 'etoile',
+  's-baguettes-magiques-07': 'blanc', 's-baguettes-fines-01': 'blanc', 's-baguettes-magiques-11': 'blanc', 's-baguettes-magiques-05': 'nacre',
+  's-baguettes-fines-02': 'vent', 's-baguettes-fines-04': 'eau', 's-baguettes-fines-03': 'braise', 's-baguette-tresse-01': 'or',
+  's-baguettes-magiques-09': 'sel', 's-baguettes-magiques-12': 'helvetia', 's-baguettes-magiques-10': 'fumee',
+};
+/* Par-dessus -> variante du sprite des PJ (clé de calque de assets/wardrobe.js) */
+function dressOf(it) {
+  if (!it) return 'socle';
+  if (it.dress) return it.dress;
+  const W = window.HSM_WARDROBE;
+  if (W) for (const [k, L] of Object.entries(W.layers)) if (L.item && (L.item === it.key || L.item === it.img)) return k;
+  return 'socle';
+}
+
 /* ---------- Catalogue modifiable depuis le Carnet (onglet « Objets ») ----------
    Les changements du MJ sont rangés dans state.equipCat (sauvegardés avec la partie, annulables) :
    edits[clé] = champs modifiés d'un objet de base ou objet créé, hidden[clé] = objet de base retiré,
@@ -120,7 +140,7 @@ function all() {
   const q = cat(), out = [];
   for (const b of ITEMS) {
     if (q && q.hidden[b.id]) continue;
-    out.push(Object.assign({}, b, { img: b.id }, q && q.edits[b.id] || {}, { key: b.id, base: true }));
+    out.push(Object.assign({}, b, { img: b.id, look: LOOK[b.id] || (b.slot === 'wand' ? 'blanc' : '') }, q && q.edits[b.id] || {}, { key: b.id, base: true }));
   }
   if (q) for (const k of q.extra) if (q.edits[k]) out.push(Object.assign({}, q.edits[k], { key: k, base: false }));
   return out;
@@ -158,7 +178,7 @@ let openKey = null, pickKey = null, pickQ = '';
 
 function libraryImages() {
   const H = HS(), out = [];
-  for (const g of (window.HSM_ASSETS && window.HSM_ASSETS.sprites) || []) for (const it of g.items || []) out.push({ id: it.id, name: it.name, group: g.group || g.name });
+  for (const g of (window.HSM_ASSETS && window.HSM_ASSETS.sprites) || []) if (!g.hidden) for (const it of g.items || []) out.push({ id: it.id, name: it.name, group: g.group || g.name });
   for (const c of (H && H.state && H.state.custom) || []) out.push({ id: c.id, name: c.name || 'Image ajoutée', group: 'Mes images' });
   return out;
 }
@@ -189,6 +209,9 @@ function renderEditor() {
           <input type="number" min="-3" max="5" data-qf="bv" value="${esc(b.v == null ? 1 : b.v)}" style="width:56px">
           <input data-qf="bsi" value="${esc(b.si || '')}" placeholder="seulement… (ex. : pour courir)"></span></label>
         ${it.slot === 'outfit' ? `<label>Protection <input type="number" min="0" max="5" data-qf="prot" value="${esc(it.prot == null ? '' : it.prot)}"></label>` : ''}
+        ${it.slot === 'outfit' ? `<label>Effet sur le sprite <select data-qf="look">${Object.entries(ROBE_LOOKS).map(([k, v]) => opt(k, v, it.look || '')).join('')}</select></label>` : ''}
+        ${it.slot === 'wand' ? `<label>Étincelles <select data-qf="look">${Object.entries(WAND_LOOKS).map(([k, v]) => opt(k, v, it.look || 'blanc')).join('')}</select></label>` : ''}
+        ${it.slot === 'layer' && window.HSM_WARDROBE ? `<label>Sprite des PJ <select data-qf="dress">${Object.entries(window.HSM_WARDROBE.layers).map(([k, v]) => opt(k, k === 'socle' ? 'Robe seule (pas de variante)' : v.name, dressOf(it))).join('')}</select></label>` : ''}
         ${it.slot === 'wand' ? `<label>Cœur <input data-qf="coeur" value="${esc(it.coeur || '')}" placeholder="ex. : plume de phénix"></label>` : ''}
         ${it.slot === 'watch' ? `<label>Coup spécial au dé <select data-qf="crit">${opt('', 'aucun', it.crit || '')}${[20, 19, 18, 17, 16].map(v => opt(v, v === 20 ? '20' : v + '+', it.crit)).join('')}</select></label>
         <label>Résistance <input data-qf="resist" value="${esc(it.resist || '')}" placeholder="ex. : glace (vide = aucune)"></label>` : ''}
@@ -277,8 +300,8 @@ function bind() {
 }
 
 window.HSM_EQUIP = {
-  RARITY, ITEMS,
-  get, all,
+  RARITY, ITEMS, ROBE_LOOKS, WAND_LOOKS,
+  get, all, dressOf,
   list: slot => all().filter(it => it.slot === slot),
   parts, describe, renderEditor,
   resistDC: it => (it && it.resist ? RESIST_DC[it.r] || 16 : 0),

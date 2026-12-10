@@ -266,7 +266,7 @@ function model(pj, srcOf) {
   // Avant le cahier magique, le téléphone ne reçoit que les notes personnelles.
   const pages = given || !forPhone ? b.pages : b.pages.filter(p => p.sec === 'libre');
   return { pj, owner: sheet.name || '', name: b.name || '', color: sheet.color || 'or', rev: b.rev || 0, given,
-    portrait: sheet.portrait && H.hasSprite(sheet.portrait) ? srcOf(sheet.portrait) : '',
+    portrait: (() => { const r = window.HSM_nb && window.HSM_nb.portraitOf ? window.HSM_nb.portraitOf(sheet) : sheet.portrait; return r && H.hasSprite(r) ? srcOf(r) : ''; })(),
     crest: srcOf(CREST), pages: pages.map(pub), shared: given || !forPhone ? r.shared.pages.map(pub) : [] };
 }
 function findPage(pj, id) {

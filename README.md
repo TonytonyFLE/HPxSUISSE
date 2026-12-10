@@ -73,6 +73,18 @@ Carnet → **Objets** : tout le catalogue, rangé par emplacement.
 - **✚ Nouvel objet** crée un objet dans l'emplacement ; **🗑 Retirer** le sort du catalogue ; **↺ Valeurs d'origine** annule tes changements sur un objet de base.
 - Les changements sont enregistrés avec la partie (Sauvegarder / Charger), annulables (⌘Z), et arrivent tout de suite sur les fiches et les téléphones.
 
+## Sprites des joueurs (garde-robe)
+
+Laura, Delia et Björn ont chacun un jeton par **par-dessus** (robe seule, pull, tablier, gilet, 5 écharpes) et par **pose** (de face, de dos, sort, combat). Dans la bibliothèque, seule la robe seule apparaît (*Personnages joueurs*, en haut).
+
+- Le jeton d'un PJ **suit sa fiche** du Carnet : change le Par-dessus dans le bloc Équipement, le jeton se rhabille sur la scène et sur les téléphones. Le portrait de la fiche suit aussi.
+- **Clic droit** sur le jeton : choisir la pose, **⚔️ Tous les PJ en combat** / **🕊 Tous les PJ au repos**, et **✨ Effets de tenue** pour couper les effets d'un jeton.
+- La robe dessinée reste noire : sa **finition** se voit en calque (pièces rapiécées, liseré doré, surpiqûres, reflets d'aurore, liseré d'argent, ciel étoilé), avec un léger halo de la couleur de rareté.
+- La **baguette** dessinée est la même pour tous : sa lueur et les étincelles (poses sort et combat) prennent la couleur de la baguette équipée (braises, gouttelettes, paillettes dorées, fumée violette…).
+- Tout se règle dans Carnet → **Objets** : « Effet sur le sprite » pour une robe, « Étincelles » pour une baguette, « Sprite des PJ » pour un par-dessus.
+
+Pour refaire ou ajouter des variantes : planches ChatLLM de 4 poses sur fond blanc, nommées `Laura socle.png`, `Delia pull.png`, `Bjorn écharpe Pescolupi.png`…, puis `python3 tools/pj_wardrobe.py "dossier des planches"` (détourage, calage sur le socle, calques robe, `assets/wardrobe.js`).
+
 ## Plan de l'école
 
 Bouton **🗺 Plan** (ou touche `P`) : le plan complet de l'école s'ouvre, pour toi seul.

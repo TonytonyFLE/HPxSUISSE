@@ -55,6 +55,24 @@ function equipItems(slot) {
 /* Objet du catalogue équipé dans un emplacement (null pour un objet libre glissé depuis la bibliothèque). */
 const eqItem = (c, k) => (EQ && c[k] ? EQ.get(c[k]) : null);
 const eqName = (c, k) => String(c[k + 'Name'] || '') || (eqItem(c, k) ? eqItem(c, k).name : '');
+/* Garde-robe : la fiche d'un PJ qui a des sprites (Laura, Delia, Björn) choisit la variante de son jeton
+   selon le par-dessus équipé, et donne la finition de la robe et l'effet de la baguette. */
+const WR = H.wardrobe;
+const pjKey = c => { if (!WR || !c || c.kind !== 'PJ') return null; const n = String(c.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase(); return WR.pjs[n] ? n : null; };
+function dressOfSheet(c) {
+  const lay = EQ && c.layer ? EQ.get(c.layer) : null, out = EQ && c.outfit ? EQ.get(c.outfit) : null, w = EQ && c.wand ? EQ.get(c.wand) : null;
+  return { layer: c.layer ? (lay ? EQ.dressOf(lay) : 'socle') : 'socle', robe: out ? out.look || '' : '', rar: out ? out.r : '', wand: w ? w.look || 'blanc' : 'blanc' };
+}
+function dress(pj) {
+  const n = H.state.notebook; if (!n) return null;
+  const c = n.sheets.find(x => pjKey(x) === pj); return c ? dressOfSheet(c) : null;
+}
+/* Portrait : pour un PJ qui a des sprites, la pose de face avec son par-dessus ; sinon l'image glissée sur la fiche. */
+function portraitOf(c) {
+  const k = pjKey(c);
+  if (k) { const id = `s-pj-${k}-${dressOfSheet(c).layer}-face`; if (H.hasSprite(id)) return id; if (H.hasSprite(`s-pj-${k}-socle-face`)) return `s-pj-${k}-socle-face`; }
+  return c.portrait && H.hasSprite(c.portrait) ? c.portrait : '';
+}
 let eqOpen = null; // « idFiche:emplacement » dont la liste de choix est ouverte
 const slotOpen = (c, sl) => sl.open || (sl.lvl > 0 && c.level >= sl.lvl);
 function publicSheets() {
@@ -66,7 +84,7 @@ function publicSheets() {
     watch: c.watch && H.hasSprite(c.watch) ? H.publicSrc(c.watch) : '',
     equip: EQUIP.map(q => { const it = eqItem(c, q.k); return { k: q.k, ic: q.ic, n: q.n, src: c[q.k] && H.hasSprite(c[q.k]) ? H.publicSrc(c[q.k]) : '', name: eqName(c, q.k),
       rar: it ? (EQ.RARITY[it.r] || EQ.RARITY.commun).n : '', col: it ? (EQ.RARITY[it.r] || EQ.RARITY.commun).c : '', desc: it ? EQ.parts(it) : [] }; }),
-    portrait: c.portrait && H.hasSprite(c.portrait) ? H.spriteSrc(c.portrait) : '',
+    portrait: portraitOf(c) ? H.spriteSrc(portraitOf(c)) : '',
     slots: c.slots.map(sl => slotOpen(c, sl) ? { open: true, name: sl.name || 'Sort', desc: sl.desc } : { open: false, lvl: sl.lvl }),
   }; });
 }
@@ -116,6 +134,7 @@ function render() {
   else if (n.tab === 'items') body.innerHTML = EQ ? EQ.renderEditor() : '';
   else body.innerHTML = renderSheets(n);
   if (sc != null) body.scrollTop = sc;
+  if (H.refreshWardrobe) H.refreshWardrobe();
 }
 
 function renderEvents(n) {
@@ -139,7 +158,7 @@ function renderEvents(n) {
 
 function renderSheets(n) {
   const cards = n.sheets.map(c => {
-    const src = c.portrait && H.hasSprite(c.portrait) ? H.spriteSrc(c.portrait) : '';
+    const src = portraitOf(c) ? H.spriteSrc(portraitOf(c)) : '';
     return `<div class="nb-card sheet" data-sh="${esc(c.id)}">
       <div class="sh-top">
         <div class="sh-portrait" title="Glisse ici un personnage depuis la bibliothèque">${src ? `<img src="${esc(src)}" alt="">` : '<span>Glisse un<br>portrait ici</span>'}</div>
@@ -186,7 +205,7 @@ function renderSheets(n) {
       <textarea data-sf="inventory" rows="2">${esc(c.inventory)}</textarea>` : `<textarea data-sf="spells" rows="2" placeholder="Sorts, attaques">${esc(c.spells)}</textarea>`}
       <input data-sf="fetish" value="${esc(c.fetish)}" placeholder="Objet fétiche (1 fois par scène)">
       <textarea data-sf="notes" rows="2" placeholder="Notes MJ, secrets (jamais montrés au joueur)">${esc(c.notes)}</textarea>
-      <div class="sh-foot"><button data-a="sh-place" ${c.portrait ? '' : 'disabled title="Ajoute d\'abord un portrait"'}>Poser sur la scène</button><button data-a="sh-del" class="danger">Supprimer</button></div>
+      <div class="sh-foot"><button data-a="sh-place" ${portraitOf(c) ? '' : 'disabled title="Ajoute d\'abord un portrait"'}>Poser sur la scène</button><button data-a="sh-del" class="danger">Supprimer</button></div>
     </div>`;
   }).join('');
   return `<p class="nb-rule"><b>Règle</b> : d20 + stat. Facile 10 · Moyen 13 · Difficile 16. Stats de +0 à +3. 10 PV, dégâts d4 à d6.</p>
@@ -274,8 +293,8 @@ body.addEventListener('click', e => {
       return;
     }
     case 'sh-place': {
-      if (!c.portrait) return;
-      const t = H.addToken(c.portrait, 50, 85); if (!t) return;
+      const pr = portraitOf(c); if (!pr) return;
+      const t = H.addToken(pr, 50, 85); if (!t) return;
       t.name = c.name || t.name; t.showLabel = true; t.hp = c.hp; t.hpMax = c.hpMax;
       H.save(); H.renderTokens(); return;
     }
@@ -304,6 +323,6 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey) { btn.click(); }
 });
 
-window.HSM_nb = { render, publicSheets };
+window.HSM_nb = { render, publicSheets, dress, portraitOf };
 render();
 })();
