@@ -9,10 +9,18 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10);
 const STATS = [['int', 'INT'], ['cha', 'CHA'], ['agi', 'AGI'], ['vol', 'VOL']];
+/* Médailles du financier (Delia) : 1 gagnée par affrontement, 3 au plus. Après un jet raté, elle en dépense une
+   et lance la pièce : pile = elle relance. Le résultat s'affiche en grand sur la scène et sur les téléphones.
+   Secret du MJ : c'est une bénédiction gobeline (Banque Cantonale Gobeline), qu'elle ignore au début. */
+const MEDAL_MAX = 3;
+const MEDAL_RULE = 'Médailles (3 max) : 1 gagnée par affrontement. Après un jet raté, dépense une médaille et lance la pièce : pile = tu relances.';
+const OLD_FIN = { skills: 'Audit Magique (INT+CHA) : identifier la valeur ou le risque.\nNégociation Helvétique (CHA) : réduire un prix, influencer un PNJ.\nOptimisation Fiscale (INT) : détourner ou économiser une ressource.',
+  itemDesc: 'Récupéré au coffre UMS. Starter : Livre de comptes magiques.' };
+const hasMedals = c => c && c.kind === 'PJ' && c.role === 'financier';
 /* Spécialités (document « Projet Dnd ») */
 const ROLES = {
-  financier: { label: 'Financier 💰', skills: 'Audit Magique (INT+CHA) : identifier la valeur ou le risque.\nNégociation Helvétique (CHA) : réduire un prix, influencer un PNJ.\nOptimisation Fiscale (INT) : détourner ou économiser une ressource.',
-    item: 'Sac magique', itemDesc: 'Récupéré au coffre UMS. Starter : Livre de comptes magiques.' },
+  financier: { label: 'Financier 💰', skills: 'Audit Magique (INT+CHA) : identifier la valeur ou le risque.\nNégociation Helvétique (CHA) : réduire un prix, influencer un PNJ.\nOptimisation Fiscale (INT) : détourner ou économiser une ressource.\n' + MEDAL_RULE,
+    item: 'Sac magique', itemDesc: 'Récupéré au coffre UMS. Starter : Médaillier (son ancien livre de comptes magiques, où elle range ses médailles).' },
   cuisinier: { label: 'Cuisinier magique 🍝', skills: 'Maître Tuppermagie (INT) : conserver un objet ou une potion.\nAlchimie CulinR (INT + d6) : créer une potion ou un plat à effet fun.\nGoût Infini (INT) : identifier ingrédients et potions.',
     item: 'Tuppermagie', itemDesc: 'Peut contenir une ressource ou une potion et la conserver pour toujours. Parfois, le contenu prend un goût de plastique.' },
   stickers: { label: 'Collectionneur de stickers 🃏', skills: 'Application précise (AGI) : coller un effet d\'état sur un ennemi ou un objet.\nŒil du Collectionneur (INT) : repérer les stickers rares.\nCatalogue mental (INT) : connaître les effets déjà vus.',
@@ -37,6 +45,11 @@ function fillSheet(c) {
   if (c.item == null) c.item = R ? R.item : '';
   if (c.itemDesc == null) c.itemDesc = R ? R.itemDesc : '';
   if (c.inventory == null) c.inventory = 'Baguette de pain\n50 pièces d\'or';
+  if (c.role === 'financier') { // anciennes fiches : le livre de comptes devient le médaillier
+    if (c.skills === OLD_FIN.skills) c.skills = ROLES.financier.skills;
+    if (c.itemDesc === OLD_FIN.itemDesc) c.itemDesc = ROLES.financier.itemDesc;
+  }
+  if (hasMedals(c) && c.medals == null) c.medals = 0;
   return c;
 }
 /* Équipement : chaque emplacement prend un objet du catalogue (app/equipment.js) : montre, robe, par-dessus, baguette.
@@ -89,6 +102,7 @@ function publicSheets() {
     id: c.id, name: c.name, house: c.house, level: c.level, color: c.color, hp: c.hp, hpMax: c.hpMax,
     role: ROLES[c.role] ? ROLES[c.role].label : '', skills: c.skills, item: c.item, itemDesc: c.itemDesc, inventory: c.inventory,
     int: c.int, cha: c.cha, agi: c.agi, vol: c.vol, fetish: c.fetish,
+    medals: hasMedals(c) ? Math.max(0, Math.min(MEDAL_MAX, +c.medals || 0)) : null, medalMax: MEDAL_MAX,
     watch: c.watch && H.hasSprite(c.watch) ? H.publicSrc(c.watch) : '',
     equip: EQUIP.map(q => { const it = eqItem(c, q.k); return { k: q.k, ic: q.ic, n: q.n, src: c[q.k] && H.hasSprite(c[q.k]) ? H.publicSrc(c[q.k]) : '', name: eqName(c, q.k),
       rar: it ? (EQ.RARITY[it.r] || EQ.RARITY.commun).n : '', col: it ? (EQ.RARITY[it.r] || EQ.RARITY.commun).c : '', desc: it ? EQ.parts(it) : [] }; }),
@@ -98,6 +112,8 @@ function publicSheets() {
   }; });
 }
 
+/* Secret à révéler plus tard : l'origine des médailles de Delia. Ajouté une fois à l'onglet Histoire des parties existantes. */
+const GOBLIN_SECRET = `- SECRET · Les médailles de Delia : sa chance (médaille dépensée, pièce lancée, pile = relance) vient d'une bénédiction gobeline de la Banque Cantonale Gobeline. Delia l'ignore au début et croit à un don ou à de la chance. À révéler plus tard (un gobelin de la banque la reconnaît, une médaille porte un poinçon gobelin…). Pourquoi la banque l'a bénie, et ce qu'elle attend en retour : à décider.`;
 const STORY = `LE MONDE
 - La magie suisse coule en 7 flux. Helvetia en est la gardienne.
 - Le Cor des Alpes sonne depuis le Cervin tous les 777 ans.
@@ -109,6 +125,7 @@ L'ÉCOLE : Hörnli School Magical
 
 L'INTRIGUE (ce que les joueurs ignorent)
 - …
+${GOBLIN_SECRET}
 
 CE QUE LES JOUEURS SAVENT DÉJÀ
 - …
@@ -124,7 +141,16 @@ function nb() {
     { id: uid(), name: 'Laura', kind: 'PJ', house: '', player: '', portrait: '', int: 0, cha: 0, agi: 0, vol: 0, hp: 10, hpMax: 10, spells: '', fetish: '', notes: '' },
   ] };
   st.notebook.sheets.forEach(fillSheet);
-  return st.notebook;
+  const n = st.notebook;
+  if (!n.goblinSecret) { // parties existantes : le secret des médailles rejoint l'intrigue
+    n.goblinSecret = true;
+    if (!/bénédiction gobeline/i.test(n.story || '')) {
+      const head = "L'INTRIGUE (ce que les joueurs ignorent)", i = (n.story || '').indexOf(head);
+      n.story = i < 0 ? (n.story ? n.story + '\n\n' : '') + head + '\n' + GOBLIN_SECRET
+        : n.story.slice(0, i + head.length) + '\n' + GOBLIN_SECRET + n.story.slice(i + head.length);
+    }
+  }
+  return n;
 }
 
 const panel = $('#notebook'), body = $('#nb-body'), btn = $('#btn-notebook');
@@ -185,6 +211,12 @@ function renderSheets(n) {
         <label>PV<span class="stepper"><button data-a="hp-">−</button><b>${c.hp}/${c.hpMax}</b><button data-a="hp+">+</button></span><button class="roll" data-a="hpmax" title="PV max +1">max+</button></label>
       </div>
       <div class="sh-roll" hidden></div>
+      ${hasMedals(c) ? `<div class="sh-medals" title="1 médaille par affrontement, ${MEDAL_MAX} au plus. Après un jet raté : dépense une médaille, pile = relance.">
+        <span class="sh-sub">🏅 Médailles</span>
+        <span class="md-pips">${Array.from({ length: MEDAL_MAX }, (_, i) => `<i class="${i < c.medals ? 'on' : ''}">🏅</i>`).join('')}</span>
+        <span class="stepper"><button data-a="md-" title="Retirer une médaille">−</button><b>${c.medals}/${MEDAL_MAX}</b><button data-a="md+" title="Affrontement gagné : +1 médaille">+</button></span>
+        <button class="roll md-coin" data-a="coin" ${c.medals > 0 ? '' : 'disabled'} title="Après un jet raté : dépense une médaille et lance la pièce (vu par les joueurs)">🪙 Lancer la pièce</button>
+      </div>` : ''}
       ${c.kind === 'PJ' ? `<div class="sh-row sh-lv">
         <label>Niveau<span class="stepper"><button data-a="lv-">−</button><b>${c.level}</b><button data-a="lv+">+</button></span></label>
         <select data-sf="role"><option value="">Spécialité…</option>${Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${c.role === k ? ' selected' : ''}>${r.label}</option>`).join('')}</select>
@@ -280,6 +312,9 @@ body.addEventListener('click', e => {
     case 'hp-': c.hp = Math.max(0, c.hp - 1); break;
     case 'hp+': c.hp = Math.min(c.hpMax, c.hp + 1); break;
     case 'hpmax': c.hpMax += 1; break;
+    case 'md-': c.medals = Math.max(0, (+c.medals || 0) - 1); break;
+    case 'md+': c.medals = Math.min(MEDAL_MAX, (+c.medals || 0) + 1); break;
+    case 'coin': { const r = flipCoin(c); if (!r) return; render(); const o2 = body.querySelector(`[data-sh="${c.id}"] .sh-roll`); if (o2) { o2.hidden = false; o2.textContent = r; } return; }
     case 'lv-': c.level = Math.max(1, c.level - 1); break;
     case 'lv+': c.level = Math.min(20, c.level + 1); break;
     case 'roll': {
@@ -314,6 +349,23 @@ body.addEventListener('click', e => {
   if (/^hp/.test(a)) H.renderTokens(); // les jetons de ce personnage sur la scène suivent la fiche
 });
 
+/* Pièce du financier : dépense une médaille, pile = relance. Montrée en grand sur la scène et aux téléphones.
+   Appelée depuis la fiche du Carnet ou depuis le téléphone du joueur (voir live.js). */
+function flipCoin(c) {
+  if (!hasMedals(c) || !(+c.medals > 0)) return null;
+  const a32 = new Uint32Array(1); crypto.getRandomValues(a32);
+  const pile = (a32[0] & 1) === 0;
+  c.medals = (+c.medals || 0) - 1;
+  H.save();
+  if (H.coin) H.coin(pile, c.name || '');
+  return `${c.name || 'Personnage'} · 🪙 médaille dépensée (${c.medals}/${MEDAL_MAX} restantes) → ${pile ? 'PILE : relance !' : 'FACE : pas de relance'}`;
+}
+function coinFor(id) {
+  const c = H.state.notebook && H.state.notebook.sheets.find(x => x.id === id);
+  if (!c || !flipCoin(c)) return false;
+  render(); return true;
+}
+
 /* Glisser un personnage de la bibliothèque sur une fiche = portrait. */
 body.addEventListener('dragover', e => { const sh = e.target.closest('[data-sh]'); if (sh && [...e.dataTransfer.types].includes('text/hsm-sprite')) { e.preventDefault(); sh.classList.add('drop'); } });
 body.addEventListener('dragleave', e => { const sh = e.target.closest('[data-sh]'); if (sh) sh.classList.remove('drop'); });
@@ -336,6 +388,6 @@ document.addEventListener('keydown', e => {
 
 /* Fiches des PJ jouables (avec un corps de la garde-robe), pour l'écran « Joueurs ». */
 function playable() { const n = H.state.notebook; return n ? n.sheets.filter(c => c.kind === 'PJ').map(fillSheet).filter(c => pjKey(c)) : []; }
-window.HSM_nb = { render, publicSheets, dress, portraitOf, playable, pjKey, headOf };
+window.HSM_nb = { render, publicSheets, dress, portraitOf, playable, pjKey, headOf, coinFor };
 render();
 })();
