@@ -52,6 +52,14 @@ Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seu
 
 Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
 
+## Équipement des personnages
+
+Chaque fiche PJ du Carnet a un bloc **Équipement** avec trois emplacements : ⌚ **Montre**, 🧥 **Tenue** et 🪄 **Baguette**.
+
+- Clic sur la case : la liste des objets de la bibliothèque s'ouvre (Swatch magiques, tenues, baguettes). Tu peux aussi **glisser n'importe quel objet** de la bibliothèque sur un emplacement.
+- À côté, un nom libre (« Robe étoilée », « Baguette tradition, mie de chêne »…).
+- Sur le téléphone, **📜 Ma fiche** montre l'équipement en trois cartes sous le portrait. La montre sert aussi de skin à l'horloge.
+
 ## Plan de l'école
 
 Bouton **🗺 Plan** (ou touche `P`) : le plan complet de l'école s'ouvre, pour toi seul.
@@ -70,7 +78,7 @@ Bouton **🕰** dans la barre (ou touche `T`) : l'heure de la partie, réglable 
 - **Réglage libre** : −1 h, −15, −5, +5, +15, +1 h, jour et heure exacts, « Lendemain matin », heure du couvre-feu. ⌘Z annule.
 - **Emploi du temps** : cours, repas et astronomie de la semaine, modifiables ligne par ligne (jour, heures, salle). « Emploi du temps de départ » remet celui d'origine.
 - **Côté joueurs** : l'heure s'affiche en haut à droite de la scène (écran partagé et téléphones), avec le prochain cours quand il approche. Sur le téléphone, un toucher sur l'heure ouvre l'emploi du temps de la semaine.
-- **Montres équipables** : dans la fiche PJ du Carnet, « ⌚ Montre équipée » choisit une des Swatch magiques. Le téléphone du joueur affiche alors l'heure dans sa montre, avec un écran digital dessous. Sur la scène, c'est la montre du premier joueur équipé (ou celle que tu choisis dans 🕰).
+- **Montres équipables** : dans le bloc **Équipement** de la fiche PJ du Carnet, l'emplacement ⌚ Montre choisit une des Swatch magiques. Le téléphone du joueur affiche alors l'heure dans sa montre, avec un écran digital dessous. Sur la scène, c'est la montre du premier joueur équipé (ou celle que tu choisis dans 🕰).
 
 ## Cahiers magiques des joueurs
 
