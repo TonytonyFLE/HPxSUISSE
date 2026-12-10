@@ -130,6 +130,15 @@ Une fois le cahier donné, bouton **📓 Cahier** (le joueur choisit son personn
 
 De ton côté, bouton **📓 Cahiers** (ou touche `C`) : un onglet par joueur. Tu peux lire et écrire partout, et **glisser une image** sur une page (personnage, objet, décor ou document de la bibliothèque, ou image de ton ordinateur ; bouton **🖼 Image** aussi). **🔒 Verrouiller** rend une page lisible mais non modifiable par le joueur : c'est ce qui servira plus tard à ranger les livres de cours dans le cahier.
 
+### Trombinoscope
+
+Dans **📓 Cahiers**, onglet **👥 Trombinoscope** : les 40 élèves (les 12 élèves nommés et les 28 figurants, avec un nom chacun), le trio rival et le staff (directrice, bibliothécaire, concierge, infirmière, cuisinier, un prof par cours).
+
+- **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
+- Chaque personne reste un **?** sur les téléphones tant que tu ne l'as pas révélée : clic sur sa tête, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur la catégorie affichée (élèves, trio, profs et staff).
+- Sur la fiche d'une personne, tu changes son nom, sa maison, son année, son rôle, sa description, et son image (glisse un personnage de la bibliothèque ou une image de ton ordinateur). **+ Prof ou staff** / **+ Élève** ajoute une nouvelle personne, **Retirer du trombinoscope** l'enlève.
+- Le joueur ouvre une tête révélée pour la voir en grand et écrire **ses notes** sur cette personne. Tu vois ses notes dans son onglet (section Trombinoscope).
+
 Les cahiers sont enregistrés avec la partie (navigateur et fichier de sauvegarde). Ils ne sont pas concernés par **↶ Annuler**, pour qu'une annulation n'efface jamais les notes des joueurs.
 
 ## Suivre la scène sur téléphone
