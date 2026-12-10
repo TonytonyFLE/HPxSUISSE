@@ -17,7 +17,7 @@ const NB = () => window.HSM_nb;
 
 const POCKETS = 3, POCKET_STACK = 3;
 const KINDS = {
-  potion: { ic: '🧪', n: 'Potion' }, food: { ic: '🍫', n: 'Nourriture' }, acc: { ic: '💍', n: 'Accessoire' },
+  potion: { ic: '🧪', n: 'Potion' }, ingr: { ic: '🌿', n: 'Ingrédient' }, food: { ic: '🍫', n: 'Nourriture' }, acc: { ic: '💍', n: 'Accessoire' },
   watch: { ic: '⌚', n: 'Montre' }, doc: { ic: '📜', n: 'Document' }, key: { ic: '🗝️', n: 'Clé' },
   money: { ic: '🪙', n: 'Argent' }, equip: { ic: '🎽', n: 'Équipement' }, obj: { ic: '📦', n: 'Objet' },
 };
