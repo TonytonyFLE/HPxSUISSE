@@ -33,6 +33,7 @@ if (H.viewer) {
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'state') H.apply(msg.data);
       else if (msg.type === 'dice') H.dice(msg.n, msg.v);
+      else if (msg.type === 'coin') H.coin(msg.pile, msg.name);
     });
     conn.on('close', () => { if (window.HSM_cahier) window.HSM_cahier.online(false); });
     conn.on('close', () => { say('Connexion perdue… nouvel essai.'); reconnect(); });
@@ -85,6 +86,7 @@ function open() {
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'hello') { c.pj = typeof msg.pj === 'string' ? msg.pj.slice(0, 40) : null; try { c.send(stateFor(c)); } catch (e) {} }
       else if (msg.type === 'cahier' && c.pj && window.HSM_cahier) window.HSM_cahier.fromPlayer(c.pj, msg);
+      else if (msg.type === 'coin' && c.pj && window.HSM_nb) window.HSM_nb.coinFor(c.pj); // médaille de Delia, depuis son téléphone
       else if (msg.type === 'perso' && window.HSM_players) window.HSM_players.fromPlayer(msg);
     });
     c.on('close', () => { conns.delete(c); setStatus(); });
@@ -118,5 +120,6 @@ btn.onclick = () => {
 window.HSM_live = {
   changed() { if (!conns.size || timer) return; timer = setTimeout(() => { timer = null; sendState(); }, 80); },
   dice(n, v) { send({ type: 'dice', n, v }); },
+  coin(pile, name) { send({ type: 'coin', pile, name }); },
 };
 })();
