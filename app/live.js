@@ -85,6 +85,7 @@ function open() {
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'hello') { c.pj = typeof msg.pj === 'string' ? msg.pj.slice(0, 40) : null; try { c.send(stateFor(c)); } catch (e) {} }
       else if (msg.type === 'cahier' && c.pj && window.HSM_cahier) window.HSM_cahier.fromPlayer(c.pj, msg);
+      else if (msg.type === 'perso' && window.HSM_players) window.HSM_players.fromPlayer(msg);
     });
     c.on('close', () => { conns.delete(c); setStatus(); });
     c.on('error', () => { conns.delete(c); setStatus(); });

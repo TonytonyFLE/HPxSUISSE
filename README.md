@@ -87,6 +87,12 @@ Le trio rival (**Mara, Mattia, Jonas**) a aussi ses 4 poses (dans *Élèves et r
 
 Les **12 élèves nommés** (Noémie, Luca, Elif, Fabian, Ladina, Kofi, Anouk, Timo, Sophie, Jan, Chiara, Yannick) ont aussi leurs 4 poses et leurs étincelles. Les **28 figurants** sont rangés par planche (« Figurants 1re année », « 2e-3e », « 4e-5e », « 6e-7e ») avec seulement *de face* et *de dos* ; leur nom dit l'année, la maison et un signe distinctif (ex. « Élève 1re · Schmitelingrrr · crapaud »), pratique pour la recherche. Planches sources : `Figurants N face.png` + `Figurants N dos.png`, 4 élèves de gauche à droite.
 
+### Noms et têtes des joueurs
+
+Bouton **🎭 Joueurs** : chaque joueur garde un corps (Laura, Delia ou Björn) et toutes ses tenues, mais choisit son **nom** et sa **tête**. Le MJ peut tout régler lui-même, ou cocher « Ouvrir le choix sur les téléphones » : chaque téléphone a alors un bouton **🎭 Mon perso**, le joueur envoie son choix et le MJ le valide (✓) ou le refuse (✕). Le nom remplace Laura, Delia ou Björn partout (fiche, jetons, cahier).
+
+Les têtes se génèrent avec ChatLLM à partir du socle (prompts dans le plan des sprites) et se nomment `Laura tête Rose.png`, `Bjorn tête Bonnet.png`… ; `tools/pj_wardrobe.py` cale la tête sur le corps et la colle sur toutes les tenues et toutes les poses. Les nouveaux cheveux doivent couvrir ceux d'origine.
+
 Pour refaire ou ajouter des variantes : planches ChatLLM de 4 poses sur fond blanc, nommées `Laura socle.png`, `Delia pull.png`, `Bjorn écharpe Pescolupi.png`…, puis `python3 tools/pj_wardrobe.py "dossier des planches"` (détourage, calage sur le socle, calques robe, `assets/wardrobe.js`).
 
 ## Plan de l'école

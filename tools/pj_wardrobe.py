@@ -156,10 +156,17 @@ def main(src):
     files = sorted(f for f in os.listdir(src) if f.lower().endswith(('.png', '.webp', '.jpg', '.jpeg')))
     by = {}
     figs = {}
+    heads = {}
     for f in files:
         mf = re.match(r'figurants\s*(\d+)\s*(face|dos)', norm(f))
         if mf:
             figs.setdefault(int(mf.group(1)), {})[mf.group(2)] = os.path.join(src, f); continue
+        mh = re.match(r'(\w+)\s+tete\s+(.+)$', norm(os.path.splitext(f)[0]))
+        hw = mh and next((k for k in PJS if mh.group(1) == k), None)
+        if hw:
+            label = re.split(r'(?i)t[êe]te\s+', os.path.splitext(f)[0], maxsplit=1)[-1].strip()
+            slug = re.sub(r'[^a-z0-9]+', '', mh.group(2))
+            heads.setdefault(hw, {})[slug] = (label[:1].upper() + label[1:], os.path.join(src, f)); continue
         who, lay = parse(f)
         if who and lay:
             by.setdefault(who, {})[lay[1]] = os.path.join(src, f)
@@ -172,7 +179,7 @@ def main(src):
         if 'socle' not in layers:
             print(f'{who} : pas de socle, ignoré'); continue
         split_all = {k: split(p) for k, p in layers.items()}
-        write_pj(data, who, split_all, POSES)
+        write_pj(data, who, split_all, POSES, heads=heads.get(who, {}))
 
     for n, pair in sorted(figs.items()):
         if n not in FIGURANTS or set(pair) != {'face', 'dos'}:
@@ -197,7 +204,7 @@ def main(src):
         who = s['id'].split('-')[2]
         if who.startswith('fig') and who[3:].isdigit():
             return (len(keys), int(who[3:]), 0)
-        return (keys.index(who), 0, order[s['id'].split('-', 3)[3]])
+        return (keys.index(who), 0, order.get(s['id'].split('-', 3)[3], 99))
     data['sheets'].sort(key=sk)
     with open(OUT_JS, 'w', encoding='utf-8') as fh:
         fh.write('// Généré par tools/pj_wardrobe.py : jetons des PJ par par-dessus et par pose, calques robe.\nwindow.HSM_WARDROBE = ')
@@ -208,10 +215,11 @@ def main(src):
     open(p, 'w', encoding='utf-8').write(s)
 
 
-def write_pj(data, who, split_all, poses, with_fx=True):
+def write_pj(data, who, split_all, poses, with_fx=True, heads=None):
     """Cale toutes les variantes d'un personnage sur son socle et écrit jetons, calques et planche(s)."""
     NP = len(poses)
     sheets = []
+    canv = {}
     ref = split_all['socle']
     # échelle de chaque variante, pose par pose, sur la hauteur du socle
     scale = {k: [((ref[i]['bot'] - ref[i]['top']) / max(1, v[i]['bot'] - v[i]['top'])) for i in range(NP)] for k, v in split_all.items()}
@@ -243,6 +251,7 @@ def write_pj(data, who, split_all, poses, with_fx=True):
             canvas = Image.new('RGBA', (W, Ht), (0, 0, 0, 0))
             canvas.alpha_composite(Image.fromarray(rgba, 'RGBA').resize((cw, ch), Image.LANCZOS), (max(0, ox), max(0, oy)))
             c = np.array(canvas); c[:, :, 3] = np.where(c[:, :, 3] > 110, 255, 0); canvas = Image.fromarray(c, 'RGBA')
+            canv[(k, i)] = c
             sid = f's-pj-{who}-{k}-{pose}'
             rel = f'assets/sprites/personnages-joueurs/garde-robe/{who}-{k}-{pose}.webp'
             canvas.save(os.path.join(ROOT, rel), 'WEBP', quality=88, method=6)
@@ -269,7 +278,105 @@ def write_pj(data, who, split_all, poses, with_fx=True):
             data['fx'][sid] = fx
         data['sheets'].append(sheet); sheets.append(sheet)
         print(f'{who} {k} : ok')
+    if heads:
+        data['pjs'][who]['heads'] = []
+        for slug, (label, path) in sorted(heads.items()):
+            new = split(path)
+            hs = {'id': f's-pj-{who}-tete-{slug}', 'name': f'{PJS[who]} · tête {label}', 'group': 'Personnages joueurs', 'hidden': True, 'items': []}
+            for i, pose in enumerate(poses):
+                head_rgba, erase = head_layer(canv[('socle', i)], new[i], f)
+                for k in split_all:
+                    c = canv[(k, i)].copy()
+                    c[erase] = 0
+                    m = head_rgba[:, :, 3] > 0
+                    c[m] = head_rgba[m]
+                    sid = f's-pj-{who}-{k}-{pose}-h-{slug}'
+                    rel = f'assets/sprites/personnages-joueurs/garde-robe/{who}-{k}-{pose}-h-{slug}.webp'
+                    Image.fromarray(c, 'RGBA').save(os.path.join(ROOT, rel), 'WEBP', quality=88, method=6)
+                    hs['items'].append({'id': sid, 'name': f'{PJS[who]} tête {label} ({POSE_NAMES[pose]})', 'src': rel, 'w': c.shape[1], 'h': c.shape[0],
+                                        'pj': who, 'layer': k, 'pose': pose, 'head': slug})
+            data['pjs'][who]['heads'].append({'id': slug, 'name': label})
+            data['sheets'].append(hs)
+            print(f'{who} tête {label} : ok')
     return sheets
+
+
+def neck_row(alpha):
+    """Ligne du cou : la rangée la plus étroite entre la tête et les épaules."""
+    ys = np.nonzero(alpha.any(1))[0]; top, bot = ys.min(), ys.max(); h = bot - top
+    a, b = int(top + 0.15 * h), int(top + 0.42 * h)
+    w = alpha[a:b].sum(1)
+    return a + int(np.argmin(w)), top, bot
+
+
+def head_part(rgba, neck, top, bot, ref=None):
+    """Tête (plus grosse tache au-dessus du cou) + cheveux qui descendent plus bas (même couleur, reliés à la tête)."""
+    al = rgba[:, :, 3] > 0
+    up = al.copy(); up[neck:] = False
+    lab, n = ndi.label(up)
+    if not n:
+        return np.zeros_like(al)
+    sz = ndi.sum(up, lab, range(1, n + 1)); head = lab == 1 + int(np.argmax(sz))
+    ys = np.nonzero(head.any(1))[0]; hy0 = ys.min(); hh = max(1, neck - hy0)
+    rgb = rgba[:, :, :3].astype(np.int16)
+    zone = head.copy(); zone[int(hy0 + 0.3 * hh):] = False
+    hair = np.median(rgb[zone], axis=0) if zone.any() else np.array([80, 60, 50])
+    near = al & (np.abs(rgb - hair).sum(2) < 90)
+    if ref is not None:  # ne garde que ce qui a changé par rapport au socle
+        near &= (np.abs(rgb - ref[:, :, :3].astype(np.int16)).sum(2) > 60) | (ref[:, :, 3] == 0)
+    near[:neck] = False; near[int(neck + 0.35 * (bot - top)):] = False
+    xs = np.nonzero(head.any(0))[0]; pad = int(0.25 * (xs.max() - xs.min()))
+    near[:, :max(0, xs.min() - pad)] = False; near[:, xs.max() + pad:] = False
+    both = head | near
+    lab, n = ndi.label(both)
+    keep = np.unique(lab[head]); keep = keep[keep > 0]
+    return np.isin(lab, keep)
+
+
+def head_layer(base, p, f):
+    """Cale la pose « tête » sur le socle (corps sous le cou) et rend (calque tête RGBA, zone à effacer)."""
+    Ht, W = base.shape[:2]
+    ba = base[:, :, 3] > 0
+    neck, top, bot = neck_row(ba)
+    body = ba.copy(); body[:int(neck + 0.06 * (bot - top))] = False
+    by, bx = np.nonzero(ba[int(bot - 0.06 * (bot - top)):bot + 1]); bfoot = bx.mean()
+    y0, y1, x0, x1 = p['top'], p['bot'] + 1, p['x0'], p['x1'] + 1
+    src = np.dstack([p['rgb'][y0:y1, x0:x1], np.where(p['mask'][y0:y1, x0:x1], 255, 0).astype(np.uint8)])
+    srcim = Image.fromarray(src, 'RGBA')
+    pfoot = p['foot'] - x0
+
+    def place(s, dx, dy, small=1):
+        cw, ch = max(1, int(round((x1 - x0) * s / small))), max(1, int(round((y1 - y0) * s / small)))
+        im = srcim.resize((cw, ch), Image.NEAREST if small > 1 else Image.LANCZOS)
+        out = Image.new('RGBA', (W // small, Ht // small), (0, 0, 0, 0))
+        ox = int(round(bfoot / small - pfoot * s / small)) + dx; oy = int(round(bot / small)) + 1 - ch + dy
+        out.paste(im, (ox, oy), im)
+        return np.array(out)
+
+    sm = 2
+    bs = body[::sm, ::sm][:Ht // sm, :W // sm]
+    best = (-1, f, 0, 0)
+    for s in np.arange(0.86, 1.15, 0.015) * f:
+        a = place(s, 0, 0, sm)[:, :, 3] > 110
+        for dy in range(-6, 7):
+            sh = np.roll(a, dy, 0)
+            for dx in range(-10, 11):
+                b = np.roll(sh, dx, 1)
+                bb = b.copy(); bb[:int((neck + 0.06 * (bot - top)) / sm)] = False
+                inter = (bb & bs).sum(); uni = (bb | bs).sum()
+                if uni and inter / uni > best[0]:
+                    best = (inter / uni, s, dx, dy)
+    _, s, dx, dy = best
+    new = place(s, dx * sm, dy * sm)
+    new[:, :, 3] = np.where(new[:, :, 3] > 110, 255, 0)
+    m_new = head_part(new, neck, top, bot, ref=base)
+    m_old = head_part(base, neck, top, bot)
+    lay = np.zeros_like(new); lay[m_new] = new[m_new]
+    erase = ndi.binary_dilation(m_old, iterations=2)
+    erase[neck:] = m_old[neck:]
+    erase &= ~m_new
+    print(f'   calage {best[0]:.2f}')
+    return lay, erase
 
 
 if __name__ == '__main__':
