@@ -483,6 +483,7 @@ function openCtx(t, x, y) {
     <hr><h4>États</h4><div class="row">${STATES.map(s => `<button data-st="${s.id}" class="${t.states.includes(s.id) ? 'on' : ''}" title="${s.label}">${s.icon} ${s.label}</button>`).join('')}</div>
     <hr><h4>Points de vie</h4><div class="row"><button data-a="hp">${t.showHp ? 'Masquer' : 'Afficher'} les PV</button><button data-a="hp-">−1</button><button data-a="hp+">+1</button><button data-a="max-">max −</button><button data-a="max+">max +</button><span style="align-self:center;padding:0 4px">${t.hp}/${t.hpMax}</span></div>
     <hr><div class="row"><button data-a="small">Plus petit</button><button data-a="big">Plus grand</button><button data-a="flip">Miroir</button><button data-a="front">Devant</button><button data-a="back">Derrière</button></div>
+    ${!wardMeta(t) && window.HSM_inv ? `<div class="row"><button data-a="pickup" title="Retire l'objet de la scène et le range dans le Sac magique (Carnet → Inventaire)">🎒 Ranger dans le sac</button></div>` : ''}
     <div class="row"><button data-a="dup">Dupliquer</button><button data-a="clear">Retirer les états</button><button data-a="del" style="border-color:var(--accent2)">Supprimer</button></div>`;
   ctx.hidden = false;
   const w = ctx.offsetWidth, h = ctx.offsetHeight;
@@ -518,6 +519,7 @@ ctx.addEventListener('click', e => {
     case 'clear': t.states = []; break;
     case 'dup': { const c = { ...JSON.parse(JSON.stringify(t)), id: uid(), x: Math.min(100, t.x + 4) }; s.tokens.push(c); save(); renderTokens(); hideCtx(); return; }
     case 'del': s.tokens = s.tokens.filter(x => x.id !== t.id); save(); renderTokens(); hideCtx(); return;
+    case 'pickup': if (window.HSM_inv && window.HSM_inv.pickup(t)) s.tokens = s.tokens.filter(x => x.id !== t.id); save(); renderTokens(); hideCtx(); if (window.HSM_nb) window.HSM_nb.render(); return;
   }
   if (sh) { // PV d'un personnage qui a une fiche : on écrit dans la fiche, et tous ses jetons suivent
     sh.hp = t.hp; sh.hpMax = t.hpMax;

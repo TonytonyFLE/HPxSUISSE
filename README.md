@@ -89,6 +89,21 @@ Carnet → **Objets** : tout le catalogue, rangé par emplacement.
 - **✚ Nouvel objet** crée un objet dans l'emplacement ; **🗑 Retirer** le sort du catalogue ; **↺ Valeurs d'origine** annule tes changements sur un objet de base.
 - Les changements sont enregistrés avec la partie (Sauvegarder / Charger), annulables (⌘Z), et arrivent tout de suite sur les fiches et les téléphones.
 
+## Inventaire : poches et Sac magique
+
+Carnet → onglet **Inventaire** : tout ce que les élèves transportent.
+
+- **👝 Poches** : 3 par élève (les poches de la robe de sorcier). Une poche tient un objet, ou une pile de 3 objets identiques au plus (3 potions de soin). Utiliser un objet de sa poche = son action. La **Robe à liseré tissé** (effet « Poche secrète ») ajoute une 4e poche, cachée à toute fouille.
+- **🎒 Sac magique** : sans fond, le groupe y range tout ce qu'il trouve. Il est porté par Delia (réglable) et seul son porteur y fouille : en combat, sortir un objet lui prend son action (il peut le tendre à un allié à côté). Hors combat, c'est libre. Tu peux ouvrir l'accès à tout le groupe ou fixer une capacité (0 = sans fond).
+- **Ajouter un objet** : objets prêts (potion de soin, antidote, chocolat, pièces d'or…), ou un objet à toi avec nom, type, quantité, effet et image (cherche dans la bibliothèque ou glisses-en une). Tu peux aussi **glisser une image de la bibliothèque** directement sur le sac ou sur une poche.
+- **Ramasser sur la scène** : clic droit sur un objet posé sur la scène → **🎒 Ranger dans le sac**.
+- **Déplacer** : glisse un objet d'une poche à l'autre ou vers le sac (sur une poche occupée, les deux objets s'échangent), ou utilise le menu « Déplacer… » (poches d'un PJ, sac, poser sur la scène, jeter).
+- **Utiliser**, **−** / **+** gèrent la quantité ; ✎ change le nom, le type et l'effet (glisse une image sur l'objet ouvert pour changer son image).
+- **Équipement** : une montre, une robe, un par-dessus ou une baguette du catalogue rangé dans le sac peut être **équipé** sur un PJ (menu « Déplacer… ») ; l'ancien équipement prend sa place. Sous chaque PJ, **→🎒** range un équipement porté dans le sac.
+- Sur le téléphone, **📜 Ma fiche** montre **Mes poches** sous l'équipement et le contenu du **Sac magique** (tout le groupe le voit). Le champ texte « Bourse et divers » de la fiche reste pour l'argent et le reste.
+
+Tout est enregistré avec la partie et annulable (⌘Z).
+
 ## Sprites des joueurs (garde-robe)
 
 Laura, Delia et Björn ont chacun un jeton par **par-dessus** (robe seule, pull, tablier, gilet, 5 écharpes) et par **pose** (de face, de dos, sort, combat). Dans la bibliothèque, seule la robe seule apparaît (*Personnages joueurs*, en haut).
@@ -206,6 +221,7 @@ Les catégories se règlent en haut du script (mots-clés et dossiers).
 index.html          la table
 app/app.js          logique (scènes, jetons, états, météo, dés, sauvegarde)
 app/clock.js        horloge de jeu, emploi du temps, montres
+app/inventory.js    inventaire : poches des PJ et Sac magique
 app/app.css         style
 assets/maps/        décors (WebP)
 assets/views/       documents plein écran (fresque, album, blasons…)
