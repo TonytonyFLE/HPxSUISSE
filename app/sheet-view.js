@@ -36,6 +36,8 @@ function render() {
   const slots = (Array.isArray(c.slots) ? c.slots : []).map(sl => sl && sl.open
     ? `<div class="ms-slot open"><span class="ms-ic">✨</span><div><b>${esc(sl.name)}</b>${sl.desc ? `<small>${esc(sl.desc)}</small>` : ''}</div></div>`
     : `<div class="ms-slot"><span class="ms-ic">🔒</span><b>${sl && +sl.lvl > 0 ? 'Lv. ' + (+sl.lvl) : '???'}</b></div>`).join('');
+  const equip = Array.isArray(c.equip) && c.equip.some(q => q && (safeSrc(q.src) || q.name)) ? `<div class="ms-equip">${c.equip.filter(q => q && typeof q === 'object').slice(0, 6).map(q =>
+    `<div class="ms-eq${safeSrc(q.src) ? '' : ' empty'}">${safeSrc(q.src) ? `<img src="${esc(safeSrc(q.src))}" alt="">` : `<span class="ms-eq-ic">${esc(q.ic)}</span>`}<b>${esc(q.n)}</b>${q.name ? `<small>${esc(q.name)}</small>` : ''}</div>`).join('')}</div>` : '';
   const lines = t => esc(t).split('\n').filter(Boolean).map(l => `<li>${l}</li>`).join('');
   ov.innerHTML = `<div class="ms-card ms-${COLORS.includes(c.color) ? c.color : 'or'}">
     <div class="ms-top">
@@ -45,6 +47,7 @@ function render() {
         <div class="ms-info"><span class="ms-hp">${+c.hp || 0}/${+c.hpMax || 0}</span>${c.role ? `<span class="ms-role">${esc(c.role)}</span>` : ''}${c.house ? `<span class="ms-house">${esc(c.house)}</span>` : ''}<span class="ms-lv">Lv. ${+c.level || 1}</span></div>
       </div>
     </div>
+    ${equip}
     ${slots}
     <div class="ms-item"><b>${esc(c.item || 'Magical item')}</b>${c.itemDesc ? `<small>${esc(c.itemDesc)}</small>` : ''}</div>
     <div class="ms-more">

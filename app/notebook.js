@@ -38,6 +38,20 @@ function fillSheet(c) {
   if (c.inventory == null) c.inventory = 'Baguette de pain\n50 pièces d\'or';
   return c;
 }
+/* Équipement : chaque emplacement prend un objet de la bibliothèque (montre, tenue, baguette).
+   La montre sert aussi de skin à l'horloge sur le téléphone du joueur (voir clock.js). */
+const EQUIP = [
+  { k: 'watch', ic: '⌚', n: 'Montre', re: /swatch|montre/i, ph: 'Ex. : Swatch givrée' },
+  { k: 'outfit', ic: '🧥', n: 'Tenue', re: /tenue/i, ph: 'Ex. : robe de sorcier étoilée' },
+  { k: 'wand', ic: '🪄', n: 'Baguette', re: /baguette/i, ph: 'Ex. : baguette tradition, mie de chêne' },
+];
+function equipItems(slot) {
+  const seen = new Set(), out = [];
+  for (const g of (window.HSM_ASSETS && window.HSM_ASSETS.sprites) || []) for (const it of g.items || [])
+    if (slot.re.test(it.id + ' ' + it.name + ' ' + g.name) && !seen.has(it.id)) { seen.add(it.id); out.push(it); }
+  return out;
+}
+let eqOpen = null; // « idFiche:emplacement » dont la liste de choix est ouverte
 const slotOpen = (c, sl) => sl.open || (sl.lvl > 0 && c.level >= sl.lvl);
 function publicSheets() {
   const n = H.state.notebook; if (!n) return [];
@@ -46,6 +60,7 @@ function publicSheets() {
     role: ROLES[c.role] ? ROLES[c.role].label : '', skills: c.skills, item: c.item, itemDesc: c.itemDesc, inventory: c.inventory,
     int: c.int, cha: c.cha, agi: c.agi, vol: c.vol, fetish: c.fetish,
     watch: c.watch && H.hasSprite(c.watch) ? H.publicSrc(c.watch) : '',
+    equip: EQUIP.map(q => ({ k: q.k, ic: q.ic, n: q.n, src: c[q.k] && H.hasSprite(c[q.k]) ? H.publicSrc(c[q.k]) : '', name: String(c[q.k + 'Name'] || '') })),
     portrait: c.portrait && H.hasSprite(c.portrait) ? H.spriteSrc(c.portrait) : '',
     slots: c.slots.map(sl => slotOpen(c, sl) ? { open: true, name: sl.name || 'Sort', desc: sl.desc } : { open: false, lvl: sl.lvl }),
   }; });
@@ -150,8 +165,15 @@ function renderSheets(n) {
       <div class="sh-sub">Objet magique</div>
       <input data-sf="item" value="${esc(c.item)}" placeholder="Objet magique">
       <textarea data-sf="itemDesc" rows="2" placeholder="Ce que fait l'objet">${esc(c.itemDesc)}</textarea>
-      <div class="sh-sub">⌚ Montre équipée (l'heure s'affiche dedans sur le téléphone du joueur)</div>
-      <div class="sh-watches">${(window.HSM_clock && window.HSM_clock.watches ? window.HSM_clock.watches() : []).map(w => `<button data-watch="${esc(w.id)}" class="${c.watch === w.id ? 'on' : ''}" title="${esc(w.name)}"><img src="${esc(H.spriteSrc(w.id))}" alt=""></button>`).join('')}<button data-watch="" class="sh-nowatch${c.watch ? '' : ' on'}" title="Aucune montre">Aucune</button></div>
+      <div class="sh-sub">Équipement (visible par le joueur ; la montre affiche l'heure sur son téléphone)</div>
+      <div class="sh-equip">${EQUIP.map(q => {
+        const cur = c[q.k] && H.hasSprite(c[q.k]) ? H.spriteSrc(c[q.k]) : '';
+        const open = eqOpen === c.id + ':' + q.k;
+        return `<div class="eq-slot${open ? ' open' : ''}" data-eq-k="${q.k}" title="Clique pour choisir, ou glisse un objet de la bibliothèque ici">
+          <button data-eq-open="${q.k}" class="eq-cur">${cur ? `<img src="${esc(cur)}" alt="">` : `<span>${q.ic}</span>`}</button>
+          <div class="eq-txt"><b>${q.ic} ${q.n}</b><input data-sf="${q.k}Name" value="${esc(c[q.k + 'Name'] || '')}" placeholder="${esc(q.ph)}"></div>
+        </div>` + (open ? `<div class="eq-pick">${equipItems(q).map(it => `<button data-eq-set="${esc(it.id)}" class="${c[q.k] === it.id ? 'on' : ''}" title="${esc(it.name)}"><img src="${esc(H.spriteSrc(it.id))}" alt="" loading="lazy"></button>`).join('')}<button data-eq-set="" class="eq-none${c[q.k] ? '' : ' on'}">Aucune</button></div>` : '');
+      }).join('')}</div>
       <div class="sh-sub">Compétences de spécialité</div>
       <textarea data-sf="skills" rows="3">${esc(c.skills)}</textarea>
       <div class="sh-sub">Inventaire (visible par le joueur)</div>
@@ -197,10 +219,12 @@ body.addEventListener('change', e => {
 });
 
 body.addEventListener('click', e => {
-  const wb = e.target.closest('button[data-watch]');
-  if (wb) { // équiper une montre : elle devient le skin de l'horloge de ce joueur
-    const c = nb().sheets.find(x => x.id === wb.closest('[data-sh]').dataset.sh); if (!c) return;
-    c.watch = wb.dataset.watch; H.save(); render(); if (window.HSM_clock) window.HSM_clock.render(); return;
+  const eo = e.target.closest('button[data-eq-open]');
+  if (eo) { const k = eo.closest('[data-sh]').dataset.sh + ':' + eo.dataset.eqOpen; eqOpen = eqOpen === k ? null : k; render(); return; }
+  const es = e.target.closest('button[data-eq-set]');
+  if (es && eqOpen) { // équiper un objet ; la montre devient aussi le skin de l'horloge de ce joueur
+    const [id, k] = eqOpen.split(':'); const c = nb().sheets.find(x => x.id === id); if (!c) return;
+    c[k] = es.dataset.eqSet; eqOpen = null; H.save(); render(); if (window.HSM_clock) window.HSM_clock.render(); return;
   }
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const n = nb(), a = b.dataset.a;
@@ -249,6 +273,8 @@ body.addEventListener('drop', e => {
   const sh = e.target.closest('[data-sh]'); if (!sh) return;
   e.preventDefault(); e.stopPropagation(); sh.classList.remove('drop');
   const ref = e.dataTransfer.getData('text/hsm-sprite'); const c = nb().sheets.find(x => x.id === sh.dataset.sh);
+  const slot = e.target.closest('[data-eq-k]');
+  if (c && ref && slot) { c[slot.dataset.eqK] = ref; H.save(); render(); if (window.HSM_clock) window.HSM_clock.render(); return; }
   if (c && ref) { c.portrait = ref; H.save(); render(); }
 });
 
