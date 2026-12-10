@@ -292,3 +292,92 @@ body.editing-prep #stage::before{content:"Préparation : les joueurs ne voient p
 #my-plan .plan-paper{flex:1;min-height:0}
 #my-plan .plan-svg{flex:1;min-height:0}
 #my-plan .plan-close{align-self:center;font-size:15px;padding:8px 16px}
+
+/* ---------- Cahier magique ---------- */
+#btn-cahier.on{border-color:var(--accent)}
+#cahier-dialog{position:fixed;inset:10px 10px 10px calc(var(--side) + 10px);width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:10px 14px;box-sizing:border-box;display:none;flex-direction:column;gap:8px;z-index:60;background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:10px;box-shadow:0 12px 50px rgba(0,0,0,.7)}
+#cahier-dialog[open]{display:flex}
+.ck-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ck-head strong{color:var(--accent);font-family:Georgia,serif;font-size:17px}
+.ck-tabs{display:flex;gap:4px;flex:1}
+.ck-tab.on{background:var(--accent);color:#231a05;border-color:var(--accent);font-weight:bold}
+.ck-empty{color:var(--muted)}
+.ck-book{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr;gap:12px}
+.ck-toc{overflow-y:auto;display:flex;flex-direction:column;gap:3px;background:#2b2216;border-radius:8px;padding:8px;border:1px solid #5a4528}
+.ck-toc-h{font-family:Georgia,serif;color:#e8cf95;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin:8px 4px 2px;border-bottom:1px solid #5a4528}
+.ck-toc button{display:flex;align-items:center;gap:8px;text-align:left;background:transparent;border-color:transparent;color:#f3e6c8;padding:6px 8px}
+.ck-toc button:hover{background:rgba(255,255,255,.06)}
+.ck-toc button.on{background:#f3e6c8;color:#3b2a14}
+.ck-toc-line b{flex:1;font-weight:normal;font-size:14px}
+.ck-toc-line small{font-size:11px;opacity:.7;white-space:nowrap}
+.ck-main{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+/* Couverture */
+.ck-cover{flex:1;min-height:0;border-radius:6px 16px 16px 6px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f6e9c8;border-left:14px solid rgba(0,0,0,.35);box-shadow:inset 0 0 0 3px rgba(232,207,149,.6),inset 0 0 0 8px rgba(0,0,0,.15),0 8px 24px rgba(0,0,0,.5);text-align:center;overflow:auto}
+.ck-c-bleu{background:radial-gradient(circle at 50% 35%,#35528f,#17264a)}
+.ck-c-violet{background:radial-gradient(circle at 50% 35%,#6a3d8f,#2c1645)}
+.ck-c-vert{background:radial-gradient(circle at 50% 35%,#2f7a5e,#123a2c)}
+.ck-c-or{background:radial-gradient(circle at 50% 35%,#8a6526,#3d2a0c)}
+.ck-c-rouge{background:radial-gradient(circle at 50% 35%,#8f3434,#401212)}
+.ck-crest{max-height:38%;max-width:60%;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.ck-cover-title{font-family:Georgia,serif;font-size:34px;color:#f0d68e;letter-spacing:2px;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.ck-school{font-family:Georgia,serif;font-style:italic;color:#e8dcc0;opacity:.85}
+.ck-label{display:flex;flex-direction:column;align-items:stretch;gap:4px;background:#f6edd6;color:#5b4524;border:2px solid #c9a75a;border-radius:8px;padding:8px 14px;min-width:min(320px,80%);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.ck-label span{font-size:12px;font-style:italic}
+.ck-label input{background:transparent;border:0;border-bottom:1px dashed #b39560;border-radius:0;color:#2c1f0c;font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:22px;text-align:center;padding:2px}
+.ck-label input:focus{outline:none;border-bottom-color:#7a5a20}
+.ck-open{font-size:16px;padding:8px 18px;background:#f0d68e;color:#3b2a14;border-color:#f0d68e;font-weight:bold}
+/* Pages */
+.ck-sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ck-sec-title{font-family:Georgia,serif;font-size:20px;color:var(--accent)}
+.ck-sec-head small{color:var(--muted)}
+.ck-page{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:14px 18px 10px 44px;border-radius:4px;color:#2c1f0c;
+  background:linear-gradient(90deg,transparent 32px,#e8a0a0 32px,#e8a0a0 34px,transparent 34px),#fbf4e2;box-shadow:0 6px 20px rgba(0,0,0,.5),inset 0 0 40px rgba(160,120,60,.18)}
+.ck-page.locked{background:linear-gradient(90deg,transparent 32px,#c9b37a 32px,#c9b37a 34px,transparent 34px),#f3ead2}
+.ck-page.drop{outline:3px dashed var(--accent);outline-offset:-6px}
+.ck-page-top{display:flex;align-items:center;gap:10px}
+.ck-title{flex:1;background:transparent;border:0;border-bottom:1px solid #d9c9a3;border-radius:0;color:#3b2a14;font-family:Georgia,serif;font-size:19px;font-weight:bold;padding:2px 0}
+.ck-title:focus,.ck-text:focus{outline:none}
+.ck-num{font-size:12px;color:#8a7250;white-space:nowrap}
+.ck-imgs{display:flex;flex-wrap:wrap;gap:8px}
+.ck-imgs figure{position:relative;margin:0;background:#fff;padding:5px 5px 14px;box-shadow:0 2px 6px rgba(0,0,0,.3);transform:rotate(-1deg)}
+.ck-imgs figure:nth-child(2n){transform:rotate(1.2deg)}
+.ck-imgs img{display:block;max-height:150px;max-width:220px;object-fit:contain;cursor:zoom-in}
+.ck-loading{display:block;width:80px;height:60px;line-height:60px;text-align:center;color:#999}
+.ck-img-del{position:absolute;top:-8px;right:-8px;padding:0 6px;border-radius:50%;font-size:12px;background:#c9413b;border-color:#c9413b;color:#fff}
+.ck-text{flex:1;min-height:120px;resize:none;background:repeating-linear-gradient(transparent 0 27px,#c8d7ea 27px 28px);background-attachment:local;border:0;color:#1f2a50;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:17px;line-height:28px;padding:0}
+.ck-page-foot{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#8a7250;min-height:14px}
+.ck-full{color:#b0452a;font-weight:bold}
+.ck-drop-hint{position:absolute;right:14px;bottom:8px;font-size:11px;color:#b9a57d;pointer-events:none}
+.ck-pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ck-dots{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
+.ck-dots i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer}
+.ck-dots i.on{background:var(--accent)}
+.ck-pager button.on{border-color:var(--accent);color:var(--accent)}
+.ck-zoom{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.ck-zoom img{max-width:96vw;max-height:96vh;object-fit:contain}
+.ck-offline{grid-column:1/-1;background:#5a1f1c;color:#ffd9d4;padding:6px 10px;border-radius:6px;font-size:13px}
+/* Téléphone */
+#my-cahier-btn{position:fixed;right:12px;bottom:66px;z-index:70;font-size:16px;padding:10px 14px;border-radius:24px;background:rgba(20,18,30,.88);border:1px solid var(--accent);color:var(--accent);box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#my-cahier-btn[hidden]{display:none}
+#my-cahier-btn.new{animation:plan-btn 1s ease-in-out infinite}
+#my-cahier-btn.new::after{content:" · nouveau !"}
+#my-cahier{position:fixed;inset:0;z-index:80;background:#120f1a;padding:10px;box-sizing:border-box;display:flex;flex-direction:column}
+#my-cahier[hidden]{display:none}
+#my-cahier .ms-pick{margin:0 auto}
+#my-cahier .ck-book{grid-template-columns:1fr}
+#my-cahier .ck-book.v-cover .ck-toc,#my-cahier .ck-book.v-sec .ck-toc{display:none}
+#my-cahier .ck-book.v-toc .ck-main{display:none}
+#my-cahier .ck-book.v-toc .ck-toc button{font-size:16px;padding:9px 8px}
+#my-cahier .ck-toc{padding-top:40px}
+#my-cahier .ck-page{padding-left:38px}
+#my-cahier .ck-pager button{font-size:16px;padding:7px 12px}
+#my-cahier .ck-imgs img{max-height:110px;max-width:45vw}
+.ck-close{position:fixed;top:12px;right:12px;z-index:85;font-size:16px;padding:4px 10px;border-radius:50%}
+.ck-back{font-size:15px}
+.ck-wait{color:#fff;margin:auto;display:flex;flex-direction:column;gap:12px;align-items:center}
+@media (orientation:landscape) and (min-width:700px){
+  #my-cahier .ck-book{grid-template-columns:220px 1fr}
+  #my-cahier .ck-book .ck-toc{display:flex!important}
+  #my-cahier .ck-book.v-toc .ck-main{display:flex}
+  #my-cahier .ck-back{display:none}
+}

@@ -62,6 +62,21 @@ Bouton **🗺 Plan** (ou touche `P`) : le plan complet de l'école s'ouvre, pour
 - **Afficher en grand sur la scène** : le plan des joueurs passe par-dessus la scène (pour le partage d'écran). Un clic dessus le retire.
 - **Tout cacher** remet le plan à zéro. Tout est enregistré avec la partie et annulable (`⌘Z`).
 
+## Cahiers magiques des joueurs
+
+Chaque personnage joueur (fiche PJ du Carnet) a son **cahier magique** :
+
+- **Couverture** avec le blason de l'école et l'étiquette « Ce cahier appartient à… » où le joueur écrit son nom.
+- **Sommaire**, puis **une section par cours** (Sortilèges, Métamorphose, Potions, Défense contre les forces du mal, Histoire de la magie, Droit magique, Soins aux créatures, Cuisine magique, Botanique, Astronomie, Vol sur balai).
+- **Notes libres**, et **Notes partagées** : une section commune aux trois cahiers, où tout le groupe lit et écrit.
+- Chaque section commence avec une page ; **✚ Page** en ajoute autant qu'il en faut, 🗑 en retire une.
+
+Sur le téléphone, bouton **📓 Cahier** (le joueur choisit son personnage la première fois, comme pour « Ma fiche »). Ce qu'il écrit part vers ta table et y est enregistré ; un téléphone ne reçoit que le cahier de son personnage et les notes partagées. Le bouton clignote « nouveau ! » quand tu as écrit ou glissé quelque chose dans son cahier.
+
+De ton côté, bouton **📓 Cahiers** (ou touche `C`) : un onglet par joueur. Tu peux lire et écrire partout, et **glisser une image** sur une page (personnage, objet, décor ou document de la bibliothèque, ou image de ton ordinateur ; bouton **🖼 Image** aussi). **🔒 Verrouiller** rend une page lisible mais non modifiable par le joueur : c'est ce qui servira plus tard à ranger les livres de cours dans le cahier.
+
+Les cahiers sont enregistrés avec la partie (navigateur et fichier de sauvegarde). Ils ne sont pas concernés par **↶ Annuler**, pour qu'une annulation n'efface jamais les notes des joueurs.
+
 ## Suivre la scène sur téléphone
 
 Bouton **📱 Téléphones** : un QR code s'affiche. Les joueurs le scannent avec l'appareil photo et leur téléphone montre la scène en direct (sans l'interface ni les éléments « cachés aux joueurs »). Les lancers de dés et le carton titre apparaissent aussi chez eux. Mieux vaut tenir le téléphone à l'horizontale.

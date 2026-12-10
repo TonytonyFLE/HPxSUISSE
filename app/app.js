@@ -66,7 +66,7 @@ function loadState() {
 }
 let saveTimer = null;
 const undoStack = [], redoStack = [];
-function histJSON() { const { edit: _e, live: _l, current: _c, scenes: _s, ...rest } = state; return JSON.stringify(rest); }
+function histJSON() { const { edit: _e, live: _l, current: _c, scenes: _s, cahiers: _k, ...rest } = state; return JSON.stringify(rest); }
 syncTable();
 let committed = histJSON(), lastPush = 0;
 function save() {
@@ -91,12 +91,14 @@ function scene() {
 }
 function restore(json) {
   const r = JSON.parse(json); r.edit = state.edit; r.live = state.live;
+  r.cahiers = state.cahiers; // les cahiers des joueurs ne sont pas annulables (⌘Z n'efface jamais leurs notes)
   state = withTables(r); committed = json; lastPush = 0;
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   if (selected && !tokenById(selected)) selected = null;
   hideCtx(); renderScene(); renderLibrary(); updateUndoBtns(); renderTables();
   if (window.HSM_nb) window.HSM_nb.render();
   if (window.HSM_plan) window.HSM_plan.render();
+  if (window.HSM_cahier) window.HSM_cahier.render();
   if (live()) live().changed();
 }
 function undo() { if (!undoStack.length) return; redoStack.push(committed); restore(undoStack.pop()); }
@@ -162,7 +164,7 @@ function renderLibrary() {
     const list = (tab === 'maps' ? A.maps : A.views.map(v => ({ ...v, group: 'Documents et vues' }))).filter(m => match(m.name + ' ' + m.group));
     for (const [g, items] of groupBy(list, 'group')) {
       html += `<details class="group" open><summary>${esc(g)} (${items.length})</summary><div class="grid-maps">` +
-        items.map(m => `<div class="map-card${m.id === state.current ? ' active' : ''}" data-scene="${m.id}" title="${esc(m.name)}"><img loading="lazy" src="${u(m.thumb)}" alt=""><span>${esc(m.name)}</span></div>`).join('') +
+        items.map(m => `<div class="map-card${m.id === state.current ? ' active' : ''}" draggable="true" data-scene="${m.id}" title="${esc(m.name)}"><img loading="lazy" src="${u(m.thumb)}" alt=""><span>${esc(m.name)}</span></div>`).join('') +
         `</div></details>`;
     }
   } else {
@@ -193,6 +195,8 @@ lib.addEventListener('click', e => {
   const sp = e.target.closest('[data-sprite]'); if (sp) { const n = (scene() ? scene().tokens.length : 0) % 7; addToken(sp.dataset.sprite, 20 + n * 10, 85); };
 });
 lib.addEventListener('dragstart', e => {
+  const sc = e.target.closest('[data-scene]');
+  if (sc) { e.dataTransfer.setData('text/hsm-image', sc.dataset.scene); e.dataTransfer.effectAllowed = 'copy'; return; }
   const sp = e.target.closest('[data-sprite]'); if (!sp) return;
   e.dataTransfer.setData('text/hsm-sprite', sp.dataset.sprite); e.dataTransfer.effectAllowed = 'copy';
 });
@@ -505,10 +509,18 @@ $('#file-load').onchange = async e => {
   try {
     const data = JSON.parse(await f.text());
     for (const c of data.custom || []) { const b = await (await fetch(c.data)).blob(); await idbPut(c.id, b); customUrls.set(c.id, URL.createObjectURL(b)); }
-    state = withTables(data.state); save(); renderLibrary(); renderScene(); renderTables(); if (window.HSM_nb) window.HSM_nb.render(); if (window.HSM_plan) window.HSM_plan.render();
+    state = withTables(data.state); save(); renderLibrary(); renderScene(); renderTables(); if (window.HSM_nb) window.HSM_nb.render(); if (window.HSM_plan) window.HSM_plan.render(); if (window.HSM_cahier) window.HSM_cahier.render();
   } catch (err) { alert('Fichier de sauvegarde illisible.'); }
   e.target.value = '';
 };
+// Images perso en data URL pour les téléphones (calculées une fois, puis renvoyées).
+const dataUrls = new Map();
+function customData(ref) {
+  if (dataUrls.has(ref)) return dataUrls.get(ref);
+  dataUrls.set(ref, '');
+  idbGet(ref).then(b => b ? blobToDataUrl(b) : '').then(d => { if (d) { dataUrls.set(ref, d); if (live()) live().changed(); } }).catch(() => {});
+  return '';
+}
 function blobToDataUrl(b) { return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); }
 function flashHint(msg) { const h = $('#empty-hint'); const old = h.textContent; h.textContent = msg; stage.classList.remove('has-map'); setTimeout(() => { h.textContent = old; renderScene(); }, 1500); }
 
@@ -560,7 +572,12 @@ window.HSM = {
   sceneLabel: id => { const m = scenesById.get(id); return m ? `${m.group} · ${m.name}` : ''; },
   spriteSrc: ref => srcOf(ref),
   hasSprite: ref => spritesById.has(ref) || state.custom.some(c => c.id === ref),
-  snapshot() {
+  // Image d'un personnage, d'un objet, d'un décor ou d'un document (pour l'écran du MJ).
+  imageSrc: ref => { const m = scenesById.get(ref); return m ? u(m.src) : srcOf(ref); },
+  // Même chose pour les téléphones : les images perso partent en data URL.
+  publicSrc: ref => { const m = scenesById.get(ref); return m ? u(m.src) : ref.startsWith('c-') ? customData(ref) : srcOf(ref); },
+  addImages: files => addCustomFiles(files),
+  snapshot(pj) {
     syncTable();
     const tb = state.tables ? state.tables[state.live] : { current: state.current, scenes: state.scenes };
     const s = tb.current ? (tb.scenes[tb.current] || { filter: 'normal', weather: '', tokens: [] }) : null; const card = $('#title-card');
@@ -568,7 +585,8 @@ window.HSM = {
     return { current: tb.current, scene: s ? { ...s, tokens } : null,
       title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent },
       sheets: window.HSM_nb ? window.HSM_nb.publicSheets() : [],
-      plan: window.HSM_plan ? window.HSM_plan.public() : null };
+      plan: window.HSM_plan ? window.HSM_plan.public() : null,
+      cahier: window.HSM_cahier && pj ? window.HSM_cahier.public(pj) : null };
   },
   apply(snap) {
     if (!snap || typeof snap !== 'object') return;
@@ -580,6 +598,7 @@ window.HSM = {
     const card = $('#title-card');
     if (window.HSM_sheetView) window.HSM_sheetView.update(Array.isArray(snap.sheets) ? snap.sheets : []);
     if (window.HSM_plan) window.HSM_plan.update(snap.plan && typeof snap.plan === 'object' ? snap.plan : null);
+    if (window.HSM_cahier) window.HSM_cahier.update(snap.cahier && typeof snap.cahier === 'object' ? snap.cahier : null, Array.isArray(snap.sheets) ? snap.sheets : []);
     if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
   },
   dice: (n, v) => showDice(+n, +v),

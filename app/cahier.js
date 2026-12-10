@@ -1,0 +1,389 @@
+/* Cahier magique : un carnet par personnage joueur.
+   Couverture (blason de l'école + nom), sommaire, une section par cours, notes libres,
+   notes partagées (communes à tout le groupe). Chaque section a autant de pages que voulu.
+   - Le joueur ouvre son cahier sur son téléphone (bouton 📓 Cahier) et écrit dedans.
+     Ses modifications partent vers le MJ, qui les enregistre et renvoie l'état à tous.
+     Chaque téléphone ne reçoit que le cahier de son personnage et les notes partagées.
+   - Le MJ voit les cahiers (bouton 📓 Cahiers ou touche C), écrit dedans, y glisse des
+     images (bibliothèque ou fichiers de l'ordinateur) et peut verrouiller une page
+     (lecture seule pour le joueur).
+   Tout est rangé dans state.cahiers : enregistré avec la partie, mais pas dans ⌘Z,
+   pour qu'une annulation du MJ n'efface jamais les notes des joueurs.
+
+   Pour plus tard (livres de cours) : une page verrouillée remplie d'images est déjà un
+   « manuel ». Il suffira d'ajouter, par cours, des pages { lock: true, kind: 'manuel' }. */
+(() => {
+'use strict';
+const H = window.HSM;
+if (!H) return;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const safeSrc = s => (typeof s === 'string' && (/^(data:image\/|blob:)/.test(s) || /^assets\/[\w\-./]+$/.test(s))) ? s : '';
+
+const CREST = 's-blason-hms-01';
+const COURSES = [
+  { id: 'sortileges', n: 'Sortilèges', ic: '✨' },
+  { id: 'metamorphose', n: 'Métamorphose', ic: '🦋' },
+  { id: 'potions', n: 'Potions', ic: '⚗️' },
+  { id: 'defense', n: 'Défense contre les forces du mal', ic: '🛡️' },
+  { id: 'histoire', n: 'Histoire de la magie', ic: '📜' },
+  { id: 'droit', n: 'Droit magique', ic: '⚖️' },
+  { id: 'soins', n: 'Soins aux créatures magiques', ic: '🐾' },
+  { id: 'cuisine', n: 'Cuisine magique', ic: '🍲' },
+  { id: 'botanique', n: 'Botanique (la Serre)', ic: '🌿' },
+  { id: 'astronomie', n: 'Astronomie', ic: '🔭' },
+  { id: 'vol', n: 'Vol sur balai', ic: '🧹' },
+];
+const EXTRA = [{ id: 'libre', n: 'Notes libres', ic: '🖋️' }, { id: 'partage', n: 'Notes partagées', ic: '🤝', sub: 'tout le groupe les voit et peut y écrire' }];
+const SECS = [...COURSES, ...EXTRA];
+const secById = new Map(SECS.map(s => [s.id, s]));
+const MAX_TEXT = 3000, MAX_TITLE = 80, MAX_IMGS = 8;
+
+/* ---------- Dessin du cahier (commun au MJ et au téléphone) ----------
+   m : modèle { owner, name, color, portrait, crest, pages, shared }
+   nav : { view: 'cover' | 'toc' | 'sec', sec, i, expect }
+   Les valeurs des champs ne sont pas dans le HTML : elles sont posées ensuite
+   (on peut ainsi redessiner sans perdre ce que la personne est en train d'écrire). */
+function pagesIn(m, sec) { return sec === 'partage' ? m.shared : m.pages.filter(p => p.sec === sec); }
+function drawBook(m, nav, { gm = false, offline = false } = {}) {
+  const color = ['bleu', 'violet', 'vert', 'or', 'rouge'].includes(m.color) ? m.color : 'or';
+  const toc = `<nav class="ck-toc">
+      <button class="ck-toc-cover${nav.view === 'cover' ? ' on' : ''}" data-go="cover">📕 Couverture</button>
+      <div class="ck-toc-h">Cours</div>
+      ${COURSES.map(c => tocLine(m, c, nav)).join('')}
+      <div class="ck-toc-h">Notes</div>
+      ${EXTRA.map(c => tocLine(m, c, nav)).join('')}
+    </nav>`;
+  let main;
+  if (nav.view === 'cover' || (nav.view === 'toc' && gm)) {
+    main = `<div class="ck-cover ck-c-${color}">
+      ${safeSrc(m.crest) ? `<img class="ck-crest" src="${esc(m.crest)}" alt="Blason de l'école">` : ''}
+      <div class="ck-cover-title">Cahier magique</div>
+      <div class="ck-school">Hörnli School Magical</div>
+      <label class="ck-label"><span>Ce cahier appartient à</span><input data-f="name" maxlength="40" placeholder="${esc(m.owner || 'Ton nom')}" ${offline ? 'readonly' : ''}></label>
+      ${gm ? '' : '<button class="ck-open" data-go="toc">Ouvrir le cahier →</button>'}
+    </div>`;
+  } else if (nav.view === 'toc') {
+    main = '';
+  } else {
+    const s = secById.get(nav.sec) || SECS[0];
+    const list = pagesIn(m, s.id);
+    if (nav.expect && list.length >= nav.expect) { nav.i = list.length - 1; nav.expect = 0; }
+    nav.i = Math.max(0, Math.min(nav.i || 0, list.length - 1));
+    const p = list[nav.i];
+    const ro = !p || offline || (p.lock && !gm);
+    main = `<div class="ck-sec-head">
+        ${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}
+        <span class="ck-sec-title">${s.ic} ${esc(s.n)}</span>
+        ${s.sub ? `<small>${esc(s.sub)}</small>` : ''}
+      </div>
+      ${p ? `<div class="ck-page${p.lock ? ' locked' : ''}" data-pg="${esc(p.id)}">
+        <div class="ck-page-top">
+          <input class="ck-title" data-f="title" maxlength="${MAX_TITLE}" placeholder="Titre de la page" ${ro ? 'readonly' : ''}>
+          <span class="ck-num">p. ${nav.i + 1} / ${list.length}</span>
+        </div>
+        ${p.imgs.length ? `<div class="ck-imgs">${p.imgs.map((src, k) => `<figure>${safeSrc(src) ? `<img src="${esc(src)}" alt="" data-zoom>` : '<span class="ck-loading">…</span>'}${gm ? `<button class="ck-img-del" data-a="img-del" data-k="${k}" title="Retirer l'image">✕</button>` : ''}</figure>`).join('')}</div>` : ''}
+        <textarea class="ck-text" data-f="text" maxlength="${MAX_TEXT}" placeholder="${ro ? '' : 'Écris ici…'}" ${ro ? 'readonly' : ''}></textarea>
+        <div class="ck-page-foot">
+          ${p.lock ? `<span>🔒 ${gm ? 'Verrouillée : le joueur peut lire mais pas écrire' : 'Page du MJ'}</span>` : ''}
+          ${p.by ? `<span class="ck-by">Écrit par ${esc(p.by)}</span>` : ''}
+          <span class="ck-full" hidden>Page presque pleine : ajoute une page ✚</span>
+        </div>
+        ${gm ? '<div class="ck-drop-hint">Dépose ici une image de la bibliothèque ou de ton ordinateur</div>' : ''}
+      </div>` : ''}
+      <div class="ck-pager">
+        <button data-a="prev" ${nav.i > 0 ? '' : 'disabled'}>‹</button>
+        <span class="ck-dots">${list.map((_, k) => `<i class="${k === nav.i ? 'on' : ''}" data-a="page" data-k="${k}"></i>`).join('')}</span>
+        <button data-a="next" ${nav.i < list.length - 1 ? '' : 'disabled'}>›</button>
+        <button data-a="add" ${offline ? 'disabled' : ''}>✚ Page</button>
+        ${p && (gm || !p.lock) ? `<button data-a="del" class="ck-del" ${offline ? 'disabled' : ''} title="Supprimer cette page">🗑</button>` : ''}
+        ${gm && p ? `<label class="btn-like" title="Ajouter une image de ton ordinateur">🖼 Image<input type="file" accept="image/*" multiple hidden data-a="img-file"></label>
+          <button data-a="lock" class="${p.lock ? 'on' : ''}" title="Lecture seule pour le joueur">${p.lock ? '🔒 Verrouillée' : '🔓 Verrouiller'}</button>` : ''}
+      </div>`;
+  }
+  return `<div class="ck-book${gm ? ' gm' : ''} v-${nav.view}">${offline ? '<div class="ck-offline">Hors connexion : reconnexion à la table… (tes notes ne peuvent pas être enregistrées pour l’instant)</div>' : ''}${toc}<main class="ck-main">${main}</main></div>`;
+}
+function tocLine(m, c, nav) {
+  const n = pagesIn(m, c.id).filter(p => p.text || p.title || p.imgs.length).length;
+  return `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === c.id ? ' on' : ''}" data-go="sec" data-sec="${c.id}"><span>${c.ic}</span><b>${esc(c.n)}</b>${n ? `<small>${n} p.</small>` : ''}</button>`;
+}
+
+/* Pose les valeurs des champs sans écraser ce qu'on est en train de taper. */
+const dirty = new Map(); // clé champ → instant de la dernière frappe locale
+function fill(root, m, fresh = false) {
+  const pgEl = $('[data-pg]', root);
+  const page = pgEl ? [...m.pages, ...m.shared].find(p => p.id === pgEl.dataset.pg) : null;
+  for (const el of root.querySelectorAll('[data-f]')) {
+    const f = el.dataset.f;
+    const key = (f === 'name' ? '' : page ? page.id : '') + ':' + f;
+    const v = f === 'name' ? (m.name || '') : page ? (page[f] || '') : '';
+    if (!fresh && (document.activeElement === el || Date.now() - (dirty.get(key) || 0) < 2500)) continue;
+    if (el.value !== v) el.value = v;
+  }
+  full(root);
+}
+function full(root) { const t = $('.ck-text', root), w = $('.ck-full', root); if (t && w) w.hidden = t.readOnly || t.value.length < MAX_TEXT - 250; }
+
+/* Redessine en gardant le focus et la position du curseur. */
+function paint(root, html, m) {
+  if (root._html !== html) {
+    const a = document.activeElement, keep = a && root.contains(a) && a.dataset.f ? { f: a.dataset.f, s: a.selectionStart, e: a.selectionEnd, top: a.scrollTop } : null;
+    root.innerHTML = html; root._html = html;
+    fill(root, m, true);
+    if (keep) { const el = $(`[data-f="${keep.f}"]`, root); if (el && !el.readOnly) { el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch (e) {} el.scrollTop = keep.top; } }
+  } else fill(root, m);
+}
+
+/* Clics communs (navigation). Renvoie true si traité. */
+function navClick(e, nav, m) {
+  const g = e.target.closest('[data-go]');
+  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; } return true; }
+  const a = e.target.closest('[data-a]'); if (!a) return false;
+  const list = nav.view === 'sec' ? pagesIn(m, nav.sec) : [];
+  if (a.dataset.a === 'prev') { nav.i = Math.max(0, nav.i - 1); return true; }
+  if (a.dataset.a === 'next') { nav.i = Math.min(list.length - 1, nav.i + 1); return true; }
+  if (a.dataset.a === 'page') { nav.i = +a.dataset.k || 0; return true; }
+  return false;
+}
+function zoom(src) {
+  const z = document.createElement('div'); z.className = 'ck-zoom';
+  z.innerHTML = `<img src="${esc(src)}" alt="">`;
+  z.onclick = e => { e.stopPropagation(); z.remove(); };
+  document.body.appendChild(z);
+}
+
+/* ==================== Téléphone du joueur ==================== */
+if (H.viewer) {
+  const KEY = 'hsm-my-pj';
+  const btn = document.createElement('button');
+  btn.id = 'my-cahier-btn'; btn.textContent = '📓 Cahier'; btn.hidden = true;
+  const ov = document.createElement('div');
+  ov.id = 'my-cahier'; ov.hidden = true;
+  document.body.append(btn, ov);
+  let m = null, sheets = [], online = false;
+  const nav = { view: 'cover', sec: 'sortileges', i: 0, expect: 0 };
+  const myPj = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const seenKey = () => 'hsm-cahier-seen-' + myPj();
+
+  function render() {
+    btn.hidden = !sheets.length;
+    if (m && !ov.hidden) { try { localStorage.setItem(seenKey(), String(m.rev || 0)); } catch (e) {} btn.classList.remove('new'); }
+    else if (m) { let seen = 0; try { seen = +localStorage.getItem(seenKey()) || 0; } catch (e) {} btn.classList.toggle('new', (m.rev || 0) > seen); }
+    if (ov.hidden) return;
+    const pj = myPj();
+    if (!pj || !sheets.some(s => s.id === pj)) {
+      ov._html = '';
+      ov.innerHTML = `<div class="ms-pick"><h2>À qui est ce cahier ?</h2>${sheets.map(s =>
+        `<button class="ms-choice ms-${['bleu', 'violet', 'vert', 'or', 'rouge'].includes(s.color) ? s.color : 'or'}" data-pick="${esc(s.id)}">${safeSrc(s.portrait) ? `<img src="${esc(s.portrait)}" alt="">` : ''}<span>${esc(s.name || 'Sans nom')}</span></button>`).join('')}
+        <button class="ms-close" data-close>Fermer</button></div>`;
+      return;
+    }
+    if (!m || m.pj !== pj) { ov._html = ''; ov.innerHTML = `<div class="ck-wait">Ouverture du cahier…<button data-close>Fermer</button></div>`; return; }
+    paint(ov, drawBook(m, nav, { offline: !online }) + '<button class="ck-close" data-close>✕</button>', m);
+  }
+  function send(msg) { msg.type = 'cahier'; const ok = H.toGM && H.toGM(msg); if (!ok) { online = false; render(); } return ok; }
+
+  btn.onclick = e => { e.stopPropagation(); ov.hidden = false; render(); };
+  ov.addEventListener('click', e => {
+    e.stopPropagation();
+    const pick = e.target.closest('[data-pick]');
+    if (pick) { try { localStorage.setItem(KEY, pick.dataset.pick); } catch (x) {} m = null; if (H.hello) H.hello(); render(); return; }
+    if (e.target.closest('[data-close]')) { ov.hidden = true; return; }
+    const z = e.target.closest('[data-zoom]'); if (z) { zoom(z.src); return; }
+    if (!m) return;
+    if (navClick(e, nav, m)) { render(); return; }
+    const a = e.target.closest('[data-a]'); if (!a) return;
+    const pg = $('[data-pg]', ov), list = pagesIn(m, nav.sec);
+    if (a.dataset.a === 'add') { if (send({ op: 'add', sec: nav.sec })) { nav.expect = list.length + 1; } }
+    else if (a.dataset.a === 'del' && pg) {
+      if (confirm('Supprimer cette page ? Son contenu sera perdu.')) send({ op: 'del', pg: pg.dataset.pg });
+    }
+  });
+  // Frappe : mise à jour locale tout de suite, envoi au MJ un instant après.
+  const timers = new Map();
+  ov.addEventListener('input', e => {
+    const el = e.target.closest('[data-f]'); if (!el || !m) return;
+    const f = el.dataset.f, pgEl = el.closest('[data-pg]');
+    const page = pgEl ? [...m.pages, ...m.shared].find(p => p.id === pgEl.dataset.pg) : null;
+    const key = (f === 'name' ? '' : page ? page.id : '') + ':' + f;
+    dirty.set(key, Date.now());
+    if (f === 'name') m.name = el.value; else if (page) page[f] = el.value;
+    full(ov);
+    clearTimeout(timers.get(key));
+    timers.set(key, setTimeout(() => send(f === 'name' ? { op: 'name', v: el.value } : { op: 'edit', pg: page.id, f, v: el.value }), 350));
+  });
+
+  window.HSM_cahier = {
+    update(data, list) {
+      sheets = (list || []).filter(s => s && typeof s.id === 'string');
+      online = true;
+      if (data && data.pj === myPj() && Array.isArray(data.pages) && Array.isArray(data.shared)) {
+        // Garde le texte en cours de frappe (pas encore revenu du MJ).
+        const local = m && m.pj === data.pj ? new Map([...m.pages, ...m.shared].map(p => [p.id, p])) : new Map();
+        for (const p of [...data.pages, ...data.shared]) {
+          const l = local.get(p.id); if (!l) continue;
+          for (const f of ['title', 'text']) if (Date.now() - (dirty.get(p.id + ':' + f) || 0) < 2500) p[f] = l[f];
+        }
+        if (m && Date.now() - (dirty.get(':name') || 0) < 2500) data.name = m.name;
+        m = data;
+      } else if (!data) m = null;
+      render();
+    },
+    online(v) { online = v; render(); },
+  };
+  return;
+}
+
+/* ==================== Côté MJ ==================== */
+function root() {
+  const st = H.state;
+  if (!st.cahiers || typeof st.cahiers !== 'object') st.cahiers = {};
+  const r = st.cahiers;
+  if (!r.books || typeof r.books !== 'object') r.books = {};
+  if (!r.shared || !Array.isArray(r.shared.pages)) r.shared = { pages: [] };
+  if (!r.shared.pages.length) r.shared.pages.push(newPage('partage'));
+  return r;
+}
+function newPage(sec) { return { id: uid(), sec, title: '', text: '', imgs: [], lock: false, by: '' }; }
+function pjs() { const n = H.state.notebook; return n && Array.isArray(n.sheets) ? n.sheets.filter(c => c && c.kind === 'PJ') : []; }
+function book(pj) {
+  const r = root();
+  let b = r.books[pj];
+  if (!b || !Array.isArray(b.pages)) b = r.books[pj] = { name: '', pages: [], rev: 0 };
+  for (const s of SECS) if (s.id !== 'partage' && !b.pages.some(p => p.sec === s.id)) b.pages.push(newPage(s.id));
+  return b;
+}
+function model(pj, srcOf) {
+  const sheet = pjs().find(c => c.id === pj); if (!sheet) return null;
+  const b = book(pj), r = root();
+  const pub = p => ({ id: p.id, sec: p.sec, title: p.title || '', text: p.text || '', lock: !!p.lock, by: p.by || '', imgs: (p.imgs || []).map(ref => srcOf(ref) || '') });
+  return { pj, owner: sheet.name || '', name: b.name || '', color: sheet.color || 'or', rev: b.rev || 0,
+    portrait: sheet.portrait && H.hasSprite(sheet.portrait) ? srcOf(sheet.portrait) : '',
+    crest: srcOf(CREST), pages: b.pages.map(pub), shared: r.shared.pages.map(pub) };
+}
+function findPage(pj, id) {
+  const b = book(pj), r = root();
+  return b.pages.find(p => p.id === id) || r.shared.pages.find(p => p.id === id) || null;
+}
+function containerOf(pj, sec) { return sec === 'partage' ? root().shared.pages : book(pj).pages; }
+function addPage(pj, sec) { const p = newPage(sec); containerOf(pj, sec).push(p); return p; }
+function delPage(pj, id) {
+  const p = findPage(pj, id); if (!p) return;
+  const arr = containerOf(pj, p.sec); arr.splice(arr.indexOf(p), 1);
+  if (p.sec !== 'partage') book(pj); else root(); // recrée une page vide si la section est vide
+}
+const nameOf = pj => { const s = pjs().find(c => c.id === pj); return s ? s.name || '' : ''; };
+
+/* Modifications envoyées par un téléphone. */
+function fromPlayer(pj, msg) {
+  if (!pjs().some(c => c.id === pj)) return;
+  if (msg.op === 'name') { book(pj).name = String(msg.v || '').slice(0, 40); }
+  else if (msg.op === 'add') { if (!secById.has(msg.sec)) return; addPage(pj, msg.sec); }
+  else if (msg.op === 'edit' || msg.op === 'del') {
+    const p = findPage(pj, String(msg.pg || '')); if (!p || p.lock) return;
+    if (msg.op === 'del') delPage(pj, p.id);
+    else if (msg.f === 'title' || msg.f === 'text') { p[msg.f] = String(msg.v || '').slice(0, msg.f === 'title' ? MAX_TITLE : MAX_TEXT); p.by = nameOf(pj); }
+  } else return;
+  H.save(); render();
+}
+
+/* Fenêtre du MJ : non modale, pour pouvoir glisser des images depuis la bibliothèque. */
+const tbBtn = document.createElement('button');
+tbBtn.id = 'btn-cahier'; tbBtn.textContent = '📓 Cahiers'; tbBtn.title = 'Cahiers magiques des joueurs (C)';
+const nbBtn = $('#btn-notebook');
+nbBtn.parentNode.insertBefore(tbBtn, nbBtn);
+const dlg = document.createElement('dialog');
+dlg.id = 'cahier-dialog';
+document.body.appendChild(dlg);
+const ui = { pj: null, navs: {} };
+const navOf = pj => ui.navs[pj] || (ui.navs[pj] = { view: 'cover', sec: 'sortileges', i: 0, expect: 0 });
+
+function render() {
+  if (!dlg.open) return;
+  const list = pjs();
+  if (!list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
+  const tabs = list.map(c => `<button class="ck-tab${c.id === ui.pj ? ' on' : ''}" data-pj="${esc(c.id)}">${esc(c.name || 'Sans nom')}</button>`).join('');
+  const head = `<div class="ck-head"><strong>📓 Cahiers magiques</strong><span class="ck-tabs">${tabs}</span><button data-close class="primary">Fermer</button></div>`;
+  if (!ui.pj) { dlg._html = ''; dlg.innerHTML = head + '<p class="ck-empty">Crée d’abord des fiches PJ dans le 📖 Carnet (onglet Fiches) : chaque PJ a son cahier.</p>'; return; }
+  const m = model(ui.pj, H.imageSrc);
+  paint(dlg, head + drawBook(m, navOf(ui.pj), { gm: true }), m);
+}
+function changed(touchRev = true) { if (touchRev && ui.pj) { const b = book(ui.pj); b.rev = (b.rev || 0) + 1; } H.save(); render(); }
+function curPage() { const el = $('[data-pg]', dlg); return el && ui.pj ? findPage(ui.pj, el.dataset.pg) : null; }
+
+dlg.addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) { dlg.close(); return; }
+  const t = e.target.closest('[data-pj]'); if (t) { ui.pj = t.dataset.pj; render(); return; }
+  const z = e.target.closest('[data-zoom]'); if (z) { zoom(z.src); return; }
+  if (!ui.pj) return;
+  const nav = navOf(ui.pj), m = model(ui.pj, H.imageSrc);
+  if (navClick(e, nav, m)) { render(); return; }
+  const a = e.target.closest('[data-a]'); if (!a) return;
+  const p = curPage();
+  switch (a.dataset.a) {
+    case 'add': addPage(ui.pj, nav.sec); nav.i = pagesIn(model(ui.pj, H.imageSrc), nav.sec).length - 1; changed(); break;
+    case 'del': if (p && confirm('Supprimer cette page ? Son contenu sera perdu.')) { delPage(ui.pj, p.id); changed(); } break;
+    case 'lock': if (p) { p.lock = !p.lock; changed(); } break;
+    case 'img-del': if (p) { p.imgs.splice(+a.dataset.k, 1); changed(); } break;
+  }
+});
+dlg.addEventListener('change', async e => {
+  if (e.target.dataset.a !== 'img-file') return;
+  const p = curPage(); const files = [...e.target.files]; e.target.value = '';
+  if (p && files.length) await addImages(p, files);
+});
+const typing = new Map();
+dlg.addEventListener('input', e => {
+  const el = e.target.closest('[data-f]'); if (!el || !ui.pj) return;
+  const f = el.dataset.f;
+  if (f === 'name') book(ui.pj).name = el.value.slice(0, 40);
+  else { const p = curPage(); if (!p) return; p[f] = el.value; p.by = 'le MJ'; }
+  full(dlg);
+  // Le MJ écrit : on enregistre, et on signale la nouveauté au joueur une fois la frappe finie.
+  H.save();
+  clearTimeout(typing.get(ui.pj)); const pj = ui.pj;
+  typing.set(pj, setTimeout(() => { const b = book(pj); b.rev = (b.rev || 0) + 1; H.save(); }, 1500));
+});
+
+/* Images : glisser depuis la bibliothèque (personnages, objets, décors, documents) ou depuis l'ordinateur. */
+async function addImages(p, files) {
+  const added = await H.addImages(files.filter(f => f.type.startsWith('image/')));
+  for (const c of added) if (p.imgs.length < MAX_IMGS) p.imgs.push(c.id);
+  changed();
+}
+const dropTypes = e => [...e.dataTransfer.types];
+dlg.addEventListener('dragover', e => {
+  const pg = e.target.closest('[data-pg]'); if (!pg) return;
+  const t = dropTypes(e);
+  if (t.includes('text/hsm-sprite') || t.includes('text/hsm-image') || t.includes('Files')) { e.preventDefault(); pg.classList.add('drop'); }
+});
+dlg.addEventListener('dragleave', e => { const pg = e.target.closest('[data-pg]'); if (pg && !pg.contains(e.relatedTarget)) pg.classList.remove('drop'); });
+dlg.addEventListener('drop', async e => {
+  const pg = e.target.closest('[data-pg]'); if (!pg) return;
+  e.preventDefault(); e.stopPropagation(); pg.classList.remove('drop');
+  const p = curPage(); if (!p) return;
+  if (p.imgs.length >= MAX_IMGS) { alert(`${MAX_IMGS} images au plus par page : ajoute une page.`); return; }
+  const ref = e.dataTransfer.getData('text/hsm-sprite') || e.dataTransfer.getData('text/hsm-image');
+  if (ref) { p.imgs.push(ref); changed(); return; }
+  const files = [...e.dataTransfer.files];
+  if (files.length) await addImages(p, files);
+});
+
+// La fenêtre laisse visibles la bibliothèque (à gauche) et la barre d'outils (en haut).
+const place = () => { const tb = $('#toolbar'); dlg.style.top = (tb ? Math.round(tb.getBoundingClientRect().bottom) + 6 : 10) + 'px'; };
+addEventListener('resize', () => { if (dlg.open) place(); });
+tbBtn.onclick = () => { if (dlg.open) dlg.close(); else { place(); dlg.show(); render(); } };
+dlg.addEventListener('close', () => tbBtn.classList.remove('on'));
+dlg.addEventListener('toggle', () => tbBtn.classList.toggle('on', dlg.open));
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ((e.key === 'c' || e.key === 'C') && !document.body.classList.contains('players')) tbBtn.click();
+});
+
+window.HSM_cahier = {
+  render,
+  fromPlayer,
+  public: pj => model(pj, H.publicSrc),
+};
+})();
