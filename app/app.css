@@ -53,6 +53,7 @@ button.primary{background:var(--accent);color:#231a05;border-color:var(--accent)
 #weather{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #empty-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;pointer-events:none}
 #stage.has-map #empty-hint{display:none}
+#stage:has(#plan-stage:not([hidden])) #empty-hint{display:none}
 #stage.drop-over{outline:3px dashed var(--accent);outline-offset:-6px}
 #status{display:flex;justify-content:space-between;gap:10px;padding:5px 12px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid var(--line)}
 
@@ -243,3 +244,51 @@ body.editing-prep #stage::before{content:"Préparation : les joueurs ne voient p
 .ms-stats span{background:#fff;border-radius:8px;padding:5px 2px;font-size:12px}.ms-stats b{display:block;font-size:18px}
 .ms-rule{font-size:12px!important;color:#666;margin-top:6px!important;text-align:center}
 .ms-actions{display:flex;gap:8px}.ms-actions button{flex:1;font-size:14px;padding:9px;color:#fff;background:rgba(20,18,30,.75)}
+
+/* Plan de l'école (plan.js) */
+#btn-plan.on{border-color:var(--accent);color:var(--accent)}
+.plan-svg{display:block;width:100%;height:100%;font-family:Georgia,serif}
+.plan-svg .pl-floor{stroke:#8a7457;stroke-width:1.5}
+.plan-svg .pl-flabel{font-size:17px;font-weight:bold;fill:#5a4128}
+.plan-svg .pl-link{fill:none;stroke:#6b5236;stroke-width:3}
+.plan-svg .pl-e{stroke:#b03a6e;stroke-width:7}
+.plan-svg .pl-s{stroke:#2f7a4f;stroke-width:3.5;stroke-dasharray:10 7}
+.plan-svg .pl-link.off{opacity:.25;stroke-dasharray:5 6}
+.plan-svg .pl-hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer;pointer-events:stroke}
+.plan-svg .pl-hit:hover{stroke:rgba(224,180,76,.45)}
+.plan-svg .pl-room rect{fill:#fffaf0;stroke:#3b2a18;stroke-width:2}
+.plan-svg .pl-room text{text-anchor:middle;fill:#2c1d0e}
+.plan-svg .pl-n{font-size:13.5px;font-weight:bold}
+.plan-svg .pl-room .pl-sub{font-size:10.5px;fill:#6b5236}
+.plan-svg .pl-room.off rect{fill:#e9e1d2;stroke:#a8957a;stroke-dasharray:5 4}
+.plan-svg .pl-room.off text{fill:#8a7a66}
+.plan-svg.gm .pl-room{cursor:pointer}
+.plan-svg.gm .pl-room:hover rect{stroke:var(--accent2);stroke-width:3}
+.plan-svg .pl-room.fresh rect{animation:plan-new 1.2s ease-in-out 3;stroke:#c08a12;stroke-width:4}
+@keyframes plan-new{0%,100%{fill:#fffaf0}50%{fill:#ffe08a}}
+.plan-paper{background:#f4ead6;border:5px double #7a5223;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden}
+.plan-title{font-family:Georgia,serif;font-weight:bold;color:#3b2410;text-align:center;padding:6px 10px 2px;font-size:18px}
+#plan-stage{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);padding:3cqh 3cqw;animation:fade .6s;cursor:pointer}
+#plan-stage[hidden]{display:none}
+#plan-stage .plan-paper{width:100%;height:100%}
+#plan-stage .plan-title{font-size:2.4cqw}
+#plan-stage .plan-svg{flex:1;min-height:0}
+#plan-dialog{width:96vw;height:94vh;max-width:none;max-height:none;padding:10px 14px;box-sizing:border-box;display:none;flex-direction:column;gap:6px}
+#plan-dialog[open]{display:flex}
+#plan-dialog::backdrop{background:rgba(0,0,0,.6)}
+.pd-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pd-head strong{color:var(--accent);font-size:16px;margin-right:auto}
+.pd-head button.on{background:var(--accent);color:#231a05;border-color:var(--accent)}
+.pd-count{font-size:13px;color:var(--muted)}
+.pd-help{margin:0;font-size:12.5px;color:var(--muted)}
+.pd-map{flex:1;min-height:0;background:#f4ead6;border-radius:6px}
+#my-plan-btn{position:fixed;left:12px;bottom:12px;z-index:70;font-size:16px;padding:10px 14px;border-radius:24px;background:rgba(20,18,30,.88);border:1px solid var(--accent);color:var(--accent);box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#my-plan-btn[hidden]{display:none}
+#my-plan-btn.new{animation:plan-btn 1s ease-in-out infinite}
+#my-plan-btn.new::after{content:" · nouveau !"}
+@keyframes plan-btn{0%,100%{box-shadow:0 0 0 0 rgba(224,180,76,.8)}50%{box-shadow:0 0 0 8px rgba(224,180,76,0)}}
+#my-plan{position:fixed;inset:0;z-index:80;background:rgba(10,8,20,.94);padding:10px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+#my-plan[hidden]{display:none}
+#my-plan .plan-paper{flex:1;min-height:0}
+#my-plan .plan-svg{flex:1;min-height:0}
+#my-plan .plan-close{align-self:center;font-size:15px;padding:8px 16px}
