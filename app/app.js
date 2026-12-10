@@ -50,6 +50,7 @@ const STATES = [
 /* ---------- État ---------- */
 const VIEWER = new URLSearchParams(location.search).get('table');
 const live = () => window.HSM_live;
+const moods = () => window.HSM_moods;
 /* ---------- Pas de vraies marques dans le jeu ----------
    Les noms de marques réelles sont remplacés par leur version du jeu, dans la bibliothèque
    (manifest) comme dans les parties sauvegardées : fiches, sorts, notes, noms des jetons… */
@@ -288,8 +289,10 @@ function addToken(ref, x, y) {
 function tokenById(id) { const s = scene(); return s && s.tokens.find(t => t.id === id); }
 function renderTokens() {
   const s = scene(); tokensEl.innerHTML = '';
+  if (moods()) moods().closePalette();
   if (!s) return;
   for (const t of s.tokens) tokensEl.appendChild(tokenEl(t));
+  if (moods()) moods().render(s.tokens);
 }
 function tokenEl(t) {
   const el = document.createElement('div');
@@ -375,11 +378,12 @@ function updateTokenEl(el, t) {
   if (selected === t.id && !VIEWER) {
     const hd = document.createElement('div'); hd.className = 'handle'; hd.title = 'Glisser pour agrandir ou rétrécir'; el.appendChild(hd);
     const bar = document.createElement('div'); bar.className = 'tokbar';
-    bar.innerHTML = '<button data-b="small" title="Plus petit">−</button><button data-b="big" title="Plus grand">+</button><button data-b="flip" title="Miroir">⇋</button><button data-b="menu" title="États et options">⋯</button><button data-b="del" title="Supprimer" class="danger">🗑</button>';
+    bar.innerHTML = '<button data-b="small" title="Plus petit">−</button><button data-b="big" title="Plus grand">+</button><button data-b="flip" title="Miroir">⇋</button>' + (moods() ? '<button data-b="mood" title="Bulle d\'humeur">💬</button>' : '') + '<button data-b="menu" title="États et options">⋯</button><button data-b="del" title="Supprimer" class="danger">🗑</button>';
     el.appendChild(bar);
   }
   wardrobeFx(t, el);
   if (t.showLabel || t.showHp) { const l = document.createElement('div'); l.className = 'label'; l.textContent = (t.showLabel ? t.name : '') + (t.showHp ? `${t.showLabel ? ' · ' : ''}${t.hp}/${t.hpMax} PV` : ''); el.appendChild(l); }
+  if (moods() && el.parentNode) moods().sync(t);
 }
 function refresh(t) { const el = tokensEl.querySelector(`[data-id="${t.id}"]`); if (el) updateTokenEl(el, t); save(); }
 function select(id) {
@@ -399,6 +403,7 @@ tokensEl.addEventListener('pointerdown', e => {
     if (a === 'small') { t.h = clamp(t.h / 1.15, 3, 250); refresh(t); }
     else if (a === 'big') { t.h = clamp(t.h * 1.15, 3, 250); refresh(t); }
     else if (a === 'flip') { t.flip = !t.flip; refresh(t); }
+    else if (a === 'mood' && moods()) { hideCtx(); moods().palette(t, bb.getBoundingClientRect(), ch => { if (ch) save(); }); }
     else if (a === 'menu') { const r = bb.getBoundingClientRect(); openCtx(t, r.left, r.bottom + 6); }
     else if (a === 'del') { s.tokens = s.tokens.filter(x => x.id !== t.id); selected = null; hideCtx(); save(); renderTokens(); }
     return;
@@ -431,6 +436,7 @@ tokensEl.addEventListener('pointermove', e => {
   t.x = clamp((e.clientX - drag.dx - r.left) / r.width * 100, 0, 100);
   t.y = clamp((e.clientY - drag.dy - r.top) / r.height * 100, 2, 110);
   el.style.left = t.x + '%'; el.style.top = t.y + '%'; el.style.zIndex = Math.round(t.y * 10) + (t.z || 0) * 1000;
+  if (moods()) moods().place(t);
   if (live()) live().changed();
 });
 const endDrag = () => { if (resize) { resize = null; save(); return; } if (!drag) return; drag.el.classList.remove('dragging'); drag = null; save(); };
@@ -481,6 +487,7 @@ function openCtx(t, x, y) {
     ${wardMeta(t) ? `<hr><h4>Pose</h4><div class="row">${(W.pjs[wardMeta(t).pj].poses || W.poses).map(p => `<button data-pose="${p}" class="${wardMeta(t).pose === p ? 'on' : ''}">${{ face: '🧍 De face', dos: '🔙 De dos', sort: '🪄 Sort', combat: '⚔️ Combat' }[p]}</button>`).join('')}</div>
       <div class="row"><button data-a="all-combat">⚔️ Tout le monde en combat</button><button data-a="all-calm">🕊 Tout le monde au repos</button><button data-a="fx" class="${t.noFx ? '' : 'on'}">✨ Effets de tenue</button></div>` : ''}
     <hr><h4>États</h4><div class="row">${STATES.map(s => `<button data-st="${s.id}" class="${t.states.includes(s.id) ? 'on' : ''}" title="${s.label}">${s.icon} ${s.label}</button>`).join('')}</div>
+    ${moods() ? moods().menu(t) : ''}
     <hr><h4>Points de vie</h4><div class="row"><button data-a="hp">${t.showHp ? 'Masquer' : 'Afficher'} les PV</button><button data-a="hp-">−1</button><button data-a="hp+">+1</button><button data-a="max-">max −</button><button data-a="max+">max +</button><span style="align-self:center;padding:0 4px">${t.hp}/${t.hpMax}</span></div>
     <hr><div class="row"><button data-a="small">Plus petit</button><button data-a="big">Plus grand</button><button data-a="flip">Miroir</button><button data-a="front">Devant</button><button data-a="back">Derrière</button></div>
     ${!wardMeta(t) && window.HSM_inv ? `<div class="row"><button data-a="pickup" title="Retire l'objet de la scène et le range dans le Sac magique (Carnet → Inventaire)">🎒 Ranger dans le sac</button></div>` : ''}
@@ -495,6 +502,8 @@ ctx.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = tokenById(ctx.dataset.id); if (!t) return;
   const s = scene();
+  if (b.dataset.mdur !== undefined && moods()) { moods().setDur(b.dataset.mdur); openCtx(t, parseInt(ctx.style.left), parseInt(ctx.style.top)); return; }
+  if (b.dataset.mood !== undefined && moods()) { if (moods().pick(t, b.dataset.mood)) save(); openCtx(t, parseInt(ctx.style.left), parseInt(ctx.style.top)); return; }
   if (b.dataset.pose) { t.pose = b.dataset.pose; }
   if (b.dataset.a === 'all-combat' || b.dataset.a === 'all-calm') {
     for (const x of s.tokens) if (wardMeta(x)) { x.pose = b.dataset.a === 'all-combat' ? 'combat' : 'face'; dressToken(x); }
@@ -719,7 +728,8 @@ window.HSM = {
     syncTable();
     const tb = state.tables ? state.tables[state.live] : { current: state.current, scenes: state.scenes };
     const s = tb.current ? (tb.scenes[tb.current] || { filter: 'normal', weather: '', tokens: [] }) : null; const card = $('#title-card');
-    const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => { syncHp(t); return t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t; }) : [];
+    let tokens = s ? s.tokens.filter(t => !t.hidden).map(t => { syncHp(t); return t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t; }) : [];
+    if (moods()) tokens = moods().pub(tokens);
     const { cue: _cue, prep: _prep, ...pub } = s || {};
     return { current: tb.current, scene: s ? { ...pub, tokens } : null,
       title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent },

@@ -49,6 +49,16 @@ Bouton **🎬 Scènes prêtes** (ou touche `S`) : prépare tes scènes à l'avan
 
 Le fichier `.hsmscene` est du JSON lisible : `format: "hsm-scene"`, `version`, `exportedAt`, `screen` (taille de l'écran d'origine, pour info), puis `scenes[]` avec pour chacune `name`, `note`, `decor` (`id`, `name`, `group` ; le nom sert si l'id a changé), `filter`, `weather`, `title`, `clock` (`day` 0 = lundi, `min` depuis minuit) et `tokens[]` (`ref`, `name`, `x`/`y` en % de la scène, `h` en % de sa hauteur, `flip`, `states`, PV, `hidden`…), et enfin `images` pour les images perso.
 
+## Bulles d'humeur
+
+Une petite bulle en pixel art au-dessus d'un personnage, pour montrer ce qu'il ressent sans changer son visage : 😊 joie, 😢 tristesse, 😨 peur, 💢 colère, **!** surprise, **?** question, ❤️ cœur, 💧 gêne, 💤 sommeil, 💡 idée, 🎵 chantonne, ✨ émerveillé, **…** silence.
+
+- **Clic droit** sur le personnage → section **Bulle d'humeur**, ou bouton **💬** sous le personnage sélectionné (palette rapide).
+- **Durée** : 3 s, 6 s ou 15 s (la bulle apparaît puis s'efface toute seule), ou **📌 Fixe** (elle reste jusqu'à ce que tu la retires). La durée choisie est gardée pour les bulles suivantes.
+- Recliquer sur la bulle affichée la retire ; **✕ Retirer** aussi.
+- Les bulles se voient en mode joueurs et sur les téléphones. Une bulle temporaire passe devant une bulle fixe le temps de s'afficher.
+- Les bulles fixes sont enregistrées avec la partie, annulables (⌘Z) et gardées dans les scènes préparées ; les bulles temporaires ne laissent aucune trace.
+
 ## Trois tables
 
 Au-dessus de la scène : **Table 1**, **Table 2**, **Table 3**. Chacune a son propre décor et ses propres personnages.

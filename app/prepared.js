@@ -28,6 +28,7 @@ function cleanToken(t, okRef) {
     showLabel: !!t.showLabel, hp: num(t.hp, 10, -999, 9999), hpMax: num(t.hpMax, 10, 1, 9999), showHp: !!t.showHp, hidden: !!t.hidden, z: num(t.z, 0, -50, 50) };
   if (typeof t.pose === 'string' && /^[\w-]{1,24}$/.test(t.pose)) o.pose = t.pose;
   if (t.noFx) o.noFx = true;
+  if (typeof t.mood === 'string' && /^[a-z]{1,16}$/.test(t.mood)) o.mood = t.mood;
   if (t.fx && typeof t.fx === 'object') o.fx = { robe: txt(t.fx.robe, 30), wand: txt(t.fx.wand, 30), rar: txt(t.fx.rar, 12) };
   return o;
 }
