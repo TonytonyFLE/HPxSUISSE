@@ -167,10 +167,10 @@ De ton côté, bouton **📓 Cahiers** (ou touche `C`) : un onglet par joueur. T
 
 ### Trombinoscope
 
-Dans **📓 Cahiers**, onglet **👥 Trombinoscope** : les 40 élèves (les 12 élèves nommés et les 28 figurants, avec un nom chacun), le trio rival et le staff (directrice, bibliothécaire, concierge, infirmière, cuisinier, un prof par cours).
+Dans **📓 Cahiers**, onglet **👥 Trombinoscope** : les 40 élèves (les 12 élèves nommés et les 28 figurants, avec un nom chacun), le trio rival rangé avec eux (dans « Autres élèves » tant qu'il n'a pas de maison) et le staff (directrice, bibliothécaire, concierge, infirmière, cuisinier, un prof par cours).
 
 - **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
-- Chaque personne reste un **?** sur les téléphones tant que tu ne l'as pas révélée : clic sur sa tête, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur la catégorie affichée (élèves, trio, profs et staff).
+- Chaque personne reste un **?** sur les téléphones tant que tu ne l'as pas révélée : clic sur sa tête, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur la catégorie affichée (élèves, ou profs et staff).
 - Sur la fiche d'une personne, tu changes son nom, sa maison, son année, son rôle, sa description, et son image (glisse un personnage de la bibliothèque ou une image de ton ordinateur). **+ Prof ou staff** / **+ Élève** ajoute une nouvelle personne, **Retirer du trombinoscope** l'enlève.
 - Le joueur ouvre une tête révélée pour la voir en grand et écrire **ses notes** sur cette personne. Tu vois ses notes dans son onglet (section Trombinoscope).
 
