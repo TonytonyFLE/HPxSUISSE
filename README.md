@@ -92,7 +92,7 @@ Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphone
 
 ## Séance : le scénario relié à la table
 
-Carnet → onglet **🎬 Séance** : la campagne, les années et les chapitres, à lire pendant la partie. Le menu en haut choisit la page : 🗺 **Campagne** (les 4 années, les 7 symboles, Samuel et le cercle, les secrets), 📅 **Année** (fil rouge, chapitres, cours, événements à cocher), 🎬 **Chapitre** (une séance). Le Chapitre 1 est écrit en exemple.
+Carnet → onglet **🎬 Séance** : la campagne, les années et les chapitres, à lire pendant la partie. Le menu en haut choisit la page : 🗺 **Campagne** (les 4 années, les 7 symboles, Samuel et le cercle, les secrets), 📅 **Année** (fil rouge, chapitres, cours, événements à cocher), 🎬 **Chapitre** (une séance). Le Chapitre 1 est écrit en exemple. 🎲 **Événements secondaires** : 7 pages de petites scènes à sortir quand on veut (arrivée en cours, couloirs, repas, salle commune, nuit, dehors, selon l'année), chacune avec son ▶ Poser la scène, ses jets et ses issues.
 
 Une séance suit toujours le même plan : **En bref**, les **scènes** dans l'ordre, les **PNJ**, les **Déclencheurs** (si… alors…) et **À la fin**.
 

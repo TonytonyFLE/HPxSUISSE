@@ -334,4 +334,262 @@ Danger dès la rentrée, et la Maturité approche. Une traque ouverte contre Sam
 ## Les cours de l'année
 Sortilèges, Défense, Métamorphose, Astronomie, plus une option par PJ.
 ` },
+
+/* ================================================================ ÉVÉNEMENTS SECONDAIRES
+   Petites scènes de 5 à 15 minutes, à sortir quand on veut. Une page par lieu. */
+{ id: 'ev-cours', kind: 'evenements', text: `# Événements : arrivée en cours
+
+! Petites scènes à sortir quand une séance manque de rythme. Aucune ne casse l'histoire. Difficultés : 10 facile, 13 moyen, 16 difficile. L'horloge tourne pendant la scène : un retard coûte 5 points.
+
+## EV-COURS-01 · Le 4e année bousculé
+Décor : [[lieu:couloir devant la salle|Salle château porte au fond]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:une préfète de 4e année|fig7b]], [[pnj:ses deux amis|fig7c]]
+**Quand** : à la porte de n'importe quelle salle. 1re et 2e année.
+> En entrant, tu heurtes de plein fouet une grande élève de 4e année qui sort du cours précédent. Ses parchemins volent, une fiole se brise par terre. Elle se retourne lentement : « Tu regardes jamais devant toi, le nouveau ? » Derrière elle, deux amis s'arrêtent pour voir la suite. Le prof attend dans la salle, la porte est encore ouverte.
+**Jets** : [[jet:CHA 13]] pour s'excuser sans perdre la face · [[jet:INT 13]] pour réparer la fiole d'un sort · [[jet:CHA 16]] pour lui tenir tête · [[jet:VOL 10]] pour remarquer l'étiquette de l'infirmerie sur la fiole.
+**Issues** :
+- Excuses ou réparation réussies : elle s'en souviendra en bien. +5 si le prof a vu.
+- Échec : elle exige 2 Or pour la fiole, ou promet de « s'en souvenir ». Retard : −5.
+- Tenir tête : réussite, les 4e rient et laissent tomber ; échec, retenue avec le concierge le soir.
+! Suite : la fiole de l'infirmerie, à garder pour la 3e année.
+
+## EV-COURS-02 · La place prise
+Décor : [[lieu:salle de sortilèges|Salle de sortilège]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Mattia|mattia]], [[pnj:Mara|mara]]
+**Quand** : un cours partagé avec le trio. 1re année.
+> Votre place habituelle est occupée par Mattia, les pieds sur la table. Mara, au fond, regarde ailleurs. Le prof arrive dans une minute.
+**Jets** : [[jet:CHA 16]] pour le déloger par la parole · [[jet:AGI 13]] pour un sort discret qui le fait tomber de sa chaise · [[jet:VOL 13]] pour comprendre que Mara teste votre réaction.
+**Issues** : s'asseoir ailleurs ne coûte rien et déçoit Mara (« Ils sont mous »). Un sort se voit sur 1 à 5 au d20 du prof : −10. Une réplique réussie fait rire la classe, et Jonas sourit.
+
+## EV-COURS-03 · Le devoir oublié
+Décor : [[lieu:salle d'histoire|Salle histoire de la magie]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le prof|s-historien-magique-01]], [[pnj:un voisin|fig3d]]
+> Le prof ramasse les copies rang par rang, et tu te rends compte que tu as oublié le devoir. Ton voisin te tend discrètement la sienne.
+**Jets** : [[jet:INT 13]] pour improviser en 30 secondes · [[jet:AGI 13]] pour recopier sans être vu · [[jet:CHA 13]] pour avouer avec élégance.
+**Issues** : aveu réussi, rien de perdu ; improvisation réussie, +5 ; surpris à recopier, −10 pour les deux, et le voisin en veut au PJ.
+
+## EV-COURS-04 · Le cours d'avant a mal fini
+Décor : [[lieu:salle de potions|Salle de potion 1]] · [[ambiance:danger|danger]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la prof de potions|s-prof-potions-01]], [[pnj:un élève de 2e paniqué|fig4b]]
+**Quand** : en entrant en Potions, Métamorphose ou Soins.
+> Une potion déborde et ronge le carrelage, une souris à moitié théière court sous les tables, ou une petite créature s'est cachée dans un sac. La prof s'occupe d'un élève blessé.
+**Jets** : [[jet:AGI 13]] pour attraper · [[jet:INT 13]] pour neutraliser ou annuler · [[jet:VOL 13]] pour calmer la créature.
+**Issues** : réussite, +5 à +10 et une prof reconnaissante ; échec, le cours commence 15 minutes en retard.
+
+## EV-COURS-05 · Le message sous la table
+Décor : [[lieu:salle de classe|Salle métamorphose]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]]
+**Ce qu'on y trouve** : [[objet:un billet plié|]]
+> Un billet plié est collé sous ta table. L'écriture est soignée : « La 13 n'a jamais été vide. »
+**Jets** : [[jet:INT 13]] pour reconnaître l'écriture plus tard · [[jet:VOL 16]] pour voir qui te regarde lire.
+! Change le message selon l'indice à faire passer (« Ne buvez pas le thé de l'infirmerie »…).
+` },
+
+{ id: 'ev-couloirs', kind: 'evenements', text: `# Événements : couloirs et escaliers
+
+## EV-COUL-01 · L'escalier qui change
+Décor : [[lieu:grand escalier|Hall de la coupole]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]]
+> La volée de marches pivote sous vos pieds et vous dépose sur un palier inconnu, devant une porte basse sans poignée.
+**Jets** : [[jet:AGI 13]] pour sauter à temps · [[jet:INT 13]] pour retrouver le chemin · [[jet:VOL 16]] pour voir l'edelweiss gravé, presque effacé, sur la porte.
+**Issues** : réussite, pas de retard ; échec, +15 minutes à l'horloge. La porte reste là pour plus tard.
+
+## EV-COUL-02 · Le préfet zélé
+Décor : [[lieu:couloir|Couloir aux trois portes]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel Kägi|s-planche-0-11]]
+**Quand** : 1re année, Samuel est préfet.
+> Un préfet vous arrête : avez-vous le droit d'être ici ? Samuel finit par vous laisser passer avec un sourire, et donne 5 points « pour la politesse ».
+**Jets** : [[jet:CHA 10]] pour s'expliquer · [[jet:VOL 16]] pour voir Samuel noter quelque chose sur son porte-bloc après votre départ.
+! Les points sont réels, le porte-bloc est un indice. Un autre préfet est plus sec : −5 sans excuse.
+
+## EV-COUL-03 · Les toilettes hantées
+Décor : [[lieu:toilettes hantées|Toilettes hantés]] · [[ambiance:sombre|sombre]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un fantôme d'élève|s-profs-fantomes-01]]
+> Un fantôme d'élève pleure dans un lavabo. Il est mort il y a 70 ans et connaît tous les ragots de l'école, mais il faut d'abord l'écouter se plaindre.
+**Jets** : [[jet:CHA 13]] pour obtenir un ragot · [[jet:VOL 13]] pour le consoler vraiment.
+**Issues** : le ragot est vrai ou faux, à toi de voir. Consolé, il devient une source fidèle. Pris ici hors des pauses : −20.
+
+## EV-COUL-04 · Le livre qui vole
+Décor : [[lieu:bibliothèque|Bibliothèque]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le bibliothécaire|s-bibliothecaire-01]]
+> Un livre échappé de la réserve vole dans le couloir en battant des pages. Le bibliothécaire court derrière, essoufflé.
+**Jets** : [[jet:AGI 13]] pour l'attraper · [[jet:INT 13]] pour le calmer · [[jet:VOL 10]] pour lire le titre au passage.
+**Issues** : réussite, +10 et le droit d'emprunter un livre de la réserve plus tard ; échec, le livre se cache et réapparaît au mauvais moment.
+
+## EV-COUL-05 · Le duel improvisé
+Décor : [[lieu:couloir vide|Couloir vertical]] · [[ambiance:danger|danger]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
+**Quand** : 1re ou 2e année.
+> Mattia lance un sort de croche-pied « pour rire ». Mara ne dit rien. Des pas approchent au bout du couloir.
+**Jets** : duel normal, 3 tours maximum · [[jet:AGI 13]] pour fuir avant le prof · [[jet:CHA 16]] pour arrêter avec des mots · [[jet:VOL 16]] pour voir que Jonas rate exprès.
+**Issues** : le prof arrive au tour 3 : −10 par duelliste, des deux côtés. Gagner sans se faire prendre : une médaille pour Delia.
+` },
+
+{ id: 'ev-repas', kind: 'evenements', text: `# Événements : repas à la Grande Salle
+
+## EV-REPAS-01 · La fondue qui déborde
+Décor : [[lieu:Grande Salle|Grande salle]] · [[ambiance:soir|crepuscule]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Chef Lurati|s-cuisinier-01]]
+**Ce qu'on y trouve** : [[objet:caquelon de fondue|s-fondue-01]]
+> Le caquelon voisin bouillonne trop fort, et le Grimoyère coule vers votre table en serpentant comme un ruisseau.
+**Jets** : [[jet:AGI 13]] pour sauver les assiettes · [[jet:INT 13]] pour refroidir le caquelon · [[jet:CHA 10]] pour Björn, qui sait remuer une fondue.
+**Issues** : réussite, +5 et du Raguzette pour tout le monde ; échec, robes tachées à laver avant le cours suivant.
+
+## EV-REPAS-02 · La lettre du petit-déjeuner
+Décor : [[lieu:Grande Salle|Grande salle]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]]
+**Ce qu'on y trouve** : [[objet:une lettre|]]
+> Une lettre atterrit dans ton bol d'Ovomagic : un colis de la famille (avec un pot d'Aromagik), un courrier de l'UMS, ou une lettre sans signature.
+**Jets** : [[jet:VOL 13]] pour voir qui te regarde l'ouvrir.
+! Bon moment pour une nouvelle de la maison ou un indice.
+
+## EV-REPAS-03 · Le pari entre maisons
+Décor : [[lieu:Grande Salle|Grande salle]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:élèves d'une autre maison|s-eleves-2-01]]
+**Quand** : avant une épreuve (vol, concours, examen).
+> Des élèves d'une autre maison proposent un pari : le perdant fait les devoirs de l'autre une semaine, ou porte son écharpe.
+**Jets** : [[jet:CHA 13]] pour négocier · [[jet:INT 13]] pour repérer la triche.
+**Issues** : se règle après l'épreuve. Une écharpe d'une autre maison peut s'afficher sur le sprite du PJ pendant une séance.
+
+## EV-REPAS-04 · L'élève seul
+Décor : [[lieu:Grande Salle|Grande salle]] · [[ambiance:soir|crepuscule]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un élève de 1re seul|fig2d]]
+> Un élève de 1re année mange seul au bout de la table. Si on s'approche, il raconte qu'il entend des voix la nuit, venant des sous-sols.
+**Jets** : [[jet:CHA 10]] pour le mettre en confiance · [[jet:VOL 13]] pour comprendre qu'il sent le flux.
+**Issues** : +5 si un prof voit la gentillesse.
+! Il peut devenir celui que l'Infirmière repère en 3e année, donc la Chimère.
+` },
+
+{ id: 'ev-commune', kind: 'evenements', text: `# Événements : salle commune et dortoir
+
+## EV-COMM-01 · Le mot de passe a changé
+Décor : [[lieu:hub des salles communes|Hub salles communes nocturne]] · [[ambiance:soir|crepuscule]]
+**Présents** : [[pnj:les PJ|PJ]]
+> Le mot de passe a changé pendant la journée. Le gardien de la porte pose une devinette à la place.
+**Jets** : [[jet:INT 13]] pour la devinette · [[jet:CHA 13]] pour convaincre un plus grand d'ouvrir.
+**Issues** : échec, attente dans le couloir ; si le couvre-feu passe, le concierge arrive : −10.
+
+## EV-COMM-02 · Le vol dans le dortoir
+Décor : [[lieu:salle commune|Salle commune saint bernard cozy]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:deux élèves de la maison|s-eleves-3-01]]
+> Un objet a disparu pendant la nuit (l'album de Laura, les médailles de Delia, un ustensile de Björn). Deux élèves s'accusent mutuellement.
+**Jets** : [[jet:VOL 13]] pour savoir qui ment · [[jet:INT 13]] pour suivre les traces · [[jet:CHA 13]] pour calmer la dispute.
+**Issues** : le « voleur » est un petit animal, un élève jaloux, ou Jonas qui voulait copier l'objet. Retrouvé sans accuser à tort : +10.
+
+## EV-COMM-03 · La soirée jeux
+Décor : [[lieu:salle commune|Salle commune loup cozy]] · [[ambiance:soir|crepuscule]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un 3e année provocateur|fig5d]]
+> Partie de Jass magique (les cartes bougent toutes seules). Un 3e année mise ses bonbons et vous provoque.
+**Jets** : [[jet:INT 13]] pour bien jouer · [[jet:CHA 16]] pour bluffer · [[jet:AGI 16]] pour tricher sans être vu.
+**Issues** : gagner rapporte des bonbons et un ami ; tricher et être pris, la honte devant la maison. Scène de pause.
+
+## EV-COMM-04 · Le mal du pays
+Décor : [[lieu:dortoir|Salle commune papillon cozy]] · [[ambiance:nuit|nuit]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un camarade de dortoir|fig1d]]
+> Un camarade pleure en silence dans son lit. Il veut rentrer chez lui.
+**Jets** : [[jet:CHA 10]] pour le réconforter · [[jet:VOL 13]] pour trouver les bons mots.
+**Issues** : pas de points, mais un PNJ loyal pour toute la campagne. Chaque joueur peut dire ce qui manque à son personnage.
+` },
+
+{ id: 'ev-nuit', kind: 'evenements', text: `# Événements : nuit et couvre-feu
+
+## EV-NUIT-01 · La ronde du concierge
+Décor : [[lieu:couloir de nuit|Couloir aux trois portes]] · [[ambiance:nuit|nuit]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer|s-concierge-01]]
+**Quand** : dehors après 21 h 30.
+> Une lumière de lanterne au bout du couloir, un cliquetis de clés, et le reniflement d'un chien.
+**Jets** : [[jet:AGI 13]] pour se cacher (16 si le chien est là) · [[jet:CHA 16]] pour une excuse · [[jet:VOL 13]] pour voir que le concierge, lui aussi, a peur de quelque chose.
+**Issues** : pris, −10 par élève et une retenue. Cachés, ils le voient hésiter devant la porte des sous-sols, puis repartir.
+
+## EV-NUIT-02 · Les voix des sous-sols
+Décor : [[lieu:palier des caves|Palier des caves]] · [[ambiance:sombre|sombre]]
+**Présents** : [[pnj:les PJ|PJ]]
+**Quand** : à partir de la 2e année.
+> Un bruit sourd monte des sous-sols, comme une voix qui répète des bouts de phrases. Le lendemain, personne d'autre ne l'a entendu.
+**Jets** : [[jet:VOL 13]] pour reconnaître « ...suivez le... » · [[jet:INT 16]] pour comprendre que c'est du flux qui s'échappe.
+! En 2e année, c'est Ozrik ; en 3e, la Chimère qui commence.
+
+## EV-NUIT-03 · Le rendez-vous des grands
+Décor : [[lieu:salle des trophées|Salle des trophées]] · [[ambiance:nuit|nuit]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un 4e année|fig7a]], [[pnj:une 4e année|fig7d]]
+> Deux élèves de 4e année se retrouvent en cachette et s'échangent un paquet. L'un porte un petit insigne en forme de fleur.
+**Jets** : [[jet:AGI 13]] pour rester cachés · [[jet:VOL 16]] pour voir l'edelweiss à sept pétales.
+**Issues** : vus, les deux proposent de « ne rien dire, ni d'un côté ni de l'autre ».
+! Piste vers les anciens élèves recrutés par Samuel.
+
+## EV-NUIT-04 · L'observation interdite
+Décor : [[lieu:tour d'astronomie|Tour d'astronomie]] · [[ambiance:nuit|nuit]]
+**Présents** : [[pnj:les PJ|PJ]]
+**Quand** : 1re à 3e année.
+> La tour est fermée aux plus jeunes, mais la porte n'est pas verrouillée. Au-dessus du Cervin, une étoile clignote en violet.
+**Jets** : [[jet:INT 13]] pour comprendre que ce n'est pas une étoile · [[jet:AGI 13]] pour redescendre sans bruit.
+**Issues** : pris, −20. Sinon, un souvenir qui prendra son sens en 4e année.
+` },
+
+{ id: 'ev-dehors', kind: 'evenements', text: `# Événements : dehors, cour, lac, village
+
+## EV-DEH-01 · Le balai fou
+Décor : [[lieu:terrain de vol|Salle cours de vol]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un élève de 1re|fig1a]], [[pnj:Coach Imboden|s-profs-balai-01]]
+**Ce qu'on y trouve** : [[objet:un balai d'entraînement|s-balai-01]]
+> Un balai d'entraînement s'emballe avec un petit élève accroché dessous, et file vers le lac.
+**Jets** : [[jet:AGI 16]] pour le rattraper en vol · [[jet:INT 13]] pour arrêter le balai · [[jet:VOL 16]] pour voir que le balai a été trafiqué.
+**Issues** : sauvetage, +10 et le respect de la Coach ; échec, l'élève tombe dans le lac, mouillé mais sain et sauf.
+
+## EV-DEH-02 · L'apprenti du village
+Décor : [[lieu:village|Village alpin]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un apprenti|]]
+> Un jeune apprenti sorcier, pas à l'école, se moque des « élèves du château » qui ne savent rien faire de leurs mains. Il propose un défi de son métier.
+**Jets** : [[jet:AGI 13]] (horlogerie, four à pain) · [[jet:VOL 13]] (fromage).
+**Issues** : gagner ou perdre avec le sourire en fait un ami qui connaît les ragots du village ; le mépriser, un rival.
+
+## EV-DEH-03 · La créature échappée
+Décor : [[lieu:lisière de la forêt|Forêt chemin droit]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Professeur Gisler|s-prof-soins-aux-creatures-magique-01]]
+**Quand** : à partir de la 2e année.
+> Une créature de l'enclos tremble sous un buisson. Elle a peur de quelque chose qui vient de l'école.
+**Jets** : [[jet:VOL 13]] pour l'approcher · [[jet:INT 13]] pour savoir ce qu'elle est · [[jet:VOL 16]] pour sentir l'odeur de flux qui l'effraie.
+**Issues** : ramenée calmement, +10, et Gisler montre son carnet de réactions anormales.
+
+## EV-DEH-04 · La boutique fermée
+Décor : [[lieu:Schräggässli|Schräggässli]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un commerçant inquiet|s-employes-lorrach-01]]
+> Une boutique est fermée en plein jour, « pour raisons familiales ». Le voisin murmure que le patron a reçu « des gens bien habillés, avec une fleur au revers ».
+**Jets** : [[jet:CHA 13]] pour faire parler le voisin · [[jet:INT 16]] pour fouiller la vitrine du regard.
+! Piste vers les sergents du cercle, en 2e ou 3e année.
+` },
+
+{ id: 'ev-annees', kind: 'evenements', text: `# Événements : selon l'année
+
+## Le ton de chaque année
+- **1re** : léger, découverte. Malentendus, le trio, petits mystères. Samuel aide souvent.
+- **2e** : léger, avec des ombres. Créatures nerveuses, voix la nuit, edelweiss qui disparaissent de la serre.
+- **3e** : inquiétant en fond. Élèves qui reviennent changés de l'infirmerie, profs tendus, une cuisine qui n'apaise plus.
+- **4e** : danger. Sergents du cercle au village, messages anonymes, alliés qui trahissent ou se révèlent.
+
+## EV-3E-01 · L'élève qui revient de l'infirmerie
+Décor : [[lieu:salle de classe|Sal de défense contre les forces du mal]] · [[ambiance:jour|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un camarade connu|fig2d]]
+**Quand** : 3e année.
+> Un camarade revient de l'infirmerie. Il sourit trop, ne se souvient pas de certaines choses, et ses doigts tremblent.
+**Jets** : [[jet:VOL 13]] pour voir que ça ne va pas · [[jet:INT 16]] pour reconnaître une trace de flux sur sa peau.
+! Il peut devenir la Chimère, ou n'être qu'un premier avertissement.
+
+## EV-4E-01 · Le message sous la porte
+Décor : [[lieu:dortoir|Salle commune saint bernard cozy]] · [[ambiance:aube|crepuscule]]
+**Présents** : [[pnj:les PJ|PJ]]
+**Ce qu'on y trouve** : [[objet:une carte avec un edelweiss séché|]]
+**Quand** : 4e année, le matin.
+> Une carte glissée sous la porte, avec un edelweiss séché et une seule phrase : « Ce n'est rien, suivez le panneau. »
+**Jets** : [[jet:INT 13]] pour savoir quand elle a été déposée · [[jet:VOL 16]] pour comprendre que quelqu'un de l'école l'a posée.
+! Il y a un traître parmi les proches, sans dire tout de suite qui.
+
+## EV-4E-02 · Jonas au coin du couloir
+Décor : [[lieu:couloir|Couloir vertical]] · [[ambiance:sombre|sombre]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Jonas|jonas]]
+**Quand** : 4e année, si Jonas change de camp.
+> Jonas vous attend, nerveux, dans un couloir vide. Il sait où est un symbole, mais il a peur que Mara l'apprenne.
+**Jets** : [[jet:VOL 13]] pour savoir s'il est sincère · [[jet:CHA 13]] pour le rassurer.
+**Issues** : le protéger crée un vrai allié ; le brusquer le fait disparaître jusqu'à la fin de l'année.
+` },
 ];
