@@ -53,6 +53,16 @@ Bouton **🎬 Scènes prêtes** (ou touche `S`) : prépare tes scènes à l'avan
 
 Le fichier `.hsmscene` est du JSON lisible : `format: "hsm-scene"`, `version`, `exportedAt`, `screen` (taille de l'écran d'origine, pour info), puis `scenes[]` avec pour chacune `name`, `note`, `decor` (`id`, `name`, `group` ; le nom sert si l'id a changé), `filter`, `weather`, `title`, `clock` (`day` 0 = lundi, `min` depuis minuit) et `tokens[]` (`ref`, `name`, `x`/`y` en % de la scène, `h` en % de sa hauteur, `flip`, `states`, PV, `hidden`…), et enfin `images` pour les images perso.
 
+## Bulles d'humeur
+
+Une petite bulle en pixel art au-dessus d'un personnage, pour montrer ce qu'il ressent sans changer son visage : 😊 joie, 😢 tristesse, 😨 peur, 💢 colère, **!** surprise, **?** question, ❤️ cœur, 💧 gêne, 💤 sommeil, 💡 idée, 🎵 chantonne, ✨ émerveillé, **…** silence.
+
+- **Clic droit** sur le personnage → section **Bulle d'humeur**, ou bouton **💬** sous le personnage sélectionné (palette rapide).
+- **Durée** : 3 s, 6 s ou 15 s (la bulle apparaît puis s'efface toute seule), ou **📌 Fixe** (elle reste jusqu'à ce que tu la retires). La durée choisie est gardée pour les bulles suivantes.
+- Recliquer sur la bulle affichée la retire ; **✕ Retirer** aussi.
+- Les bulles se voient en mode joueurs et sur les téléphones. Une bulle temporaire passe devant une bulle fixe le temps de s'afficher.
+- Les bulles fixes sont enregistrées avec la partie, annulables (⌘Z) et gardées dans les scènes préparées ; les bulles temporaires ne laissent aucune trace.
+
 ## Trois tables
 
 Au-dessus de la scène : **Table 1**, **Table 2**, **Table 3**. Chacune a son propre décor et ses propres personnages.
@@ -79,6 +89,21 @@ Sur son téléphone, **📜 Ma fiche** montre son **médaillier** (son ancien li
 Secret du MJ, ajouté à l'onglet **Histoire** : cette chance vient d'une **bénédiction gobeline** de la Banque Cantonale Gobeline, que Delia ignore au début.
 
 Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
+
+## Séance : le scénario relié à la table
+
+Carnet → onglet **🎬 Séance** : la campagne, les années et les chapitres, à lire pendant la partie. Le menu en haut choisit la page : 🗺 **Campagne** (les 4 années, les 7 symboles, Samuel et le cercle, les secrets), 📅 **Année** (fil rouge, chapitres, cours, événements à cocher), 🎬 **Chapitre** (une séance). Le Chapitre 1 est écrit en exemple.
+
+Une séance suit toujours le même plan : **En bref**, les **scènes** dans l'ordre, les **PNJ**, les **Déclencheurs** (si… alors…) et **À la fin**.
+
+- Les **mots colorés** sont des balises reliées à la table. Un clic les applique sur la table que tu prépares : 🏞 décor, 🧑 personnage posé sur la scène, 🎁 objet rangé dans le Sac magique (⇧ clic : posé sur la scène), 🌗 ambiance, 🌨 météo, 🕰 heure, 🎬 scène prête, 🎞 carton titre, 🎲 jet (un d20 avec la stat de chaque PJ). Le reste du texte n'est que de la description.
+- **▶ Poser la scène** (sur chaque partie dont le titre commence par « Scène » ou qui a une ligne « Décor : ») applique toute la partie d'un coup : décor, ambiance, météo, heure, carton et personnages (placés en ligne, à ajuster). Les objets restent à cliquer quand les PJ les trouvent. Si la partie contient une scène prête, c'est elle qui est posée.
+- Une balise en **pointillés** est introuvable : décor pas encore généré, scène prête pas encore importée…
+- **Cases à cocher** : les événements de l'année (et leurs indices dessous), les symboles, les secrets ; « jouée » sur chaque scène.
+- **✎ Modifier** ouvre le texte. Une balise s'écrit `[[type:texte affiché|référence]]` (types : `lieu`, `pnj`, `objet`, `ambiance`, `meteo`, `heure`, `scene`, `titre`, `jet`). La référence est le nom ou l'id dans la bibliothèque, `mara`, `jonas`… pour un élève, `PJ` pour les trois PJ, `samedi 09:00` pour une heure, `CHA 13` pour un jet. Glisse un décor ou un personnage de la bibliothèque dans le texte : sa balise s'écrit toute seule. Mise en forme : `#` titre, `##` partie, `###` sous-titre, `>` texte à lire, `!` note pour toi seul, `-` liste, `- [ ]` case à cocher, `**gras**`.
+- **✚ Nouvelle séance** part du modèle ; **↺ Texte d'origine** annule tes changements sur une page fournie ; **⤢** élargit le carnet.
+
+Les textes de départ sont dans `app/session-data.js`. Tes changements, cases et nouvelles séances sont enregistrés avec la partie et annulables (⌘Z).
 
 ## Équipement des personnages
 
@@ -262,6 +287,8 @@ index.html          la table
 app/app.js          logique (scènes, jetons, états, météo, dés, sauvegarde)
 app/clock.js        horloge de jeu, emploi du temps, montres
 app/inventory.js    inventaire : poches des PJ et Sac magique
+app/session.js      onglet Séance : texte à balises reliées à la table
+app/session-data.js campagne, années et chapitres de départ
 app/app.css         style
 assets/maps/        décors (WebP)
 assets/views/       documents plein écran (fresque, album, blasons…)

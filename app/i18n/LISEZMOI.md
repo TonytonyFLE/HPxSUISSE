@@ -29,6 +29,21 @@ HSM_i18n.add('en', {
 
 `{0}`, `{1}`… remplacent les parties qui changent (un nom, un nombre, un « s » de pluriel). Dans la traduction, on peut les déplacer ou en omettre (`"Handys verbunden: {0}."`).
 
+### Les longs textes : scénario de l'onglet 🎬 Séance
+
+Les pages du scénario (`app/session-data.js`) sont du texte suivi avec des balises `[[type:texte|référence]]` : on ne les traduit pas phrase par phrase. Format prévu, une page entière par langue, avec le même `id` que la page française :
+
+```js
+// app/i18n/en-seance.js
+window.HSM_SESSION_DATA_I18N = window.HSM_SESSION_DATA_I18N || {};
+HSM_SESSION_DATA_I18N.en = {
+ "campagne": `# The campaign: the four years
+…`,
+};
+```
+
+Règles : on traduit le texte et la partie « texte » des balises, jamais la **référence** après le `|` (c'est le nom du fichier ou du décor, elle doit rester identique : `[[pnj:Mara, the rival|mara]]`). Les pages ne sont lues que par le MJ : seule sa langue compte. Il restera à brancher ce fichier dans `app/session.js` (prendre la page de la langue du MJ quand il ne l'a pas modifiée).
+
 ## Ajouter ou corriger une traduction
 
 1. Lancer `python3 tools/i18n_check.py` : il compte les textes traduits par langue.
