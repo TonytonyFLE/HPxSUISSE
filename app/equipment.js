@@ -107,7 +107,7 @@ const ITEMS = [
    La robe dessinée reste noire unie : la finition se montre par un calque posé sur la robe.
    La baguette dessinée est la même pour tous : sa lueur et ses étincelles changent de couleur. */
 const ROBE_LOOKS = { '': 'Aucun', rapiece: 'Pièces rapiécées', 'lisere-or': 'Liseré doré', surpique: 'Surpiqûres', aurore: 'Reflets d\'aurore', 'lisere-argent': 'Liseré d\'argent', etoile: 'Ciel étoilé' };
-const WAND_LOOKS = { blanc: 'Étincelles blanches', nacre: 'Lueur nacrée', vent: 'Volutes de vent', eau: 'Gouttelettes', braise: 'Braises', or: 'Paillettes dorées', sel: 'Cristaux de sel', helvetia: 'Or et croix suisses', fumee: 'Fumée et étincelles violettes' };
+const WAND_LOOKS = { blanc: 'Étincelles blanches', nacre: 'Lueur nacrée', vent: 'Volutes de vent', eau: 'Gouttelettes', feuille: 'Feuilles vertes', braise: 'Braises', or: 'Paillettes dorées', sel: 'Cristaux de sel', helvetia: 'Or et croix suisses', fumee: 'Fumée et étincelles violettes' };
 const LOOK = {
   's-tenue-1-01': 'rapiece', 's-tenue-1-03': 'lisere-or', 's-tenue-1-05': 'surpique', 's-tenue-1-06': 'aurore', 's-tenue-1-08': 'lisere-argent', 's-tenue-1-09': 'etoile',
   's-baguettes-magiques-07': 'blanc', 's-baguettes-fines-01': 'blanc', 's-baguettes-magiques-11': 'blanc', 's-baguettes-magiques-05': 'nacre',
