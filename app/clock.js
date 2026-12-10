@@ -302,6 +302,12 @@ window.HSM_clock = {
   move(n) { const c = clock(); const m = Math.max(0, n) * c.step; if (m) advance(m); return m; },
   label: () => { const c = clock(); return `${DAYS[c.day]} ${hm(c.min)}`; },
   watches,
+  // Scènes préparées (app/prepared.js) : lire et régler l'heure d'un coup.
+  now: () => { const c = clock(); return { day: c.day, min: c.min }; },
+  setTo(day, min) {
+    if (!Number.isFinite(+day) || !Number.isFinite(+min)) return;
+    const c = clock(); c.day = Math.min(6, Math.max(0, Math.floor(+day))); c.min = ((Math.floor(+min) % DAY_MIN) + DAY_MIN) % DAY_MIN; changed();
+  },
 };
 renderGM();
 })();
