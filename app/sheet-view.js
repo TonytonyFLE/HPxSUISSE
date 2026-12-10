@@ -36,8 +36,10 @@ function render() {
   const slots = (Array.isArray(c.slots) ? c.slots : []).map(sl => sl && sl.open
     ? `<div class="ms-slot open"><span class="ms-ic">✨</span><div><b>${esc(sl.name)}</b>${sl.desc ? `<small>${esc(sl.desc)}</small>` : ''}</div></div>`
     : `<div class="ms-slot"><span class="ms-ic">🔒</span><b>${sl && +sl.lvl > 0 ? 'Lv. ' + (+sl.lvl) : '???'}</b></div>`).join('');
+  const col = v => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) ? v : '';
   const equip = Array.isArray(c.equip) && c.equip.some(q => q && (safeSrc(q.src) || q.name)) ? `<div class="ms-equip">${c.equip.filter(q => q && typeof q === 'object').slice(0, 6).map(q =>
-    `<div class="ms-eq${safeSrc(q.src) ? '' : ' empty'}">${safeSrc(q.src) ? `<img src="${esc(safeSrc(q.src))}" alt="">` : `<span class="ms-eq-ic">${esc(q.ic)}</span>`}<b>${esc(q.n)}</b>${q.name ? `<small>${esc(q.name)}</small>` : ''}</div>`).join('')}</div>` : '';
+    `<div class="ms-eq${safeSrc(q.src) ? '' : ' empty'}"${col(q.col) ? ` style="border-color:${col(q.col)}"` : ''}>${safeSrc(q.src) ? `<img src="${esc(safeSrc(q.src))}" alt="">` : `<span class="ms-eq-ic">${esc(q.ic)}</span>`}
+      <div class="ms-eq-txt"><b>${esc(q.n)}${q.rar ? ` · <i${col(q.col) ? ` style="color:${col(q.col)}"` : ''}>${esc(q.rar)}</i>` : ''}</b>${q.name ? `<strong>${esc(q.name)}</strong>` : ''}${Array.isArray(q.desc) ? q.desc.slice(0, 6).map(l => `<small>${esc(l)}</small>`).join('') : ''}</div></div>`).join('')}</div>` : '';
   const lines = t => esc(t).split('\n').filter(Boolean).map(l => `<li>${l}</li>`).join('');
   ov.innerHTML = `<div class="ms-card ms-${COLORS.includes(c.color) ? c.color : 'or'}">
     <div class="ms-top">
