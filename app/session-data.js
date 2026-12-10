@@ -91,11 +91,14 @@ Ambiance détendue : on découvre l'école, ses règles et ses rivalités. L'adv
 ! Indices à semer toute l'année : l'énigme des 7 flux en Histoire, le carnet d'Ida, le coffre n°13.
 
 ## Les chapitres
+Un chapitre = une séance de jeu, avec environ deux cours quand il se passe à l'école.
 - [ ] **1. La Convocation** : lettres, Bâle, banques, Lörrach, duel sur le quai.
-- [ ] **2. Le Voyage** : le train, la répartition dans les maisons ; la femme en gris se présente, c'est une professeure.
-- [ ] **3. Premières semaines** : premiers cours, l'école se dévoile salle par salle, Mara recrute dans les maisons.
-- [ ] **4. Halloween** : la [[lieu:serre de nuit|Serre nuit]], une farce du trio qui tourne mal, l'edelweiss apparaît dans l'école.
-- [ ] **5. Fin d'année** : première course de balais, le donjon et la [[lieu:salle au trésor|Salle du trésor]], victoire sur le trio ; Delia apprend que A. R. est vivant.
+- [ ] **2. Le Voyage** : le Zug, l'arrivée sur le lac, la répartition au Cor des Hörnli ; la femme en gris est à la table des profs.
+- [ ] **3. Premiers cours** : Sortilèges (la femme en gris est la professeure Ammann), Histoire et l'énigme des 7 flux, Mara recrute, Jonas à la bibliothèque.
+- [ ] **4. Le message codé** : l'ombre de Défense et le message 777, Lurati lit la sténo d'Ida, la plume volée, le colis de Samuel.
+- [ ] **5. Halloween** : la [[lieu:serre de nuit|Serre nuit]], une farce du trio qui tourne mal, l'edelweiss apparaît sur la coupole.
+- [ ] **6. Le chapitre arraché** : le Vol sous la neige, la lettre filigranée de l'UMS, la réserve de la bibliothèque et le premier passage secret.
+- [ ] **7. Fin d'année** : le Concours de Fondue, la course de balais, le donjon et la [[lieu:salle au trésor|Salle du trésor]], victoire sur le trio ; Delia apprend que A. R. est vivant.
 
 ## Les cours et les profs de l'année
 - **Sortilèges** ([[lieu:salle|Salle de sortilège]]) avec [[pnj:le prof de sortilèges|s-prof-sortilege-01]].
@@ -277,6 +280,543 @@ Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · 
 - **Secrets révélés** : A. R. existe ; le coffre n°13 est scellé de l'edelweiss ; Ozrik siège au conseil des gobelins ; un virement fédéral alimente le n°13 ; le vote sur le Cervin est reporté.
 - **Fils posés** : la quatrième baguette, la femme en gris, Jonas l'allié possible, les sept traits.
 - **À préparer pour la suite** : le train et la répartition (Chapitre 2) ; la femme en gris se présente comme professeure ; prévoir les décors du train et de la Grande salle ([[lieu:Grande salle|Grande salle]]).
+` },
+
+/* ================================================================ CHAPITRE 2 */
+{ id: 'ch1-2', kind: 'chapitre', year: 1, num: 2, text: `# Chapitre 2 — Le Voyage
+
+## En bref
+- **Objectif** : le trajet en Zug jusqu'à l'école, l'arrivée de nuit sur le lac, la répartition dans les maisons et la première nuit au dortoir.
+- **Ce que les PJ doivent obtenir** : une maison chacun, l'écharpe de leur maison, le mot de passe de leur salle commune, et une première idée de qui est qui à la table des profs.
+- **Durée** : une séance moyenne (2 h 30 à 3 h). Le train peut être court si les joueurs ont envie d'arriver.
+- **Carton d'ouverture** : [[titre:Chapitre 2 — Le Voyage|Samedi soir, quelque part entre Bâle et les Alpes]]
+> Le Zug roule depuis une heure. La plaine du Rhin a disparu, puis les collines, puis les derniers villages éclairés. Dehors, il n'y a plus que la montagne, noire contre un ciel encore clair.
+> Dans le couloir, quelqu'un pousse un chariot qui grince. Plus loin, une porte de compartiment claque, et un rire s'arrête net.
+! La répartition se fait au **Cor des Hörnli**, un petit cor des alpes que la directrice tend à chaque élève. On souffle dedans : l'écho revient de l'une des quatre portes du Grand Hall, et c'est elle qui choisit. C'est l'équivalent du chapeau, version suisse.
+! Le trio est à **Pescolupi**. C'est une proposition : change-la si tu préfères, mais évite de mettre Mara dans la maison d'un PJ.
+
+## Scène 1 — Le compartiment
+Décor : [[lieu:le compartiment du Zug|Train compartiment]] · [[ambiance:fin de journée|crepuscule]] · [[heure:samedi 17 h 40|samedi 17:40]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Kofi Mensah-Huber|kofi]], [[pnj:Noémie Favre|noemie]], [[pnj:la vendeuse du chariot|s-employes-de-gare-05]]
+> Le compartiment sent le velours chaud et le métal. Les banquettes sont vert sombre, les lampes bleues, comme sur le quai. Le train ne fait presque aucun bruit, il glisse. Vous êtes enfin assis, et vous avez le temps de vous regarder.
+**Ce qui se passe** : c'est le premier vrai moment calme entre les trois PJ. Laisse-les parler de ce qu'ils ont acheté, de leur baguette, du duel. Deux élèves de 1re année frappent à la porte : Kofi, qui a lu tous les manuels pendant l'été et veut comparer ses notes, et Noémie, qui cherche son crapaud.
+**Le chariot** : la vendeuse propose des [[objet:chocolats qui fondent à la bonne température|s-chocolats-mix-01]], du [[objet:Rivellum rouge|s-rivella-rouge-01]] et des [[objet:Ricolum|s-ricola-01]] qui débouchent le nez et les oreilles. Chaque friandise coûte 1 Or.
+**La rumeur** : Kofi raconte ce que dit son oncle : « Le Conseil a peur du Cervin. Il paraît que la montagne a craqué l'hiver dernier, et que personne n'a le droit d'en parler. »
+**Jets** : retrouver le crapaud de Noémie dans le couloir [[jet:AGI 11]] · se souvenir de la page sur le Cor des Alpes lue à Orell Füsslium [[jet:INT 12]].
+! Si Mara a pris un objet aux PJ sur le quai, joue la Scène 2 comme une poursuite à travers les wagons. Sinon, la Scène 2 est une simple rencontre dans le couloir.
+
+## Scène 2 — Le couloir des wagons
+Décor : [[lieu:le couloir du Zug|Train couloir]] · [[ambiance:nuit tombante|nuit]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
+> Le couloir est étroit, à peine plus large qu'une personne. Les fenêtres défilent comme un film en noir. Au bout, la porte du wagon suivant est ouverte, et le vent qui passe entre les deux voitures fait claquer un rideau.
+**Ce qui se passe** : le trio a pris le dernier compartiment. Mara ne cherche plus le combat, elle a obtenu ce qu'elle voulait sur le quai ou elle a perdu, et elle n'aime pas perdre deux fois. Elle pose une question, une seule : « Vous savez pourquoi ils vous ont choisis, vous trois ? Moi, je sais pourquoi on m'a choisie. »
+**La poursuite** (seulement si Mara a l'objet) : trois wagons à traverser, le passage entre deux voitures, le fourgon à bagages. Chaque obstacle demande un jet, et trois réussites rattrapent Mattia, qui porte l'objet.
+- Le passage entre les voitures, en plein vent : [[jet:AGI 12]].
+- Le contrôleur qui demande les billets : [[jet:CHA 11]], ou on perd un tour.
+- Le fourgon, entre les malles qui glissent : [[jet:VOL 12]].
+**Jonas** : si un PJ a été gentil avec lui sur le quai, il laisse la porte du fourgon ouverte derrière lui.
+
+## Scène 3 — L'arrivée sur le lac
+Décor : [[lieu:l'embarcadère souterrain|Embarcadère souterrain]] puis [[lieu:le lac de nuit|Lac nuit]] · [[ambiance:nuit|nuit]] · [[heure:samedi 21 h|samedi 21:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer, le concierge|s-concierge-01]], [[pnj:Samuel|s-planche-0-11]]
+> Le train entre dans un tunnel, et le tunnel ne finit pas. Quand il s'arrête enfin, c'est dans une grotte, au bord d'une eau noire et immobile. Des barques attendent le long d'un quai de pierre, une lanterne à la proue de chacune. Un homme grand, en casquette, compte les élèves à voix basse, et un vieux chien vous renifle un par un.
+**Ce qui se passe** : Herr Furrer répartit les élèves par quatre dans les barques, qui avancent seules. La grotte s'ouvre sur le lac, et l'école apparaît, avec la coupole éclairée au-dessus de l'eau. Samuel, dans la barque de tête, se retourne pour vérifier que tout le monde suit.
+**Jets** : rester sec quand la barque touche le quai [[jet:AGI 10]] · remarquer que l'eau du lac reflète sept lumières alors qu'il n'y a que six fenêtres allumées [[jet:INT 14]].
+> Les barques accostent au pied d'un grand escalier. En haut, les portes s'ouvrent sur un hall rond, sous une coupole de verre. Quatre portes, quatre couleurs. Un silence de bibliothèque.
+
+## Scène 4 — La répartition
+Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soirée aux chandelles|normal]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice Grison|s-directrice-01]], [[pnj:Samuel|s-planche-0-11]], [[pnj:l'Avocat|s-prof-droit-magique-04]], [[pnj:l'Infirmière|s-infirmiere-01]], [[pnj:la femme en gris|s-civils-03]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
+> La Grande salle est plus longue qu'un quai de gare. Quatre tables, une par maison, et au fond la table des professeurs. Une vieille dame en violet se lève, et la salle se tait d'un coup. Dans sa main, il y a un petit cor des alpes en bois clair, pas plus long qu'un avant-bras.
+**Le discours** : « Je suis la professeure Grison. Ici, on ne vous demandera pas d'où vous venez, ni combien vous avez sur votre compte. On vous demandera ce que vous faites de ce que vous êtes. » Puis elle appelle les noms, un par un, par ordre alphabétique.
+**Le Cor des Hörnli** : chaque élève souffle. L'écho revient de l'une des quatre portes du Grand Hall, avec sa couleur.
+- **Barryland** (rouge) : un aboiement grave et joyeux, comme un chien de montagne. Loyale, chaleureuse, protectrice.
+- **Schmitelingrrr** (vert) : un bruissement d'ailes. Artistique, rêveuse, végétale.
+- **Pescolupi** (bleu nuit) : un hurlement lointain. Courageuse, stratégique, nocturne.
+- **Zurichatt** (jaune) : un sifflement bref. Vive d'esprit, collective, vigilante.
+**Le choix** : le Cor écoute aussi. Un PJ qui souhaite fortement une maison peut le dire en soufflant [[jet:VOL 13]]. En cas d'échec, le Cor choisit selon ce que le PJ a montré au Chapitre 1. Mara passe en dernier, et le Cor hurle avant même qu'elle souffle.
+**À la table des profs** (glisse ces détails, un par PJ qui regarde) :
+- L'Avocat est le seul à se lever pour serrer la main de Samuel, et il l'appelle par son prénom.
+- L'Infirmière passe le long des tables et demande à chaque nouvel élève : « Quelle baguette vous a choisi ? » Elle le note dans un petit carnet.
+- La femme en gris du quai est assise à la table des profs. Elle ne mange presque rien, et elle regarde Mara.
+**Le banquet** : fondue moitié-moitié, raclette et papet vaudois, servis par le chef Lurati qui passe derrière chaque table. Il s'arrête derrière Björn : « Tu as les mains de ta grand-mère. »
+**Jets** : reconnaître la sténo de cuisine sur le tablier de Lurati, la même que dans le carnet d'Ida [[jet:INT 13]] (Björn seulement).
+
+## Scène 5 — La salle commune et le dortoir
+Décor : [[lieu:le hub des salles communes|Hub salles communes nocturne]] puis la salle commune de la maison du PJ ([[lieu:Barryland|Salle commune saint bernard cozy]], [[lieu:Schmitelingrrr|Salle commune papillon cozy]], [[lieu:Pescolupi|Salle commune loup cozy]] ou [[lieu:Zurichatt|Salle commune suricate]]) · [[heure:samedi 22 h 30|samedi 22:30]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]], [[pnj:la préfète de Barryland|fig7b]]
+> Samuel guide les premières années à travers un couloir rond où quatre portes de couleur se font face. Devant chacune, il chuchote un mot, et la porte s'ouvre. « Ne le notez pas, retenez-le. Ce n'est rien, il change chaque mois. »
+**Ce qui se passe** : si les PJ sont dans des maisons différentes, c'est la première séparation. Laisse-leur un moment pour se donner rendez-vous. Samuel donne à chacun écharpe de sa maison ([[objet:Écharpe Barryland]], [[objet:Écharpe Schmitelingrrr]], [[objet:Écharpe Pescolupi]] ou [[objet:Écharpe Zurichatt]]) et ajoute 5 points à la maison de chaque PJ « pour être arrivés à l'heure ».
+**La première nuit** : sur la table de nuit, la montre des PJ brille doucement. Les sept traits du cadran s'allument un à un, puis s'éteignent. Le cachet-papillon de Laura se décolle du classeur et se pose contre un mur de la salle commune, toujours le même pan de mur.
+**Jets** : retenir le mot de passe sans l'écrire [[jet:INT 10]] · comprendre que le papillon montre quelque chose derrière le mur [[jet:INT 13]].
+
+## PNJ
+- **[[pnj:Professeure Hortense Grison|s-directrice-01]]**, la directrice. *Veut* que l'école reste neutre, et elle surveille les PJ sans le dire. *Parle* peu, d'une voix qui porte, avec des phrases qui ont l'air d'être des règles.
+- **[[pnj:Herr Beat Furrer|s-concierge-01]]**, le concierge. *Veut* que tout le monde soit compté. *Parle* en grognant des chiffres. Son chien s'appelle Bäri.
+- **[[pnj:Chef Ottavio Lurati|s-cuisinier-09]]**, cuisinier de l'école et prof de Cuisine magique. *Veut* trouver des élèves pour le Concours de Fondue Étudiante. *Parle* fort, en tessinois quand il est ému.
+- **[[pnj:Kofi Mensah-Huber|kofi]]**, 1re année, Zurichatt. *Veut* avoir raison. *Parle* vite, cite les manuels par numéro de page.
+- **[[pnj:Noémie Favre|noemie]]**, 1re année, Schmitelingrrr. *Veut* retrouver son crapaud, Gaston. *Parle* doucement, s'excuse tout le temps.
+- **[[pnj:Samuel Kägi|s-planche-0-11]]**, préfet. *Veut* que les PJ se sentent redevables. *Parle* comme un grand frère, donne des points facilement.
+
+## Déclencheurs
+- Si les PJ achètent pour tout le compartiment, alors Kofi et Noémie deviennent des amis de la maison (+5 points à la maison du PJ qui a payé).
+- Si un PJ demande à Kofi d'où vient la rumeur sur le Cervin, alors il dit que son oncle travaille « au service des archives du Conseil » et qu'il n'en dira pas plus.
+- Si la poursuite réussit, alors l'objet revient et Mattia écope d'une remarque du contrôleur ; si elle échoue, Mara garde l'objet jusqu'au Chapitre 4.
+- Si un PJ salue la femme en gris à la table des profs, alors elle incline la tête, une seule fois, sans sourire.
+- Si un PJ refuse de souffler dans le Cor, alors la directrice attend sans rien dire. Le Cor finit par sonner seul, et toute la salle l'entend.
+- Si les PJ suivent le papillon de Laura cette nuit, alors ils tombent sur Herr Furrer et son chien (−10 points par élève, voir EV-NUIT-01 du catalogue).
+
+## À la fin
+- **Points de maison** : +5 par PJ (Samuel, à l'arrivée) ; +5 pour l'aide à Noémie ; −10 par élève attrapé la nuit.
+- **Objets gagnés** : l'écharpe de la maison, les friandises du chariot.
+- **Secrets révélés** : l'Avocat connaît Samuel ; l'Infirmière note les baguettes ; la femme en gris est à la table des profs ; Lurati connaît la famille de Björn.
+- **Fils posés** : le mur du papillon (un passage secret), la rumeur du Cervin, les sept lumières sur le lac.
+- **Événements secondaires possibles** : EV-REPAS-01 (la fondue qui déborde, pendant le banquet), EV-COMM-04 (le mal du pays, la première nuit).
+- **À préparer pour la suite** : l'emploi du temps de 1re année (🕰 Horloge, bouton 1re) ; le premier lundi, avec Sortilèges le matin et Histoire de la magie l'après-midi.
+` },
+
+/* ================================================================ CHAPITRE 3 */
+{ id: 'ch1-3', kind: 'chapitre', year: 1, num: 3, text: `# Chapitre 3 — Premiers cours
+
+## En bref
+- **Objectif** : le premier lundi. Deux cours (Sortilèges le matin, Histoire de la magie l'après-midi), un déjeuner où Mara recrute, et une soirée à la bibliothèque.
+- **Ce que les PJ doivent obtenir** : leur premier sort réussi en classe, le nom de la femme en gris, l'énigme des 7 flux, et une rencontre avec Jonas sans le trio.
+- **Durée** : une séance moyenne (2 h 30 à 3 h). Chaque cours prend environ 45 minutes de jeu.
+- **Carton d'ouverture** : [[titre:Chapitre 3 — Premiers cours|Lundi, 7 h 30]]
+> Le premier matin, l'école sent le café et la cire. Les escaliers bougent un peu, juste assez pour qu'on arrive en retard si on ne fait pas attention. Dans la Grande salle, quelqu'un a posé sur chaque assiette une feuille pliée en quatre : votre emploi du temps.
+! Règle l'horloge sur lundi 7 h 30 et charge l'emploi du temps de 1re année. Les retards en cours coûtent 5 points (barème commun).
+
+## Scène 1 — Le petit-déjeuner et le courrier
+Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:matin|normal]] · [[heure:lundi 7 h 30|lundi 07:30]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]]
+> Le courrier arrive par le plafond. Des tubes de laiton descendent au-dessus des tables, s'ouvrent avec un bruit de bouchon, et laissent tomber des enveloppes dans les assiettes. Personne ne semble trouver ça étrange.
+**Ce qui se passe** : Björn reçoit un mot d'Ida, écrit dans la même sténo que le carnet : il ne peut en lire que la signature. Delia reçoit un relevé de l'UMS qui indique que son coffre n°3 « a été consulté » le samedi, à une heure où elle était déjà à Lörrach. Laura reçoit un sticker de ses parents, un vrai sticker de supermarché, qui ne bouge pas.
+**Jets** : sur le relevé de Delia, l'heure de la consultation est 10 h 30 pile, l'heure d'ouverture du composteur [[jet:INT 13]].
+! Personne n'a rien volé dans le coffre n°3. Quelqu'un a seulement regardé ce qu'il contenait. Si les joueurs veulent un nom, le registre de l'UMS indique « accompagnant agréé », sans plus.
+
+## Scène 2 — Sortilèges
+Décor : [[lieu:la salle de sortilèges|Salle de sortilège]] · [[heure:lundi 9 h|lundi 09:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la femme en gris|s-civils-03]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Kofi|kofi]]
+> Sur la porte, une plaque de laiton : Prof. E. Ammann, Sortilèges. À l'intérieur, de hautes fenêtres, des pupitres alignés, et sur chacun une plume blanche. Au bureau, une femme en tailleur gris remonte ses lunettes. Vous l'avez vue sur un banc, samedi, à la gare. Elle vous a vus aussi.
+**Ce qui se passe** : la professeure Ammann fait léviter des plumes. « Un sort juste vaut dix sorts forts. » Elle bat la mesure avec sa baguette, comme un chef d'orchestre. Le trio partage le cours : Mara s'est assise à la place que voulait un PJ (EV-COURS-02 du catalogue).
+**L'exercice** : faire monter la plume jusqu'à hauteur des yeux et la tenir trois secondes.
+- Un geste propre : [[jet:AGI 12]]. Ammann donne +5 points pour un geste parfait, même si la plume ne monte pas.
+- Garder la plume en l'air pendant que Mattia souffle dessus : [[jet:VOL 13]].
+- Laura peut utiliser Schwebi : elle a l'avantage.
+**À la fin du cours** : Ammann compte ses plumes de démonstration, un jeu de sept plumes argentées rangées dans un écrin. Il en manque une. Elle ne dit rien, mais elle regarde Mara longtemps.
+**Jets** : voir Mattia glisser quelque chose dans sa manche [[jet:INT 14]].
+! Ammann est la femme en gris. Elle a témoigné contre le père de Mara, sur la foi de documents qu'elle croit aujourd'hui truqués. Sur le quai, elle surveillait Samuel, parce qu'il était là le jour où les documents sont arrivés au Conseil. Elle ne le dira pas avant longtemps.
+
+## Scène 3 — Le déjeuner : Mara recrute
+Décor : [[lieu:la cour en automne|Académie cour automne]] · [[heure:lundi 12 h|lundi 12:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Timo Gasser|timo]], [[pnj:Chiara Rossi|chiara]]
+> Après le déjeuner, la cour se remplit. Le soleil est encore chaud, les feuilles commencent à peine à jaunir. Près de la fontaine, Mara parle à voix basse à un élève de Pescolupi, puis à une fille de Barryland. Elle ne sourit pas, mais ils l'écoutent.
+**Ce qui se passe** : Mara recrute. Elle cherche des élèves « qui veulent savoir ce que le Conseil cache ». Elle offre une place dans son groupe d'étude du jeudi soir, à la bibliothèque. Timo accepte. Chiara hésite.
+**Si Mara s'adresse à un PJ** : elle choisit celui qui a été le plus froid avec Samuel. « Tu as vu comment il vous regarde ? Moi, je ne vous mens pas. Je vous dis que je veux quelque chose. »
+**Jets** : convaincre Chiara de ne pas y aller [[jet:CHA 13]] · comprendre ce que Mara cherche vraiment, son père [[jet:INT 14]].
+
+## Scène 4 — Histoire de la magie
+Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · [[ambiance:après-midi poussiéreux|souvenir]] · [[heure:lundi 14 h|lundi 14:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Meylan|s-historien-magique-01]], [[pnj:Kofi|kofi]]
+> La salle ressemble à un petit musée. Des vitrines, un cor des alpes en bois accroché au mur, et une immense tapisserie du Cervin où sept symboles brillent faiblement. Le professeur est très vieux. Il parle doucement, et la moitié de la classe dort déjà.
+**Le cours** : Meylan raconte le Cor des Alpes et le Sceau posé il y a 777 ans. Il fait réciter l'énigme : « Lait, Fromage, Temps, Argent, Vin, Roc, Air : sept flux, et un seul souffle pour les tenir. »
+**Jets** :
+- Rester éveillé tout le cours [[jet:VOL 12]], sinon −5 points (il le voit toujours).
+- Faire le lien entre les sept symboles de la tapisserie, les sept traits de la lettre et ceux de la montre [[jet:INT 13]]. Coche l'événement de l'année.
+- Poser une question qu'il n'attend pas [[jet:INT 15]] : +5 points, et il ajoute : « Les symboles ne sont pas des dessins, mon petit. Ce sont des choses, quelque part. »
+**Le chapitre arraché** : en rangeant ses notes, Meylan soupire qu'il manque un chapitre à son manuscrit, « celui des symboles, justement », arraché il y a des années et jamais retrouvé. Il pense qu'il est encore dans la bibliothèque. C'est sa quête (Chapitre 6).
+
+## Scène 5 — La bibliothèque, le soir
+Décor : [[lieu:la bibliothèque|Bibliothèque]] · [[ambiance:soir|crepuscule]] · [[heure:lundi 19 h 30|lundi 19:30]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Monsieur Zgraggen|s-bibliothecaire-01]], [[pnj:Jonas|jonas]]
+> La bibliothèque est la seule pièce de l'école où les escaliers ne bougent pas. Des rangées de livres jusqu'au plafond, des lampes vertes, et un petit homme rond qui tamponne des fiches sans lever la tête. Tout au fond, à la dernière table près de la fenêtre, quelqu'un lit seul.
+**Ce qui se passe** : c'est Jonas, sans Mara ni Mattia. Il lit un manuel de 1re année, celui d'Ammann, et prend des notes très soigneusement. Si les PJ s'approchent sans agressivité, il ne part pas. Il ne parle pas beaucoup, mais il répond.
+**Ce que Jonas peut dire** (une chose par jet réussi de [[jet:CHA 12]]) : Mara a « une liste » de gens à qui parler cette année ; quelqu'un l'aide, un grand qui lui écrit, et elle ne dit pas qui ; il n'aime pas Mattia.
+**Zgraggen** : il rappelle que la bibliothèque ferme à 21 h, et que les livres en retard coûtent 5 points. Sur son registre, un nom revient quatre fois dans la colonne « jamais rendu » : S. Kägi.
+**Jets** : lire le registre à l'envers depuis le comptoir [[jet:INT 14]] · faire rire Zgraggen [[jet:CHA 15]], qui laisse alors voir la porte de la réserve.
+! Le livre qui vole (EV-COUL-04) marche très bien ici, si la scène manque de rythme.
+
+## PNJ
+- **[[pnj:Professeure Elsbeth Ammann|s-civils-03]]**, Sortilèges, la femme en gris. *Veut* que les sorts soient propres, et savoir ce que prépare Samuel. *Parle* bas et net, bat la mesure avec sa baguette.
+- **[[pnj:Professeur Albert Meylan|s-historien-magique-01]]**, Histoire de la magie. *Veut* retrouver son chapitre et finir son livre. *Parle* lentement, s'interrompt au milieu des phrases pour se souvenir.
+- **[[pnj:Monsieur Pius Zgraggen|s-bibliothecaire-01]]**, bibliothécaire. *Veut* que les livres reviennent. *Parle* en chuchotant, même quand la salle est vide.
+- **[[pnj:Timo Gasser|timo]]**, 1re année, Pescolupi. *Veut* appartenir à quelque chose. *Parle* fort pour qu'on le remarque.
+- **[[pnj:Chiara Rossi|chiara]]**, 1re année, Barryland. *Veut* une amie. *Parle* en italien quand elle a peur.
+- **[[pnj:Jonas Brändli|jonas]]**, seul. *Veut* qu'on le laisse lire. *Parle* peu, mais ne ment pas.
+
+## Déclencheurs
+- Si les PJ arrivent en retard à un cours, alors −5 points par élève, et Ammann les place au premier rang.
+- Si un PJ dénonce Mattia pour la plume, alors Ammann le remercie, mais ne punit personne sans preuve. La plume ne reparaît pas.
+- Si un PJ accepte l'invitation de Mara, alors joue le groupe d'étude du jeudi au Chapitre 4 : Mara y lit des coupures du Magische Bund sur son père.
+- Si les PJ demandent à Zgraggen qui est S. Kägi, alors il pâlit et dit : « Un très bon élève. Il rendra ses livres. »
+- Si Jonas est traité avec gentillesse, alors il revient à la même table chaque lundi soir. Note-le : il devient un allié possible.
+
+## À la fin
+- **Points de maison** : +5 par geste parfait en Sortilèges ; +5 pour une question inattendue en Histoire ; −5 par retard et par élève endormi.
+- **Objets gagnés** : l'emploi du temps ; le mot d'Ida (illisible pour l'instant).
+- **Secrets révélés** : la femme en gris est la professeure Ammann ; le coffre n°3 a été consulté à 10 h 30 ; les symboles sont de vrais objets ; Samuel n'a jamais rendu quatre livres.
+- **Fils posés** : la plume argentée volée, le groupe d'étude de Mara, le chapitre arraché, Jonas à la bibliothèque.
+- **Événements secondaires possibles** : EV-COURS-02 (la place prise), EV-COUL-01 (l'escalier qui change), EV-COUL-04 (le livre qui vole).
+- **À préparer pour la suite** : mardi, Défense contre les forces du mal le matin et Cuisine magique l'après-midi.
+` },
+
+/* ================================================================ CHAPITRE 4 */
+{ id: 'ch1-4', kind: 'chapitre', year: 1, num: 4, text: `# Chapitre 4 — Le message codé
+
+## En bref
+- **Objectif** : le premier mardi, puis la fin de la première semaine. Un cours de Défense qui tourne mal et révèle un message, un cours de Cuisine où Björn trouve un professeur qui lit la sténo d'Ida, et la quête des plumes d'Ammann.
+- **Ce que les PJ doivent obtenir** : le message codé, la première page déchiffrée du carnet d'Ida, une place dans l'équipe du Concours de Fondue, et la plume volée (ou son voleur).
+- **Durée** : une séance moyenne (3 h). Le combat contre l'ombre prend 30 minutes.
+- **Carton d'ouverture** : [[titre:Chapitre 4 — Le message codé|Mardi, la première semaine]]
+> Le deuxième jour, on connaît déjà le chemin de la Grande salle, et on se perd seulement deux fois. Les premières années se reconnaissent entre elles : elles marchent vite, en groupe, et elles regardent les escaliers avant de monter.
+
+## Scène 1 — Défense contre les forces du mal
+Décor : [[lieu:la salle de défense|Sal de défense contre les forces du mal]] · [[heure:mardi 9 h|mardi 09:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Tscharner|s-prof-defense-01]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Fabian Meier|fabian]]
+> Les pupitres sont poussés contre les murs. Au milieu, des mannequins de paille portent de vieilles cloches de vache. Au fond, une vitrine contient une ombre, une vraie, qui bouge contre la vitre comme un insecte contre une lampe. Le professeur a une corde enroulée à la ceinture et une cicatrice sur la main. « Personne ne touche à la vitrine. »
+**Le cours** : Tscharner apprend à se protéger avant d'attaquer. Exercice par deux : parer un sort de bousculade lancé par un mannequin. [[jet:AGI 11]] pour parer ; +10 points pour qui protège un camarade.
+**Ce qui tourne mal** : Mattia, pour impressionner Mara, lance un sort sur la vitrine. Elle se fend. L'ombre sort.
+
+### Combat : l'ombre captive
+Initiative [[jet:AGI]]. Tscharner protège les élèves les plus jeunes et laisse les PJ gérer l'ombre « pour voir ».
+- **L'ombre**, 14 PV. Elle se glisse sous un élève et l'agrippe ([[jet:VOL 12]] ou −1d4 PV et ralenti 1 tour). La lumière la blesse : Poussière d'Étoile ou Fünkli lui font double dégâts.
+- Elle fuit vers la carte des cols suisses au mur. Si elle l'atteint, elle disparaît dedans.
+**Le message** : en passant sur la carte, l'ombre brûle le papier. Il reste des lettres noircies, sur sept cols différents : **L · F · T · A · V · R · A**, et en dessous, gravé plus profond : **777**.
+! Tscharner reconnaît le message. Il a vu les premières fissures du Sceau, et le Conseil lui a ordonné de se taire. Il arrache la carte, la roule et dit : « Un vieux canular d'élève. » Un PJ qui le regarde bien voit qu'il ment [[jet:INT 14]].
+**Médaille** : c'est un affrontement. Delia gagne une médaille, quel que soit le résultat.
+
+## Scène 2 — Cuisine magique
+Décor : [[lieu:la cuisine magique|Salle cuisine magique]] · [[heure:mardi 14 h|mardi 14:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]]
+> Des postes de cuisine en cuivre, un chaudron à fondue grand comme une baignoire au milieu de la salle, et des louches qui tournent toutes seules dans des casseroles vides. Le chef Lurati frappe dans ses mains. « Aujourd'hui, la base. Un fromage qui ne file pas est un fromage triste. »
+**Le cours** : réussir une fondue qui file sans brûler. Chaque PJ choisit un ingrédient secret à ajouter.
+- Bon dosage : [[jet:INT 12]] (Björn a l'avantage, Alchimie culinaire).
+- Remuer en huit, jamais en rond : [[jet:AGI 11]].
+- +5 points pour un plat réussi, +10 si on partage avec une autre maison.
+**La sténo d'Ida** : si Björn montre le carnet, Lurati se tait. Il essuie ses mains, prend le carnet, et lit à voix basse la première page : « Quand le lait tourne dans toutes les casseroles le même soir, c'est que le Sceau a soif. » Il referme le carnet. « Ta grand-mère et moi, on a fait le Concours ensemble, en 1983. On a perdu. »
+**Le Concours** : Lurati recrute une équipe de trois pour le Concours de Fondue Étudiante de fin d'année. Il veut Björn, et deux autres. C'est sa quête de l'année (Chapitre 7).
+**Jets** : convaincre Lurati d'apprendre la sténo à Björn [[jet:CHA 13]] : il propose une leçon par semaine, le vendredi soir.
+
+## Scène 3 — Les plumes de démonstration
+Décor : [[lieu:le couloir aux trois portes|Couloir aux trois portes]] · [[heure:mardi 17 h|mardi 17:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la professeure Ammann|s-civils-03]], [[pnj:Samuel|s-planche-0-11]]
+> En sortant de la cuisine, vous trouvez la professeure Ammann devant sa salle. Elle n'a pas l'air fâchée, elle a l'air fatiguée. « Il me manque une plume. Je n'aime pas demander ça à des élèves. Mais vous êtes les seuls à ne pas faire semblant de ne pas savoir. »
+**La quête** : retrouver la plume argentée. C'est Mattia qui l'a prise, sur ordre de Mara, qui l'a donnée à « quelqu'un qui voulait voir si elle était vraiment magique ».
+**Les pistes** :
+- La salle commune de Pescolupi : Mattia s'y vante. Il faut un mot de passe, ou Timo [[jet:CHA 13]].
+- Jonas, à la bibliothèque le lundi soir : il sait où est la plume. Il peut la rendre en cachette, sur le bureau d'Ammann, si un PJ le lui demande [[jet:CHA 12]].
+- Samuel « passe par là » et propose son aide : « Laissez-moi m'en occuper, je suis préfet. » Le lendemain, la plume est revenue, et il reçoit les remerciements d'Ammann. Elle ne le remercie pas très chaleureusement.
+! Si les PJ laissent faire Samuel, il gagne leur reconnaissance et Ammann gagne une raison de plus de se méfier. Si Jonas rend la plume, coche l'événement « Jonas devient un allié possible ».
+
+## Scène 4 — Le colis pour l'infirmerie
+Décor : [[lieu:l'infirmerie|Salle infirmerie]] · [[ambiance:soir|crepuscule]] · [[heure:mercredi 18 h|mercredi 18:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:l'Infirmière|s-infirmiere-01]], [[pnj:Samuel|s-planche-0-11]]
+> Samuel vous arrête dans l'escalier, une boîte en carton sous le bras. « Vous allez à l'aile ouest ? Vous pourriez déposer ça à l'infirmerie ? Je suis en retard pour ma ronde. » La boîte est légère. Elle sent la camomille et quelque chose d'autre, de plus amer.
+**Ce qui se passe** : Schwester Hauser reçoit le colis avec un grand sourire et offre un bonbon à chaque PJ. Elle demande, comme à la répartition : « Et votre baguette, elle vous obéit bien ? » Elle note la réponse. Au fond de l'infirmerie, une porte fermée à clé.
+**Jets** : identifier l'odeur amère, une herbe à mémoire [[jet:INT 15]] · voir le carnet de l'Infirmière, une liste de noms avec une colonne « flux » [[jet:AGI 14]] pour s'approcher sans être vu.
+! C'est la première quête piégée de Samuel : les PJ lui rendent un service, ils se sentent liés. Rien de grave ne se passe encore. Ne dévoile rien : la scène doit paraître gentille.
+
+## PNJ
+- **[[pnj:Professeur Gian-Reto Tscharner|s-prof-defense-01]]**, Défense. *Veut* que les élèves sachent se défendre avant d'en avoir besoin. *Parle* court, comme à la montagne. Ment mal.
+- **[[pnj:Chef Ottavio Lurati|s-cuisinier-09]]**, Cuisine magique. *Veut* gagner le Concours. *Parle* avec les mains.
+- **[[pnj:Professeure Ammann|s-civils-03]]**. *Veut* sa plume, et savoir si Mara est manipulée. *Parle* comme on rend un verdict.
+- **[[pnj:Schwester Margrit Hauser|s-infirmiere-01]]**, l'Infirmière. *Veut* (en secret) repérer les élèves au flux fort. *Parle* comme une tante gentille.
+- **[[pnj:Fabian Meier|fabian]]**, 1re année, Zurichatt. *Veut* être le premier en tout. *Parle* en défiant tout le monde.
+- **[[pnj:Mattia Rezzonico|mattia]]**. *Veut* impressionner Mara. *Parle* avant de réfléchir, et se vante ensuite.
+
+## Déclencheurs
+- Si les PJ battent l'ombre sans aide, alors Tscharner donne +10 points à chacun et les regarde un peu plus longtemps.
+- Si les PJ recopient le message L · F · T · A · V · R · A, alors ils reconnaissent les initiales de l'énigme des 7 flux [[jet:INT 11]].
+- Si un PJ demande à Tscharner ce que veut dire 777, alors il répond : « Demandez au professeur Meylan. Et ne demandez à personne d'autre. »
+- Si Mattia est dénoncé pour la vitrine, alors −10 points pour Pescolupi, et le trio garde rancune.
+- Si Björn accepte les leçons de sténo, alors il pourra déchiffrer une nouvelle page du carnet à chaque chapitre.
+- Si les PJ ouvrent le colis de Samuel, alors ils trouvent des sachets d'herbes étiquetés en latin, et une note : « Pour M. H., comme convenu. S. »
+
+## À la fin
+- **Points de maison** : +10 pour protéger un camarade ou battre l'ombre ; +5 ou +10 en Cuisine ; +20 si la plume revient grâce aux PJ (Ammann).
+- **Objets gagnés** : [[objet:la carte brûlée des cols|]] si les PJ la récupèrent avant Tscharner ; [[objet:un bonbon de l'infirmerie|]].
+- **Médaille** : Delia gagne une médaille (l'ombre).
+- **Secrets révélés** : le message 777 et les initiales des flux ; Ida et Lurati se connaissent ; l'Infirmière tient une liste avec une colonne « flux ».
+- **Fils posés** : l'équipe du Concours ; les leçons de sténo ; la porte fermée de l'infirmerie ; Tscharner sait quelque chose.
+- **Événements secondaires possibles** : EV-COUL-05 (le duel improvisé, si le trio cherche sa revanche), EV-COMM-03 (la soirée jeux du vendredi), EV-DEH-01 (le balai fou, le vendredi après le Vol).
+- **À préparer pour la suite** : sauter jusqu'à fin octobre. Halloween tombe un jeudi : Histoire le matin, Défense l'après-midi, banquet le soir.
+` },
+
+/* ================================================================ CHAPITRE 5 */
+{ id: 'ch1-5', kind: 'chapitre', year: 1, num: 5, text: `# Chapitre 5 — Halloween
+
+## En bref
+- **Objectif** : le soir d'Halloween. Un banquet, une farce du trio dans la serre de nuit qui tourne mal, une plante échappée, et au matin l'edelweiss à sept pétales apparaît dans l'école.
+- **Ce que les PJ doivent obtenir** : la preuve que le trio volait des edelweiss, la plante rattrapée (ou au moins repoussée), et la première vue du symbole du cercle.
+- **Durée** : une séance moyenne (3 h). Coupe après le combat si besoin : la Scène 5 peut ouvrir la séance suivante.
+- **Carton d'ouverture** : [[titre:Chapitre 5 — Halloween|Jeudi 31 octobre]]
+> Fin octobre, le lac a pris la couleur de l'ardoise. Les arbres de la cour ont lâché leurs feuilles en une nuit, et Herr Furrer les ramasse en grognant. Dans la Grande salle, quelqu'un a sculpté des courges du Valais, et elles regardent les élèves manger.
+! Ce qui se passe vraiment : Samuel a demandé à Mara des edelweiss de la serre de la professeure Bärtschi. Mara a monté une farce contre les PJ pour couvrir le vol. Elle ne sait pas que les fleurs serviront à fabriquer les pins du cercle, ni que le symbole va apparaître le lendemain.
+
+## Scène 1 — Le banquet d'Halloween
+Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soir de fête|crepuscule]] · [[heure:jeudi 19 h|jeudi 19:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice|s-directrice-01]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:Samuel|s-planche-0-11]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Timo|timo]]
+> Des bougies flottent sous le plafond, et des chauves-souris en papier battent des ailes entre elles. Il y a de la soupe de courge, des marrons chauds, et une tarte aux pommes que le chef Lurati sert lui-même. Le bruit est énorme. À la table de Pescolupi, Mara ne mange pas : elle regarde l'horloge.
+**Ce qui se passe** : une ambiance de fête. Laisse les PJ profiter. Pendant le dessert, un billet glissé sous l'assiette d'un PJ : « La professeure Bärtschi cherche des volontaires pour nourrir les plantes de nuit. Serre, 21 h. Venez à trois. » L'écriture imite celle d'un prof.
+**Jets** : voir que le billet est un faux, l'encre est encore fraîche [[jet:INT 13]] · voir Timo glisser le billet [[jet:INT 15]].
+**Le concours de courges** : Lurati organise un vote. +5 points à la maison qui a la plus belle courge. Björn peut participer [[jet:INT 12]].
+
+## Scène 2 — La serre de nuit
+Décor : [[lieu:la serre de nuit|Serre nuit]] · [[ambiance:nuit|nuit]] · [[heure:jeudi 21 h|jeudi 21:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
+> La serre est une cathédrale de verre. La nuit, les plantes ne dorment pas : elles s'ouvrent. Des champignons bleus éclairent le sol, des lianes se déplient au plafond, et quelque chose respire lentement dans un grand pot au fond. Il fait chaud, humide. La porte se referme derrière vous avec un petit clic.
+**Ce qui se passe** : c'est la farce. Mattia a verrouillé la porte de l'extérieur. Le plan de Mara : enfermer les PJ, qu'ils se fassent prendre par Herr Furrer après le couvre-feu, et perdre des points. Pendant ce temps, Mara et Jonas sont dans l'aile des edelweiss, au fond de la serre, avec un sac.
+**Ce qui tourne mal** : Mattia a aussi ouvert le grand pot pour faire peur. Dedans, une [[pnj:plante carnivore|]] de la professeure Bärtschi, qu'on appelle « Gloria ». Elle a faim.
+**Jets** : ouvrir la porte sans clé [[jet:INT 13]] ou [[jet:AGI 14]] · voir Mara et Jonas au fond, avec les edelweiss [[jet:INT 12]].
+
+## Scène 3 — Gloria
+Décor : [[lieu:la serre d'Halloween|Serre halloween]] · [[ambiance:danger|danger]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Jonas|jonas]], [[pnj:Mara|mara]]
+### Combat : Gloria la plante
+Initiative [[jet:AGI]]. Gloria est lente, mais elle a de l'allonge.
+- **Gloria**, 18 PV. Lianes : une attaque sur deux PJ par tour ([[jet:AGI 12]] ou agrippé, 1d4 PV par tour jusqu'à un jet de [[jet:VOL 12]]). Une fois par combat, elle crache un nuage de pollen ([[jet:VOL 13]] ou endormi 1 tour).
+- **Faiblesses** : la chaleur (Chaleur de Four, Fünkli, double dégâts), et la musique douce (un PJ qui chante ou siffle [[jet:CHA 14]] la fait hésiter 1 tour).
+- **Jonas** est agrippé au deuxième tour. Mara le regarde, puis elle part avec le sac par la porte du fond. Si un PJ libère Jonas, il ne l'oublie pas.
+**Fin du combat** : à 6 PV, Gloria fuit par une bouche d'aération. Elle finira dans les toilettes hantées (quête secondaire « La serre »).
+**Médaille** : Delia gagne une médaille.
+! Si les PJ perdent, personne n'est grièvement blessé : Herr Furrer arrive avec une lanterne, Gloria se replie, et tout le monde finit à l'infirmerie.
+
+## Scène 4 — Pris après le couvre-feu
+Décor : [[lieu:la cour de nuit|Académie cour nuit]] · [[heure:jeudi 21 h 45|jeudi 21:45]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer|s-concierge-01]], [[pnj:la professeure Bärtschi|]], [[pnj:le professeur Tscharner|s-prof-defense-01]]
+> Une lanterne, un chien qui aboie, et la voix de Herr Furrer : « Premières années. Dehors. À dix heures moins le quart. » Derrière lui, une femme ronde en robe verte court vers la serre en criant un prénom : « Gloria ! Gloria, ma belle ! »
+**Ce qui se passe** : Furrer retire 10 points par élève, sans exception. La professeure Bärtschi constate le désastre, et surtout qu'il manque une quarantaine d'edelweiss. Tscharner arrive en dernier, regarde les traces de lianes, puis les PJ.
+**Se défendre** : expliquer la farce sans dénoncer Jonas [[jet:CHA 14]]. Tscharner rend la moitié des points si les PJ ont protégé quelqu'un.
+**Jets** : convaincre Bärtschi que ce n'est pas eux [[jet:CHA 13]]. Elle note leur nom pour plus tard, en bien.
+
+## Scène 5 — Le matin de l'edelweiss
+Décor : [[lieu:le hall de la coupole|Hall de la coupole]] · [[ambiance:matin froid|hiver]] · [[heure:vendredi 7 h|vendredi 07:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice|s-directrice-01]], [[pnj:Mara|mara]], [[pnj:Samuel|s-planche-0-11]], [[pnj:la professeure Ammann|s-civils-03]]
+> Le lendemain, tout le monde descend plus tôt que d'habitude. Une foule s'est formée dans le hall. Sur le verre de la coupole, dessinée dans le givre, il y a une fleur. Une étoile blanche à sept pétales, grande comme une table, parfaite. Le soleil se lève derrière, et elle ne fond pas.
+**Ce qui se passe** : la directrice fait dégager le hall. Les profs se regardent. Ammann et Tscharner échangent quelques mots à voix basse. Samuel organise la circulation des élèves : « Ce n'est rien, suivez le panneau. »
+**Mara** : elle est blanche. Elle n'avait pas prévu ça. Un PJ qui l'observe voit qu'elle a peur [[jet:INT 12]]. Si un PJ lui parle seul à seule [[jet:CHA 15]], elle lâche : « On m'a dit que c'était pour une collection. »
+**Jets** : compter les pétales, sept, comme les traits de la montre [[jet:INT 10]] · entendre Ammann dire « le cercle » à Tscharner [[jet:AGI 13]] pour s'approcher sans être vu.
+! C'est la première apparition du cercle de l'edelweiss dans l'école. Les élèves vont en parler pendant des semaines. Personne, chez les profs, ne donnera d'explication.
+
+## PNJ
+- **[[pnj:Professeure Annemarie Bärtschi|]]**, Botanique (pas d'image pour l'instant). *Veut* sauver ses edelweiss. *Parle* avec un accent de l'Emmental, appelle ses plantes « ma belle ».
+- **[[pnj:Gloria|]]**, plante carnivore. *Veut* manger. *Parle* par claquements.
+- **[[pnj:Herr Furrer|s-concierge-01]]**. *Veut* faire respecter le couvre-feu. *Parle* en comptant.
+- **[[pnj:Mara|mara]]**. *Veut* servir celui qui lui promet la vérité. *Parle* moins que jamais après le matin de l'edelweiss.
+- **[[pnj:Jonas|jonas]]**. *Veut* que Mara arrête. Après la serre, il commence à douter d'elle.
+- **[[pnj:Timo|timo]]**. *Veut* faire partie du groupe de Mara. C'est lui qui a écrit le faux billet.
+
+## Déclencheurs
+- Si les PJ ne vont pas à la serre, alors Gloria s'échappe quand même : elle attaque les PJ dans le hub des salles communes, à minuit.
+- Si un PJ libère Jonas, alors Jonas dit « merci », pour la première fois. Coche l'événement allié si ce n'est pas fait.
+- Si les PJ attrapent Mara avec le sac, alors elle lâche le sac et s'enfuit. Dedans, 12 edelweiss ; les autres sont déjà partis.
+- Si les PJ dénoncent le trio à Bärtschi, alors Pescolupi perd 30 points, mais Mara les déteste ouvertement jusqu'à la fin de l'année.
+- Si Laura colle son papillon sur une feuille de la serre, alors il s'envole vers une plate-bande vide : c'est là que poussaient les edelweiss à sept pétales.
+- Si Delia regarde ses médailles pendant le combat, alors elle voit qu'elles chauffent quand elle rate un jet.
+
+## À la fin
+- **Points de maison** : +5 pour la courge ; −10 par élève dehors après le couvre-feu ; +10 pour avoir protégé Jonas ; une partie rendue par Tscharner.
+- **Objets gagnés** : [[objet:un edelweiss à sept pétales|]] (si les PJ en ramassent un dans la serre) ; [[objet:le faux billet|]].
+- **Médaille** : Delia gagne une médaille (Gloria).
+- **Secrets révélés** : le cercle de l'edelweiss existe et il est dans l'école ; quelqu'un commande des edelweiss à Bärtschi ; Mara est utilisée sans le savoir.
+- **Fils posés** : Gloria dans les toilettes hantées ; Jonas doute ; Ammann et Tscharner savent ce qu'est « le cercle ».
+- **Événements secondaires possibles** : EV-NUIT-01 (la ronde du concierge), EV-COUL-03 (les toilettes hantées, une fois Gloria réfugiée).
+- **À préparer pour la suite** : l'hiver. Le cours de Vol sous la neige, la bibliothèque la nuit et le chapitre arraché. Prévois le décor de la [[lieu:cour en hiver|Académie cours hiver]].
+` },
+
+/* ================================================================ CHAPITRE 6 */
+{ id: 'ch1-6', kind: 'chapitre', year: 1, num: 6, text: `# Chapitre 6 — Le chapitre arraché
+
+## En bref
+- **Objectif** : l'hiver. Un cours de Vol sous la neige où la coach Imboden forme son équipe, une lettre de l'UMS au filigrane suspect, et une expédition de nuit dans la bibliothèque pour retrouver le chapitre arraché du professeur Meylan.
+- **Ce que les PJ doivent obtenir** : une place dans l'équipe de la course de fin d'année, le chapitre arraché, et le premier passage secret.
+- **Durée** : une longue séance (3 h 30). Si besoin, coupe après le cours de Vol.
+- **Carton d'ouverture** : [[titre:Chapitre 6 — Le chapitre arraché|Décembre, sous la neige]]
+> La neige est arrivée un mardi, et elle n'est plus repartie. Le lac a gelé sur les bords. Le matin, les fenêtres des dortoirs sont couvertes de fougères de givre, et chaque fois, quelqu'un vérifie qu'il n'y a pas d'edelweiss dedans.
+
+## Scène 1 — Le Vol sous la neige
+Décor : [[lieu:le terrain de vol|Salle cours de vol]] · [[ambiance:hiver|hiver]] · [[meteo:neige|neige]] · [[heure:mercredi 9 h|mercredi 09:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la coach Imboden|s-profs-balai-01]], [[pnj:Mattia|mattia]], [[pnj:Fabian|fabian]], [[pnj:Ladina Caflisch|ladina]]
+> Le terrain est blanc. Les cerceaux au-dessus du lac portent des chapeaux de neige. La coach Imboden a ses lunettes sur le front et un sifflet entre les dents. « Ceux qui ont acheté un CyberBroom, levez la main. Bien. Vous allez apprendre ce que veut dire capricieux par temps froid. »
+**Le cours** : un parcours de trois cerceaux au-dessus du lac gelé. Imboden cherche des élèves pour la course de fin d'année.
+- Décoller proprement : [[jet:AGI 11]] (−2 avec un CyberBroom, +1 avec un Minibrum).
+- Passer les trois cerceaux : trois jets de [[jet:AGI 12]].
+- Garder son calme quand le balai cale au-dessus de la glace : [[jet:VOL 13]].
+**Le sauvetage** : Ladina, une élève de Zurichatt, décroche au-dessus du lac. Un PJ qui la rattrape [[jet:AGI 14]] gagne +10 points et une place d'office dans l'équipe.
+**L'équipe** : Imboden prend les trois meilleurs. Mattia et Fabian sont pris aussi, quoi qu'il arrive. La course aura lieu en juin.
+! Imboden soupçonne qu'on a saboté son balai le jour de sa chute, il y a des années. Si un PJ lui pose la question, elle répond seulement : « Vérifiez toujours votre balai vous-même. Toujours. »
+
+## Scène 2 — Le courrier de décembre
+Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:hiver|hiver]] · [[heure:jeudi 7 h 30|jeudi 07:30]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]]
+> Les tubes de laiton crachent plus de lettres que d'habitude : les vacances approchent, les familles écrivent. Une enveloppe épaisse, crème, atterrit devant Delia, avec le logo de l'UMS.
+**Ce qui se passe** : si Delia a écrit à l'UMS au sujet de A. R., Frau Vogel répond. La lettre est polie, longue, et ne dit rien. Mais à la lumière, le papier porte un filigrane : un edelweiss à sept pétales. Si Delia n'a pas écrit, la lettre arrive quand même : une « mise à jour des conditions » du coffre n°3, avec le même filigrane.
+**Les autres lettres** : Ida écrit à Björn, en sténo. Avec les leçons de Lurati, il déchiffre : « Ne laisse personne goûter ce qu'il y a dans la Tuppermagie. Personne. » Les parents de Laura envoient une photo de son chat.
+**Samuel** : il remarque l'enveloppe de l'UMS. « Ah, la banque. Ils sont toujours en retard d'une lettre. » Il a l'air de savoir ce qu'elle contient.
+**Jets** : voir le filigrane [[jet:INT 12]] · voir Samuel regarder l'enveloppe une seconde de trop [[jet:INT 15]].
+
+## Scène 3 — La bibliothèque, la nuit
+Décor : [[lieu:la bibliothèque de nuit|Bibliothèque]] · [[ambiance:obscurité|sombre]] · [[heure:jeudi 22 h|jeudi 22:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Monsieur Zgraggen|s-bibliothecaire-01]], [[pnj:Herr Furrer|s-concierge-01]]
+> La nuit, la bibliothèque n'est plus la même pièce. Les lampes vertes sont éteintes, il ne reste que la lune à travers les hautes fenêtres. Les livres chuchotent entre eux quand on passe. Tout au fond, la porte de la réserve, que vous avez vue le premier lundi.
+**Pourquoi y aller** : le chapitre arraché de Meylan. Si les PJ hésitent, Meylan lui-même leur glisse, à la fin d'un cours : « Si j'avais votre âge et vos jambes, j'irais voir dans la réserve. La nuit, Zgraggen dort. »
+**La réserve** : trois étagères, des livres enchaînés. Il faut trouver le bon.
+- Ouvrir la porte de la réserve [[jet:INT 13]] (ou la clé, si Zgraggen a ri au Chapitre 3).
+- Chercher sans faire tomber de livre : [[jet:AGI 12]]. Chaque échec réveille un livre qui crie (EV-COUL-04).
+- Le papillon de Laura vole vers un livre précis : *Les Sceaux de 777*, celui que Samuel n'a jamais rendu. Il est là, revenu tout seul, avec des pages en moins.
+**La ronde** : au troisième bruit, Herr Furrer entre avec son chien. Se cacher [[jet:AGI 13]] (EV-NUIT-01).
+
+## Scène 4 — Le passage secret
+Décor : [[lieu:le passage secret|Passage secret]] puis [[lieu:le carrefour souterrain|Carrefour souterrain]] · [[ambiance:obscurité|sombre]] · [[heure:jeudi 22 h 40|jeudi 22:40]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Jonas|jonas]]
+> Derrière la dernière étagère de la réserve, le papillon se colle contre le bois. Le panneau cède sous la main. Un escalier en colimaçon descend dans le noir, et il fait plus froid à chaque marche.
+**Ce qui se passe** : le passage mène sous l'école, à un carrefour de couloirs de pierre. Une porte porte sept rainures. Le chapitre arraché est là, glissé dans une niche, protégé par une toile cirée. Quelqu'un l'a caché ici exprès, il y a très longtemps.
+**Jonas** (seulement s'il est devenu un allié) : il est déjà là, une lampe à la main. Il a suivi Mara la semaine dernière jusqu'à ce carrefour. « Elle cherchait la même chose que vous. Elle ne l'a pas trouvée. »
+**Jets** : trouver la niche [[jet:INT 13]] · comprendre que la porte aux sept rainures mène au donjon [[jet:INT 15]].
+Coche l'événement « Les PJ trouvent un premier passage secret sur le plan ».
+
+## Scène 5 — Le chapitre
+Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · [[heure:vendredi 9 h|vendredi 09:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Meylan|s-historien-magique-01]]
+> Meylan prend les pages avec des mains qui tremblent. Il les pose sur la tapisserie du Cervin, et les sept symboles brillent un peu plus fort. Il lit longtemps sans rien dire.
+**Ce que dit le chapitre** (à lire aux joueurs) :
+> « Le Sceau ne tient pas tout seul. Il tient par sept symboles, un par flux, que les gardiens d'alors ont cachés aux quatre coins du pays, pour que personne ne puisse les réunir. Qui les réunit tient le Cor ; qui tient le Cor tient les flux. Ceux qui portaient la fleur à sept pétales le savaient. Ils ont essayé une fois. Ils essaieront encore. »
+**Ce qui se passe** : Meylan remercie les PJ, donne +20 points à chacun, et leur demande de ne parler du chapitre à personne. Il range les pages dans sa veste, pas dans sa vitrine.
+! Meylan sait où sont deux des symboles (Fromage et Air) et a juré de ne jamais le dire. Il ne le dira pas cette année. Mais il sait maintenant que les PJ cherchent.
+**Jets** : demander à Meylan qui sont « ceux qui portaient la fleur » [[jet:CHA 14]] : « Un cercle. Il y a cent ans, on les croyait morts. »
+
+## PNJ
+- **[[pnj:Coach Nadia Imboden|s-profs-balai-01]]**, Vol sur balai. *Veut* une équipe qui gagne. *Parle* comme une entraîneuse, avec un sifflet.
+- **[[pnj:Ladina Caflisch|ladina]]**, 1re année, Zurichatt. *Veut* voler mieux que son grand frère. *Parle* romanche quand elle jure.
+- **[[pnj:Frau Vogel|s-employes-de-gare-02]]** (par lettre). *Veut* qu'on arrête de demander. *Écrit* sur un papier qui la trahit.
+- **[[pnj:Professeur Meylan|s-historien-magique-01]]**. *Veut* qu'on garde le secret. *Parle* comme s'il avait peur pour la première fois.
+- **[[pnj:Jonas|jonas]]**. *Veut* comprendre ce que fait Mara. *Parle* plus qu'avant, si les PJ l'ont aidé dans la serre.
+
+## Déclencheurs
+- Si un PJ refuse d'entrer dans l'équipe de vol, alors Imboden lui propose d'être mécanicien de l'équipe : il vérifiera les balais avant la course (utile au Chapitre 7).
+- Si Delia montre la lettre filigranée à Ammann, alors Ammann la garde, et dit : « Ne répondez pas. Et ne leur écrivez plus. »
+- Si les PJ sont pris dans la bibliothèque, alors −10 points par élève, et Zgraggen leur fait ranger la réserve un samedi (ce qui leur donne une deuxième chance de chercher).
+- Si les PJ lisent le chapitre avant de le rendre, alors ils gardent une copie dans le cahier magique, et Meylan ne leur en veut pas.
+- Si les PJ essaient d'ouvrir la porte aux sept rainures, alors elle ne bouge pas. La montre des PJ, approchée de la porte, se met à tourner à l'envers.
+- Si les PJ parlent du chapitre à Samuel, alors il s'y intéresse beaucoup, et le chapitre disparaît de la veste de Meylan avant la fin de l'année.
+
+## À la fin
+- **Points de maison** : +10 pour le sauvetage en vol ; +20 par PJ pour le chapitre (Meylan) ; −10 par élève pris la nuit.
+- **Objets gagnés** : [[objet:la copie du chapitre arraché|]] ; [[objet:la lettre filigranée de l'UMS|]] ; une place dans l'équipe de vol.
+- **Secrets révélés** : les sept symboles sont cachés dans le pays ; le cercle de l'edelweiss est ancien et veut le Cor ; l'UMS est liée au cercle (au moins Frau Vogel) ; Samuel a eu le livre entre les mains.
+- **Fils posés** : la porte aux sept rainures vers le donjon ; Jonas qui suit Mara ; la Tuppermagie que personne ne doit goûter.
+- **Événements secondaires possibles** : EV-NUIT-04 (l'observation interdite, une nuit claire), EV-COMM-04 (le mal du pays, avant les vacances), EV-REPAS-03 (le pari entre maisons, avant la course).
+- **À préparer pour la suite** : sauter jusqu'en juin. Le Concours de Fondue, la course de balais et le donjon.
+` },
+
+/* ================================================================ CHAPITRE 7 */
+{ id: 'ch1-7', kind: 'chapitre', year: 1, num: 7, text: `# Chapitre 7 — Fin d'année
+
+## En bref
+- **Objectif** : la dernière semaine de juin. Le Concours de Fondue Étudiante, la course de balais, puis le donjon, où le trio cherche quelque chose pour Samuel dans la salle au trésor. Fin d'année, coupe des maisons, et une lettre pour Delia.
+- **Ce que les PJ doivent obtenir** : une victoire sur le trio, la vue de la Swotch Cosmique, la mission d'été de la directrice, et la preuve que A. R. est vivant.
+- **Durée** : une très longue séance, ou deux. Coupe après la course (Scène 2) si besoin.
+- **Carton d'ouverture** : [[titre:Chapitre 7 — Fin d'année|La dernière semaine de juin]]
+> Le lac a retrouvé sa couleur. Les fenêtres sont ouvertes, la cour sent l'herbe coupée et la crème solaire. Dans une semaine, le Zug repart pour Bâle. Dans la salle des trophées, quelqu'un a déjà astiqué la coupe des maisons.
+! Ce qui se passe vraiment : Samuel a demandé à Mara de rapporter « une montre » de la salle au trésor, au fond du donjon, derrière la porte aux sept rainures. C'est la Swotch Cosmique. Il croit qu'elle ouvre la voie au symbole du Temps. Mara croit qu'elle trouvera là-bas le dossier de son père. La montre refuse de quitter son socle.
+
+## Scène 1 — Le Concours de Fondue Étudiante
+Décor : [[lieu:la cuisine magique|Salle cuisine magique]] · [[heure:vendredi 18 h|vendredi 18:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]], [[pnj:les juges|s-civils-01]]
+> Quatre équipes, quatre caquelons, trois juges venus de Fribourg, de Lugano et du Valais. Le chef Lurati ne tient pas en place. « Pas de panique. Personne ne panique. Moi, je panique pour tout le monde. »
+**L'épreuve** : trois manches, en équipe. Les autres PJ peuvent aider en cuisine ou en salle.
+- **Le choix des fromages** : [[jet:INT 13]] (Björn : Goût infini, avantage).
+- **La liaison** : le vin, la fécule, le bon moment [[jet:INT 14]]. Une page du carnet d'Ida donne la réponse si Björn l'a déchiffrée.
+- **La présentation** : servir les juges et les faire sourire [[jet:CHA 13]].
+Deux réussites sur trois : l'équipe gagne. Lurati pleure.
+**L'ingrédient d'Ida** : si Björn ouvre la Tuppermagie pendant le concours, il y trouve une fiole de lait qui ne tourne jamais. Ida lui avait dit de ne laisser personne la goûter. Un juge la remarque, et demande à qui elle appartient.
+! Cette fiole est une goutte du flux du Lait, gardée par Ida depuis 1985. Elle compte en 3e année, quand le symbole du Lait est volé.
+
+## Scène 2 — La course de balais
+Décor : [[lieu:le lac|Lac suisse]] · [[ambiance:plein soleil|normal]] · [[heure:samedi 10 h|samedi 10:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la coach Imboden|s-profs-balai-01]], [[pnj:Mattia|mattia]], [[pnj:Fabian|fabian]], [[pnj:Ladina|ladina]], [[pnj:Samuel|s-planche-0-11]]
+> Toute l'école est sur la rive. Des drapeaux de quatre couleurs claquent au vent. Le parcours fait trois fois le tour du lac, avec un passage sous le ponton et une boucle autour de la tour d'astronomie. Samuel, au micro, commente : il connaît le nom de tout le monde.
+**La course** : trois tours. Pour chaque tour, un jet par PJ en course ; le total des réussites donne la place.
+- Tour 1, le départ et le ponton : [[jet:AGI 12]].
+- Tour 2, la tour d'astronomie et le vent : [[jet:VOL 13]].
+- Tour 3, le sprint final : [[jet:AGI 14]].
+**Le sabotage** : au deuxième tour, le balai d'un PJ part en vrille. Quelqu'un a gratté une rune sous le manche. Si un PJ a été mécanicien (Chapitre 6), il l'a vue et réparée avant la course. Sinon, [[jet:VOL 14]] pour rester en l'air.
+**Imboden** reconnaît la technique de sabotage : la même que le jour de sa chute. Elle regarde vers la tribune. Mattia est là, mais il n'a pas l'air de savoir.
+**Résultat** : premier = +50 points à la maison, deuxième = +20, troisième = +10.
+**Médaille** : la course compte comme un affrontement pour Delia (si elle court ou si elle parie contre Mara).
+
+## Scène 3 — Le donjon
+Décor : [[lieu:le carrefour souterrain|Carrefour souterrain]] puis [[lieu:la salle des vitraux|Salle fermée vitraux]] · [[ambiance:torches|sombre]] · [[heure:samedi 21 h|samedi 21:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Jonas|jonas]]
+> Le soir de la course, pendant que l'école fête la maison gagnante, Jonas vous attend au pied de l'escalier de la réserve. Il est essoufflé. « Elle y est allée. Avec Mattia. Par la porte aux sept rainures. Elle a une clé. »
+**Ce qui se passe** : Mara a reçu de Samuel une clé faite de sept lames. La porte est restée entrouverte. Derrière : des couloirs anciens, une salle aux vitraux qui représentent les sept flux, et au fond, une porte de fer.
+**Les épreuves du donjon** (une par vitrail, choisis-en deux ou trois) :
+- **Le vitrail du Lait** : une flaque blanche qu'il faut traverser sans glisser [[jet:AGI 12]].
+- **Le vitrail du Temps** : une pièce où tout ralentit ; les montres des PJ, elles, tournent normalement. Il suffit de les suivre [[jet:INT 12]].
+- **Le vitrail de l'Argent** : une serrure qui demande un paiement. Delia peut négocier avec la porte [[jet:CHA 13]], ou payer 5 Or.
+- **Le vitrail du Roc** : un éboulement à retenir le temps que tout le monde passe [[jet:VOL 14]].
+! Si la séance est longue, résume les épreuves en un seul jet par PJ.
+
+## Scène 4 — La salle au trésor
+Décor : [[lieu:la salle au trésor|Salle du trésor]] · [[ambiance:danger|danger]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
+> La salle est ronde, haute, pleine d'or terni et de vieux objets sous des cloches de verre. Au centre, sur un socle de pierre, une montre. Elle est plus grande que les vôtres, son cadran est bleu nuit et plein d'étoiles, et ses sept traits brillent. Mara est devant elle, la main tendue. La montre ne se laisse pas prendre : chaque fois que Mara approche les doigts, les aiguilles reculent, et Mara avec.
+**Ce qui se passe** : Mara se retourne. Elle n'a plus rien à perdre. « Vous ne comprenez pas. S'il n'a pas la montre, il ne me donnera rien. »
+
+### Combat : le trio, dernière manche
+Initiative [[jet:AGI]]. Le trio a progressé pendant l'année.
+- **Mara**, 16 PV, VOL +2, INT +2 : Terre Ferme ([[jet:AGI 13]] ou collé 1d4 tours), sort d'attaque 1d6. Une fois, elle lance un sort qu'elle n'a pas appris à l'école ([[jet:VOL 14]] ou 2d4 PV) : c'est un sort du cercle.
+- **Mattia**, 14 PV, AGI +2 : Poussière d'Étoile ([[jet:VOL 12]] ou aveuglé 1d4 tours), bousculade 1d6.
+- **Jonas** ne se bat pas. S'il est allié, il se met entre Mara et les PJ et lui demande d'arrêter. Mara perd alors un tour.
+**La montre** : pendant le combat, la Swotch Cosmique réagit aux montres des PJ. Les aiguilles des quatre montres s'alignent. Un PJ qui touche le socle [[jet:VOL 13]] gagne un tour supplémentaire, une fois.
+**Fin du combat** : à 5 PV, Mara s'arrête. Elle ne pleure pas. Elle dit : « Il m'avait dit que le dossier de mon père serait ici. » Puis Samuel apparaît à la porte, essoufflé, en préfet parfait : « Qu'est-ce que vous faites là ? Tout le monde dehors. Ce n'est rien, suivez le panneau. »
+**Médaille** : Delia gagne une médaille (dans la limite de trois).
+! La Swotch Cosmique reste sur son socle. Personne ne peut la prendre cette année. Les PJ ne savent pas encore ce qu'elle est : ils savent seulement qu'elle a réagi à eux, et pas à Mara.
+
+## Scène 5 — Le bureau de la directrice
+Décor : [[lieu:le bureau de la directrice|Bureau de la directrice]] · [[heure:dimanche 10 h|dimanche 10:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice Grison|s-directrice-01]], [[pnj:la professeure Ammann|s-civils-03]]
+> Le bureau est tout en haut d'une tour. Des livres jusqu'au plafond, des portraits d'anciens directeurs qui font semblant de dormir, et un grand cor des alpes accroché au mur. La directrice ne vous fait pas asseoir tout de suite.
+**Ce qui se passe** : la directrice sait que les PJ étaient dans le donjon. Elle ne retire aucun point. Elle demande ce qu'ils ont vu, et elle écoute jusqu'au bout. Samuel a fait son rapport avant eux : il dit avoir « trouvé des élèves égarés ».
+**La mission d'été** : « Cet été, si vos montres s'arrêtent, même une minute, écrivez-moi. Pas à vos parents, pas à la banque. À moi. » Elle ne dit pas pourquoi.
+**Les points cachés** : la directrice donne des points pour des choses que personne n'a vues (le chapitre, Jonas protégé, la plume rendue). +10 à +30 par PJ, selon ce qu'ils ont fait de discret cette année.
+**Jets** : demander qui a donné la clé à Mara [[jet:CHA 15]]. La directrice répond : « Je le sais. Je ne peux pas encore le prouver. » Ammann, dans le coin de la pièce, ne dit rien.
+
+## Scène 6 — Le quai du retour
+Décor : [[lieu:la Grande salle|Grande salle]] puis [[lieu:le quai 35,5|Quai 35,5]] · [[ambiance:fin de journée|crepuscule]] · [[heure:samedi 16 h|samedi 16:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]], [[pnj:Jonas|jonas]], [[pnj:Mara|mara]]
+> Le banquet de fin d'année, la coupe des maisons, les bagages. Samuel reçoit sa Maturité devant toute l'école, avec la mention la plus haute. Il fait un petit discours sur la confiance. Tout le monde applaudit.
+**La coupe des maisons** : fais le total. La maison gagnante reçoit la coupe ; la directrice lit les points cachés avant d'annoncer le résultat.
+**Sur le quai de Bâle** : Mara passe devant les PJ sans un mot. Jonas, lui, s'arrête : « L'année prochaine, je m'assois avec vous en Défense. Si vous voulez. »
+**La lettre de Delia** : dans sa poche, sans qu'elle l'ait sentie arriver, une enveloppe grise, sans cachet. À l'intérieur, une seule phrase et deux initiales.
+> « Tu as bien fait de ne pas ouvrir le n°13. Garde ta montre à l'heure. — A. R. »
+**Jets** : reconnaître l'écriture, la même que sur la photo pliée du coffre n°3 [[jet:INT 12]]. A. R. est vivant, et il l'observe. Coche l'événement de l'année.
+**La médaille** : à la lumière du quai, une des médailles de Delia porte un petit poinçon qu'elle n'avait jamais vu [[jet:INT 15]] : une marque gobeline.
+
+## PNJ
+- **[[pnj:Chef Lurati|s-cuisinier-09]]**. *Veut* gagner, enfin. *Parle* en tessinois quand il gagne.
+- **[[pnj:Coach Imboden|s-profs-balai-01]]**. *Veut* savoir qui a saboté le balai. *Parle* peu, regarde la tribune.
+- **[[pnj:Mara Zwahlen|mara]]**. *Veut* le dossier de son père. Comprend, ce soir-là, qu'on lui a menti. *Parle* très calmement, même en perdant.
+- **[[pnj:Samuel Kägi|s-planche-0-11]]**. *Veut* la montre, et que personne ne pense à lui. *Parle* comme le meilleur élève de l'école, ce qu'il est.
+- **[[pnj:La directrice Grison|s-directrice-01]]**. *Veut* préparer les PJ sans les mettre en danger. *Parle* en donnant des consignes qui ressemblent à des conseils.
+- **[[pnj:Jonas Brändli|jonas]]**. *Veut* changer de camp, doucement. *Parle* à voix basse, mais il parle.
+
+## Déclencheurs
+- Si l'équipe de Björn gagne le Concours, alors Lurati lui donne [[objet:sa vieille louche de concours|]] : +1 aux jets de Cuisine.
+- Si le sabotage est découvert avant la course, alors Imboden fait vérifier tous les balais, et Mattia est disqualifié par erreur. Mara ne dit rien pour le défendre.
+- Si les PJ ne vont pas au donjon, alors Jonas y va seul. Il revient blessé, et la directrice convoque les PJ quand même, pour lui avoir laissé faire ça.
+- Si un PJ essaie de prendre la Swotch Cosmique, alors elle se laisse toucher, mais pas soulever. L'aiguille des secondes s'arrête une seconde et repart.
+- Si les PJ accusent Samuel devant la directrice, alors elle les arrête d'un geste : « Pas ici. Pas encore. » Elle n'a pas l'air surprise.
+- Si Delia montre la lettre de A. R. à quelqu'un, alors le papier devient blanc, comme la lettre photographiée au Chapitre 1.
+
+## À la fin
+- **Points de maison** : Concours (+20 à +50, Lurati) ; course (+10 à +50) ; points cachés de la directrice (+10 à +30 par PJ). Fais le total de l'année : la coupe des maisons est remise.
+- **Objets gagnés** : la louche de Lurati ; la fiole de lait d'Ida (déjà dans la Tuppermagie) ; [[objet:la lettre de A. R.|]].
+- **Médaille** : jusqu'à deux médailles pour Delia (course, trio), dans la limite de trois.
+- **Secrets révélés** : A. R. est vivant ; la Swotch Cosmique dort dans la salle au trésor ; Samuel a donné la clé à Mara (la directrice le sait, sans preuve) ; une médaille de Delia porte un poinçon gobelin.
+- **Fils posés pour la 2e année** : la mission d'été (les montres) ; le coffre n°13, qui sera vide à la rentrée ; Jonas allié ; Mara qui doute ; Imboden qui reconnaît le sabotage ; Samuel diplômé, qui reste à l'école comme assistant de Potions.
+- **Événements secondaires possibles** : EV-REPAS-03 (le pari entre maisons, avant la course), EV-DEH-01 (le balai fou, pendant l'entraînement).
+- **À préparer pour la suite** : la 2e année, la Forêt. Pendant l'été, le symbole de l'Argent est volé dans le coffre n°13.
 ` },
 
 /* ================================================================ 2e à 4e ANNÉE */
