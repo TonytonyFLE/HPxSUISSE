@@ -24,7 +24,13 @@ OUT_DIR = os.path.join(ROOT, 'assets', 'sprites', 'personnages-joueurs', 'garde-
 OUT_JS = os.path.join(ROOT, 'assets', 'wardrobe.js')
 POSES = ['face', 'dos', 'sort', 'combat']
 POSE_NAMES = {'face': 'de face', 'dos': 'de dos', 'sort': 'sort', 'combat': 'combat'}
-PJS = {'laura': 'Laura', 'delia': 'Delia', 'bjorn': 'Björn'}
+PJS = {'laura': 'Laura', 'delia': 'Delia', 'bjorn': 'Björn', 'mara': 'Mara', 'mattia': 'Mattia', 'jonas': 'Jonas'}
+# PNJ avec poses : rangés ailleurs que les PJ, taille par défaut et étincelles propres (pas de fiche du Carnet)
+EXTRA = {
+    'mara': {'group': 'Élèves et rivaux', 'scale': 1.04, 'wand': 'fumee'},
+    'mattia': {'group': 'Élèves et rivaux', 'scale': 1.14, 'wand': 'braise'},
+    'jonas': {'group': 'Élèves et rivaux', 'scale': 1.08, 'wand': 'or'},
+}
 # mot-clé du fichier -> (clé du calque, nom affiché, id du par-dessus dans le catalogue)
 LAYERS = [
     ('socle', 'socle', 'Robe seule', None),
@@ -149,10 +155,10 @@ def main(src):
             r = max((v[i]['x1'] - v[i]['foot']) * scale[k][i] for k, v in split_all.items()) + 4
             ext.append((l, r))
         f = TARGET_H / H
-        data['pjs'][who] = {'name': PJS[who], 'layers': sorted(layers)}
+        data['pjs'][who] = dict({'name': PJS[who], 'layers': sorted(layers)}, **EXTRA.get(who, {}))
         for k, v in split_all.items():
             lname = next(L[2] for L in LAYERS if L[1] == k)
-            sheet = {'id': f's-pj-{who}-{k}', 'name': f'{PJS[who]} · {lname}', 'group': 'Personnages joueurs',
+            sheet = {'id': f's-pj-{who}-{k}', 'name': f'{PJS[who]} · {lname}' if who not in EXTRA else PJS[who], 'group': EXTRA.get(who, {}).get('group', 'Personnages joueurs'),
                      'hidden': k != 'socle', 'items': []}
             for i, pose in enumerate(POSES):
                 p = v[i]; s = scale[k][i]
