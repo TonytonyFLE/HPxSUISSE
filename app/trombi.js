@@ -38,7 +38,7 @@ const STAFF = [
 const FIG_NAMES = {
   fig1a: 'Lena Baumann', fig1b: 'Nico Steiner', fig1c: 'Mia Keller', fig1d: 'Elias Brunner',
   fig2a: 'Gian Casutt', fig2b: 'Zoé Perret', fig2c: 'Noa Kälin', fig2d: 'Lara Widmer',
-  fig3a: 'Inès Chappuis', fig3b: 'Samuel Roth', fig3c: 'Amina Diallo', fig3d: 'Lukas Frei',
+  fig3a: 'Inès Chappuis', fig3b: 'Simon Roth', fig3c: 'Amina Diallo', fig3d: 'Lukas Frei',
   fig4a: 'Selina Huber', fig4b: 'Dario Bianchi', fig4c: 'Yasmin Haddad', fig4d: 'Leon Schmid',
   fig5a: 'Flurina Sutter', fig5b: 'Reto Caduff', fig5c: 'Jade Monnier', fig5d: 'Marco Pedrazzini',
   fig6a: 'Tim Zbinden', fig6b: 'Nora Aebi', fig6c: 'Valentin Rey', fig6d: 'Céline Bovet',
@@ -58,6 +58,9 @@ function defaults() {
     if (m) { year = m[1] + ' année'; desc = m[2].charAt(0).toUpperCase() + m[2].slice(1); name = FIG_NAMES[k] || ''; }
     out.push({ id: 'w-' + k, kind: 'eleve', name, house: p.house || '', year, role: '', desc, img });
   }
+  // Samuel Kägi, l'accompagnant de la rentrée : élève de 4e année au début de la campagne.
+  // Tant que sa planche n'est pas dans la garde-robe, il apparaît sans image (le MJ peut en glisser une).
+  if (!(W.pjs || {}).samuel) out.push({ id: 'x-samuel', kind: 'eleve', name: 'Samuel Kägi', house: '', year: '4e année', role: '', desc: 'Accompagnant de la rentrée, préfet', img: '' });
   for (const s of STAFF) out.push({ id: 's-' + s.id, kind: 'prof', name: s.name, house: '', year: '', role: s.role, desc: '', img: s.img });
   return out;
 }

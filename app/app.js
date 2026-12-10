@@ -54,7 +54,7 @@ const live = () => window.HSM_live;
    Les noms de marques réelles sont remplacés par leur version du jeu, dans la bibliothèque
    (manifest) comme dans les parties sauvegardées : fiches, sorts, notes, noms des jetons… */
 const BRANDS = [
-  [/\bSwatch/gi, 'Swotch'], [/\bUBS\b/g, 'UMS'], [/\bubs\b/g, 'UMS'], [/\bBCG\b/g, 'BCM'],
+  [/\bSwatch/gi, 'Swotch'], [/\bUBS\b/g, 'UMS'], [/\bubs\b/g, 'UMS'], [/\bBCM\b/g, 'BCG'],
   [/\bPost ?Finance\b/gi, 'PostFinancium'], [/\bOrell F[üu]ssli\b/gi, 'Orell Füsslium'],
   [/\bTupperwares? magiques?\b/gi, 'Tuppermagie'], [/\bTupperwares?\b/gi, 'Tuppermagie'], [/\bTuppermagie magique\b/g, 'Tuppermagie'], [/\bRivella\b/gi, 'Rivellum'], [/\bRicola\b/gi, 'Ricolum'],
   [/\bAromat\b/gi, 'Aromagik'], [/\bCFF\b/g, 'CFZ'], [/\bSBB\b/g, 'CFZ'],
@@ -62,6 +62,13 @@ const BRANDS = [
   [/\b(balai )?Ferrari\b/gi, 'Scopa Ferraria'], [/\b(balai )?Tesla\b/gi, 'CyberBroom Teslum'],
   [/\bPorsche\b/gi, 'Porschum'], [/\bJaguar\b/gi, 'Jaguarus'], [/\bHerbie\b/gi, 'Coccinelle'],
   [/\bRolex/gi, 'Rolax'], [/\bK[äa]rcher/gi, 'Kärchum'],
+  // noms tirés de Harry Potter, eux aussi remplacés ; la BCG est la Banque Cantonale Gobeline
+  [/\bBanque Cantonale de Gringotts?\b/gi, 'Banque Cantonale Gobeline'], [/\bGringotts?\b/gi, 'BCG'],
+  [/\bDiagon ?alley\b/gi, 'Schräggässli'], [/\bChemin de Traverse\b/gi, 'Schräggässli'],
+  [/\bOvomaltine\b/gi, 'Ovomagic'], [/\bRagusa\b/gi, 'Raguzette'], [/\bEmmi\b/g, 'Emmagie'], [/\bCremo\b/g, 'Crémorium'],
+  // fromages : aucun vrai fromage, des variétés inventées
+  [/\bGruy[eè]re\b/gi, 'Grimoyère'], [/\bEmmentale?r?\b/gi, 'Enchantal'], [/\bAppenzeller\b/gi, 'Appenzauber'],
+  [/\bT[eê]te de Moine\b/gi, 'Tête de Mage'], [/\bVacherin (du )?Mont[- ]d'Or\b/gi, 'Vacherin du Mont-Sortilège'], [/\bSbrinz\b/gi, 'Brinzelor'],
   [/\bPrimark\b/gi, 'la grande friperie'], [/\bH ?& ?M\b/g, 'la boutique de mode'],
 ];
 function debrand(t) {
@@ -296,6 +303,25 @@ function tokenEl(t) {
    finition de la robe et effet de la baguette (calculés côté MJ par notebook.js, puis rangés dans t.fx
    pour que les téléphones les affichent aussi). */
 const wardMeta = t => { const m = spritesById.get(t.ref); return m && m.pj ? m : null; };
+/* PV : la fiche du Carnet est la seule source de vérité. Un jeton est lié à une fiche
+   par t.sheetId (posé depuis la fiche), par son corps de PJ (garde-robe) ou par le nom d'une fiche PJ.
+   Le jeton recopie alors les PV de la fiche, et un changement sur le jeton est écrit dans la fiche. */
+const normName = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+function sheetOf(t) {
+  const n = state.notebook; if (VIEWER || !n || !Array.isArray(n.sheets)) return null;
+  if (t.sheetId) { const c = n.sheets.find(x => x.id === t.sheetId); if (c) return c; }
+  const m = wardMeta(t), nbApi = window.HSM_nb;
+  if (m && nbApi && nbApi.pjKey) { const c = n.sheets.find(x => nbApi.pjKey(x) === m.pj); if (c) return c; }
+  const k = normName(t.name); if (!k) return null;
+  const pjs = n.sheets.filter(x => x.kind === 'PJ' && normName(x.name) === k);
+  return pjs.length === 1 ? pjs[0] : null;
+}
+function syncHp(t) {
+  const c = sheetOf(t); if (!c) return null;
+  const hp = Math.max(0, +c.hp || 0), max = Math.max(1, +c.hpMax || 1);
+  t.hp = hp; t.hpMax = max;
+  return c;
+}
 function dressToken(t) {
   const m = wardMeta(t); if (!m || VIEWER) return false;
   const d = window.HSM_nb && window.HSM_nb.dress ? window.HSM_nb.dress(m.pj) : null;
@@ -332,7 +358,7 @@ function wardrobeFx(t, el) {
   if (HALO[fx.rar]) { el.style.setProperty('--halo', HALO[fx.rar]); el.classList.add('wr-halo'); }
 }
 function updateTokenEl(el, t) {
-  dressToken(t);
+  dressToken(t); syncHp(t);
   const im = el.querySelector('img'), src = srcOf(t.ref); if (im && im.getAttribute('src') !== src) im.setAttribute('src', src);
   const meta = spritesById.get(t.ref) || state.custom.find(c => c.id === t.ref) || { w: 1, h: 1 };
   const ratio = (meta.w || 1) / (meta.h || 1);
@@ -475,6 +501,7 @@ ctx.addEventListener('click', e => {
   }
   if (b.dataset.a === 'fx') t.noFx = !t.noFx;
   if (b.dataset.st) { const i = t.states.indexOf(b.dataset.st); i < 0 ? t.states.push(b.dataset.st) : t.states.splice(i, 1); }
+  const sh = /^(hp[-+]|max[-+])$/.test(b.dataset.a || '') ? syncHp(t) : null;
   switch (b.dataset.a) {
     case 'label': t.showLabel = !t.showLabel; break;
     case 'hidden': t.hidden = !t.hidden; break;
@@ -491,6 +518,12 @@ ctx.addEventListener('click', e => {
     case 'clear': t.states = []; break;
     case 'dup': { const c = { ...JSON.parse(JSON.stringify(t)), id: uid(), x: Math.min(100, t.x + 4) }; s.tokens.push(c); save(); renderTokens(); hideCtx(); return; }
     case 'del': s.tokens = s.tokens.filter(x => x.id !== t.id); save(); renderTokens(); hideCtx(); return;
+  }
+  if (sh) { // PV d'un personnage qui a une fiche : on écrit dans la fiche, et tous ses jetons suivent
+    sh.hp = t.hp; sh.hpMax = t.hpMax;
+    save(); renderTokens(); select(t.id);
+    if (window.HSM_nb) window.HSM_nb.render();
+    openCtx(t, parseInt(ctx.style.left), parseInt(ctx.style.top)); return;
   }
   refresh(t); openCtx(t, parseInt(ctx.style.left), parseInt(ctx.style.top));
 });
@@ -684,7 +717,7 @@ window.HSM = {
     syncTable();
     const tb = state.tables ? state.tables[state.live] : { current: state.current, scenes: state.scenes };
     const s = tb.current ? (tb.scenes[tb.current] || { filter: 'normal', weather: '', tokens: [] }) : null; const card = $('#title-card');
-    const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => (t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t)) : [];
+    const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => { syncHp(t); return t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t; }) : [];
     const { cue: _cue, prep: _prep, ...pub } = s || {};
     return { current: tb.current, scene: s ? { ...pub, tokens } : null,
       title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent },
