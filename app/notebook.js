@@ -161,7 +161,9 @@ function render() {
   btn.classList.toggle('on', n.open);
   document.querySelectorAll('#notebook .nb-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === n.tab));
   const sc = document.activeElement && panel.contains(document.activeElement) ? null : body.scrollTop;
-  if (n.tab === 'notes') body.innerHTML = `<p class="nb-help">Notes libres de la séance. Tout s'enregistre tout seul.</p>
+  panel.classList.toggle('ss-wide', n.tab === 'session' && !!(n.session && n.session.wide));
+  if (n.tab === 'session') body.innerHTML = window.HSM_session ? window.HSM_session.render() : '';
+  else if (n.tab === 'notes') body.innerHTML = `<p class="nb-help">Notes libres de la séance. Tout s'enregistre tout seul.</p>
     <textarea class="nb-big" data-f="notes" placeholder="Ex. : Laura a promis de rendre le livre à la bibliothécaire…">${esc(n.notes)}</textarea>`;
   else if (n.tab === 'story') body.innerHTML = `<p class="nb-help">Histoire, secrets et intrigue. Visible par toi seul.</p>
     <textarea class="nb-big" data-f="story">${esc(n.story)}</textarea>`;

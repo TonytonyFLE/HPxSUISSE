@@ -86,6 +86,21 @@ Secret du MJ, ajouté à l'onglet **Histoire** : cette chance vient d'une **bén
 
 Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
 
+## Séance : le scénario relié à la table
+
+Carnet → onglet **🎬 Séance** : la campagne, les années et les chapitres, à lire pendant la partie. Le menu en haut choisit la page : 🗺 **Campagne** (les 4 années, les 7 symboles, Samuel et le cercle, les secrets), 📅 **Année** (fil rouge, chapitres, cours, événements à cocher), 🎬 **Chapitre** (une séance). Le Chapitre 1 est écrit en exemple.
+
+Une séance suit toujours le même plan : **En bref**, les **scènes** dans l'ordre, les **PNJ**, les **Déclencheurs** (si… alors…) et **À la fin**.
+
+- Les **mots colorés** sont des balises reliées à la table. Un clic les applique sur la table que tu prépares : 🏞 décor, 🧑 personnage posé sur la scène, 🎁 objet rangé dans le Sac magique (⇧ clic : posé sur la scène), 🌗 ambiance, 🌨 météo, 🕰 heure, 🎬 scène prête, 🎞 carton titre, 🎲 jet (un d20 avec la stat de chaque PJ). Le reste du texte n'est que de la description.
+- **▶ Poser la scène** (sur chaque partie dont le titre commence par « Scène » ou qui a une ligne « Décor : ») applique toute la partie d'un coup : décor, ambiance, météo, heure, carton et personnages (placés en ligne, à ajuster). Les objets restent à cliquer quand les PJ les trouvent. Si la partie contient une scène prête, c'est elle qui est posée.
+- Une balise en **pointillés** est introuvable : décor pas encore généré, scène prête pas encore importée…
+- **Cases à cocher** : les événements de l'année (et leurs indices dessous), les symboles, les secrets ; « jouée » sur chaque scène.
+- **✎ Modifier** ouvre le texte. Une balise s'écrit `[[type:texte affiché|référence]]` (types : `lieu`, `pnj`, `objet`, `ambiance`, `meteo`, `heure`, `scene`, `titre`, `jet`). La référence est le nom ou l'id dans la bibliothèque, `mara`, `jonas`… pour un élève, `PJ` pour les trois PJ, `samedi 09:00` pour une heure, `CHA 13` pour un jet. Glisse un décor ou un personnage de la bibliothèque dans le texte : sa balise s'écrit toute seule. Mise en forme : `#` titre, `##` partie, `###` sous-titre, `>` texte à lire, `!` note pour toi seul, `-` liste, `- [ ]` case à cocher, `**gras**`.
+- **✚ Nouvelle séance** part du modèle ; **↺ Texte d'origine** annule tes changements sur une page fournie ; **⤢** élargit le carnet.
+
+Les textes de départ sont dans `app/session-data.js`. Tes changements, cases et nouvelles séances sont enregistrés avec la partie et annulables (⌘Z).
+
 ## Équipement des personnages
 
 Chaque fiche PJ du Carnet a un bloc **Équipement** avec quatre emplacements : ⌚ **Montre**, 🧥 **Robe** (robe de sorcier, seules les finitions changent), 🧣 **Par-dessus** (pull, tablier, gilet, écharpes, facultatif) et 🪄 **Baguette**.
@@ -268,6 +283,8 @@ index.html          la table
 app/app.js          logique (scènes, jetons, états, météo, dés, sauvegarde)
 app/clock.js        horloge de jeu, emploi du temps, montres
 app/inventory.js    inventaire : poches des PJ et Sac magique
+app/session.js      onglet Séance : texte à balises reliées à la table
+app/session-data.js campagne, années et chapitres de départ
 app/app.css         style
 assets/maps/        décors (WebP)
 assets/views/       documents plein écran (fresque, album, blasons…)

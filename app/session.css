@@ -1,0 +1,57 @@
+/* Onglet « Séance » du Carnet (app/session.js) */
+.nb-tabs{flex-wrap:wrap}
+#notebook.ss-wide{width:min(620px,48vw);min-width:min(620px,48vw)}
+.ss-bar{display:flex;gap:5px;align-items:center;position:sticky;top:-10px;z-index:3;background:var(--panel);padding:2px 0 6px;margin-top:-2px}
+.ss-bar select{flex:1;min-width:0}
+.ss-bar button{flex:none;padding:5px 8px}
+.ss-bar button.on{border-color:var(--accent);color:var(--accent)}
+.ss-toast{position:sticky;top:30px;z-index:3;font-size:12.5px;background:#2c2614;border:1px solid var(--accent);border-radius:6px;padding:6px 9px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ss-toast[hidden]{display:none}
+.ss-legend{display:flex;flex-wrap:wrap;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px}
+.ss-legend .nb-help{flex-basis:100%}
+.ss-doc{font-size:14px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.ss-doc p{margin:0}
+.ss-doc-title{margin:4px 0 2px;font-family:Georgia,serif;color:var(--accent);font-size:20px;font-weight:normal}
+.ss-h3{margin:6px 0 0;font-size:13.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.4px}
+.ss-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.ss-list li.sub{margin-left:18px;list-style:circle;color:var(--muted);font-size:13px}
+.ss-check{list-style:none;margin-left:-18px}
+.ss-check label{display:flex;gap:7px;align-items:flex-start;cursor:pointer}
+.ss-check input{width:17px;height:17px;margin-top:2px;accent-color:var(--ok);flex:none}
+.ss-check.on > label > span{opacity:.6}
+.ss-check.sub{margin-left:0}
+.ss-read{margin:2px 0;padding:8px 11px 8px 12px;border-left:3px solid var(--accent);background:rgba(224,180,76,.07);border-radius:0 8px 8px 0;font-family:Georgia,serif;font-style:italic;display:flex;flex-direction:column;gap:5px;position:relative}
+.ss-read-l{font-family:"Trebuchet MS",sans-serif;font-style:normal;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent)}
+.ss-secret{background:rgba(201,65,59,.1);border:1px dashed rgba(201,65,59,.6);border-radius:6px;padding:6px 9px;font-size:13px}
+.ss-secret span{display:block;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#e07a74}
+.ss-sec{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 10px 9px}
+.ss-sec.played{opacity:.62}
+.ss-sec-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ss-sec-h h3{margin:0;flex:1;min-width:140px;font-size:15px;font-family:Georgia,serif;color:var(--text)}
+.ss-fold{background:none;border:none;padding:0 2px;color:var(--accent)}
+.ss-place{font-size:12px;padding:4px 9px}
+.ss-played{display:flex;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);cursor:pointer}
+.ss-played input{accent-color:var(--ok)}
+.ss-sec-b{margin-top:6px;display:flex;flex-direction:column;gap:7px}
+.ss-sec.folded .ss-sec-b{display:none}
+.ss-foot{display:flex;gap:6px;justify-content:flex-end}
+.ss-foot .danger{border-color:var(--accent2)}
+/* Balises : une couleur par type */
+.ss-tag{display:inline;font:inherit;font-style:normal;padding:0 4px;margin:0 1px;border-radius:4px;border:1px solid transparent;cursor:pointer;line-height:1.35;--c:#e0b44c;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border-color:color-mix(in srgb,var(--c) 45%,transparent);font-weight:600}
+.ss-tag:hover{background:color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
+.ss-tag.missing{border-style:dashed;opacity:.65;font-weight:normal}
+.ss-tag.missing::after{content:" ?";font-size:.85em}
+span.ss-tag{cursor:default;font-size:12px;padding:2px 7px}
+.t-lieu{--c:#5cc9a7}
+.t-pnj{--c:#f0965a}
+.t-objet{--c:#e6c04f}
+.t-ambiance{--c:#a48cf5}
+.t-meteo{--c:#7fb2ff}
+.t-heure{--c:#62d0e6}
+.t-scene{--c:#f07ac0}
+.t-titre{--c:#e9e2f5}
+.t-jet{--c:#ee6b62}
+.ss-ins{display:flex;flex-wrap:wrap;gap:4px}
+.ss-ins button{font-size:12px;padding:3px 7px}
+.ss-ins button.ss-tag{display:inline-block}
+#nb-body textarea.ss-src{min-height:62vh;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}
