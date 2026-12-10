@@ -111,7 +111,11 @@ Bouton **🕰** dans la barre (ou touche `T`) : l'heure de la partie, réglable 
 
 - **Déplacements** : dans le 🗺 Plan, active **🚶 Déplacer le groupe** puis clique sur la salle où vont les joueurs. Le pion « vous êtes ici » s'y place, le chemin le plus court se révèle et l'horloge avance de **5 minutes par salle traversée** (réglable). Le bouton **+5 min** de la barre compte un déplacement hors du plan.
 - **Réglage libre** : −1 h, −15, −5, +5, +15, +1 h, jour et heure exacts, « Lendemain matin », heure du couvre-feu. ⌘Z annule.
-- **Emploi du temps** : cours, repas et astronomie de la semaine, modifiables ligne par ligne (jour, heures, salle). « Emploi du temps de départ » remet celui d'origine.
+- **Emploi du temps** : cours, repas et astronomie de la semaine, modifiables ligne par ligne (jour, heures, salle). Les boutons **Année : 1re · 2e · 3e · 4e** chargent l'emploi du temps de l'année, avec les 5 matières jouées cette année-là. Chaque matière a deux gros blocs par semaine (09:00–11:30 et 14:00–16:30), et une séance de jeu couvre en général un ou deux blocs. « Emploi du temps de départ » recharge celui de l'année en cours.
+  - 1re : Sortilèges, Défense, Histoire, Cuisine, Vol.
+  - 2e : Sortilèges, Potions, Soins aux créatures, Botanique, Métamorphose.
+  - 3e : Défense, Histoire, Potions, Droit, avec des blocs d'étude libre à la bibliothèque pour l'enquête.
+  - 4e : Sortilèges, Défense, Métamorphose, une option au choix de chaque PJ et de l'étude libre, avec l'Astronomie le lundi et le mercredi soir.
 - **Côté joueurs** : l'heure s'affiche en haut à droite de la scène (écran partagé et téléphones), avec le prochain cours quand il approche. Sur le téléphone, un toucher sur l'heure ouvre l'emploi du temps de la semaine.
 - **Montres équipables** : dans le bloc **Équipement** de la fiche PJ du Carnet, l'emplacement ⌚ Montre choisit une des Swotch magiques. Le téléphone du joueur affiche alors l'heure dans sa montre, avec un écran digital dessous. Sur la scène, c'est la montre du premier joueur équipé (ou celle que tu choisis dans 🕰).
 

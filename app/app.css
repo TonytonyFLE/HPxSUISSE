@@ -477,6 +477,8 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .cd-watches img,.sh-watches img{height:34px;display:block;image-rendering:pixelated}
 .cd-tt-head{display:flex;gap:8px;align-items:center;margin-top:6px}
 .cd-tt-head strong{color:var(--accent);margin-right:auto}
+.cd-years{display:flex;gap:4px;align-items:center;margin-left:8px;font-size:12px;opacity:.9}
+.cd-years button.on{background:var(--accent);color:#231a05;border-color:var(--accent)}
 .cd-tt{overflow:auto;min-height:120px;flex:1;border:1px solid var(--line);border-radius:6px}
 .cd-tt table{width:100%;border-collapse:collapse;font-size:13px}
 .cd-tt th{position:sticky;top:0;background:var(--panel2);text-align:left;padding:4px 6px;font-weight:normal;color:var(--muted)}
