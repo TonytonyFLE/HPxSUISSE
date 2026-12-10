@@ -9982,6 +9982,132 @@ window.HSM_ASSETS = {
      "h": 512
     }
    ]
+  },
+  {
+   "id": "s-baguette-tresse",
+   "name": "Baguette tresse",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-baguette-tresse-01",
+     "name": "Baguette tresse",
+     "src": "assets/sprites/equipement/baguette-tresse-01.webp",
+     "w": 512,
+     "h": 510
+    }
+   ]
+  },
+  {
+   "id": "s-tenue-gilet-de-banquier",
+   "name": "Tenue gilet de banquier",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-tenue-gilet-de-banquier-01",
+     "name": "Tenue gilet de banquier",
+     "src": "assets/sprites/equipement/tenue-gilet-de-banquier-01.webp",
+     "w": 512,
+     "h": 446
+    }
+   ]
+  },
+  {
+   "id": "s-tenue-pull-de-ski",
+   "name": "Tenue pull de ski",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-tenue-pull-de-ski-01",
+     "name": "Tenue pull de ski",
+     "src": "assets/sprites/equipement/tenue-pull-de-ski-01.webp",
+     "w": 512,
+     "h": 422
+    }
+   ]
+  },
+  {
+   "id": "s-tenue-tablier-de-fromager",
+   "name": "Tenue tablier de fromager",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-tenue-tablier-de-fromager-01",
+     "name": "Tenue tablier de fromager",
+     "src": "assets/sprites/equipement/tenue-tablier-de-fromager-01.webp",
+     "w": 512,
+     "h": 458
+    }
+   ]
+  },
+  {
+   "id": "s-echarpe-barryland",
+   "name": "Écharpe Barryland",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-echarpe-barryland-01",
+     "name": "Écharpe Barryland",
+     "src": "assets/sprites/equipement/echarpe-barryland-01.webp",
+     "w": 502,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-echarpe-pescolupi",
+   "name": "Écharpe Pescolupi",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-echarpe-pescolupi-01",
+     "name": "Écharpe Pescolupi",
+     "src": "assets/sprites/equipement/echarpe-pescolupi-01.webp",
+     "w": 512,
+     "h": 501
+    }
+   ]
+  },
+  {
+   "id": "s-echarpe-schmitelingrrr",
+   "name": "Écharpe Schmitelingrrr",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-echarpe-schmitelingrrr-01",
+     "name": "Écharpe Schmitelingrrr",
+     "src": "assets/sprites/equipement/echarpe-schmitelingrrr-01.webp",
+     "w": 464,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-echarpe-zurichatt",
+   "name": "Écharpe Zurichatt",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-echarpe-zurichatt-01",
+     "name": "Écharpe Zurichatt",
+     "src": "assets/sprites/equipement/echarpe-zurichatt-01.webp",
+     "w": 507,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-echarpe-de-laine-des-alpes",
+   "name": "Écharpe de laine des Alpes",
+   "group": "Équipement",
+   "items": [
+    {
+     "id": "s-echarpe-de-laine-des-alpes-01",
+     "name": "Écharpe de laine des Alpes",
+     "src": "assets/sprites/equipement/echarpe-de-laine-des-alpes-01.webp",
+     "w": 512,
+     "h": 498
+    }
+   ]
   }
  ],
  "views": [
