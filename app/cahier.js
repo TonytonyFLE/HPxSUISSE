@@ -56,6 +56,8 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
       ${COURSES.map(c => tocLine(m, c, nav)).join('')}
       <div class="ck-toc-h">Notes</div>
       ${EXTRA.map(c => tocLine(m, c, nav)).join('')}
+      ${m.trombi ? `<div class="ck-toc-h">Références</div>
+      <button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'trombi' ? ' on' : ''}" data-go="sec" data-sec="trombi"><span>👥</span><b>Trombinoscope</b><small>${m.trombi.people.filter(p => p.known).length}</small></button>` : ''}
     </nav>`;
   let main;
   if (nav.view === 'cover' || (nav.view === 'toc' && gm)) {
@@ -68,6 +70,8 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
     </div>`;
   } else if (nav.view === 'toc') {
     main = '';
+  } else if (nav.sec === 'trombi' && m.trombi && window.HSM_trombi) {
+    main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">👥 Trombinoscope</span>${gm ? '<small>ce que voit ce joueur, et ses notes</small>' : ''}</div>` + window.HSM_trombi.draw(m.trombi, nav, { gm });
   } else {
     const s = secById.get(nav.sec) || SECS[0];
     const list = pagesIn(m, s.id);
@@ -118,8 +122,8 @@ function fill(root, m, fresh = false) {
   const page = pgEl ? [...m.pages, ...m.shared].find(p => p.id === pgEl.dataset.pg) : null;
   for (const el of root.querySelectorAll('[data-f]')) {
     const f = el.dataset.f;
-    const key = (f === 'name' ? '' : page ? page.id : '') + ':' + f;
-    const v = f === 'name' ? (m.name || '') : page ? (page[f] || '') : '';
+    const key = f === 'tnote' ? 'tb-' + el.dataset.person + ':tnote' : (f === 'name' ? '' : page ? page.id : '') + ':' + f;
+    const v = f === 'tnote' ? ((m.trombi && m.trombi.notes[el.dataset.person]) || '') : f === 'name' ? (m.name || '') : page ? (page[f] || '') : '';
     if (!fresh && (document.activeElement === el || Date.now() - (dirty.get(key) || 0) < 2500)) continue;
     if (el.value !== v) el.value = v;
   }
@@ -140,7 +144,10 @@ function paint(root, html, m) {
 /* Clics communs (navigation). Renvoie true si traité. */
 function navClick(e, nav, m) {
   const g = e.target.closest('[data-go]');
-  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; } return true; }
+  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; nav.person = null; } return true; }
+  const tf = e.target.closest('[data-tf]'); if (tf) { nav.tf = tf.dataset.tf; nav.person = null; return true; }
+  const pe = e.target.closest('[data-person]'); if (pe && !pe.matches('textarea')) { nav.person = pe.dataset.person; return true; }
+  if (e.target.closest('[data-tb="back"]')) { nav.person = null; return true; }
   const a = e.target.closest('[data-a]'); if (!a) return false;
   const list = nav.view === 'sec' ? pagesIn(m, nav.sec) : [];
   if (a.dataset.a === 'prev') { nav.i = Math.max(0, nav.i - 1); return true; }
@@ -208,6 +215,12 @@ if (H.viewer) {
   const timers = new Map();
   ov.addEventListener('input', e => {
     const el = e.target.closest('[data-f]'); if (!el || !m) return;
+    if (el.dataset.f === 'tnote' && m.trombi) { // notes du joueur sur une personne du trombinoscope
+      const who = el.dataset.person, k = 'tb-' + who + ':tnote';
+      dirty.set(k, Date.now()); m.trombi.notes[who] = el.value;
+      clearTimeout(timers.get(k)); timers.set(k, setTimeout(() => send({ op: 'tnote', person: who, v: el.value }), 350));
+      return;
+    }
     const f = el.dataset.f, pgEl = el.closest('[data-pg]');
     const page = pgEl ? [...m.pages, ...m.shared].find(p => p.id === pgEl.dataset.pg) : null;
     const key = (f === 'name' ? '' : page ? page.id : '') + ':' + f;
@@ -230,6 +243,10 @@ if (H.viewer) {
           for (const f of ['title', 'text']) if (Date.now() - (dirty.get(p.id + ':' + f) || 0) < 2500) p[f] = l[f];
         }
         if (m && Date.now() - (dirty.get(':name') || 0) < 2500) data.name = m.name;
+        if (data.trombi && m && m.trombi) for (const [k, t] of dirty) {
+          const id = k.startsWith('tb-') && k.endsWith(':tnote') ? k.slice(3, -6) : null;
+          if (id && Date.now() - t < 2500) data.trombi.notes[id] = m.trombi.notes[id] || '';
+        }
         m = data;
       } else if (!data) m = null;
       render();
@@ -267,7 +284,8 @@ function model(pj, srcOf) {
   const pages = given || !forPhone ? b.pages : b.pages.filter(p => p.sec === 'libre');
   return { pj, owner: sheet.name || '', name: b.name || '', color: sheet.color || 'or', rev: b.rev || 0, given,
     portrait: (() => { const r = window.HSM_nb && window.HSM_nb.portraitOf ? window.HSM_nb.portraitOf(sheet) : sheet.portrait; return r && H.hasSprite(r) ? srcOf(r) : ''; })(),
-    crest: srcOf(CREST), pages: pages.map(pub), shared: given || !forPhone ? r.shared.pages.map(pub) : [] };
+    crest: srcOf(CREST), pages: pages.map(pub), shared: given || !forPhone ? r.shared.pages.map(pub) : [],
+    trombi: !window.HSM_trombi || !given ? null : forPhone ? window.HSM_trombi.public(srcOf, b.tnotes) : window.HSM_trombi.forGM(b.tnotes) };
 }
 function findPage(pj, id) {
   const b = book(pj), r = root();
@@ -290,6 +308,13 @@ function fromPlayer(pj, msg) {
     if (msg.op === 'name' || (msg.op === 'add' && msg.sec !== 'libre')) return;
     if (msg.op !== 'add') { const p = findPage(pj, String(msg.pg || '')); if (!p || p.sec !== 'libre') return; }
   }
+  if (msg.op === 'tnote') {
+    if (!window.HSM_trombi || !window.HSM_trombi.isOpen()) return;
+    const who = String(msg.person || ''); if (!window.HSM_trombi.exists(who)) return;
+    const b = book(pj); if (!b.tnotes || typeof b.tnotes !== 'object') b.tnotes = {};
+    b.tnotes[who] = String(msg.v || '').slice(0, 1500);
+    H.save(); render(); return;
+  }
   if (msg.op === 'name') { book(pj).name = String(msg.v || '').slice(0, 40); }
   else if (msg.op === 'add') { if (!secById.has(msg.sec)) return; addPage(pj, msg.sec); }
   else if (msg.op === 'edit' || msg.op === 'del') {
@@ -308,15 +333,26 @@ nbBtn.parentNode.insertBefore(tbBtn, nbBtn);
 const dlg = document.createElement('dialog');
 dlg.id = 'cahier-dialog';
 document.body.appendChild(dlg);
-const ui = { pj: null, navs: {} };
+const TB = '__trombi'; // onglet du trombinoscope dans la fenêtre du MJ
+const ui = { pj: null, navs: {}, tbnav: { tf: 'eleve', person: null } };
 const navOf = pj => ui.navs[pj] || (ui.navs[pj] = { view: 'cover', sec: 'sortileges', i: 0, expect: 0 });
 
 function render() {
   if (!dlg.open) return;
   const list = pjs();
-  if (!list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
-  const tabs = list.map(c => `<button class="ck-tab${c.id === ui.pj ? ' on' : ''}" data-pj="${esc(c.id)}">${esc(c.name || 'Sans nom')}</button>`).join('');
+  if (ui.pj !== TB && !list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
+  const tabs = list.map(c => `<button class="ck-tab${c.id === ui.pj ? ' on' : ''}" data-pj="${esc(c.id)}">${esc(c.name || 'Sans nom')}</button>`).join('') +
+    (window.HSM_trombi ? `<button class="ck-tab tb-tab${ui.pj === TB ? ' on' : ''}" data-pj="${TB}">👥 Trombinoscope</button>` : '');
   const head = `<div class="ck-head"><strong>📓 Cahiers magiques</strong><span class="ck-tabs">${tabs}</span><button data-close class="primary">Fermer</button></div>`;
+  if (ui.pj === TB) {
+    const T = window.HSM_trombi, open = T.isOpen();
+    const bar = `<div class="ck-give${open ? ' on' : ''}">
+        <span>${open ? '✅ Les joueurs voient le trombinoscope dans leur cahier (s’ils ont reçu le cahier), avec seulement les personnes révélées.' : '👥 Le trombinoscope est caché aux joueurs.'}</span>
+        <button data-tb="open" class="${open ? '' : 'primary'}">${open ? 'Le cacher aux joueurs' : 'Le montrer aux joueurs'}</button>
+      </div>`;
+    paint(dlg, head + bar + `<div class="tb-gm">${T.draw(T.forGM(), ui.tbnav, { gm: true, editor: true })}</div>`, { pages: [], shared: [], name: '' });
+    return;
+  }
   if (!ui.pj) { dlg._html = ''; dlg.innerHTML = head + '<p class="ck-empty">Crée d’abord des fiches PJ dans le 📖 Carnet (onglet Fiches) : chaque PJ a son cahier.</p>'; return; }
   const m = model(ui.pj, H.imageSrc), who = esc(list.find(c => c.id === ui.pj).name || 'ce joueur');
   const allGiven = list.every(c => book(c.id).given);
@@ -334,6 +370,7 @@ dlg.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) { dlg.close(); return; }
   const t = e.target.closest('[data-pj]'); if (t) { ui.pj = t.dataset.pj; render(); return; }
   const z = e.target.closest('[data-zoom]'); if (z) { zoom(z.src); return; }
+  if (ui.pj === TB) { window.HSM_trombi.gmClick(e, ui.tbnav, render); return; }
   if (!ui.pj) return;
   const nav = navOf(ui.pj), m = model(ui.pj, H.imageSrc);
   if (navClick(e, nav, m)) { render(); return; }
@@ -355,6 +392,7 @@ dlg.addEventListener('change', async e => {
 });
 const typing = new Map();
 dlg.addEventListener('input', e => {
+  if (ui.pj === TB) { if (window.HSM_trombi.gmInput(e, ui.tbnav) === 'redraw') render(); return; }
   const el = e.target.closest('[data-f]'); if (!el || !ui.pj) return;
   const f = el.dataset.f;
   if (f === 'name') book(ui.pj).name = el.value.slice(0, 40);
@@ -374,12 +412,14 @@ async function addImages(p, files) {
 }
 const dropTypes = e => [...e.dataTransfer.types];
 dlg.addEventListener('dragover', e => {
+  if (ui.pj === TB) { if (window.HSM_trombi.canDrop(e)) e.preventDefault(); return; }
   const pg = e.target.closest('[data-pg]'); if (!pg) return;
   const t = dropTypes(e);
   if (t.includes('text/hsm-sprite') || t.includes('text/hsm-image') || t.includes('Files')) { e.preventDefault(); pg.classList.add('drop'); }
 });
 dlg.addEventListener('dragleave', e => { const pg = e.target.closest('[data-pg]'); if (pg && !pg.contains(e.relatedTarget)) pg.classList.remove('drop'); });
 dlg.addEventListener('drop', async e => {
+  if (ui.pj === TB) { await window.HSM_trombi.gmDrop(e, ui.tbnav, render); return; }
   const pg = e.target.closest('[data-pg]'); if (!pg) return;
   e.preventDefault(); e.stopPropagation(); pg.classList.remove('drop');
   const p = curPage(); if (!p) return;

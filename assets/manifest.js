@@ -102,7 +102,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-diagonalley",
-   "name": "Diagonalley",
+   "name": "Schräggässli",
    "group": "Lörrach",
    "src": "assets/maps/lorrach/diagonalley.webp",
    "thumb": "assets/thumbs/maps/lorrach/diagonalley.webp",
@@ -489,7 +489,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-coffre-3-bcg",
-   "name": "Coffre 3 BCM",
+   "name": "Coffre 3 BCG",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/coffre-3-bcg.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/coffre-3-bcg.webp",
@@ -498,7 +498,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-coffres-gringott",
-   "name": "Coffres Gringott",
+   "name": "Coffres BCG",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/coffres-gringott.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/coffres-gringott.webp",
@@ -597,7 +597,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-gringott-guichet",
-   "name": "Gringott guichet",
+   "name": "BCG guichet",
    "group": "Bâle et banques",
    "src": "assets/maps/bale-et-banques/gringott-guichet.webp",
    "thumb": "assets/thumbs/maps/bale-et-banques/gringott-guichet.webp",
