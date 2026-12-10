@@ -33,6 +33,10 @@ Chaque scène garde ses personnages, son ambiance et sa météo. Tout est enregi
 - **Charger** recharge ce fichier.
 - **+ Images** ajoute des images de ton ordinateur à la bibliothèque (elles restent dans le navigateur et sont incluses dans la sauvegarde).
 
+## Langues : français, anglais, allemand
+
+Menu **🌐** en haut de la barre latérale (MJ) et en haut à gauche de chaque téléphone. Chaque appareil garde sa propre langue : à une table mixte, chacun lit l'interface dans la sienne. L'interface est traduite en anglais et en allemand ; le contenu du jeu (décors, objets, sorts, potions…) se traduit au fil de l'eau. Ce qui manque reste en français. Mode d'emploi et liste des noms propres à garder tels quels : `app/i18n/LISEZMOI.md`.
+
 ## Scènes préparées (fichiers .hsmscene)
 
 Bouton **🎬 Scènes prêtes** (ou touche `S`) : prépare tes scènes à l'avance, télécharge-les, recharge-les le jour de la partie.
