@@ -476,6 +476,7 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .eq-txt b i{font-style:normal;font-weight:bold}
 .eq-desc{color:var(--text);opacity:.85;line-height:1.3}
 .eq-pick button{border-width:2px}
+.eq-txt .eq-res{align-self:flex-start;font-size:12px;padding:2px 8px;width:auto}
 .eq-pick{display:flex;flex-wrap:wrap;gap:3px;padding:4px;background:var(--panel2);border-radius:6px;max-height:170px;overflow:auto}
 .eq-pick button{padding:2px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .eq-pick button.on{background:var(--accent);border-color:var(--accent)}

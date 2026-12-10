@@ -16,6 +16,9 @@ const RARITY = {
   maudit: { n: 'Maudit', c: '#c8322c' },
 };
 const STAT = { int: 'INT', cha: 'CHA', agi: 'AGI', vol: 'VOL' };
+/* Résistance des montres : pas une immunité. Touché par cet élément, le porteur fait un jet
+   d20 + VOL contre un seuil qui baisse avec la rareté ; réussi, dégâts divisés par 2 et effet évité. */
+const RESIST_DC = { commun: 16, peu: 16, rare: 13, legend: 10, maudit: 16 };
 
 /* bonus : { s: stat ou 'sort', v: valeur, si: 'condition' (bonus de situation, pas ajouté au 🎲) }
    crit : seuil du coup spécial des montres (d20 naturel ≥ crit) ; resist : résistance ;
@@ -107,7 +110,7 @@ function parts(it) {
   if (stats.length) p.push(stats.join(' · '));
   if (it.fx) p.push(`${it.fx}${it.crit ? ` (${it.crit === 20 ? '20' : it.crit + '+'} au dé)` : it.use ? ` (${it.use})` : ''} : ${it.txt}`);
   if (it.extra) p.push(`${it.extra.fx} (${it.extra.use}) : ${it.extra.txt}`);
-  if (it.resist) p.push(`Résiste : ${it.resist}`);
+  if (it.resist) p.push(`Résistance ${it.resist} : jet d20 + VOL contre ${RESIST_DC[it.r]}, réussi = dégâts ÷ 2 et effet évité`);
   return p;
 }
 const describe = it => it ? parts(it).join(' · ') : '';
@@ -117,6 +120,7 @@ window.HSM_EQUIP = {
   get: id => byId.get(id) || null,
   list: slot => ITEMS.filter(it => it.slot === slot),
   parts, describe,
+  resistDC: it => (it && it.resist ? RESIST_DC[it.r] : 0),
   /* Bonus fixe d'une stat donné par l'équipement d'une fiche (les bonus « si … » ne comptent pas). */
   statBonus(sheet, stat) {
     let t = 0;

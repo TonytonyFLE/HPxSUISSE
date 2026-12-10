@@ -176,7 +176,7 @@ function renderSheets(n) {
         const open = eqOpen === c.id + ':' + q.k, it = eqItem(c, q.k), rar = it ? EQ.RARITY[it.r] : null;
         return `<div class="eq-slot${open ? ' open' : ''}" data-eq-k="${q.k}" title="Clique pour choisir, ou glisse un objet de la bibliothèque ici"${rar ? ` style="border-left:4px solid ${rar.c}"` : ''}>
           <button data-eq-open="${q.k}" class="eq-cur">${cur ? `<img src="${esc(cur)}" alt="">` : `<span>${q.ic}</span>`}</button>
-          <div class="eq-txt"><b>${q.ic} ${q.n}${rar ? ` · <i style="color:${rar.c}">${rar.n}</i>` : ''}</b><input data-sf="${q.k}Name" value="${esc(c[q.k + 'Name'] || '')}" placeholder="${esc(it ? it.name : q.ph)}">${it ? `<small class="eq-desc">${EQ.parts(it).map(esc).join('<br>')}</small>` : ''}</div>
+          <div class="eq-txt"><b>${q.ic} ${q.n}${rar ? ` · <i style="color:${rar.c}">${rar.n}</i>` : ''}</b><input data-sf="${q.k}Name" value="${esc(c[q.k + 'Name'] || '')}" placeholder="${esc(it ? it.name : q.ph)}">${it ? `<small class="eq-desc">${EQ.parts(it).map(esc).join('<br>')}</small>` : ''}${it && it.resist ? `<button class="roll eq-res" data-a="resist" title="Jet de résistance : d20 + VOL contre ${EQ.resistDC(it)}">🛡 Résister (${esc(it.resist)})</button>` : ''}</div>
         </div>` + (open ? `<div class="eq-pick">${equipItems(q).map(x => `<button data-eq-set="${esc(x.id)}" class="${c[q.k] === x.id || (EQ.get(c[q.k]) === x) ? 'on' : ''}" title="${esc(x.name + ' · ' + EQ.RARITY[x.r].n + '\n' + EQ.describe(x))}" style="border-color:${EQ.RARITY[x.r].c}"><img src="${esc(H.spriteSrc(x.id))}" alt="" loading="lazy"></button>`).join('')}<button data-eq-set="" class="eq-none${c[q.k] ? '' : ' on'}">Aucune</button></div>` : '');
       }).join('')}</div>
       <div class="sh-sub">Compétences de spécialité</div>
@@ -261,6 +261,15 @@ body.addEventListener('click', e => {
       const crit = w && w.crit && d >= w.crit ? ` · ⌚ ${w.fx} : ${w.txt}` : '';
       const out = shEl.querySelector('.sh-roll'); out.hidden = false;
       out.textContent = `${c.name || 'Personnage'} · ${b.dataset.k.toUpperCase()} : d20 = ${d} ${mod >= 0 ? '+' : '−'} ${Math.abs(mod)}${eqB ? ` (dont ${eqB >= 0 ? '+' : '−'}${Math.abs(eqB)} d'équipement)` : ''} = ${tot} → ${lvl}${crit}`;
+      return;
+    }
+    case 'resist': { // jet de résistance de la montre : d20 + VOL (+ bonus d'équipement) contre le seuil de sa rareté
+      const w = eqItem(c, 'watch'); if (!w || !w.resist) return;
+      const a32 = new Uint32Array(1); crypto.getRandomValues(a32);
+      const dc = EQ.resistDC(w), mod = (+c.vol || 0) + EQ.statBonus(c, 'vol'), d = 1 + (a32[0] % 20), tot = d + mod;
+      const ok = d === 20 || (d !== 1 && tot >= dc);
+      const out = shEl.querySelector('.sh-roll'); out.hidden = false;
+      out.textContent = `${c.name || 'Personnage'} · 🛡 Résistance ${w.resist} : d20 = ${d} ${mod >= 0 ? '+' : '−'} ${Math.abs(mod)} = ${tot} contre ${dc} → ${ok ? 'résiste : dégâts divisés par 2, effet évité' : 'ne résiste pas : dégâts et effet complets'}`;
       return;
     }
     case 'sh-place': {
