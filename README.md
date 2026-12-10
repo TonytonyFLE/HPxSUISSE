@@ -33,6 +33,22 @@ Chaque scène garde ses personnages, son ambiance et sa météo. Tout est enregi
 - **Charger** recharge ce fichier.
 - **+ Images** ajoute des images de ton ordinateur à la bibliothèque (elles restent dans le navigateur et sont incluses dans la sauvegarde).
 
+## Scènes préparées (fichiers .hsmscene)
+
+Bouton **🎬 Scènes prêtes** (ou touche `S`) : prépare tes scènes à l'avance, télécharge-les, recharge-les le jour de la partie.
+
+1. Sur une table (de préférence une table de préparation), choisis le décor, place les personnages, règle l'ambiance et la météo.
+2. **🎬 Scènes prêtes** → donne un nom et une note pour toi (jamais montrée aux joueurs). Facultatif : un **carton titre** et une **heure** à afficher au lancement. **＋ Ajouter à mes scènes**.
+3. **⬇** télécharge une scène, **⬇ Tout télécharger** les met toutes dans un seul fichier `.hsmscene`.
+4. Le jour J : **⬆ Importer** (ou glisse le fichier sur la scène), puis **Poser sur Table 1 / 2 / 3**. Le carton titre et l'heure se déclenchent quand la scène passe en direct (une seule fois).
+
+- **✎** remplace une scène de la liste par ce qui est sur la table ; ▲ ▼ pour l'ordre ; 🗑 pour la retirer (⌘Z la récupère).
+- Les positions sont gardées en proportion de la scène (toujours en 16:9) : elles se retrouvent sur n'importe quel écran.
+- Les images ajoutées avec « + Images » sont incluses dans le fichier.
+- La liste des scènes préparées est aussi gardée dans la sauvegarde de la partie.
+
+Le fichier `.hsmscene` est du JSON lisible : `format: "hsm-scene"`, `version`, `exportedAt`, `screen` (taille de l'écran d'origine, pour info), puis `scenes[]` avec pour chacune `name`, `note`, `decor` (`id`, `name`, `group` ; le nom sert si l'id a changé), `filter`, `weather`, `title`, `clock` (`day` 0 = lundi, `min` depuis minuit) et `tokens[]` (`ref`, `name`, `x`/`y` en % de la scène, `h` en % de sa hauteur, `flip`, `states`, PV, `hidden`…), et enfin `images` pour les images perso.
+
 ## Trois tables
 
 Au-dessus de la scène : **Table 1**, **Table 2**, **Table 3**. Chacune a son propre décor et ses propres personnages.
