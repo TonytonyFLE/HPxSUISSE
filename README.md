@@ -54,15 +54,24 @@ Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphone
 
 ## Équipement des personnages
 
-Chaque fiche PJ du Carnet a un bloc **Équipement** avec quatre emplacements : ⌚ **Montre**, 🧥 **Robe** (robe de sorcier, seules les finitions changent), 🧣 **Par-dessus** (pull, tablier, gilet, facultatif) et 🪄 **Baguette**.
+Chaque fiche PJ du Carnet a un bloc **Équipement** avec quatre emplacements : ⌚ **Montre**, 🧥 **Robe** (robe de sorcier, seules les finitions changent), 🧣 **Par-dessus** (pull, tablier, gilet, écharpes, facultatif) et 🪄 **Baguette**.
 
-- Clic sur la case : la liste du **catalogue** s'ouvre (8 montres, 7 robes, 3 par-dessus, 11 baguettes, bordure colorée selon la rareté). Survole une image pour voir son effet. Tu peux aussi **glisser n'importe quel objet** de la bibliothèque sur un emplacement.
+- Clic sur la case : la liste du **catalogue** s'ouvre (8 montres, 7 robes, 8 par-dessus dont 5 écharpes, 11 baguettes, bordure colorée selon la rareté). Survole une image pour voir son effet. Tu peux aussi **glisser n'importe quel objet** de la bibliothèque sur un emplacement.
 - Chaque objet du catalogue a une **rareté** (Commun, Peu commun, Rare, Légendaire, Maudit), un **bonus**, un **effet** et, pour les montres, un **coup spécial** sur un dé haut et une **résistance**. La description s'écrit toute seule sous l'emplacement.
 - Le bonus fixe de stat s'ajoute au 🎲 de la fiche, et le coup spécial de la montre s'affiche quand le dé le déclenche.
 - Une résistance n'est pas une immunité : le bouton 🛡 **Résister** lance d20 + VOL contre 16 (montre commune ou peu commune), 13 (rare) ou 10 (légendaire). Réussi : dégâts divisés par 2 et effet évité.
 - Le champ texte sert de surnom facultatif ; vide, c'est le nom du catalogue qui s'affiche.
 - Sur le téléphone, **📜 Ma fiche** montre l'équipement sous le portrait, avec rareté et effets. La montre sert aussi de skin à l'horloge.
-- Le catalogue est dans `app/equipment.js`. Les par-dessus et la Tresse apparaissent dès que leur image est déposée dans `nouveautes/objets/` avec le bon nom (`Tenue pull de ski.png`, `Tenue tablier de fromager.png`, `Tenue gilet de banquier.png`, `Baguette tresse.png`).
+- Le catalogue est dans `app/equipment.js`. Les par-dessus et la Tresse apparaissent dès que leur image est déposée dans `nouveautes/objets/` avec le bon nom (`Tenue pull de ski.png`, `Tenue tablier de fromager.png`, `Tenue gilet de banquier.png`, `Echarpe Schmitelingrrr.png`, `Echarpe Pescolupi.png`, `Echarpe Zurichatt.png`, `Echarpe Barryland.png`, `Echarpe de laine des Alpes.png`, `Baguette tresse.png`).
+
+### Modifier le catalogue (onglet Objets du Carnet)
+
+Carnet → **Objets** : tout le catalogue, rangé par emplacement.
+
+- **✎** ouvre un objet : nom, rareté, bonus (stat, valeur, condition), protection, cœur, coup spécial et résistance pour les montres, effet et fréquence. La description se réécrit en direct.
+- **Clic sur l'image** : choisis une autre image de la bibliothèque (recherche par nom), y compris tes images ajoutées avec « + Images ». Tu peux aussi glisser une image de la bibliothèque sur l'objet.
+- **✚ Nouvel objet** crée un objet dans l'emplacement ; **🗑 Retirer** le sort du catalogue ; **↺ Valeurs d'origine** annule tes changements sur un objet de base.
+- Les changements sont enregistrés avec la partie (Sauvegarder / Charger), annulables (⌘Z), et arrivent tout de suite sur les fiches et les téléphones.
 
 ## Plan de l'école
 

@@ -59,13 +59,24 @@ const ITEMS = [
   { slot: 'outfit', id: 's-tenue-1-09', alias: ['s-tenues-2-09', 's-tenues-de-sorciers-09'], name: 'Robe étoilée de l\'Observatoire', r: 'legend', prot: 2, bonus: { s: 'vol', v: 2 },
     fx: 'Voile de nuit', use: '1×/séance', txt: 'invisible jusqu\'à la fin du tour suivant.' },
 
-  // 🧣 Par-dessus : se porte sur la robe (pull, tablier, gilet)
+  // 🧣 Par-dessus : se porte sur la robe (pull, tablier, gilet, écharpes)
   { slot: 'layer', id: 's-tenue-pull-de-ski-01', name: 'Pull de ski à edelweiss', r: 'peu', bonus: { s: 'vol', v: 1 },
     fx: 'Douillet', txt: 'ignore le froid et la neige ; 1×/scène, +2 au prochain jet de VOL d\'un allié.' },
   { slot: 'layer', id: 's-tenue-tablier-de-fromager-01', name: 'Tablier de fromager', r: 'peu', bonus: { s: 'int', v: 1 },
     fx: 'Anti-taches', use: '1×/scène', txt: 'annule une potion, un poison ou une éclaboussure reçue.' },
   { slot: 'layer', id: 's-tenue-gilet-de-banquier-01', name: 'Gilet de banquier', r: 'rare', bonus: { s: 'cha', v: 1 },
     fx: 'Secret bancaire', use: '1×/scène', txt: 'réussit d\'office un jet de CHA contre 13 (négocier, mentir, convaincre).' },
+  // Écharpes : une par maison, même effet, seules les couleurs changent
+  { slot: 'layer', id: 's-echarpe-schmitelingrrr-01', name: 'Écharpe Schmitelingrrr', house: 'Schmitelingrrr', r: 'peu', bonus: { s: 'vol', v: 1, si: 'contre la peur' },
+    fx: 'Esprit de maison', use: '1×/scène', txt: '+2 à un jet d\'un allié de la même maison.' },
+  { slot: 'layer', id: 's-echarpe-pescolupi-01', name: 'Écharpe Pescolupi', house: 'Pescolupi', r: 'peu', bonus: { s: 'vol', v: 1, si: 'contre la peur' },
+    fx: 'Esprit de maison', use: '1×/scène', txt: '+2 à un jet d\'un allié de la même maison.' },
+  { slot: 'layer', id: 's-echarpe-zurichatt-01', name: 'Écharpe Zurichatt', house: 'Zurichatt', r: 'peu', bonus: { s: 'vol', v: 1, si: 'contre la peur' },
+    fx: 'Esprit de maison', use: '1×/scène', txt: '+2 à un jet d\'un allié de la même maison.' },
+  { slot: 'layer', id: 's-echarpe-barryland-01', name: 'Écharpe Barryland', house: 'Barryland', r: 'peu', bonus: { s: 'vol', v: 1, si: 'contre la peur' },
+    fx: 'Esprit de maison', use: '1×/scène', txt: '+2 à un jet d\'un allié de la même maison.' },
+  { slot: 'layer', id: 's-echarpe-de-laine-des-alpes-01', name: 'Écharpe de laine des Alpes', r: 'commun',
+    fx: 'Bien au chaud', txt: 'ignore le froid, le vent et la neige.' },
 
   // 🪄 Baguettes : un pain (le bois) et une mie (le cœur), bonus aux sorts
   { slot: 'wand', id: 's-baguettes-magiques-07', name: 'Baguette tradition', coeur: 'mie de chêne', r: 'commun',
@@ -92,40 +103,191 @@ const ITEMS = [
     fx: 'Instable', txt: 'sur un 1 ou 2 naturel, elle explose : 1d4 dégâts au lanceur.' },
 ];
 
-const byId = new Map();
-for (const it of ITEMS) { byId.set(it.id, it); for (const a of it.alias || []) byId.set(a, it); }
+/* ---------- Catalogue modifiable depuis le Carnet (onglet « Objets ») ----------
+   Les changements du MJ sont rangés dans state.equipCat (sauvegardés avec la partie, annulables) :
+   edits[clé] = champs modifiés d'un objet de base ou objet créé, hidden[clé] = objet de base retiré,
+   extra = clés des objets créés. Un objet est relié à une image (img) ; une fiche PJ garde l'image équipée. */
+const HS = () => window.HSM;
+function cat() {
+  const H = HS(); if (!H || H.viewer || !H.state) return null;
+  const q = H.state.equipCat || (H.state.equipCat = {});
+  if (!q.edits || typeof q.edits !== 'object') q.edits = {};
+  if (!q.hidden || typeof q.hidden !== 'object') q.hidden = {};
+  if (!Array.isArray(q.extra)) q.extra = [];
+  return q;
+}
+function all() {
+  const q = cat(), out = [];
+  for (const b of ITEMS) {
+    if (q && q.hidden[b.id]) continue;
+    out.push(Object.assign({}, b, { img: b.id }, q && q.edits[b.id] || {}, { key: b.id, base: true }));
+  }
+  if (q) for (const k of q.extra) if (q.edits[k]) out.push(Object.assign({}, q.edits[k], { key: k, base: false }));
+  return out;
+}
+function get(img) {
+  if (!img) return null;
+  const L = all();
+  return L.find(it => it.img === img) || L.find(it => it.img === it.key && (it.alias || []).includes(img)) || null;
+}
 
 const sign = v => (v >= 0 ? '+' : '−') + Math.abs(v);
 function bonusText(b) {
-  if (!b) return '';
-  return `${sign(b.v)} ${b.s === 'sort' ? 'aux sorts' : STAT[b.s]}${b.si ? ' ' + b.si : ''}`;
+  if (!b || !b.s) return '';
+  return `${sign(+b.v || 0)} ${b.s === 'sort' ? 'aux sorts' : STAT[b.s]}${b.si ? ' ' + b.si : ''}`;
 }
 /* Morceaux de la description, pour l'afficher en lignes ou d'un bloc. */
 function parts(it) {
   const p = [];
   const stats = [];
-  if (it.prot != null) stats.push(`Protection ${it.prot}`);
-  if (it.bonus) stats.push(bonusText(it.bonus));
+  if (it.prot != null && it.prot !== '') stats.push(`Protection ${it.prot}`);
+  if (it.bonus && it.bonus.s) stats.push(bonusText(it.bonus));
   if (it.coeur) stats.push(`cœur : ${it.coeur}`);
   if (stats.length) p.push(stats.join(' · '));
-  if (it.fx) p.push(`${it.fx}${it.crit ? ` (${it.crit === 20 ? '20' : it.crit + '+'} au dé)` : it.use ? ` (${it.use})` : ''} : ${it.txt}`);
+  if (it.fx || it.txt) p.push(`${it.fx || 'Effet'}${it.crit ? ` (${+it.crit === 20 ? '20' : it.crit + '+'} au dé)` : it.use ? ` (${it.use})` : ''} : ${it.txt || ''}`);
   if (it.extra) p.push(`${it.extra.fx} (${it.extra.use}) : ${it.extra.txt}`);
-  if (it.resist) p.push(`Résistance ${it.resist} : jet d20 + VOL contre ${RESIST_DC[it.r]}, réussi = dégâts ÷ 2 et effet évité`);
+  if (it.resist) p.push(`Résistance ${it.resist} : jet d20 + VOL contre ${RESIST_DC[it.r] || 16}, réussi = dégâts ÷ 2 et effet évité`);
   return p;
 }
 const describe = it => it ? parts(it).join(' · ') : '';
 
+/* ---------- Éditeur ---------- */
+const SLOTS = [['watch', '⌚ Montres'], ['outfit', '🧥 Robes'], ['layer', '🧣 Par-dessus'], ['wand', '🪄 Baguettes']];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let openKey = null, pickKey = null, pickQ = '';
+
+function libraryImages() {
+  const H = HS(), out = [];
+  for (const g of (window.HSM_ASSETS && window.HSM_ASSETS.sprites) || []) for (const it of g.items || []) out.push({ id: it.id, name: it.name, group: g.group || g.name });
+  for (const c of (H && H.state && H.state.custom) || []) out.push({ id: c.id, name: c.name || 'Image ajoutée', group: 'Mes images' });
+  return out;
+}
+function opt(v, label, cur) { return `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(label)}</option>`; }
+
+function renderEditor() {
+  const H = HS(); const L = all(); const q = cat();
+  const hiddenN = q ? Object.keys(q.hidden).length : 0;
+  const card = it => {
+    const has = H.hasSprite(it.img), R = RARITY[it.r] || RARITY.commun, open = openKey === it.key;
+    const b = it.bonus || {};
+    const edited = it.base && q && q.edits[it.key];
+    let h = `<div class="qe-item${open ? ' open' : ''}" data-qi="${esc(it.key)}" style="border-left-color:${R.c}">
+      <div class="qe-row">
+        <button class="qe-img" data-qa="pick" title="Changer l'image (ou glisse une image de la bibliothèque ici)">${has ? `<img src="${esc(H.spriteSrc(it.img))}" alt="" loading="lazy">` : '<span>image<br>à déposer</span>'}</button>
+        <div class="qe-sum"><b>${esc(it.name || 'Sans nom')}</b> <i style="color:${R.c}">${R.n}</i>${edited ? ' <em>modifié</em>' : ''}<small>${parts(it).map(esc).join('<br>')}</small></div>
+        <button data-qa="edit" title="Modifier">${open ? 'Fermer' : '✎'}</button>
+      </div>`;
+    if (pickKey === it.key) {
+      const imgs = libraryImages().filter(x => !pickQ || (x.name + ' ' + x.group).toLowerCase().includes(pickQ.toLowerCase())).slice(0, 150);
+      h += `<div class="qe-pick"><input data-qp placeholder="Chercher une image (swatch, tenue, baguette, écharpe…)" value="${esc(pickQ)}">
+        <div class="qe-pick-list">${imgs.map(x => `<button data-qa="img" data-img="${esc(x.id)}" title="${esc(x.group + ' · ' + x.name)}" class="${x.id === it.img ? 'on' : ''}"><img src="${esc(H.spriteSrc(x.id))}" alt="" loading="lazy"></button>`).join('') || '<em>Aucune image</em>'}</div></div>`;
+    }
+    if (open) h += `<div class="qe-form">
+        <label>Nom <input data-qf="name" value="${esc(it.name)}"></label>
+        <label>Rareté <select data-qf="r">${Object.entries(RARITY).map(([k, v]) => opt(k, v.n, it.r)).join('')}</select></label>
+        <label>Bonus <span class="qe-inline"><select data-qf="bs">${opt('', 'aucun', b.s || '')}${Object.entries(STAT).map(([k, v]) => opt(k, v, b.s)).join('')}${opt('sort', 'sorts', b.s)}</select>
+          <input type="number" min="-3" max="5" data-qf="bv" value="${esc(b.v == null ? 1 : b.v)}" style="width:56px">
+          <input data-qf="bsi" value="${esc(b.si || '')}" placeholder="seulement… (ex. : pour courir)"></span></label>
+        ${it.slot === 'outfit' ? `<label>Protection <input type="number" min="0" max="5" data-qf="prot" value="${esc(it.prot == null ? '' : it.prot)}"></label>` : ''}
+        ${it.slot === 'wand' ? `<label>Cœur <input data-qf="coeur" value="${esc(it.coeur || '')}" placeholder="ex. : plume de phénix"></label>` : ''}
+        ${it.slot === 'watch' ? `<label>Coup spécial au dé <select data-qf="crit">${opt('', 'aucun', it.crit || '')}${[20, 19, 18, 17, 16].map(v => opt(v, v === 20 ? '20' : v + '+', it.crit)).join('')}</select></label>
+        <label>Résistance <input data-qf="resist" value="${esc(it.resist || '')}" placeholder="ex. : glace (vide = aucune)"></label>` : ''}
+        <label>Nom de l'effet <input data-qf="fx" value="${esc(it.fx || '')}" placeholder="ex. : Enflammé"></label>
+        ${it.slot !== 'watch' || !it.crit ? `<label>Fréquence <select data-qf="use">${opt('', 'à volonté', it.use || '')}${opt('1×/scène', '1 fois par scène', it.use)}${opt('1×/séance', '1 fois par séance', it.use)}</select></label>` : ''}
+        <label>Ce que fait l'effet <textarea data-qf="txt" rows="2">${esc(it.txt || '')}</textarea></label>
+        <div class="qe-actions">${it.base ? `<button data-qa="reset"${edited ? '' : ' disabled'}>↺ Valeurs d'origine</button>` : ''}<button data-qa="del">🗑 Retirer du catalogue</button></div>
+      </div>`;
+    return h + '</div>';
+  };
+  return `<p class="nb-help">Le catalogue de l'équipement. Modifie un objet (✎), change son image (clic sur l'image ou glisse une image de la bibliothèque), ou crée-en un nouveau. La description et les bonus se mettent à jour tout seuls sur les fiches et les téléphones. Tes images ajoutées avec « + Images » sont dans la liste.</p>
+    ${SLOTS.map(([k, n]) => `<div class="qe-slot"><div class="qe-head"><strong>${n}</strong><button data-qa="add" data-slot="${k}">✚ Nouvel objet</button></div>
+      ${L.filter(it => it.slot === k).map(card).join('') || '<p class="nb-empty">Aucun objet.</p>'}</div>`).join('')}
+    ${hiddenN ? `<p class="nb-help">${hiddenN} objet(s) d'origine retiré(s). <button data-qa="unhide">Les remettre</button></p>` : ''}`;
+}
+
+function rerender() { if (window.HSM_nb) window.HSM_nb.render(); }
+function editOf(key) {
+  const q = cat(); const it = all().find(x => x.key === key); if (!q || !it) return null;
+  const e = q.edits[key] || (q.edits[key] = {});
+  return { q, it, e };
+}
+function setImg(key, img) {
+  const r = editOf(key); if (!r) return;
+  const old = r.it.img; r.e.img = img;
+  // une image = un objet : les fiches qui portaient l'ancienne image suivent l'objet
+  const n = HS().state.notebook;
+  if (n && Array.isArray(n.sheets)) for (const c of n.sheets) for (const k of ['watch', 'outfit', 'layer', 'wand']) if (c[k] === old) c[k] = img;
+  pickKey = null; HS().save(); rerender(); if (window.HSM_clock) window.HSM_clock.render();
+}
+function setField(el) {
+  const key = el.closest('[data-qi]').dataset.qi, f = el.dataset.qf;
+  const r = editOf(key); if (!r) return;
+  const { it, e } = r; let v = el.value;
+  if (f === 'bs' || f === 'bv' || f === 'bsi') {
+    const b = Object.assign({ s: '', v: 1, si: '' }, it.bonus || {});
+    if (f === 'bs') b.s = v; else if (f === 'bv') b.v = parseInt(v, 10) || 0; else b.si = v;
+    e.bonus = b.s ? b : null;
+  } else if (f === 'prot') e.prot = v === '' ? null : Math.max(0, parseInt(v, 10) || 0);
+  else if (f === 'crit') e.crit = v ? +v : 0;
+  else e[f] = v;
+  HS().save();
+}
+
+function bind() {
+  const body = document.getElementById('nb-body'); if (!body || HS().viewer) return;
+  const inEd = el => el && el.closest && el.closest('[data-qi]');
+  body.addEventListener('input', e => {
+    if (e.target.matches('[data-qp]')) { pickQ = e.target.value; const pos = e.target.selectionStart; rerender(); const n = document.querySelector('#nb-body [data-qp]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } return; }
+    if (!inEd(e.target) || !e.target.dataset.qf || e.target.tagName === 'SELECT') return;
+    setField(e.target);
+    const sm = e.target.closest('[data-qi]').querySelector('.qe-sum small'); const it = all().find(x => x.key === e.target.closest('[data-qi]').dataset.qi);
+    if (sm && it) sm.innerHTML = parts(it).map(esc).join('<br>');
+  });
+  body.addEventListener('change', e => {
+    // les champs texte sont déjà enregistrés à la frappe : ne pas redessiner ici (le clic en cours serait perdu)
+    if (!inEd(e.target) || !e.target.dataset.qf || e.target.tagName !== 'SELECT') return;
+    setField(e.target); rerender();
+  });
+  body.addEventListener('click', e => {
+    const b = e.target.closest('button[data-qa]'); if (!b) return;
+    const a = b.dataset.qa, row = b.closest('[data-qi]'), key = row && row.dataset.qi, q = cat(); if (!q) return;
+    if (a === 'edit') { openKey = openKey === key ? null : key; pickKey = null; rerender(); return; }
+    if (a === 'pick') { pickKey = pickKey === key ? null : key; pickQ = ''; rerender(); return; }
+    if (a === 'img') { setImg(key, b.dataset.img); return; }
+    if (a === 'add') {
+      const k = 'q-' + Math.random().toString(36).slice(2, 10);
+      q.edits[k] = { slot: b.dataset.slot, name: 'Nouvel objet', r: 'commun', img: '', fx: '', txt: '' }; q.extra.push(k);
+      openKey = k; pickKey = k; pickQ = '';
+    } else if (a === 'reset') { delete q.edits[key]; }
+    else if (a === 'del') {
+      const it = all().find(x => x.key === key); if (!it || !confirm(`Retirer « ${it.name} » du catalogue ?`)) return;
+      if (it.base) q.hidden[key] = true; else { delete q.edits[key]; q.extra = q.extra.filter(x => x !== key); }
+      openKey = null;
+    } else if (a === 'unhide') { q.hidden = {}; }
+    else return;
+    HS().save(); rerender(); if (window.HSM_clock) window.HSM_clock.render();
+  });
+  body.addEventListener('dragover', e => { const r = inEd(e.target); if (r && [...e.dataTransfer.types].includes('text/hsm-sprite')) { e.preventDefault(); r.classList.add('drop'); } });
+  body.addEventListener('dragleave', e => { const r = inEd(e.target); if (r) r.classList.remove('drop'); });
+  body.addEventListener('drop', e => {
+    const r = inEd(e.target); if (!r) return;
+    const ref = e.dataTransfer.getData('text/hsm-sprite'); if (!ref) return;
+    e.preventDefault(); e.stopPropagation(); setImg(r.dataset.qi, ref);
+  });
+}
+
 window.HSM_EQUIP = {
   RARITY, ITEMS,
-  get: id => byId.get(id) || null,
-  list: slot => ITEMS.filter(it => it.slot === slot),
-  parts, describe,
-  resistDC: it => (it && it.resist ? RESIST_DC[it.r] : 0),
+  get, all,
+  list: slot => all().filter(it => it.slot === slot),
+  parts, describe, renderEditor,
+  resistDC: it => (it && it.resist ? RESIST_DC[it.r] || 16 : 0),
   /* Bonus fixe d'une stat donné par l'équipement d'une fiche (les bonus « si … » ne comptent pas). */
   statBonus(sheet, stat) {
     let t = 0;
-    for (const k of ['watch', 'outfit', 'layer', 'wand']) { const it = byId.get(sheet[k]); if (it && it.bonus && it.bonus.s === stat && !it.bonus.si) t += it.bonus.v; }
+    for (const k of ['watch', 'outfit', 'layer', 'wand']) { const it = get(sheet[k]); if (it && it.bonus && it.bonus.s === stat && !it.bonus.si) t += +it.bonus.v || 0; }
     return t;
   },
 };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
