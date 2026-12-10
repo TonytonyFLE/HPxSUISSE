@@ -284,11 +284,20 @@ def write_pj(data, who, split_all, poses, with_fx=True, heads=None):
             new = split(path)
             hs = {'id': f's-pj-{who}-tete-{slug}', 'name': f'{PJS[who]} · tête {label}', 'group': 'Personnages joueurs', 'hidden': True, 'items': []}
             for i, pose in enumerate(poses):
-                head_rgba, erase = head_layer(canv[('socle', i)], new[i], f)
+                base = canv[('socle', i)]
+                head_rgba, erase, neck = head_layer(base, new[i], f)
+                hr = head_rgba[:, :, :3].astype(np.int16)
+                plain = (hr.max(2) - hr.min(2)) < 18  # col blanc, cravate grise, robe : pas des cheveux
                 for k in split_all:
                     c = canv[(k, i)].copy()
-                    c[erase] = 0
                     m = head_rgba[:, :, 3] > 0
+                    if k != 'socle':  # sous le cou, le par-dessus (écharpe, pull…) passe devant le col redessiné
+                        own = (np.abs(c.astype(np.int16) - base.astype(np.int16)).sum(2) > 30)
+                        own[:neck] = False
+                        m &= ~(own & plain)
+                        c[erase & ~own] = 0
+                    else:
+                        c[erase] = 0
                     c[m] = head_rgba[m]
                     sid = f's-pj-{who}-{k}-{pose}-h-{slug}'
                     rel = f'assets/sprites/personnages-joueurs/garde-robe/{who}-{k}-{pose}-h-{slug}.webp'
@@ -309,8 +318,10 @@ def neck_row(alpha):
     return a + int(np.argmin(w)), top, bot
 
 
-def head_part(rgba, neck, top, bot, ref=None):
-    """Tête (plus grosse tache au-dessus du cou) + cheveux qui descendent plus bas (même couleur, reliés à la tête)."""
+def head_part(rgba, neck, top, bot, ref=None, old=None):
+    """Tête (plus grosse tache au-dessus du cou) + cheveux qui descendent plus bas, reliés à la tête.
+    Sans ref : cheveux = couleur proche du haut de la tête. Avec ref (socle) : tout ce qui a changé
+    ou qui recouvre les anciens cheveux (old), sauf le noir de la robe."""
     al = rgba[:, :, 3] > 0
     up = al.copy(); up[neck:] = False
     lab, n = ndi.label(up)
@@ -322,9 +333,13 @@ def head_part(rgba, neck, top, bot, ref=None):
     zone = head.copy(); zone[int(hy0 + 0.3 * hh):] = False
     hair = np.median(rgb[zone], axis=0) if zone.any() else np.array([80, 60, 50])
     near = al & (np.abs(rgb - hair).sum(2) < 90)
-    if ref is not None:  # ne garde que ce qui a changé par rapport au socle
-        near &= (np.abs(rgb - ref[:, :, :3].astype(np.int16)).sum(2) > 60) | (ref[:, :, 3] == 0)
-    near[:neck] = False; near[int(neck + 0.35 * (bot - top)):] = False
+    if ref is not None:
+        changed = (np.abs(rgb - ref[:, :, :3].astype(np.int16)).sum(2) > 60) | (ref[:, :, 3] == 0)
+        if old is not None:
+            changed |= old
+        robe = (rgb.max(2) < 75) & ((rgb.max(2) - rgb.min(2)) < 20)
+        near = (near | (al & ~robe)) & changed
+    near[:neck] = False; near[int(neck + 0.45 * (bot - top)):] = False
     xs = np.nonzero(head.any(0))[0]; pad = int(0.25 * (xs.max() - xs.min()))
     near[:, :max(0, xs.min() - pad)] = False; near[:, xs.max() + pad:] = False
     both = head | near
@@ -369,14 +384,14 @@ def head_layer(base, p, f):
     _, s, dx, dy = best
     new = place(s, dx * sm, dy * sm)
     new[:, :, 3] = np.where(new[:, :, 3] > 110, 255, 0)
-    m_new = head_part(new, neck, top, bot, ref=base)
     m_old = head_part(base, neck, top, bot)
+    m_new = head_part(new, neck, top, bot, ref=base, old=m_old)
     lay = np.zeros_like(new); lay[m_new] = new[m_new]
     erase = ndi.binary_dilation(m_old, iterations=2)
     erase[neck:] = m_old[neck:]
     erase &= ~m_new
     print(f'   calage {best[0]:.2f}')
-    return lay, erase
+    return lay, erase, neck
 
 
 if __name__ == '__main__':
