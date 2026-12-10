@@ -193,6 +193,15 @@ Dans **📓 Cahiers**, onglet **🧪 Potions** : 10 recettes de départ (soin, a
 - **🎒 Sac magique** : un clic range un ingrédient (ou une fiole déjà brassée) dans le sac du groupe.
 - Chez le joueur, chaque ingrédient a une case : cochée d'office s'il a un objet du même nom dans ses poches ou dans le sac, sinon il la coche lui-même. Quand tout est coché, la recette passe en **✅ Prête à brasser** (filtre « Prêtes »). Tu vois ses cases dans son onglet.
 
+### Album de stickers
+
+Dans **📓 Cahiers**, onglet **🃏 Stickers** : l'album du groupe, avec 23 cases de départ (9 communs, 2 holo, 12 maudits, les images du groupe Stickers de la bibliothèque), chacune avec un nom, une rareté et l'effet quand on le colle.
+
+- **Le montrer** le met dans le cahier de tout le groupe, ou d'un seul joueur (Laura, la collectionneuse) : choisis dans la liste.
+- Une case reste vide (juste son numéro) tant que le sticker n'est pas trouvé. Quand il l'est : clic sur la case, puis « Trouvé : collé dans l'album ». Sur le téléphone, il apparaît avec un « nouveau ! » et le bouton du cahier clignote.
+- Sur une case, tu changes le nom, la rareté, l'effet, l'image (glisse une image de la bibliothèque ou de ton ordinateur), et sa place (◀ ▶). **+ Case** en ajoute une, **Retirer de l'album** l'enlève. La liste de départ est dans `app/album.js` (`STICKERS`).
+- Le compteur « 12 / 23 » et le décompte par rareté sont en haut de l'album.
+
 Les cahiers sont enregistrés avec la partie (navigateur et fichier de sauvegarde). Ils ne sont pas concernés par **↶ Annuler**, pour qu'une annulation n'efface jamais les notes des joueurs.
 
 ## Suivre la scène sur téléphone
