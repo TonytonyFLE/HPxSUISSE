@@ -249,7 +249,7 @@ filterSel.innerHTML = Object.entries(FILTERS).map(([k, f]) => `<option value="${
 
 function setScene(id) {
   state.current = id; save(); renderTables();
-  renderScene(); renderLibrary();
+  renderScene(); renderLibrary(); liveCue();
 }
 function renderScene() {
   const s = scene(); const meta = state.current && scenesById.get(state.current);
@@ -303,6 +303,25 @@ function tokenEl(t) {
    finition de la robe et effet de la baguette (calculés côté MJ par notebook.js, puis rangés dans t.fx
    pour que les téléphones les affichent aussi). */
 const wardMeta = t => { const m = spritesById.get(t.ref); return m && m.pj ? m : null; };
+/* PV : la fiche du Carnet est la seule source de vérité. Un jeton est lié à une fiche
+   par t.sheetId (posé depuis la fiche), par son corps de PJ (garde-robe) ou par le nom d'une fiche PJ.
+   Le jeton recopie alors les PV de la fiche, et un changement sur le jeton est écrit dans la fiche. */
+const normName = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+function sheetOf(t) {
+  const n = state.notebook; if (VIEWER || !n || !Array.isArray(n.sheets)) return null;
+  if (t.sheetId) { const c = n.sheets.find(x => x.id === t.sheetId); if (c) return c; }
+  const m = wardMeta(t), nbApi = window.HSM_nb;
+  if (m && nbApi && nbApi.pjKey) { const c = n.sheets.find(x => nbApi.pjKey(x) === m.pj); if (c) return c; }
+  const k = normName(t.name); if (!k) return null;
+  const pjs = n.sheets.filter(x => x.kind === 'PJ' && normName(x.name) === k);
+  return pjs.length === 1 ? pjs[0] : null;
+}
+function syncHp(t) {
+  const c = sheetOf(t); if (!c) return null;
+  const hp = Math.max(0, +c.hp || 0), max = Math.max(1, +c.hpMax || 1);
+  t.hp = hp; t.hpMax = max;
+  return c;
+}
 function dressToken(t) {
   const m = wardMeta(t); if (!m || VIEWER) return false;
   const d = window.HSM_nb && window.HSM_nb.dress ? window.HSM_nb.dress(m.pj) : null;
@@ -339,7 +358,7 @@ function wardrobeFx(t, el) {
   if (HALO[fx.rar]) { el.style.setProperty('--halo', HALO[fx.rar]); el.classList.add('wr-halo'); }
 }
 function updateTokenEl(el, t) {
-  dressToken(t);
+  dressToken(t); syncHp(t);
   const im = el.querySelector('img'), src = srcOf(t.ref); if (im && im.getAttribute('src') !== src) im.setAttribute('src', src);
   const meta = spritesById.get(t.ref) || state.custom.find(c => c.id === t.ref) || { w: 1, h: 1 };
   const ratio = (meta.w || 1) / (meta.h || 1);
@@ -436,6 +455,8 @@ stage.addEventListener('drop', async e => {
   const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
   const ref = e.dataTransfer.getData('text/hsm-sprite');
   if (ref) { addToken(ref, x, y + 10); return; }
+  const prep = [...e.dataTransfer.files].filter(f => /\.(hsmscene|json)$/i.test(f.name));
+  if (prep.length && window.HSM_prep) { window.HSM_prep.importFiles(prep); return; }
   const files = [...e.dataTransfer.files].filter(f => f.type.startsWith('image/'));
   if (files.length) {
     const added = await addCustomFiles(files);
@@ -480,6 +501,7 @@ ctx.addEventListener('click', e => {
   }
   if (b.dataset.a === 'fx') t.noFx = !t.noFx;
   if (b.dataset.st) { const i = t.states.indexOf(b.dataset.st); i < 0 ? t.states.push(b.dataset.st) : t.states.splice(i, 1); }
+  const sh = /^(hp[-+]|max[-+])$/.test(b.dataset.a || '') ? syncHp(t) : null;
   switch (b.dataset.a) {
     case 'label': t.showLabel = !t.showLabel; break;
     case 'hidden': t.hidden = !t.hidden; break;
@@ -496,6 +518,12 @@ ctx.addEventListener('click', e => {
     case 'clear': t.states = []; break;
     case 'dup': { const c = { ...JSON.parse(JSON.stringify(t)), id: uid(), x: Math.min(100, t.x + 4) }; s.tokens.push(c); save(); renderTokens(); hideCtx(); return; }
     case 'del': s.tokens = s.tokens.filter(x => x.id !== t.id); save(); renderTokens(); hideCtx(); return;
+  }
+  if (sh) { // PV d'un personnage qui a une fiche : on écrit dans la fiche, et tous ses jetons suivent
+    sh.hp = t.hp; sh.hpMax = t.hpMax;
+    save(); renderTokens(); select(t.id);
+    if (window.HSM_nb) window.HSM_nb.render();
+    openCtx(t, parseInt(ctx.style.left), parseInt(ctx.style.top)); return;
   }
   refresh(t); openCtx(t, parseInt(ctx.style.left), parseInt(ctx.style.top));
 });
@@ -527,6 +555,17 @@ function goLive() {
   if (state.live === state.edit) return;
   state.live = state.edit; save(); renderTables();
   if (live()) live().changed();
+  liveCue();
+}
+/* Scène préparée (app/prepared.js) : carton titre et heure à appliquer quand elle passe en direct, une seule fois. */
+function liveCue() {
+  if (VIEWER || !state.tables) return;
+  const tb = state.tables[state.live]; const s = tb.current && tb.scenes[tb.current];
+  if (!s || !s.cue) return;
+  const c = s.cue; delete s.cue;
+  if (c.title && c.title.t) { $('#tc-title').textContent = $('#td-title').value = String(c.title.t); $('#tc-sub').textContent = $('#td-sub').value = String(c.title.s || ''); $('#title-card').hidden = false; }
+  if (c.clock && window.HSM_clock && window.HSM_clock.setTo) window.HSM_clock.setTo(c.clock.day, c.clock.min);
+  save(); if (live()) live().changed();
 }
 function renderTables() {
   const bar = $('#tables'); if (!bar || !state.tables) return;
@@ -678,8 +717,9 @@ window.HSM = {
     syncTable();
     const tb = state.tables ? state.tables[state.live] : { current: state.current, scenes: state.scenes };
     const s = tb.current ? (tb.scenes[tb.current] || { filter: 'normal', weather: '', tokens: [] }) : null; const card = $('#title-card');
-    const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => (t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t)) : [];
-    return { current: tb.current, scene: s ? { ...s, tokens } : null,
+    const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => { syncHp(t); return t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t; }) : [];
+    const { cue: _cue, prep: _prep, ...pub } = s || {};
+    return { current: tb.current, scene: s ? { ...pub, tokens } : null,
       title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent },
       sheets: window.HSM_nb ? window.HSM_nb.publicSheets() : [],
       plan: window.HSM_plan ? window.HSM_plan.public() : null,
@@ -703,6 +743,40 @@ window.HSM = {
     if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
   },
   dice: (n, v) => showDice(+n, +v),
+  /* Scènes préparées (app/prepared.js) */
+  uid,
+  tableNames: TABLE_NAMES,
+  sceneMeta: id => { const m = scenesById.get(id); return m ? { id: m.id, name: m.name, group: m.group, thumb: u(m.thumb || m.src), src: u(m.src) } : null; },
+  sceneByName: name => { const n = String(name || '').trim().toLowerCase(); for (const m of scenesById.values()) if (m.name.toLowerCase() === n) return m.id; return null; },
+  spriteRatio: ref => { const m = spritesById.get(ref) || state.custom.find(c => c.id === ref) || { w: 1, h: 1 }; return (m.w || 1) / (m.h || 1); },
+  editedScene: () => { syncTable(); return state.current ? { decor: state.current, scene: scene() } : null; },
+  titleCard: () => ({ t: $('#td-title').value || $('#tc-title').textContent, s: $('#td-sub').value || $('#tc-sub').textContent }),
+  filters: Object.fromEntries(Object.entries(FILTERS).map(([k, f]) => [k, f.label])),
+  // Pose une scène (décor + personnages + ambiance) sur une table, puis l'affiche pour le MJ.
+  putScene(i, decor, sc) {
+    if (VIEWER || !state.tables || ![0, 1, 2].includes(i) || !scenesById.has(decor)) return false;
+    syncTable();
+    state.tables[i].scenes[decor] = sc; state.tables[i].current = decor;
+    if (i === state.edit) { state.current = decor; state.scenes = state.tables[i].scenes; selected = null; hideCtx(); save(); renderScene(); renderLibrary(); renderTables(); }
+    else switchTable(i);
+    liveCue();
+    return true;
+  },
+  async customImage(id) {
+    const c = state.custom.find(x => x.id === id); if (!c) return null;
+    const b = await idbGet(id).catch(() => null); if (!b) return null;
+    return { name: c.name, w: c.w, h: c.h, data: await blobToDataUrl(b) };
+  },
+  // Image perso venue d'un fichier de scène : ajoutée à « Mes images » si elle n'y est pas.
+  async addCustomData(id, img) {
+    if (!/^c-[\w-]{1,40}$/.test(id) || state.custom.some(c => c.id === id)) return state.custom.some(c => c.id === id);
+    if (!img || typeof img.data !== 'string' || !/^data:image\//.test(img.data)) return false;
+    try {
+      const b = await (await fetch(img.data)).blob(); await idbPut(id, b); customUrls.set(id, URL.createObjectURL(b));
+      state.custom.push({ id, name: String(img.name || 'Image').slice(0, 80), w: +img.w || 1, h: +img.h || 1 }); renderLibrary();
+      return true;
+    } catch (e) { return false; }
+  },
 };
 if (VIEWER) document.body.classList.add('players', 'viewer');
 })();
