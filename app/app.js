@@ -99,6 +99,7 @@ function restore(json) {
   if (window.HSM_nb) window.HSM_nb.render();
   if (window.HSM_plan) window.HSM_plan.render();
   if (window.HSM_cahier) window.HSM_cahier.render();
+  if (window.HSM_clock) window.HSM_clock.render();
   if (live()) live().changed();
 }
 function undo() { if (!undoStack.length) return; redoStack.push(committed); restore(undoStack.pop()); }
@@ -509,7 +510,7 @@ $('#file-load').onchange = async e => {
   try {
     const data = JSON.parse(await f.text());
     for (const c of data.custom || []) { const b = await (await fetch(c.data)).blob(); await idbPut(c.id, b); customUrls.set(c.id, URL.createObjectURL(b)); }
-    state = withTables(data.state); save(); renderLibrary(); renderScene(); renderTables(); if (window.HSM_nb) window.HSM_nb.render(); if (window.HSM_plan) window.HSM_plan.render(); if (window.HSM_cahier) window.HSM_cahier.render();
+    state = withTables(data.state); save(); renderLibrary(); renderScene(); renderTables(); if (window.HSM_nb) window.HSM_nb.render(); if (window.HSM_plan) window.HSM_plan.render(); if (window.HSM_cahier) window.HSM_cahier.render(); if (window.HSM_clock) window.HSM_clock.render();
   } catch (err) { alert('Fichier de sauvegarde illisible.'); }
   e.target.value = '';
 };
@@ -586,6 +587,7 @@ window.HSM = {
       title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent },
       sheets: window.HSM_nb ? window.HSM_nb.publicSheets() : [],
       plan: window.HSM_plan ? window.HSM_plan.public() : null,
+      clock: window.HSM_clock ? window.HSM_clock.public() : null,
       cahier: window.HSM_cahier && pj ? window.HSM_cahier.public(pj) : null };
   },
   apply(snap) {
@@ -598,6 +600,7 @@ window.HSM = {
     const card = $('#title-card');
     if (window.HSM_sheetView) window.HSM_sheetView.update(Array.isArray(snap.sheets) ? snap.sheets : []);
     if (window.HSM_plan) window.HSM_plan.update(snap.plan && typeof snap.plan === 'object' ? snap.plan : null);
+    if (window.HSM_clock) window.HSM_clock.update(snap.clock && typeof snap.clock === 'object' ? snap.clock : null, snap.plan && typeof snap.plan === 'object' ? snap.plan : null, Array.isArray(snap.sheets) ? snap.sheets : []);
     if (window.HSM_cahier) window.HSM_cahier.update(snap.cahier && typeof snap.cahier === 'object' ? snap.cahier : null, Array.isArray(snap.sheets) ? snap.sheets : []);
     if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
   },

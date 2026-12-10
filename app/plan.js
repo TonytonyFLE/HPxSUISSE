@@ -118,7 +118,7 @@ function linkPath(a, b, kind) {
 
 /* Dessine le plan. gm = true : tout est visible, les salles cachées sont estompées. */
 const lkey = (a, b) => a + '|' + b;
-function svg(revealed, links, { gm = false, fresh = new Set() } = {}) {
+function svg(revealed, links, { gm = false, fresh = new Set(), here = null } = {}) {
   const show = r => gm || revealed.has(r.id);
   const rooms = ROOMS.filter(show);
   let vb;
@@ -151,11 +151,14 @@ function svg(revealed, links, { gm = false, fresh = new Set() } = {}) {
   }
   for (const r of rooms) {
     const on = revealed.has(r.id);
-    out.push(`<g class="pl-room${on ? ' on' : ' off'}${fresh.has(r.id) ? ' fresh' : ''}" data-room="${r.id}"><title>${esc(r.n)}</title>` +
+    out.push(`<g class="pl-room${on ? ' on' : ' off'}${fresh.has(r.id) ? ' fresh' : ''}${here === r.id ? ' here' : ''}" data-room="${r.id}"><title>${esc(r.n)}</title>` +
       `<rect x="${r.x}" y="${r.y}" width="${BW}" height="${BH}" rx="4"/>` +
       `<text x="${r.cx}" y="${r.y + (r.s ? 22 : 30)}" class="pl-n">${esc(r.n)}</text>` +
       (r.s ? `<text x="${r.cx}" y="${r.y + 38}" class="pl-sub">${esc(r.s)}</text>` : '') + `</g>`);
   }
+  // Pion du groupe : « vous êtes ici », dessiné par-dessus les salles.
+  const h = here && byId.get(here);
+  if (h && (gm || revealed.has(h.id))) out.push(`<g class="pl-here"><rect x="${h.cx - 52}" y="${h.y - 15}" width="104" height="19" rx="9"/><text x="${h.cx}" y="${h.y - 1}">🚶 vous êtes ici</text></g>`);
   out.push('</svg>');
   return out.join('');
 }
@@ -176,7 +179,8 @@ function drawPlayers(pub) {
   const revealed = new Set(pub && Array.isArray(pub.rooms) ? pub.rooms.filter(id => byId.has(id)) : []);
   const links = new Set(pub && Array.isArray(pub.links) ? pub.links.filter(k => typeof k === 'string') : []);
   const fresh = freshSet(revealed);
-  const body = revealed.size ? svg(revealed, links, { fresh }) : '';
+  const here = pub && typeof pub.here === 'string' && revealed.has(pub.here) ? pub.here : null;
+  const body = revealed.size ? svg(revealed, links, { fresh, here }) : '';
   onStage.hidden = !(revealed.size && pub.stage);
   if (!onStage.hidden) onStage.innerHTML = `<div class="plan-paper"><div class="plan-title">Plan de la Hörnli School Magical</div>${body}</div>`;
   return { revealed, fresh, body };
@@ -215,10 +219,36 @@ function plan() {
   if (!st.plan || typeof st.plan !== 'object') st.plan = { stage: false, rooms: [], links: [] };
   if (!Array.isArray(st.plan.rooms)) st.plan.rooms = [];
   if (!Array.isArray(st.plan.links)) st.plan.links = [];
+  if (typeof st.plan.here !== 'string' || !byId.has(st.plan.here)) st.plan.here = null;
   return st.plan;
 }
 // Rien n'est envoyé aux joueurs tant qu'aucune salle n'est révélée.
-function pub() { const p = plan(); return p.rooms.length ? { stage: !!p.stage, rooms: p.rooms.slice(), links: p.links.slice() } : null; }
+function pub() { const p = plan(); return p.rooms.length ? { stage: !!p.stage, rooms: p.rooms.slice(), links: p.links.slice(), here: p.here && p.rooms.includes(p.here) ? p.here : null } : null; }
+
+/* Déplacement du groupe : plus court chemin par les portes et escaliers (et les passages
+   secrets déjà révélés). Chaque salle traversée compte pour un déplacement. */
+function route(from, to, known) {
+  if (!from || from === to) return [to];
+  const prev = new Map([[from, null]]), q = [from];
+  while (q.length) {
+    const cur = q.shift();
+    if (cur === to) break;
+    for (const [a, b, k] of LINKS) {
+      if (k === 's' && !known.has(lkey(a, b))) continue;
+      const nx = a === cur ? b : b === cur ? a : null;
+      if (nx && !prev.has(nx)) { prev.set(nx, cur); q.push(nx); }
+    }
+  }
+  if (!prev.has(to)) return [from, to];
+  const path = []; for (let x = to; x; x = prev.get(x)) path.unshift(x);
+  return path;
+}
+function revealRoom(p, id) {
+  if (!p.rooms.includes(id)) p.rooms = [...p.rooms, id];
+  // Les portes vers les salles déjà connues se révèlent avec elle (pas les passages secrets).
+  for (const [a, b, k] of LINKS) if (k !== 's' && (a === id || b === id) && p.rooms.includes(a === id ? b : a) && !p.links.includes(lkey(a, b))) p.links.push(lkey(a, b));
+}
+let moveMode = false, lastMove = '';
 
 const tbBtn = document.createElement('button');
 tbBtn.id = 'btn-plan'; tbBtn.textContent = '🗺 Plan'; tbBtn.title = 'Plan de l’école : révéler les salles aux joueurs (P)';
@@ -235,15 +265,18 @@ function renderGM() {
   drawPlayers(pub());
   if (!dlg.open) return;
   const n = p.rooms.length;
+  const ck = window.HSM_clock;
   dlg.innerHTML = `<div class="pd-head">
       <strong>🗺 Plan de l’école</strong>
+      ${ck ? `<span class="pd-clock" title="Horloge de jeu (T)">🕰 ${esc(ck.label())}</span>` : ''}
+      <button data-act="move" class="${moveMode ? 'on' : ''}" title="Clic sur une salle : le groupe y va, l'horloge avance pour chaque salle traversée">🚶 Déplacer le groupe</button>
       <button data-act="stage" class="${p.stage ? 'on' : ''}"${n ? '' : ' disabled'} title="Pour le partage d'écran : le plan des joueurs s'affiche par-dessus la scène">${p.stage ? 'Retirer de la scène' : 'Afficher en grand sur la scène'}</button>
       <span class="pd-count">${n} salle${n > 1 ? 's' : ''} révélée${n > 1 ? 's' : ''} sur ${ROOMS.length}</span>
       <button data-act="reset"${n ? '' : ' disabled'}>Tout cacher</button>
       <button data-act="close" class="primary">Fermer</button>
     </div>
-    <p class="pd-help">Clique sur une salle pour la révéler ou la cacher, et sur un trait pour montrer ou cacher un passage. Les joueurs ne voient que ce qui est en couleur. Le bouton 🗺 Plan apparaît sur leur téléphone dès la première salle révélée. Les passages secrets (pointillés verts) restent cachés tant que tu ne cliques pas dessus.</p>
-    <div class="pd-map">${svg(new Set(p.rooms), new Set(p.links), { gm: true })}</div>`;
+    ${moveMode ? `<p class="pd-help pd-move">🚶 <b>Mode déplacement</b> : clique sur la salle où va le groupe. Le chemin le plus court se révèle et l’horloge avance pour chaque salle traversée. ${lastMove ? '<b>' + esc(lastMove) + '</b>' : ''}</p>` : `<p class="pd-help">Clique sur une salle pour la révéler ou la cacher, et sur un trait pour montrer ou cacher un passage. Les joueurs ne voient que ce qui est en couleur. Le bouton 🗺 Plan apparaît sur leur téléphone dès la première salle révélée. Les passages secrets (pointillés verts) restent cachés tant que tu ne cliques pas dessus. 🚶 Déplacer le groupe : pour suivre les joueurs et faire avancer l’horloge.</p>`}
+    <div class="pd-map">${svg(new Set(p.rooms), new Set(p.links), { gm: true, here: p.here })}</div>`;
 }
 function changed() { H.save(); renderGM(); }
 
@@ -252,12 +285,20 @@ dlg.addEventListener('click', e => {
   const g = e.target.closest('[data-room]');
   if (g) {
     const id = g.dataset.room;
-    if (p.rooms.includes(id)) p.rooms = p.rooms.filter(x => x !== id);
-    else {
-      p.rooms = [...p.rooms, id];
-      // Les portes vers les salles déjà connues se révèlent avec elle (pas les passages secrets).
-      for (const [a, b, k] of LINKS) if (k !== 's' && (a === id || b === id) && p.rooms.includes(a === id ? b : a) && !p.links.includes(lkey(a, b))) p.links.push(lkey(a, b));
+    if (moveMode) {
+      if (p.here === id) return;
+      const path = route(p.here, id, new Set(p.links));
+      for (const r of path) revealRoom(p, r);
+      for (let i = 1; i < path.length; i++) { const k = LINKS.find(([a, b]) => (a === path[i - 1] && b === path[i]) || (b === path[i - 1] && a === path[i])); if (k && !p.links.includes(lkey(k[0], k[1]))) p.links.push(lkey(k[0], k[1])); }
+      const steps = p.here ? path.length - 1 : 0;
+      p.here = id;
+      const ck = window.HSM_clock, mins = ck ? ck.move(steps) : 0;
+      lastMove = `${byId.get(id).n} : ${steps} salle${steps > 1 ? 's' : ''}${mins ? `, +${mins} min → ${ck.label()}` : ''}.`;
+      if (ck) ck.render();
+      changed(); return;
     }
+    if (p.rooms.includes(id)) { p.rooms = p.rooms.filter(x => x !== id); if (p.here === id) p.here = null; }
+    else revealRoom(p, id);
     changed(); return;
   }
   const l = e.target.closest('[data-link]');
@@ -269,7 +310,8 @@ dlg.addEventListener('click', e => {
   }
   const b = e.target.closest('button[data-act]'); if (!b) return;
   if (b.dataset.act === 'stage') { p.stage = !p.stage; changed(); }
-  else if (b.dataset.act === 'reset') { if (confirm('Cacher toutes les salles du plan ? (⌘Z pour annuler)')) { p.rooms = []; p.links = []; p.stage = false; changed(); } }
+  else if (b.dataset.act === 'move') { moveMode = !moveMode; lastMove = ''; renderGM(); }
+  else if (b.dataset.act === 'reset') { if (confirm('Cacher toutes les salles du plan ? (⌘Z pour annuler)')) { p.rooms = []; p.links = []; p.stage = false; p.here = null; changed(); } }
   else if (b.dataset.act === 'close') dlg.close();
 });
 // Clic sur le plan affiché sur la scène : le retirer (comme le carton titre).

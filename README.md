@@ -62,6 +62,16 @@ Bouton **🗺 Plan** (ou touche `P`) : le plan complet de l'école s'ouvre, pour
 - **Afficher en grand sur la scène** : le plan des joueurs passe par-dessus la scène (pour le partage d'écran). Un clic dessus le retire.
 - **Tout cacher** remet le plan à zéro. Tout est enregistré avec la partie et annulable (`⌘Z`).
 
+## Horloge de jeu et emploi du temps
+
+Bouton **🕰** dans la barre (ou touche `T`) : l'heure de la partie, réglable à volonté.
+
+- **Déplacements** : dans le 🗺 Plan, active **🚶 Déplacer le groupe** puis clique sur la salle où vont les joueurs. Le pion « vous êtes ici » s'y place, le chemin le plus court se révèle et l'horloge avance de **5 minutes par salle traversée** (réglable). Le bouton **+5 min** de la barre compte un déplacement hors du plan.
+- **Réglage libre** : −1 h, −15, −5, +5, +15, +1 h, jour et heure exacts, « Lendemain matin », heure du couvre-feu. ⌘Z annule.
+- **Emploi du temps** : cours, repas et astronomie de la semaine, modifiables ligne par ligne (jour, heures, salle). « Emploi du temps de départ » remet celui d'origine.
+- **Côté joueurs** : l'heure s'affiche en haut à droite de la scène (écran partagé et téléphones), avec le prochain cours quand il approche. Sur le téléphone, un toucher sur l'heure ouvre l'emploi du temps de la semaine.
+- **Montres équipables** : dans la fiche PJ du Carnet, « ⌚ Montre équipée » choisit une des Swatch magiques. Le téléphone du joueur affiche alors l'heure dans sa montre, avec un écran digital dessous. Sur la scène, c'est la montre du premier joueur équipé (ou celle que tu choisis dans 🕰).
+
 ## Cahiers magiques des joueurs
 
 Chaque personnage joueur (fiche PJ du Carnet) a son **cahier magique** :
@@ -121,6 +131,7 @@ Les catégories se règlent en haut du script (mots-clés et dossiers).
 ```
 index.html          la table
 app/app.js          logique (scènes, jetons, états, météo, dés, sauvegarde)
+app/clock.js        horloge de jeu, emploi du temps, montres
 app/app.css         style
 assets/maps/        décors (WebP)
 assets/views/       documents plein écran (fresque, album, blasons…)
