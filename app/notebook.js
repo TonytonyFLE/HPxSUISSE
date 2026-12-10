@@ -27,6 +27,7 @@ const PJ_DEFAULTS = {
 };
 function fillSheet(c) {
   const d = PJ_DEFAULTS[(c.name || '').trim().toLowerCase()] || {};
+  if (c.body == null && c.kind === 'PJ' && WR && WR.pjs[nameKey(c)] && !WR.pjs[nameKey(c)].group) c.body = nameKey(c);
   if (c.level == null) c.level = 1;
   if (c.role == null) c.role = d.role || '';
   if (c.color == null) c.color = d.color || 'or';
@@ -58,10 +59,14 @@ const eqName = (c, k) => String(c[k + 'Name'] || '') || (eqItem(c, k) ? eqItem(c
 /* Garde-robe : la fiche d'un PJ qui a des sprites (Laura, Delia, Björn) choisit la variante de son jeton
    selon le par-dessus équipé, et donne la finition de la robe et l'effet de la baguette. */
 const WR = H.wardrobe;
-const pjKey = c => { if (!WR || !c || c.kind !== 'PJ') return null; const n = String(c.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase(); return WR.pjs[n] ? n : null; };
+const nameKey = c => String(c.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+/* Corps du PJ (laura, delia, bjorn) : retenu sur la fiche, pour que le joueur puisse changer de nom. */
+const pjKey = c => { if (!WR || !c || c.kind !== 'PJ') return null; if (c.body && WR.pjs[c.body]) return c.body; const n = nameKey(c); return WR.pjs[n] ? n : null; };
+const headOf = c => { const k = pjKey(c); return k && c.head && (WR.pjs[k].heads || []).some(h => h.id === c.head) ? c.head : ''; };
 function dressOfSheet(c) {
   const lay = EQ && c.layer ? EQ.get(c.layer) : null, out = EQ && c.outfit ? EQ.get(c.outfit) : null, w = EQ && c.wand ? EQ.get(c.wand) : null;
-  return { layer: c.layer ? (lay ? EQ.dressOf(lay) : 'socle') : 'socle', robe: out ? out.look || '' : '', rar: out ? out.r : '', wand: w ? w.look || 'blanc' : 'blanc' };
+  return { layer: c.layer ? (lay ? EQ.dressOf(lay) : 'socle') : 'socle', robe: out ? out.look || '' : '', rar: out ? out.r : '', wand: w ? w.look || 'blanc' : 'blanc',
+    head: headOf(c), name: String(c.name || '').trim() };
 }
 function dress(pj) {
   const n = H.state.notebook; if (!n) return null;
@@ -70,7 +75,10 @@ function dress(pj) {
 /* Portrait : pour un PJ qui a des sprites, la pose de face avec son par-dessus ; sinon l'image glissée sur la fiche. */
 function portraitOf(c) {
   const k = pjKey(c);
-  if (k) { const id = `s-pj-${k}-${dressOfSheet(c).layer}-face`; if (H.hasSprite(id)) return id; if (H.hasSprite(`s-pj-${k}-socle-face`)) return `s-pj-${k}-socle-face`; }
+  if (k) {
+    const h = headOf(c) ? '-h-' + headOf(c) : '';
+    for (const id of [`s-pj-${k}-${dressOfSheet(c).layer}-face${h}`, `s-pj-${k}-socle-face${h}`, `s-pj-${k}-socle-face`]) if (H.hasSprite(id)) return id;
+  }
   return c.portrait && H.hasSprite(c.portrait) ? c.portrait : '';
 }
 let eqOpen = null; // « idFiche:emplacement » dont la liste de choix est ouverte
@@ -323,6 +331,8 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'n' || e.key === 'N') && !e.metaKey && !e.ctrlKey) { btn.click(); }
 });
 
-window.HSM_nb = { render, publicSheets, dress, portraitOf };
+/* Fiches des PJ jouables (avec un corps de la garde-robe), pour l'écran « Joueurs ». */
+function playable() { const n = H.state.notebook; return n ? n.sheets.filter(c => c.kind === 'PJ').map(fillSheet).filter(c => pjKey(c)) : []; }
+window.HSM_nb = { render, publicSheets, dress, portraitOf, playable, pjKey, headOf };
 render();
 })();

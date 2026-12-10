@@ -271,10 +271,14 @@ function dressToken(t) {
   const m = wardMeta(t); if (!m || VIEWER) return false;
   const d = window.HSM_nb && window.HSM_nb.dress ? window.HSM_nb.dress(m.pj) : null;
   const layer = d && W.pjs[m.pj].layers.includes(d.layer) ? d.layer : (d ? 'socle' : m.layer);
-  const pose = W.poses.includes(t.pose) ? t.pose : m.pose;
-  const ref = `s-pj-${m.pj}-${layer}-${pose}`;
+  const P = W.pjs[m.pj].poses || W.poses;
+  const pose = P.includes(t.pose) ? t.pose : m.pose;
+  const heads = (W.pjs[m.pj].heads || []).map(h => h.id);
+  const head = d ? (heads.includes(d.head) ? d.head : '') : (m.head || '');
+  const ref = `s-pj-${m.pj}-${layer}-${pose}` + (head ? `-h-${head}` : '');
   const fx = d ? { robe: d.robe || '', wand: d.wand || 'blanc', rar: d.rar || '' } : (t.fx || (W.pjs[m.pj].wand ? { robe: '', wand: W.pjs[m.pj].wand, rar: '' } : null));
-  const changed = (spritesById.has(ref) && ref !== t.ref) || JSON.stringify(fx) !== JSON.stringify(t.fx || null);
+  let changed = (spritesById.has(ref) && ref !== t.ref) || JSON.stringify(fx) !== JSON.stringify(t.fx || null);
+  if (d && d.name && t.name !== d.name) { t.name = d.name; changed = true; }
   if (spritesById.has(ref)) t.ref = ref;
   t.pose = pose; t.fx = fx;
   return changed;
@@ -285,7 +289,7 @@ function wardrobeFx(t, el) {
   $$('.wr-fx', el).forEach(n => n.remove());
   el.style.removeProperty('--halo'); el.classList.remove('wr-halo');
   const m = wardMeta(t); if (!m || t.noFx) return;
-  const f = W.fx[t.ref] || {}, fx = t.fx || {};
+  const f = W.fx[t.ref] || W.fx[t.ref.replace(/-h-[a-z0-9]+$/, '')] || {}, fx = t.fx || {};
   const box = document.createElement('div'); box.className = `wr-fx wand-${fx.wand || 'blanc'}`;
   let h = '';
   if (fx.robe && f.robe) {
@@ -417,7 +421,7 @@ function openCtx(t, x, y) {
   ctx.innerHTML = `
     <h4>Nom affiché</h4><div class="row"><input data-k="name" value="${esc(t.name)}"></div>
     <div class="row"><button data-a="label" class="${t.showLabel ? 'on' : ''}">Afficher le nom</button><button data-a="hidden" class="${t.hidden ? 'on' : ''}">Caché aux joueurs</button></div>
-    ${wardMeta(t) ? `<hr><h4>Pose</h4><div class="row">${W.poses.map(p => `<button data-pose="${p}" class="${wardMeta(t).pose === p ? 'on' : ''}">${{ face: '🧍 De face', dos: '🔙 De dos', sort: '🪄 Sort', combat: '⚔️ Combat' }[p]}</button>`).join('')}</div>
+    ${wardMeta(t) ? `<hr><h4>Pose</h4><div class="row">${(W.pjs[wardMeta(t).pj].poses || W.poses).map(p => `<button data-pose="${p}" class="${wardMeta(t).pose === p ? 'on' : ''}">${{ face: '🧍 De face', dos: '🔙 De dos', sort: '🪄 Sort', combat: '⚔️ Combat' }[p]}</button>`).join('')}</div>
       <div class="row"><button data-a="all-combat">⚔️ Tout le monde en combat</button><button data-a="all-calm">🕊 Tout le monde au repos</button><button data-a="fx" class="${t.noFx ? '' : 'on'}">✨ Effets de tenue</button></div>` : ''}
     <hr><h4>États</h4><div class="row">${STATES.map(s => `<button data-st="${s.id}" class="${t.states.includes(s.id) ? 'on' : ''}" title="${s.label}">${s.icon} ${s.label}</button>`).join('')}</div>
     <hr><h4>Points de vie</h4><div class="row"><button data-a="hp">${t.showHp ? 'Masquer' : 'Afficher'} les PV</button><button data-a="hp-">−1</button><button data-a="hp+">+1</button><button data-a="max-">max −</button><button data-a="max+">max +</button><span style="align-self:center;padding:0 4px">${t.hp}/${t.hpMax}</span></div>
@@ -643,6 +647,7 @@ window.HSM = {
       sheets: window.HSM_nb ? window.HSM_nb.publicSheets() : [],
       plan: window.HSM_plan ? window.HSM_plan.public() : null,
       clock: window.HSM_clock ? window.HSM_clock.public() : null,
+      players: window.HSM_players ? window.HSM_players.public() : null,
       cahier: window.HSM_cahier && pj ? window.HSM_cahier.public(pj) : null };
   },
   apply(snap) {
@@ -657,6 +662,7 @@ window.HSM = {
     if (window.HSM_plan) window.HSM_plan.update(snap.plan && typeof snap.plan === 'object' ? snap.plan : null);
     if (window.HSM_clock) window.HSM_clock.update(snap.clock && typeof snap.clock === 'object' ? snap.clock : null, snap.plan && typeof snap.plan === 'object' ? snap.plan : null, Array.isArray(snap.sheets) ? snap.sheets : []);
     if (window.HSM_cahier) window.HSM_cahier.update(snap.cahier && typeof snap.cahier === 'object' ? snap.cahier : null, Array.isArray(snap.sheets) ? snap.sheets : []);
+    if (window.HSM_players) window.HSM_players.update(snap.players);
     if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
   },
   dice: (n, v) => showDice(+n, +v),
