@@ -32,25 +32,29 @@ const C = {
   soins: ['Soins aux créatures magiques', 'soins'], cuisine: ['Cuisine magique', 'cuisine'], botanique: ['Botanique', 'serre'],
   astronomie: ['Astronomie', 'astro'], vol: ['Vol sur balai', 'cour'],
 };
-// Emploi du temps de départ : 4 cours par jour en semaine, repas à la Grande Salle, astronomie le mercredi soir.
-const WEEK = [
-  ['sortileges', 'potions', 'histoire', 'vol'],
-  ['metamorphose', 'defense', 'botanique', 'soins'],
-  ['potions', 'droit', 'cuisine', null],
-  ['defense', 'sortileges', 'metamorphose', 'botanique'],
-  ['histoire', 'soins', 'cuisine', 'vol'],
-];
-const SLOTS = [[510, 600], [615, 705], [810, 900], [915, 1005]];
-function defaultTimetable() {
+// Emploi du temps de départ, une version par année d'études (voir le plan de campagne) :
+// 5 matières jouées par année, chacune deux fois par semaine, en gros blocs de 2 h 30
+// (un le matin, un l'après-midi). Une séance de jeu couvre en général un ou deux blocs.
+C.etude = ['Étude libre', 'biblio'];
+C.option = ['Option (au choix de chaque PJ)', ''];
+const YEARS = {
+  1: { name: '1re année', week: [['sortileges', 'histoire'], ['defense', 'cuisine'], ['vol', 'sortileges'], ['histoire', 'defense'], ['cuisine', 'vol']] },
+  2: { name: '2e année', week: [['sortileges', 'botanique'], ['potions', 'soins'], ['metamorphose', 'sortileges'], ['botanique', 'potions'], ['soins', 'metamorphose']] },
+  3: { name: '3e année', week: [['defense', 'histoire'], ['potions', 'droit'], ['etude', 'defense'], ['histoire', 'potions'], ['droit', 'etude']] },
+  4: { name: '4e année', week: [['sortileges', 'metamorphose'], ['defense', 'option'], ['etude', 'sortileges'], ['metamorphose', 'defense'], ['option', 'etude']], nights: [0, 2] },
+};
+const SLOTS = [[540, 690], [840, 990]]; // 09:00–11:30 et 14:00–16:30
+function defaultTimetable(year) {
+  const Y = YEARS[year] || YEARS[1];
   const out = [];
   const add = (day, start, end, label, room, kind) => out.push({ id: Math.random().toString(36).slice(2, 9), day, start, end, label, room, kind });
   for (let d = 0; d < 7; d++) {
     add(d, 450, 495, 'Petit-déjeuner', 'grande-salle', 'repas');
-    if (d < 5) WEEK[d].forEach((k, i) => { if (k) add(d, SLOTS[i][0], SLOTS[i][1], C[k][0], C[k][1], 'cours'); });
+    if (d < 5) Y.week[d].forEach((k, i) => { if (k) add(d, SLOTS[i][0], SLOTS[i][1], C[k][0], C[k][1], 'cours'); });
     add(d, 720, 795, 'Déjeuner', 'grande-salle', 'repas');
     add(d, 1140, 1200, 'Dîner', 'grande-salle', 'repas');
   }
-  add(2, 1320, 1410, 'Astronomie', 'astro', 'cours');
+  for (const d of Y.nights || []) add(d, 1320, 1410, 'Astronomie', 'astro', 'cours');
   return out;
 }
 
@@ -77,7 +81,8 @@ function clock() {
   if (!Number.isFinite(c.curfew)) c.curfew = 1290; // 21:30
   if (typeof c.show !== 'boolean') c.show = true;
   if (typeof c.watch !== 'string') c.watch = ''; // '' : montre du premier PJ équipé, 'none' : sans montre, sinon un objet
-  if (!Array.isArray(st.timetable)) st.timetable = defaultTimetable();
+  if (!YEARS[c.year]) c.year = 1;
+  if (!Array.isArray(st.timetable)) st.timetable = defaultTimetable(c.year);
   return c;
 }
 // Avance l'horloge (minutes, négatif pour reculer) en changeant de jour si besoin.
@@ -236,7 +241,8 @@ function renderGM() {
       <p class="pd-help">Chaque joueur voit sur son téléphone la montre équipée par son personnage (fiche PJ du 📖 Carnet, « ⌚ Montre équipée »).</p>
       <p class="pd-help">L'horloge avance de ${c.step} min par salle traversée quand tu déplaces le groupe sur le 🗺 Plan (mode « 🚶 Déplacer le groupe »). Le bouton +${c.step} min de la barre sert pour un déplacement hors du plan. ⌘Z annule.</p>
     </div>
-    <div class="cd-tt-head"><strong>Emploi du temps</strong><button data-act="add">✚ Ligne</button><button data-act="reset-tt">Emploi du temps de départ</button></div>
+    <div class="cd-tt-head"><strong>Emploi du temps</strong><button data-act="add">✚ Ligne</button><button data-act="reset-tt">Emploi du temps de départ</button>
+      <span class="cd-years">Année :${Object.entries(YEARS).map(([k, y]) => `<button data-year="${k}" class="${+k === c.year ? 'on' : ''}" title="Charger l’emploi du temps de la ${esc(y.name)}">${esc(y.name.replace(' année', ''))}</button>`).join('')}</span></div>
     <div class="cd-tt"><table><thead><tr><th>Jour</th><th>Début</th><th>Fin</th><th>Cours ou moment</th><th>Salle</th><th>Repas</th><th></th></tr></thead><tbody>
     ${tt.map(e => `<tr data-id="${esc(e.id)}"${s.now === e ? ' class="now"' : ''}>
       <td><select data-e="day">${dayOpts(e.day)}</select></td>
@@ -258,12 +264,14 @@ dlg.addEventListener('click', e => {
   if (w) { clock().watch = w.dataset.watch; changed(); return; }
   const del = e.target.closest('[data-del]');
   if (del) { const id = del.closest('tr').dataset.id; H.state.timetable = H.state.timetable.filter(x => x.id !== id); changed(); return; }
+  const y = e.target.closest('[data-year]');
+  if (y) { const n = +y.dataset.year; if (YEARS[n] && confirm(`Passer à l’emploi du temps de la ${YEARS[n].name} ? Les lignes ajoutées à la main seront remplacées. (⌘Z pour annuler)`)) { clock().year = n; H.state.timetable = defaultTimetable(n); changed(); } return; }
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const c = clock();
   if (b.dataset.act === 'close') dlg.close();
   else if (b.dataset.act === 'morning') { c.day = (c.day + 1) % 7; c.min = 465; changed(); }
   else if (b.dataset.act === 'add') { const s = situation({ ...c, timetable: H.state.timetable }); H.state.timetable.push({ id: Math.random().toString(36).slice(2, 9), day: c.day, start: s.now ? s.now.end : c.min, end: (s.now ? s.now.end : c.min) + 60, label: 'Nouveau cours', room: '', kind: 'cours' }); changed(); }
-  else if (b.dataset.act === 'reset-tt') { if (confirm('Remettre l’emploi du temps de départ ? (⌘Z pour annuler)')) { H.state.timetable = defaultTimetable(); changed(); } }
+  else if (b.dataset.act === 'reset-tt') { if (confirm('Remettre l’emploi du temps de départ ? (⌘Z pour annuler)')) { H.state.timetable = defaultTimetable(c.year); changed(); } }
 });
 dlg.addEventListener('change', e => {
   const c = clock(), el = e.target;
@@ -302,6 +310,12 @@ window.HSM_clock = {
   move(n) { const c = clock(); const m = Math.max(0, n) * c.step; if (m) advance(m); return m; },
   label: () => { const c = clock(); return `${DAYS[c.day]} ${hm(c.min)}`; },
   watches,
+  // Scènes préparées (app/prepared.js) : lire et régler l'heure d'un coup.
+  now: () => { const c = clock(); return { day: c.day, min: c.min }; },
+  setTo(day, min) {
+    if (!Number.isFinite(+day) || !Number.isFinite(+min)) return;
+    const c = clock(); c.day = Math.min(6, Math.max(0, Math.floor(+day))); c.min = ((Math.floor(+min) % DAY_MIN) + DAY_MIN) % DAY_MIN; changed();
+  },
 };
 renderGM();
 })();

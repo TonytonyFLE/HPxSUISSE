@@ -33,6 +33,22 @@ Chaque scène garde ses personnages, son ambiance et sa météo. Tout est enregi
 - **Charger** recharge ce fichier.
 - **+ Images** ajoute des images de ton ordinateur à la bibliothèque (elles restent dans le navigateur et sont incluses dans la sauvegarde).
 
+## Scènes préparées (fichiers .hsmscene)
+
+Bouton **🎬 Scènes prêtes** (ou touche `S`) : prépare tes scènes à l'avance, télécharge-les, recharge-les le jour de la partie.
+
+1. Sur une table (de préférence une table de préparation), choisis le décor, place les personnages, règle l'ambiance et la météo.
+2. **🎬 Scènes prêtes** → donne un nom et une note pour toi (jamais montrée aux joueurs). Facultatif : un **carton titre** et une **heure** à afficher au lancement. **＋ Ajouter à mes scènes**.
+3. **⬇** télécharge une scène, **⬇ Tout télécharger** les met toutes dans un seul fichier `.hsmscene`.
+4. Le jour J : **⬆ Importer** (ou glisse le fichier sur la scène), puis **Poser sur Table 1 / 2 / 3**. Le carton titre et l'heure se déclenchent quand la scène passe en direct (une seule fois).
+
+- **✎** remplace une scène de la liste par ce qui est sur la table ; ▲ ▼ pour l'ordre ; 🗑 pour la retirer (⌘Z la récupère).
+- Les positions sont gardées en proportion de la scène (toujours en 16:9) : elles se retrouvent sur n'importe quel écran.
+- Les images ajoutées avec « + Images » sont incluses dans le fichier.
+- La liste des scènes préparées est aussi gardée dans la sauvegarde de la partie.
+
+Le fichier `.hsmscene` est du JSON lisible : `format: "hsm-scene"`, `version`, `exportedAt`, `screen` (taille de l'écran d'origine, pour info), puis `scenes[]` avec pour chacune `name`, `note`, `decor` (`id`, `name`, `group` ; le nom sert si l'id a changé), `filter`, `weather`, `title`, `clock` (`day` 0 = lundi, `min` depuis minuit) et `tokens[]` (`ref`, `name`, `x`/`y` en % de la scène, `h` en % de sa hauteur, `flip`, `states`, PV, `hidden`…), et enfin `images` pour les images perso.
+
 ## Trois tables
 
 Au-dessus de la scène : **Table 1**, **Table 2**, **Table 3**. Chacune a son propre décor et ses propres personnages.
@@ -48,7 +64,7 @@ Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seu
 - **Notes** : notes libres de la séance.
 - **Histoire** : lore, intrigue, secrets, fils en suspens (pré-rempli avec le lore du document).
 - **Événements** : la liste du chapitre, à cocher. Un événement peut être lié à une scène : un clic l'affiche.
-- **Fiches** : PJ et PNJ avec portrait (glisse un personnage de la bibliothèque sur la fiche), maison, INT/CHA/AGI/VOL, PV, sorts, objet fétiche, notes. 🎲 lance d20 + stat et donne le seuil atteint (10/13/16). « Poser sur la scène » ajoute le personnage avec son nom et ses PV.
+- **Fiches** : PJ et PNJ avec portrait (glisse un personnage de la bibliothèque sur la fiche), maison, INT/CHA/AGI/VOL, PV, sorts, objet fétiche, notes. 🎲 lance d20 + stat et donne le seuil atteint (10/13/16). « Poser sur la scène » ajoute le personnage avec son nom et ses PV. Les PV sont partagés entre la fiche et le personnage sur la scène : un changement d'un côté se voit aussitôt de l'autre, et sur les téléphones (les PJ sont reconnus par leur corps ou leur nom).
 
 Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
 
@@ -126,7 +142,11 @@ Bouton **🕰** dans la barre (ou touche `T`) : l'heure de la partie, réglable 
 
 - **Déplacements** : dans le 🗺 Plan, active **🚶 Déplacer le groupe** puis clique sur la salle où vont les joueurs. Le pion « vous êtes ici » s'y place, le chemin le plus court se révèle et l'horloge avance de **5 minutes par salle traversée** (réglable). Le bouton **+5 min** de la barre compte un déplacement hors du plan.
 - **Réglage libre** : −1 h, −15, −5, +5, +15, +1 h, jour et heure exacts, « Lendemain matin », heure du couvre-feu. ⌘Z annule.
-- **Emploi du temps** : cours, repas et astronomie de la semaine, modifiables ligne par ligne (jour, heures, salle). « Emploi du temps de départ » remet celui d'origine.
+- **Emploi du temps** : cours, repas et astronomie de la semaine, modifiables ligne par ligne (jour, heures, salle). Les boutons **Année : 1re · 2e · 3e · 4e** chargent l'emploi du temps de l'année, avec les 5 matières jouées cette année-là. Chaque matière a deux gros blocs par semaine (09:00–11:30 et 14:00–16:30), et une séance de jeu couvre en général un ou deux blocs. « Emploi du temps de départ » recharge celui de l'année en cours.
+  - 1re : Sortilèges, Défense, Histoire, Cuisine, Vol.
+  - 2e : Sortilèges, Potions, Soins aux créatures, Botanique, Métamorphose.
+  - 3e : Défense, Histoire, Potions, Droit, avec des blocs d'étude libre à la bibliothèque pour l'enquête.
+  - 4e : Sortilèges, Défense, Métamorphose, une option au choix de chaque PJ et de l'étude libre, avec l'Astronomie le lundi et le mercredi soir.
 - **Côté joueurs** : l'heure s'affiche en haut à droite de la scène (écran partagé et téléphones), avec le prochain cours quand il approche. Sur le téléphone, un toucher sur l'heure ouvre l'emploi du temps de la semaine.
 - **Montres équipables** : dans le bloc **Équipement** de la fiche PJ du Carnet, l'emplacement ⌚ Montre choisit une des Swotch magiques. Le téléphone du joueur affiche alors l'heure dans sa montre, avec un écran digital dessous. Sur la scène, c'est la montre du premier joueur équipé (ou celle que tu choisis dans 🕰).
 
