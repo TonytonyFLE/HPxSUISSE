@@ -133,6 +133,7 @@ HSM_i18n.add('en', {
  "Cahier magique": "Magic journal",
  "Cahiers magiques des joueurs (C)": "Players' magic journals (C)",
  "Campagne": "Campaign",
+ "Événements secondaires": "Side events",
  "Capacité": "Capacity",
  "Carrefour souterrain": "Underground crossroads",
  "Carton": "Title card",
