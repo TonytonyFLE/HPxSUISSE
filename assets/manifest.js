@@ -196,12 +196,12 @@ window.HSM_ASSETS = {
    "group": "Académie : halls et couloirs",
    "src": "assets/maps/academie-halls-et-couloirs/hub-bleu-4-portes.webp",
    "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/hub-bleu-4-portes.webp",
-   "w": 1344,
-   "h": 768
+   "w": 2048,
+   "h": 1152
   },
   {
    "id": "m-hub-jaune-trois-portes",
-   "name": "Hub jaune trois portes",
+   "name": "Hub jaune",
    "group": "Académie : halls et couloirs",
    "src": "assets/maps/academie-halls-et-couloirs/hub-jaune-trois-portes.webp",
    "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/hub-jaune-trois-portes.webp",
@@ -223,8 +223,8 @@ window.HSM_ASSETS = {
    "group": "Académie : halls et couloirs",
    "src": "assets/maps/academie-halls-et-couloirs/hub-salles-communes.webp",
    "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/hub-salles-communes.webp",
-   "w": 1344,
-   "h": 768
+   "w": 2048,
+   "h": 1152
   },
   {
    "id": "m-lac-gele",
@@ -606,7 +606,7 @@ window.HSM_ASSETS = {
   },
   {
    "id": "m-hub-vert-4-portes",
-   "name": "Hub vert 4 portes",
+   "name": "Hub vert",
    "group": "Académie : halls et couloirs",
    "src": "assets/maps/academie-halls-et-couloirs/hub-vert-4-portes.webp",
    "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/hub-vert-4-portes.webp",
@@ -1024,6 +1024,42 @@ window.HSM_ASSETS = {
    "group": "Donjon",
    "src": "assets/maps/donjon/carrefour-souterrain.webp",
    "thumb": "assets/thumbs/maps/donjon/carrefour-souterrain.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-bibliotheque",
+   "name": "Bibliothèque",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/bibliotheque.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/bibliotheque.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-cinema-du-gp",
+   "name": "Cinéma du GP",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/cinema-du-gp.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/cinema-du-gp.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-hub-salles-communes-nocturne",
+   "name": "Hub salles communes nocturne",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/hub-salles-communes-nocturne.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/hub-salles-communes-nocturne.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-salle-des-trophees",
+   "name": "Salle des trophées",
+   "group": "Académie : halls et couloirs",
+   "src": "assets/maps/academie-halls-et-couloirs/salle-des-trophees.webp",
+   "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/salle-des-trophees.webp",
    "w": 2048,
    "h": 1152
   }
