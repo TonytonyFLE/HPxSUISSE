@@ -381,3 +381,8 @@ body.editing-prep #stage::before{content:"Préparation : les joueurs ne voient p
   #my-cahier .ck-book.v-toc .ck-main{display:flex}
   #my-cahier .ck-back{display:none}
 }
+#my-cahier .ck-book.simple{grid-template-columns:1fr!important}
+#my-cahier .ck-book.simple .ck-toc{display:none!important}
+.ck-give{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#3a2c14;border:1px solid #8a6a2c;border-radius:8px;padding:6px 10px;font-size:14px}
+.ck-give span{flex:1}
+.ck-give.on{background:#1f3324;border-color:#3f7a4c}
