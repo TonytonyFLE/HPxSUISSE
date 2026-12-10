@@ -93,7 +93,7 @@ const ITEMS = [
     fx: 'Source', use: '1×/scène', txt: 'soigne 1d4 PV à un allié ou éteint un feu.' },
   { slot: 'wand', id: 's-baguettes-fines-03', alias: ['s-baguettes-magiques-03'], name: 'Baguette Braise', coeur: 'plume de phénix', r: 'rare', bonus: { s: 'sort', v: 1 },
     fx: 'Flambée', txt: 'les sorts d\'attaque font +1d4 dégâts de feu.' },
-  { slot: 'wand', id: 's-baguette-tresse-01', name: 'Tresse (Zopf)', coeur: 'beurre de Gruyère', r: 'rare', bonus: { s: 'sort', v: 1 },
+  { slot: 'wand', id: 's-baguette-tresse-01', name: 'Tresse (Zopf)', coeur: 'beurre de Grimoyère', r: 'rare', bonus: { s: 'sort', v: 1 },
     fx: 'Nœud', use: '1×/scène', txt: 'ligote une cible, jet AGI contre 13 pour se libérer.' },
   { slot: 'wand', id: 's-baguettes-magiques-09', name: 'Bretzel lumineux', coeur: 'sel des Alpes', r: 'rare', bonus: { s: 'sort', v: 1 },
     fx: 'Renvoi', use: '1×/scène', txt: 'renvoie un sort reçu au lanceur, jet VOL contre 16.' },

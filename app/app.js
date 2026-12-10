@@ -54,7 +54,7 @@ const live = () => window.HSM_live;
    Les noms de marques réelles sont remplacés par leur version du jeu, dans la bibliothèque
    (manifest) comme dans les parties sauvegardées : fiches, sorts, notes, noms des jetons… */
 const BRANDS = [
-  [/\bSwatch/gi, 'Swotch'], [/\bUBS\b/g, 'UMS'], [/\bubs\b/g, 'UMS'], [/\bBCG\b/g, 'BCM'],
+  [/\bSwatch/gi, 'Swotch'], [/\bUBS\b/g, 'UMS'], [/\bubs\b/g, 'UMS'], [/\bBCM\b/g, 'BCG'],
   [/\bPost ?Finance\b/gi, 'PostFinancium'], [/\bOrell F[üu]ssli\b/gi, 'Orell Füsslium'],
   [/\bTupperwares? magiques?\b/gi, 'Tuppermagie'], [/\bTupperwares?\b/gi, 'Tuppermagie'], [/\bTuppermagie magique\b/g, 'Tuppermagie'], [/\bRivella\b/gi, 'Rivellum'], [/\bRicola\b/gi, 'Ricolum'],
   [/\bAromat\b/gi, 'Aromagik'], [/\bCFF\b/g, 'CFZ'], [/\bSBB\b/g, 'CFZ'],
@@ -62,6 +62,13 @@ const BRANDS = [
   [/\b(balai )?Ferrari\b/gi, 'Scopa Ferraria'], [/\b(balai )?Tesla\b/gi, 'CyberBroom Teslum'],
   [/\bPorsche\b/gi, 'Porschum'], [/\bJaguar\b/gi, 'Jaguarus'], [/\bHerbie\b/gi, 'Coccinelle'],
   [/\bRolex/gi, 'Rolax'], [/\bK[äa]rcher/gi, 'Kärchum'],
+  // noms tirés de Harry Potter, eux aussi remplacés ; la BCG est la Banque Cantonale Gobeline
+  [/\bBanque Cantonale de Gringotts?\b/gi, 'Banque Cantonale Gobeline'], [/\bGringotts?\b/gi, 'BCG'],
+  [/\bDiagon ?alley\b/gi, 'Schräggässli'], [/\bChemin de Traverse\b/gi, 'Schräggässli'],
+  [/\bOvomaltine\b/gi, 'Ovomagic'], [/\bRagusa\b/gi, 'Raguzette'], [/\bEmmi\b/g, 'Emmagie'], [/\bCremo\b/g, 'Crémorium'],
+  // fromages : aucun vrai fromage, des variétés inventées
+  [/\bGruy[eè]re\b/gi, 'Grimoyère'], [/\bEmmentale?r?\b/gi, 'Enchantal'], [/\bAppenzeller\b/gi, 'Appenzauber'],
+  [/\bT[eê]te de Moine\b/gi, 'Tête de Mage'], [/\bVacherin (du )?Mont[- ]d'Or\b/gi, 'Vacherin du Mont-Sortilège'], [/\bSbrinz\b/gi, 'Brinzelor'],
   [/\bPrimark\b/gi, 'la grande friperie'], [/\bH ?& ?M\b/g, 'la boutique de mode'],
 ];
 function debrand(t) {
