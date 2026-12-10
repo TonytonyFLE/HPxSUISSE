@@ -76,6 +76,14 @@ Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seu
 - **Événements** : la liste du chapitre, à cocher. Un événement peut être lié à une scène : un clic l'affiche.
 - **Fiches** : PJ et PNJ avec portrait (glisse un personnage de la bibliothèque sur la fiche), maison, INT/CHA/AGI/VOL, PV, sorts, objet fétiche, notes. 🎲 lance d20 + stat et donne le seuil atteint (10/13/16). « Poser sur la scène » ajoute le personnage avec son nom et ses PV. Les PV sont partagés entre la fiche et le personnage sur la scène : un changement d'un côté se voit aussitôt de l'autre, et sur les téléphones (les PJ sont reconnus par leur corps ou leur nom).
 
+### Médailles de Delia (financier)
+
+La fiche du financier (Delia) a un compteur **🏅 Médailles** : **+1** par affrontement, **3 au plus**. Après un jet raté, **🪙 Lancer la pièce** dépense une médaille et lance une pièce : **pile = elle relance**, face = rien. Le résultat s'affiche en grand sur la scène (mode joueurs compris) et sur tous les téléphones.
+
+Sur son téléphone, **📜 Ma fiche** montre son **médaillier** (son ancien livre de comptes) avec ses médailles et un bouton pour dépenser une médaille et lancer la pièce elle-même.
+
+Secret du MJ, ajouté à l'onglet **Histoire** : cette chance vient d'une **bénédiction gobeline** de la Banque Cantonale Gobeline, que Delia ignore au début.
+
 Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
 
 ## Équipement des personnages

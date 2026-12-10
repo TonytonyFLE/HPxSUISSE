@@ -632,6 +632,13 @@ function showDice(n, v) {
   box.hidden = false; clearTimeout(diceTimer); diceTimer = setTimeout(() => box.hidden = true, 5000);
 }
 $('#dice-result').onclick = () => $('#dice-result').hidden = true;
+/* Pièce des médailles (Delia, voir notebook.js) : pile = relance. Montrée comme un dé, sur la scène et les téléphones. */
+function showCoin(pile, name) {
+  const box = $('#dice-result'); box.hidden = true; void box.offsetWidth;
+  const who = String(name || '').slice(0, 40).replace(/[&<>"']/g, '');
+  box.innerHTML = `<span class="coin ${pile ? 'pile' : 'face'}">🪙</span>${pile ? 'PILE' : 'FACE'}<small>${who ? who + ' · ' : ''}${pile ? 'relance !' : 'pas de relance'}</small>`;
+  box.hidden = false; clearTimeout(diceTimer); diceTimer = setTimeout(() => box.hidden = true, 6000);
+}
 
 /* ---------- Vider / sauvegarder / charger ---------- */
 $('#btn-clear').onclick = () => {
@@ -755,6 +762,7 @@ window.HSM = {
     if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
   },
   dice: (n, v) => showDice(+n, +v),
+  coin(pile, name) { showCoin(!!pile, name); if (!VIEWER && live() && live().coin) live().coin(!!pile, String(name || '')); },
   /* Scènes préparées (app/prepared.js) */
   uid,
   tableNames: TABLE_NAMES,

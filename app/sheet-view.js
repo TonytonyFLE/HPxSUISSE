@@ -52,6 +52,12 @@ function render() {
   const bagHtml = bg && (bg.holder || bg.items.length) ? `<h4>🎒 Sac magique${bg.holderName ? ' de ' + esc(bg.holderName) : ''}${+bg.cap > 0 ? ` <small>(${bg.items.length}/${+bg.cap})</small>` : ''}</h4>
       <p class="ms-rule">${bg.access === 'all' ? 'Tout le groupe peut y prendre un objet.' : mineBag ? 'C\'est toi qui le portes : personne d\'autre n\'y fouille. En combat, sortir un objet prend ton action.' : `Seul·e ${esc(bg.holderName || 'son porteur')} y fouille : demande ! En combat, sortir un objet lui prend son action.`}</p>
       ${bg.items.length ? `<div class="ms-bag">${bg.items.slice(0, 200).filter(x => x && typeof x === 'object').map(x => `<div class="ms-bag-it"${col(x.col) ? ` style="border-color:${col(x.col)}"` : ''}><div class="ms-bag-img">${invItem(x)}</div><div><b>${esc(x.name)}</b>${x.desc ? `<small>${esc(x.desc)}</small>` : ''}</div></div>`).join('')}</div>` : '<p>Vide pour l\'instant.</p>'}` : '';
+  /* Médailles (Delia) : 1 par affrontement, 3 au plus ; après un jet raté, en dépenser une pour lancer la pièce. */
+  const mMax = Math.max(1, Math.min(5, +c.medalMax || 3)), mN = Math.max(0, Math.min(mMax, +c.medals || 0));
+  const medals = c.medals != null ? `<div class="ms-medals"><h4>🏅 Mon médaillier <small>${mN}/${mMax}</small></h4>
+      <div class="ms-md-pips">${Array.from({ length: mMax }, (_, i) => `<i class="${i < mN ? 'on' : ''}">🏅</i>`).join('')}</div>
+      <p class="ms-rule">1 médaille par affrontement. Après un jet raté, dépense-en une et lance la pièce : pile = tu relances.</p>
+      <button class="ms-coin" data-coin ${mN > 0 ? '' : 'disabled'}>🪙 Dépenser une médaille et lancer la pièce</button></div>` : '';
   ov.innerHTML = `<div class="ms-card ms-${COLORS.includes(c.color) ? c.color : 'or'}">
     <div class="ms-top">
       <div class="ms-head"><span class="ms-name">${esc(c.name)}</span><span class="ms-bar"><i style="width:${pct}%"></i></span></div>
@@ -63,6 +69,7 @@ function render() {
     ${equip}
     ${pockets}
     ${slots}
+    ${medals}
     <div class="ms-item"><b>${esc(c.item || 'Magical item')}</b>${c.itemDesc ? `<small>${esc(c.itemDesc)}</small>` : ''}</div>
     <div class="ms-more">
       <div class="ms-stats"><span>INT <b>${stat(c.int)}</b></span><span>CHA <b>${stat(c.cha)}</b></span><span>AGI <b>${stat(c.agi)}</b></span><span>VOL <b>${stat(c.vol)}</b></span></div>
@@ -81,6 +88,8 @@ ov.addEventListener('click', e => {
   const p = e.target.closest('[data-pick]');
   if (p) { try { localStorage.setItem(KEY, p.dataset.pick); } catch (x) {} if (H.hello) H.hello(); render(); return; }
   if (e.target.closest('[data-change]')) { try { localStorage.removeItem(KEY); } catch (x) {} if (H.hello) H.hello(); render(); return; }
+  const cb = e.target.closest('[data-coin]');
+  if (cb && !cb.disabled) { if (H.toGM && H.toGM({ type: 'coin' })) { open = false; render(); } return; } // le résultat s'affiche sur la scène
   if (e.target.closest('[data-close]')) { open = false; render(); }
 });
 window.HSM_sheetView = { update(list) { sheets = list.filter(s => s && typeof s === 'object' && typeof s.id === 'string'); render(); } };
