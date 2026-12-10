@@ -175,12 +175,40 @@ De ton côté, bouton **📓 Cahiers** (ou touche `C`) : un onglet par joueur. T
 
 ### Trombinoscope
 
-Dans **📓 Cahiers**, onglet **👥 Trombinoscope** : les 40 élèves (les 12 élèves nommés et les 28 figurants, avec un nom chacun), le trio rival et le staff (directrice, bibliothécaire, concierge, infirmière, cuisinier, un prof par cours).
+Dans **📓 Cahiers**, onglet **👥 Trombinoscope** : les 40 élèves (les 12 élèves nommés et les 28 figurants, avec un nom chacun), le trio rival rangé avec eux (dans « Autres élèves » tant qu'il n'a pas de maison) et le staff (directrice, bibliothécaire, concierge, infirmière, cuisinier, un prof par cours).
 
 - **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
-- Chaque personne reste un **?** sur les téléphones tant que tu ne l'as pas révélée : clic sur sa tête, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur la catégorie affichée (élèves, trio, profs et staff).
+- Chaque personne reste un **?** sur les téléphones tant que tu ne l'as pas révélée : clic sur sa tête, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur la catégorie affichée (élèves, ou profs et staff).
 - Sur la fiche d'une personne, tu changes son nom, sa maison, son année, son rôle, sa description, et son image (glisse un personnage de la bibliothèque ou une image de ton ordinateur). **+ Prof ou staff** / **+ Élève** ajoute une nouvelle personne, **Retirer du trombinoscope** l'enlève.
 - Le joueur ouvre une tête révélée pour la voir en grand et écrire **ses notes** sur cette personne. Tu vois ses notes dans son onglet (section Trombinoscope).
+
+### Codex des sorts
+
+Dans **📓 Cahiers**, onglet **📖 Codex** : 22 sorts de départ rangés par cours (sortilèges, défense, métamorphose, histoire, droit, soins aux créatures, cuisine, botanique, astronomie, vol), chacun avec sa formule, son jet (stat + seuil), le niveau à partir duquel on peut l'apprendre, et son effet.
+
+- **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
+- Un sort reste **???** (seul son cours est visible) tant que tu ne l'as pas révélé : clic sur le sort, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur le cours affiché.
+- Sur la page d'un sort, tu changes son nom, sa formule, son cours, son jet, son niveau et son effet. **+ Sort** en ajoute un, **Retirer du codex** l'enlève. La liste de départ est dans `app/codex.js` (`SPELLS`).
+- **Dans la fiche d'un PJ** : choisis un emplacement de sort, et la fiche du 📖 Carnet prend le nom et l'effet du sort. Si tu modifies le sort ensuite, la fiche suit. Sur le téléphone, le sort est marqué ✨ dans le codex dès que l'emplacement est débloqué (même s'il n'est pas encore révélé aux autres).
+
+### Registre des potions
+
+Dans **📓 Cahiers**, onglet **🧪 Potions** : 10 recettes de départ (soin, antidote, vigueur, réveil, chaleur, fou rire, sommeil, glu de marmotte, brume d'invisibilité, éclat), chacune avec son effet, le seuil du jet de brassage (INT), le temps, ses ingrédients et la préparation.
+
+- **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
+- Une recette reste **???** tant que tu ne l'as pas révélée (apprise en cours, ou trouvée). **Tout révéler** / **Tout cacher**.
+- Sur la page d'une recette, tu changes tout, y compris les ingrédients (un par ligne : `🌼 Edelweiss séché ×2`). **+ Recette** en ajoute une, **Retirer du registre** l'enlève. La liste de départ est dans `app/potions.js` (`RECIPES`).
+- **🎒 Sac magique** : un clic range un ingrédient (ou une fiole déjà brassée) dans le sac du groupe.
+- Chez le joueur, chaque ingrédient a une case : cochée d'office s'il a un objet du même nom dans ses poches ou dans le sac, sinon il la coche lui-même. Quand tout est coché, la recette passe en **✅ Prête à brasser** (filtre « Prêtes »). Tu vois ses cases dans son onglet.
+
+### Album de stickers
+
+Dans **📓 Cahiers**, onglet **🃏 Stickers** : l'album du groupe, avec 23 cases de départ (9 communs, 2 holo, 12 maudits, les images du groupe Stickers de la bibliothèque), chacune avec un nom, une rareté et l'effet quand on le colle.
+
+- **Le montrer** le met dans le cahier de tout le groupe, ou d'un seul joueur (Laura, la collectionneuse) : choisis dans la liste.
+- Une case reste vide (juste son numéro) tant que le sticker n'est pas trouvé. Quand il l'est : clic sur la case, puis « Trouvé : collé dans l'album ». Sur le téléphone, il apparaît avec un « nouveau ! » et le bouton du cahier clignote.
+- Sur une case, tu changes le nom, la rareté, l'effet, l'image (glisse une image de la bibliothèque ou de ton ordinateur), et sa place (◀ ▶). **+ Case** en ajoute une, **Retirer de l'album** l'enlève. La liste de départ est dans `app/album.js` (`STICKERS`).
+- Le compteur « 12 / 23 » et le décompte par rareté sont en haut de l'album.
 
 Les cahiers sont enregistrés avec la partie (navigateur et fichier de sauvegarde). Ils ne sont pas concernés par **↶ Annuler**, pour qu'une annulation n'efface jamais les notes des joueurs.
 
