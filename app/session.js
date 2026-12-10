@@ -12,7 +12,7 @@
      titre     le titre du carton ; la référence est le sous-titre   → le carton s'affiche
      jet       « CHA 13 », « AGI 10 », « VOL »                       → un d20 pour chaque PJ, avec sa stat
    - Le reste du texte n'est que de la description. Mise en forme légère : « # » titre, « ## » partie
-     (une partie avec un décor a son bouton ▶ Poser la scène), « ### » sous-titre, « > » texte à lire,
+     (une partie « Scène… », ou qui a une ligne « Décor : », a son bouton ▶ Poser la scène), « ### » sous-titre, « > » texte à lire,
      « ! » note pour le MJ seul, « - » liste, « - [ ] » événement à cocher, « **gras** », « *italique* ».
    - Les textes de départ sont dans app/session-data.js. Ce que le MJ modifie, ses nouvelles séances,
      les cases cochées et les parties jouées sont rangés dans state.notebook.session : sauvegardés avec
@@ -229,7 +229,7 @@ function render() {
   let html = `<div class="ss-doc">${renderLines(parts[0].lines, d, s)}`;
   parts.slice(1).forEach((p, k) => {
     const i = k + 1, key = d.id + ':' + i, tags = tagsIn(p.lines.join('\n'));
-    const canPlace = !p.lines.some(l => /^\s*-\s+\[( |x|X)\]/.test(l)) && tags.some(t => (t.type === 'lieu' && resolve(t)) || (t.type === 'scene' && resolve(t)));
+    const canPlace = (/^sc[eè]ne/i.test(p.title.trim()) || p.lines.some(l => /^\s*(\*\*)?d[ée]cor/i.test(l))) && !p.lines.some(l => /^\s*-\s+\[( |x|X)\]/.test(l)) && tags.some(t => (t.type === 'lieu' && resolve(t)) || (t.type === 'scene' && resolve(t)));
     const played = !!s.played[key], fold = folded.has(key);
     html += `<section class="ss-sec${played ? ' played' : ''}${fold ? ' folded' : ''}" data-sec="${i}">
       <div class="ss-sec-h"><button data-sx="fold" class="ss-fold" title="Replier">${fold ? '▸' : '▾'}</button><h3>${inline(p.title)}</h3>

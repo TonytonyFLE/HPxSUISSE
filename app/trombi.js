@@ -1,4 +1,4 @@
-/* Trombinoscope : les têtes et les noms des élèves, du trio rival, des profs et du staff.
+/* Trombinoscope : les têtes et les noms des élèves (trio rival compris), des profs et du staff.
    Il s'affiche dans le cahier magique (section « Références »), une fois le cahier donné.
    - Le MJ ouvre l'onglet 👥 Trombinoscope de la fenêtre 📓 Cahiers : il montre ou cache le
      trombinoscope aux joueurs, révèle chaque personne au moment de la rencontre, modifie
@@ -17,7 +17,7 @@ const safeSrc = s => (typeof s === 'string' && (/^(data:image\/|blob:)/.test(s) 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const HOUSES = ['Schmitelingrrr', 'Zurichatt', 'Pescolupi', 'Barryland'];
-const KINDS = { eleve: 'Élèves', rival: 'Le trio', prof: 'Profs et staff' };
+const KINDS = { eleve: 'Élèves', prof: 'Profs et staff' };
 
 /* Staff de départ (une image par personne, prise dans la bibliothèque). */
 const STAFF = [
@@ -44,7 +44,6 @@ const FIG_NAMES = {
   fig6a: 'Tim Zbinden', fig6b: 'Nora Aebi', fig6c: 'Valentin Rey', fig6d: 'Céline Bovet',
   fig7a: 'Robin Kunz', fig7b: 'Sara Gerber', fig7c: 'Yanis Mercier', fig7d: 'Lea Imhof',
 };
-const TRIO = ['mara', 'mattia', 'jonas'];
 
 function defaults() {
   const out = [];
@@ -52,7 +51,6 @@ function defaults() {
   for (const [k, p] of Object.entries(W.pjs || {})) {
     if (p.group !== 'Élèves et rivaux') continue;
     const img = `s-pj-${k}-socle-face`;
-    if (TRIO.includes(k)) { out.push({ id: 'w-' + k, kind: 'rival', name: p.name, house: p.house || '', year: '', role: 'Le trio rival', desc: '', img }); continue; }
     let year = '', desc = '', name = p.name;
     const m = /^Élève (\d+(?:re|e)) · [^·]+ · (.+)$/.exec(p.name || '');
     if (m) { year = m[1] + ' année'; desc = m[2].charAt(0).toUpperCase() + m[2].slice(1); name = FIG_NAMES[k] || ''; }
@@ -67,7 +65,7 @@ function defaults() {
 
 /* ---------- Dessin (commun) ----------
    t : { people: [{ id, kind, name, house, year, role, desc, src, known }], notes: { id: texte } }
-   nav : { tf: 'eleve' | 'rival' | 'prof', person: id | null } */
+   nav : { tf: 'eleve' | 'prof', person: id | null } */
 function card(p, gm) {
   const known = p.known || gm;
   return `<button class="tb-card${p.known ? '' : ' unknown'}${p.house ? ' tb-h-' + p.house.toLowerCase() : ''}" data-person="${esc(p.id)}">
@@ -88,13 +86,16 @@ function draw(t, nav, { gm = false, editor = false } = {}) {
   const list = people.filter(x => x.kind === nav.tf);
   let body;
   if (nav.tf === 'eleve') {
-    const groups = [...HOUSES, ''].map(h => [h, list.filter(x => (x.known || gm ? x.house : '') === h)]).filter(([, l]) => l.length);
-    body = groups.map(([h, l]) => `<div class="tbk-group"><div class="tb-gh">${h ? esc(h) : (gm ? 'Sans maison' : 'Pas encore rencontrés')}</div><div class="tb-grid">${l.map(x => card(x, gm)).join('')}</div></div>`).join('');
+    // par maison ; sans maison (trio rival…) : « Autres élèves » ; côté joueur, les inconnus à la fin
+    const key = x => (x.known || gm) ? (HOUSES.includes(x.house) ? x.house : 'autres') : '?';
+    const groups = [...HOUSES, 'autres', '?'].map(h => [h, list.filter(x => key(x) === h)]).filter(([, l]) => l.length);
+    const label = h => h === 'autres' ? 'Autres élèves' : h === '?' ? 'Pas encore rencontrés' : h;
+    body = groups.map(([h, l]) => `<div class="tbk-group"><div class="tb-gh">${esc(label(h))}</div><div class="tb-grid">${l.map(x => card(x, gm)).join('')}</div></div>`).join('');
   } else body = `<div class="tb-grid">${list.map(x => card(x, gm)).join('')}</div>`;
   return `<div class="tb">
     <div class="tb-filters">${filters}</div>
     ${editor ? `<div class="tb-tools">
-        <button data-tb="add" data-kind="${nav.tf}">+ ${nav.tf === 'prof' ? 'Prof ou staff' : nav.tf === 'rival' ? 'Rival' : 'Élève'}</button>
+        <button data-tb="add" data-kind="${nav.tf}">+ ${nav.tf === 'prof' ? 'Prof ou staff' : 'Élève'}</button>
         <button data-tb="reveal-all" data-kind="${nav.tf}">Tout révéler</button>
         <button data-tb="hide-all" data-kind="${nav.tf}">Tout cacher</button>
         <span class="tb-hint">Clic sur une tête : la révéler, modifier son nom, sa maison, son image…</span>
@@ -152,7 +153,7 @@ function st() {
 function people() {
   const t = st();
   const base = defaults().filter(p => !t.removed[p.id]).map(p => ({ ...p, ...(t.edits[p.id] || {}) }));
-  return [...base, ...t.added.filter(p => !t.removed[p.id])].map(p => ({ ...p, known: !!t.known[p.id] }));
+  return [...base, ...t.added.filter(p => !t.removed[p.id])].map(p => ({ ...p, kind: KINDS[p.kind] ? p.kind : 'eleve', known: !!t.known[p.id] }));
 }
 // Ce qui part vers un téléphone (rien sur les personnes pas encore révélées) ; null si le trombinoscope est caché.
 function pub(srcOf, notes) {

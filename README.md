@@ -49,6 +49,16 @@ Bouton **🎬 Scènes prêtes** (ou touche `S`) : prépare tes scènes à l'avan
 
 Le fichier `.hsmscene` est du JSON lisible : `format: "hsm-scene"`, `version`, `exportedAt`, `screen` (taille de l'écran d'origine, pour info), puis `scenes[]` avec pour chacune `name`, `note`, `decor` (`id`, `name`, `group` ; le nom sert si l'id a changé), `filter`, `weather`, `title`, `clock` (`day` 0 = lundi, `min` depuis minuit) et `tokens[]` (`ref`, `name`, `x`/`y` en % de la scène, `h` en % de sa hauteur, `flip`, `states`, PV, `hidden`…), et enfin `images` pour les images perso.
 
+## Bulles d'humeur
+
+Une petite bulle en pixel art au-dessus d'un personnage, pour montrer ce qu'il ressent sans changer son visage : 😊 joie, 😢 tristesse, 😨 peur, 💢 colère, **!** surprise, **?** question, ❤️ cœur, 💧 gêne, 💤 sommeil, 💡 idée, 🎵 chantonne, ✨ émerveillé, **…** silence.
+
+- **Clic droit** sur le personnage → section **Bulle d'humeur**, ou bouton **💬** sous le personnage sélectionné (palette rapide).
+- **Durée** : 3 s, 6 s ou 15 s (la bulle apparaît puis s'efface toute seule), ou **📌 Fixe** (elle reste jusqu'à ce que tu la retires). La durée choisie est gardée pour les bulles suivantes.
+- Recliquer sur la bulle affichée la retire ; **✕ Retirer** aussi.
+- Les bulles se voient en mode joueurs et sur les téléphones. Une bulle temporaire passe devant une bulle fixe le temps de s'afficher.
+- Les bulles fixes sont enregistrées avec la partie, annulables (⌘Z) et gardées dans les scènes préparées ; les bulles temporaires ne laissent aucune trace.
+
 ## Trois tables
 
 Au-dessus de la scène : **Table 1**, **Table 2**, **Table 3**. Chacune a son propre décor et ses propres personnages.
@@ -66,6 +76,14 @@ Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seu
 - **Événements** : la liste du chapitre, à cocher. Un événement peut être lié à une scène : un clic l'affiche.
 - **Fiches** : PJ et PNJ avec portrait (glisse un personnage de la bibliothèque sur la fiche), maison, INT/CHA/AGI/VOL, PV, sorts, objet fétiche, notes. 🎲 lance d20 + stat et donne le seuil atteint (10/13/16). « Poser sur la scène » ajoute le personnage avec son nom et ses PV. Les PV sont partagés entre la fiche et le personnage sur la scène : un changement d'un côté se voit aussitôt de l'autre, et sur les téléphones (les PJ sont reconnus par leur corps ou leur nom).
 
+### Médailles de Delia (financier)
+
+La fiche du financier (Delia) a un compteur **🏅 Médailles** : **+1** par affrontement, **3 au plus**. Après un jet raté, **🪙 Lancer la pièce** dépense une médaille et lance une pièce : **pile = elle relance**, face = rien. Le résultat s'affiche en grand sur la scène (mode joueurs compris) et sur tous les téléphones.
+
+Sur son téléphone, **📜 Ma fiche** montre son **médaillier** (son ancien livre de comptes) avec ses médailles et un bouton pour dépenser une médaille et lancer la pièce elle-même.
+
+Secret du MJ, ajouté à l'onglet **Histoire** : cette chance vient d'une **bénédiction gobeline** de la Banque Cantonale Gobeline, que Delia ignore au début.
+
 Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
 
 ## Séance : le scénario relié à la table
@@ -75,7 +93,7 @@ Carnet → onglet **🎬 Séance** : la campagne, les années et les chapitres, 
 Une séance suit toujours le même plan : **En bref**, les **scènes** dans l'ordre, les **PNJ**, les **Déclencheurs** (si… alors…) et **À la fin**.
 
 - Les **mots colorés** sont des balises reliées à la table. Un clic les applique sur la table que tu prépares : 🏞 décor, 🧑 personnage posé sur la scène, 🎁 objet rangé dans le Sac magique (⇧ clic : posé sur la scène), 🌗 ambiance, 🌨 météo, 🕰 heure, 🎬 scène prête, 🎞 carton titre, 🎲 jet (un d20 avec la stat de chaque PJ). Le reste du texte n'est que de la description.
-- **▶ Poser la scène** applique toute une partie d'un coup : décor, ambiance, météo, heure, carton et personnages (placés en ligne, à ajuster). Les objets restent à cliquer quand les PJ les trouvent. Si la partie contient une scène prête, c'est elle qui est posée.
+- **▶ Poser la scène** (sur chaque partie dont le titre commence par « Scène » ou qui a une ligne « Décor : ») applique toute la partie d'un coup : décor, ambiance, météo, heure, carton et personnages (placés en ligne, à ajuster). Les objets restent à cliquer quand les PJ les trouvent. Si la partie contient une scène prête, c'est elle qui est posée.
 - Une balise en **pointillés** est introuvable : décor pas encore généré, scène prête pas encore importée…
 - **Cases à cocher** : les événements de l'année (et leurs indices dessous), les symboles, les secrets ; « jouée » sur chaque scène.
 - **✎ Modifier** ouvre le texte. Une balise s'écrit `[[type:texte affiché|référence]]` (types : `lieu`, `pnj`, `objet`, `ambiance`, `meteo`, `heure`, `scene`, `titre`, `jet`). La référence est le nom ou l'id dans la bibliothèque, `mara`, `jonas`… pour un élève, `PJ` pour les trois PJ, `samedi 09:00` pour une heure, `CHA 13` pour un jet. Glisse un décor ou un personnage de la bibliothèque dans le texte : sa balise s'écrit toute seule. Mise en forme : `#` titre, `##` partie, `###` sous-titre, `>` texte à lire, `!` note pour toi seul, `-` liste, `- [ ]` case à cocher, `**gras**`.
@@ -182,12 +200,40 @@ De ton côté, bouton **📓 Cahiers** (ou touche `C`) : un onglet par joueur. T
 
 ### Trombinoscope
 
-Dans **📓 Cahiers**, onglet **👥 Trombinoscope** : les 40 élèves (les 12 élèves nommés et les 28 figurants, avec un nom chacun), le trio rival et le staff (directrice, bibliothécaire, concierge, infirmière, cuisinier, un prof par cours).
+Dans **📓 Cahiers**, onglet **👥 Trombinoscope** : les 40 élèves (les 12 élèves nommés et les 28 figurants, avec un nom chacun), le trio rival rangé avec eux (dans « Autres élèves » tant qu'il n'a pas de maison) et le staff (directrice, bibliothécaire, concierge, infirmière, cuisinier, un prof par cours).
 
 - **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
-- Chaque personne reste un **?** sur les téléphones tant que tu ne l'as pas révélée : clic sur sa tête, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur la catégorie affichée (élèves, trio, profs et staff).
+- Chaque personne reste un **?** sur les téléphones tant que tu ne l'as pas révélée : clic sur sa tête, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur la catégorie affichée (élèves, ou profs et staff).
 - Sur la fiche d'une personne, tu changes son nom, sa maison, son année, son rôle, sa description, et son image (glisse un personnage de la bibliothèque ou une image de ton ordinateur). **+ Prof ou staff** / **+ Élève** ajoute une nouvelle personne, **Retirer du trombinoscope** l'enlève.
 - Le joueur ouvre une tête révélée pour la voir en grand et écrire **ses notes** sur cette personne. Tu vois ses notes dans son onglet (section Trombinoscope).
+
+### Codex des sorts
+
+Dans **📓 Cahiers**, onglet **📖 Codex** : 22 sorts de départ rangés par cours (sortilèges, défense, métamorphose, histoire, droit, soins aux créatures, cuisine, botanique, astronomie, vol), chacun avec sa formule, son jet (stat + seuil), le niveau à partir duquel on peut l'apprendre, et son effet.
+
+- **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
+- Un sort reste **???** (seul son cours est visible) tant que tu ne l'as pas révélé : clic sur le sort, puis « Révélé aux joueurs ». **Tout révéler** / **Tout cacher** agit sur le cours affiché.
+- Sur la page d'un sort, tu changes son nom, sa formule, son cours, son jet, son niveau et son effet. **+ Sort** en ajoute un, **Retirer du codex** l'enlève. La liste de départ est dans `app/codex.js` (`SPELLS`).
+- **Dans la fiche d'un PJ** : choisis un emplacement de sort, et la fiche du 📖 Carnet prend le nom et l'effet du sort. Si tu modifies le sort ensuite, la fiche suit. Sur le téléphone, le sort est marqué ✨ dans le codex dès que l'emplacement est débloqué (même s'il n'est pas encore révélé aux autres).
+
+### Registre des potions
+
+Dans **📓 Cahiers**, onglet **🧪 Potions** : 10 recettes de départ (soin, antidote, vigueur, réveil, chaleur, fou rire, sommeil, glu de marmotte, brume d'invisibilité, éclat), chacune avec son effet, le seuil du jet de brassage (INT), le temps, ses ingrédients et la préparation.
+
+- **Le montrer aux joueurs** l'ajoute au sommaire de leur cahier (section « Références »), une fois le cahier donné.
+- Une recette reste **???** tant que tu ne l'as pas révélée (apprise en cours, ou trouvée). **Tout révéler** / **Tout cacher**.
+- Sur la page d'une recette, tu changes tout, y compris les ingrédients (un par ligne : `🌼 Edelweiss séché ×2`). **+ Recette** en ajoute une, **Retirer du registre** l'enlève. La liste de départ est dans `app/potions.js` (`RECIPES`).
+- **🎒 Sac magique** : un clic range un ingrédient (ou une fiole déjà brassée) dans le sac du groupe.
+- Chez le joueur, chaque ingrédient a une case : cochée d'office s'il a un objet du même nom dans ses poches ou dans le sac, sinon il la coche lui-même. Quand tout est coché, la recette passe en **✅ Prête à brasser** (filtre « Prêtes »). Tu vois ses cases dans son onglet.
+
+### Album de stickers
+
+Dans **📓 Cahiers**, onglet **🃏 Stickers** : l'album du groupe, avec 23 cases de départ (9 communs, 2 holo, 12 maudits, les images du groupe Stickers de la bibliothèque), chacune avec un nom, une rareté et l'effet quand on le colle.
+
+- **Le montrer** le met dans le cahier de tout le groupe, ou d'un seul joueur (Laura, la collectionneuse) : choisis dans la liste.
+- Une case reste vide (juste son numéro) tant que le sticker n'est pas trouvé. Quand il l'est : clic sur la case, puis « Trouvé : collé dans l'album ». Sur le téléphone, il apparaît avec un « nouveau ! » et le bouton du cahier clignote.
+- Sur une case, tu changes le nom, la rareté, l'effet, l'image (glisse une image de la bibliothèque ou de ton ordinateur), et sa place (◀ ▶). **+ Case** en ajoute une, **Retirer de l'album** l'enlève. La liste de départ est dans `app/album.js` (`STICKERS`).
+- Le compteur « 12 / 23 » et le décompte par rareté sont en haut de l'album.
 
 Les cahiers sont enregistrés avec la partie (navigateur et fichier de sauvegarde). Ils ne sont pas concernés par **↶ Annuler**, pour qu'une annulation n'efface jamais les notes des joueurs.
 
