@@ -36,6 +36,7 @@ def load_manifest():
 
 
 def save_manifest(m):
+    B.debrand_manifest(m)
     with open(MANIFEST, 'w', encoding='utf-8') as fh:
         fh.write('// Genere par tools/build_assets.py, complete par tools/add_new.py\nwindow.HSM_ASSETS = ')
         json.dump(m, fh, ensure_ascii=False, indent=1)

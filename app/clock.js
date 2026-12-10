@@ -55,12 +55,12 @@ function defaultTimetable() {
 }
 
 /* ---------- Montres (skins du HUD) ----------
-   Les montres sont les objets « Swatch magique » de la bibliothèque. Un joueur qui en a une
+   Les montres sont les objets « Swotch magique » de la bibliothèque. Un joueur qui en a une
    équipée (fiche PJ du Carnet) voit l'heure dans cette montre, avec un affichage digital dessous. */
 function watches() {
   const groups = (window.HSM_ASSETS && window.HSM_ASSETS.sprites) || [];
   const out = [];
-  for (const g of groups) for (const it of g.items || []) if (/swatch|montre/i.test(it.id + ' ' + it.name)) out.push({ id: it.id, name: it.name });
+  for (const g of groups) for (const it of g.items || []) if (/swatch|swotch|montre/i.test(it.id + ' ' + it.name)) out.push({ id: it.id, name: it.name });
   return out;
 }
 const safeSrc = s => (typeof s === 'string' && (/^data:image\//.test(s) || /^assets\/[\w\-./]+$/.test(s))) ? s : '';

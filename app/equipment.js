@@ -25,21 +25,21 @@ const RESIST_DC = { commun: 16, peu: 16, rare: 13, legend: 10, maudit: 16 };
    prot : protection des tenues ; coeur : cœur des baguettes ; use : fréquence de l'effet. */
 const ITEMS = [
   // ⌚ Montres : coup spécial sur un dé haut + résistance
-  { slot: 'watch', id: 's-swatch-magique-06', name: 'Swatch Classique', r: 'commun', crit: 20,
+  { slot: 'watch', id: 's-swatch-magique-06', name: 'Swotch Classique', r: 'commun', crit: 20,
     fx: 'Précision suisse', txt: 'dégâts doublés. Le MJ prévient 15 min avant le couvre-feu.', resist: '' },
-  { slot: 'watch', id: 's-swatch-magique-01', name: 'Swatch Fluo', r: 'commun', bonus: { s: 'agi', v: 1 }, crit: 20,
+  { slot: 'watch', id: 's-swatch-magique-01', name: 'Swotch Fluo', r: 'commun', bonus: { s: 'agi', v: 1 }, crit: 20,
     fx: 'Acide', txt: 'empoisonne, 1 dégât par tour pendant 3 tours.', resist: 'poison' },
-  { slot: 'watch', id: 's-swatch-magique-04', name: 'Swatch Rayée', r: 'peu', bonus: { s: 'cha', v: 1 }, crit: 19,
+  { slot: 'watch', id: 's-swatch-magique-04', name: 'Swotch Rayée', r: 'peu', bonus: { s: 'cha', v: 1 }, crit: 19,
     fx: 'Charme', txt: 'la cible ne peut pas attaquer le porteur au tour suivant.', resist: 'peur' },
-  { slot: 'watch', id: 's-swatch-magique-05', name: 'Swatch Hypnose', r: 'peu', bonus: { s: 'vol', v: 1 }, crit: 19,
+  { slot: 'watch', id: 's-swatch-magique-05', name: 'Swotch Hypnose', r: 'peu', bonus: { s: 'vol', v: 1 }, crit: 19,
     fx: 'Vertige', txt: 'la cible est confuse et perd son prochain tour.', resist: 'contrôle mental' },
-  { slot: 'watch', id: 's-swatch-magique-08', name: 'Swatch Brasier', r: 'rare', bonus: { s: 'agi', v: 1 }, crit: 18,
+  { slot: 'watch', id: 's-swatch-magique-08', name: 'Swotch Brasier', r: 'rare', bonus: { s: 'agi', v: 1 }, crit: 18,
     fx: 'Enflammé', txt: 'la cible brûle, 1d4 dégâts de feu au début de ses 2 prochains tours.', resist: 'glace' },
-  { slot: 'watch', id: 's-swatch-magique-07', name: 'Swatch Givrée', r: 'rare', bonus: { s: 'vol', v: 1 }, crit: 18,
+  { slot: 'watch', id: 's-swatch-magique-07', name: 'Swotch Givrée', r: 'rare', bonus: { s: 'vol', v: 1 }, crit: 18,
     fx: 'Gel', txt: 'la cible est gelée et perd son prochain tour.', resist: 'feu' },
-  { slot: 'watch', id: 's-swatch-magique-02', name: 'Swatch Holographique', r: 'rare', bonus: { s: 'int', v: 1 }, crit: 18,
+  { slot: 'watch', id: 's-swatch-magique-02', name: 'Swotch Holographique', r: 'rare', bonus: { s: 'int', v: 1 }, crit: 18,
     fx: 'Éblouissement', txt: 'la cible est aveuglée, −2 à ses jets pendant 2 tours.', resist: 'ténèbres et illusions' },
-  { slot: 'watch', id: 's-swatch-magique-03', name: 'Swatch Cosmique', r: 'legend', bonus: { s: 'int', v: 2 }, crit: 17,
+  { slot: 'watch', id: 's-swatch-magique-03', name: 'Swotch Cosmique', r: 'legend', bonus: { s: 'int', v: 2 }, crit: 17,
     fx: 'Ralenti', txt: 'la cible n\'a qu\'une action sur ses 2 prochains tours.', resist: 'magie du temps et magie noire',
     extra: { fx: 'Retourneur de temps', use: '1×/séance', txt: 'recule l\'horloge de jeu d\'1 h, le groupe garde ses souvenirs (coûte 2 PV).' } },
 
@@ -199,7 +199,7 @@ function renderEditor() {
       </div>`;
     if (pickKey === it.key) {
       const imgs = libraryImages().filter(x => !pickQ || (x.name + ' ' + x.group).toLowerCase().includes(pickQ.toLowerCase())).slice(0, 150);
-      h += `<div class="qe-pick"><input data-qp placeholder="Chercher une image (swatch, tenue, baguette, écharpe…)" value="${esc(pickQ)}">
+      h += `<div class="qe-pick"><input data-qp placeholder="Chercher une image (Swotch, tenue, baguette, écharpe…)" value="${esc(pickQ)}">
         <div class="qe-pick-list">${imgs.map(x => `<button data-qa="img" data-img="${esc(x.id)}" title="${esc(x.group + ' · ' + x.name)}" class="${x.id === it.img ? 'on' : ''}"><img src="${esc(H.spriteSrc(x.id))}" alt="" loading="lazy"></button>`).join('') || '<em>Aucune image</em>'}</div></div>`;
     }
     if (open) h += `<div class="qe-form">

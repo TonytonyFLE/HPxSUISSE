@@ -50,7 +50,36 @@ const STATES = [
 /* ---------- État ---------- */
 const VIEWER = new URLSearchParams(location.search).get('table');
 const live = () => window.HSM_live;
+/* ---------- Pas de vraies marques dans le jeu ----------
+   Les noms de marques réelles sont remplacés par leur version du jeu, dans la bibliothèque
+   (manifest) comme dans les parties sauvegardées : fiches, sorts, notes, noms des jetons… */
+const BRANDS = [
+  [/\bSwatch/gi, 'Swotch'], [/\bUBS\b/g, 'UMS'], [/\bubs\b/g, 'UMS'], [/\bBCG\b/g, 'BCM'],
+  [/\bPost ?Finance\b/gi, 'PostFinancium'], [/\bOrell F[üu]ssli\b/gi, 'Orell Füsslium'],
+  [/\bTupperwares? magiques?\b/gi, 'Tuppermagie'], [/\bTupperwares?\b/gi, 'Tuppermagie'], [/\bTuppermagie magique\b/g, 'Tuppermagie'], [/\bRivella\b/gi, 'Rivellum'], [/\bRicola\b/gi, 'Ricolum'],
+  [/\bAromat\b/gi, 'Aromagik'], [/\bCFF\b/g, 'CFZ'], [/\bSBB\b/g, 'CFZ'],
+  [/\b(balai )?Mini Cooper\b/gi, 'Minibrum'], [/\bbalai Mini\b/gi, 'Minibrum'],
+  [/\b(balai )?Ferrari\b/gi, 'Scopa Ferraria'], [/\b(balai )?Tesla\b/gi, 'CyberBroom Teslum'],
+  [/\bPorsche\b/gi, 'Porschum'], [/\bJaguar\b/gi, 'Jaguarus'], [/\bHerbie\b/gi, 'Coccinelle'],
+  [/\bRolex/gi, 'Rolax'], [/\bK[äa]rcher/gi, 'Kärchum'],
+  [/\bPrimark\b/gi, 'la grande friperie'], [/\bH ?& ?M\b/g, 'la boutique de mode'],
+];
+function debrand(t) {
+  if (typeof t !== 'string' || /^(?:[smvc]-|assets\/|data:|blob:)/.test(t)) return t;
+  for (const [re, by] of BRANDS) t = t.replace(re, by);
+  return t;
+}
+function debrandDeep(o, depth = 0) {
+  if (!o || typeof o !== 'object' || depth > 12) return;
+  for (const k of Object.keys(o)) {
+    if (k === 'custom' && depth === 0) { for (const c of o.custom || []) if (c && typeof c.name === 'string') c.name = debrand(c.name); continue; }
+    const v = o[k];
+    if (typeof v === 'string') { if (!/^(id|src|thumb|ref|sprite|portrait|watch|outfit|layer|wand|img|current|scene)$/.test(k)) o[k] = debrand(v); }
+    else if (v && typeof v === 'object') debrandDeep(v, depth + 1);
+  }
+}
 function withTables(st) {
+  debrandDeep(st);
   // 3 tables : chacune a son décor affiché et ses scènes préparées. state.current/state.scenes = table en cours d'édition.
   if (!Array.isArray(st.tables) || st.tables.length !== 3) {
     st.tables = [{ current: st.current || null, scenes: st.scenes || {} }, { current: null, scenes: {} }, { current: null, scenes: {} }];
@@ -178,7 +207,7 @@ function renderLibrary() {
       if (items.length) html += `<details class="group" open><summary>Mes images (${items.length})</summary><div class="grid-sprites">` +
         items.map(c => spriteCard(c.id, c.name, customUrls.get(c.id) || '')).join('') + `</div></details>`;
     }
-    const ORDER = ['Personnages joueurs', 'Élèves et rivaux', "Staff de l'école", 'PNJ divers', 'Créatures de la forêt', 'Animagus et animaux', 'Objets magiques', 'Tupperware', 'Blasons des cours', 'Stickers', 'Tenues', 'Décor'];
+    const ORDER = ['Personnages joueurs', 'Élèves et rivaux', "Staff de l'école", 'PNJ divers', 'Créatures de la forêt', 'Animagus et animaux', 'Objets magiques', 'Tuppermagie', 'Équipement', 'Blasons des cours', 'Stickers', 'Tenues', 'Décor'];
     const rank = g => { const i = ORDER.indexOf(g); return i < 0 ? 99 : i; };
     const groups = [...groupBy(A.sprites, 'group')].sort((a, b) => rank(a[0]) - rank(b[0]));
     for (const [g, sheets] of groups) {
@@ -238,7 +267,7 @@ function defaultHeight(ref) {
   const s = spritesById.get(ref);
   if (s && s.pj) return 24 * (W.pjs[s.pj].scale || 1);
   if (s && /forêt|Créatures/.test(s.group) && /dragon|ent|gardien/i.test(s.name)) return 45;
-  if (s && /Objets|Tupperware|Stickers|Blasons|Tenues/.test(s.group)) return 12;
+  if (s && /Objets|Tuppermagie|Stickers|Blasons|Tenues|Équipement/.test(s.group)) return 12;
   return 24;
 }
 function addToken(ref, x, y) {
@@ -618,6 +647,7 @@ function tick() {
 
 /* ---------- Partage en direct (voir live.js) ---------- */
 window.HSM = {
+  debrand,
   viewer: VIEWER,
   get state() { return state; },
   save, setScene, renderTokens,

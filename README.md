@@ -105,7 +105,7 @@ Bouton **🕰** dans la barre (ou touche `T`) : l'heure de la partie, réglable 
 - **Réglage libre** : −1 h, −15, −5, +5, +15, +1 h, jour et heure exacts, « Lendemain matin », heure du couvre-feu. ⌘Z annule.
 - **Emploi du temps** : cours, repas et astronomie de la semaine, modifiables ligne par ligne (jour, heures, salle). « Emploi du temps de départ » remet celui d'origine.
 - **Côté joueurs** : l'heure s'affiche en haut à droite de la scène (écran partagé et téléphones), avec le prochain cours quand il approche. Sur le téléphone, un toucher sur l'heure ouvre l'emploi du temps de la semaine.
-- **Montres équipables** : dans le bloc **Équipement** de la fiche PJ du Carnet, l'emplacement ⌚ Montre choisit une des Swatch magiques. Le téléphone du joueur affiche alors l'heure dans sa montre, avec un écran digital dessous. Sur la scène, c'est la montre du premier joueur équipé (ou celle que tu choisis dans 🕰).
+- **Montres équipables** : dans le bloc **Équipement** de la fiche PJ du Carnet, l'emplacement ⌚ Montre choisit une des Swotch magiques. Le téléphone du joueur affiche alors l'heure dans sa montre, avec un écran digital dessous. Sur la scène, c'est la montre du premier joueur équipé (ou celle que tu choisis dans 🕰).
 
 ## Cahiers magiques des joueurs
 
