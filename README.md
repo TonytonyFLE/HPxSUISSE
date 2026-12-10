@@ -52,6 +52,16 @@ Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seu
 
 Le carnet est enregistré avec la partie et n'est jamais envoyé aux téléphones.
 
+## Plan de l'école
+
+Bouton **🗺 Plan** (ou touche `P`) : le plan complet de l'école s'ouvre, pour toi seul.
+
+- **Clic sur une salle** : elle est révélée aux joueurs (en couleur) ; nouveau clic pour la cacher. Les couloirs vers les salles déjà connues se révèlent avec elle.
+- **Clic sur un trait** : montre ou cache ce passage. Les passages secrets (pointillés verts) restent cachés tant que tu ne cliques pas dessus.
+- Sur les téléphones, un bouton **🗺 Plan** apparaît dès la première salle révélée. Les joueurs n'y voient que les salles et passages révélés ; le bouton clignote quand une nouvelle salle apparaît.
+- **Afficher en grand sur la scène** : le plan des joueurs passe par-dessus la scène (pour le partage d'écran). Un clic dessus le retire.
+- **Tout cacher** remet le plan à zéro. Tout est enregistré avec la partie et annulable (`⌘Z`).
+
 ## Suivre la scène sur téléphone
 
 Bouton **📱 Téléphones** : un QR code s'affiche. Les joueurs le scannent avec l'appareil photo et leur téléphone montre la scène en direct (sans l'interface ni les éléments « cachés aux joueurs »). Les lancers de dés et le carton titre apparaissent aussi chez eux. Mieux vaut tenir le téléphone à l'horizontale.

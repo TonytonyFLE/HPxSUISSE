@@ -96,6 +96,7 @@ function restore(json) {
   if (selected && !tokenById(selected)) selected = null;
   hideCtx(); renderScene(); renderLibrary(); updateUndoBtns(); renderTables();
   if (window.HSM_nb) window.HSM_nb.render();
+  if (window.HSM_plan) window.HSM_plan.render();
   if (live()) live().changed();
 }
 function undo() { if (!undoStack.length) return; redoStack.push(committed); restore(undoStack.pop()); }
@@ -504,7 +505,7 @@ $('#file-load').onchange = async e => {
   try {
     const data = JSON.parse(await f.text());
     for (const c of data.custom || []) { const b = await (await fetch(c.data)).blob(); await idbPut(c.id, b); customUrls.set(c.id, URL.createObjectURL(b)); }
-    state = withTables(data.state); save(); renderLibrary(); renderScene(); renderTables(); if (window.HSM_nb) window.HSM_nb.render();
+    state = withTables(data.state); save(); renderLibrary(); renderScene(); renderTables(); if (window.HSM_nb) window.HSM_nb.render(); if (window.HSM_plan) window.HSM_plan.render();
   } catch (err) { alert('Fichier de sauvegarde illisible.'); }
   e.target.value = '';
 };
@@ -566,7 +567,8 @@ window.HSM = {
     const tokens = s ? s.tokens.filter(t => !t.hidden).map(t => (t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t)) : [];
     return { current: tb.current, scene: s ? { ...s, tokens } : null,
       title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent },
-      sheets: window.HSM_nb ? window.HSM_nb.publicSheets() : [] };
+      sheets: window.HSM_nb ? window.HSM_nb.publicSheets() : [],
+      plan: window.HSM_plan ? window.HSM_plan.public() : null };
   },
   apply(snap) {
     if (!snap || typeof snap !== 'object') return;
@@ -577,6 +579,7 @@ window.HSM = {
     renderScene();
     const card = $('#title-card');
     if (window.HSM_sheetView) window.HSM_sheetView.update(Array.isArray(snap.sheets) ? snap.sheets : []);
+    if (window.HSM_plan) window.HSM_plan.update(snap.plan && typeof snap.plan === 'object' ? snap.plan : null);
     if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
   },
   dice: (n, v) => showDice(+n, +v),
