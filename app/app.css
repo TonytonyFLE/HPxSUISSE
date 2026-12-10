@@ -99,6 +99,7 @@ body.players .token.hidden-token{display:none}
 .wr-fx.wand-nacre{--wc:#fff;--wc2:#e5c9ff}
 .wr-fx.wand-vent{--wc:#dbeeff;--wc2:#9cc3dc}
 .wr-fx.wand-eau{--wc:#b9e6ff;--wc2:#3aa8ff}
+.wr-fx.wand-feuille{--wc:#dcffc9;--wc2:#3fcf5a}
 .wr-fx.wand-braise{--wc:#ffd27a;--wc2:#ff6a1a}
 .wr-fx.wand-or{--wc:#fff1a8;--wc2:#ffc22a}
 .wr-fx.wand-sel{--wc:#ffffff;--wc2:#dfe8ee}

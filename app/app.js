@@ -271,7 +271,8 @@ function dressToken(t) {
   const m = wardMeta(t); if (!m || VIEWER) return false;
   const d = window.HSM_nb && window.HSM_nb.dress ? window.HSM_nb.dress(m.pj) : null;
   const layer = d && W.pjs[m.pj].layers.includes(d.layer) ? d.layer : (d ? 'socle' : m.layer);
-  const pose = W.poses.includes(t.pose) ? t.pose : m.pose;
+  const P = W.pjs[m.pj].poses || W.poses;
+  const pose = P.includes(t.pose) ? t.pose : m.pose;
   const ref = `s-pj-${m.pj}-${layer}-${pose}`;
   const fx = d ? { robe: d.robe || '', wand: d.wand || 'blanc', rar: d.rar || '' } : (t.fx || (W.pjs[m.pj].wand ? { robe: '', wand: W.pjs[m.pj].wand, rar: '' } : null));
   const changed = (spritesById.has(ref) && ref !== t.ref) || JSON.stringify(fx) !== JSON.stringify(t.fx || null);
@@ -417,7 +418,7 @@ function openCtx(t, x, y) {
   ctx.innerHTML = `
     <h4>Nom affiché</h4><div class="row"><input data-k="name" value="${esc(t.name)}"></div>
     <div class="row"><button data-a="label" class="${t.showLabel ? 'on' : ''}">Afficher le nom</button><button data-a="hidden" class="${t.hidden ? 'on' : ''}">Caché aux joueurs</button></div>
-    ${wardMeta(t) ? `<hr><h4>Pose</h4><div class="row">${W.poses.map(p => `<button data-pose="${p}" class="${wardMeta(t).pose === p ? 'on' : ''}">${{ face: '🧍 De face', dos: '🔙 De dos', sort: '🪄 Sort', combat: '⚔️ Combat' }[p]}</button>`).join('')}</div>
+    ${wardMeta(t) ? `<hr><h4>Pose</h4><div class="row">${(W.pjs[wardMeta(t).pj].poses || W.poses).map(p => `<button data-pose="${p}" class="${wardMeta(t).pose === p ? 'on' : ''}">${{ face: '🧍 De face', dos: '🔙 De dos', sort: '🪄 Sort', combat: '⚔️ Combat' }[p]}</button>`).join('')}</div>
       <div class="row"><button data-a="all-combat">⚔️ Tout le monde en combat</button><button data-a="all-calm">🕊 Tout le monde au repos</button><button data-a="fx" class="${t.noFx ? '' : 'on'}">✨ Effets de tenue</button></div>` : ''}
     <hr><h4>États</h4><div class="row">${STATES.map(s => `<button data-st="${s.id}" class="${t.states.includes(s.id) ? 'on' : ''}" title="${s.label}">${s.icon} ${s.label}</button>`).join('')}</div>
     <hr><h4>Points de vie</h4><div class="row"><button data-a="hp">${t.showHp ? 'Masquer' : 'Afficher'} les PV</button><button data-a="hp-">−1</button><button data-a="hp+">+1</button><button data-a="max-">max −</button><button data-a="max+">max +</button><span style="align-self:center;padding:0 4px">${t.hp}/${t.hpMax}</span></div>

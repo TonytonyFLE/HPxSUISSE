@@ -85,6 +85,8 @@ Laura, Delia et Björn ont chacun un jeton par **par-dessus** (robe seule, pull,
 
 Le trio rival (**Mara, Mattia, Jonas**) a aussi ses 4 poses (dans *Élèves et rivaux*) : même clic droit pour la pose, et « Tout le monde en combat » les inclut. Mattia et Jonas sont un peu plus grands par défaut.
 
+Les **12 élèves nommés** (Noémie, Luca, Elif, Fabian, Ladina, Kofi, Anouk, Timo, Sophie, Jan, Chiara, Yannick) ont aussi leurs 4 poses et leurs étincelles. Les **28 figurants** sont rangés par planche (« Figurants 1re année », « 2e-3e », « 4e-5e », « 6e-7e ») avec seulement *de face* et *de dos* ; leur nom dit l'année, la maison et un signe distinctif (ex. « Élève 1re · Schmitelingrrr · crapaud »), pratique pour la recherche. Planches sources : `Figurants N face.png` + `Figurants N dos.png`, 4 élèves de gauche à droite.
+
 Pour refaire ou ajouter des variantes : planches ChatLLM de 4 poses sur fond blanc, nommées `Laura socle.png`, `Delia pull.png`, `Bjorn écharpe Pescolupi.png`…, puis `python3 tools/pj_wardrobe.py "dossier des planches"` (détourage, calage sur le socle, calques robe, `assets/wardrobe.js`).
 
 ## Plan de l'école
