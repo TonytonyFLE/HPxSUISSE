@@ -647,13 +647,17 @@ $('#btn-clear').onclick = () => {
   state.current = null; selected = null; hideCtx(); $('#title-card').hidden = true;
   save(); renderScene(); renderLibrary(); renderTables();
 };
-$('#btn-save').onclick = async () => {
+// Télécharge la partie (fichier .json) ; prefix sert à la sauvegarde faite avant une remise à zéro.
+async function downloadSave(prefix = 'partie-hsm') {
+  syncTable();
   const custom = [];
   for (const c of state.custom) { const b = await idbGet(c.id).catch(() => null); if (b) custom.push({ ...c, data: await blobToDataUrl(b) }); }
   const blob = new Blob([JSON.stringify({ version: 1, state, custom })], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = `partie-hsm-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`; a.click();
-};
+  a.download = `${prefix}-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+$('#btn-save').onclick = () => downloadSave();
 $('#file-load').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
@@ -763,6 +767,20 @@ window.HSM = {
   },
   dice: (n, v) => showDice(+n, +v),
   coin(pile, name) { showCoin(!!pile, name); if (!VIEWER && live() && live().coin) live().coin(!!pile, String(name || '')); },
+  /* Remise à zéro (app/reset.js) */
+  downloadSave,
+  // Remplace toute la partie par st (déjà préparé), sans historique : ⌘Z ne revient pas avant.
+  resetTo(st) {
+    if (VIEWER) return;
+    state = withTables(st); selected = null; hideCtx();
+    $('#title-card').hidden = true; $('#dice-result').hidden = true;
+    undoStack.length = 0; redoStack.length = 0; committed = histJSON(); lastPush = 0; updateUndoBtns();
+    clearTimeout(saveTimer);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { console.warn('Sauvegarde locale impossible', e); }
+    renderScene(); renderLibrary(); renderTables();
+    for (const k of ['HSM_nb', 'HSM_plan', 'HSM_cahier', 'HSM_clock', 'HSM_players']) if (window[k] && window[k].render) window[k].render();
+    if (live()) { if (live().reset) live().reset(); live().changed(); }
+  },
   /* Scènes préparées (app/prepared.js) */
   uid,
   tableNames: TABLE_NAMES,
