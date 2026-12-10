@@ -473,15 +473,22 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .eq-txt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:12px}
 .eq-txt b{color:var(--muted);font-weight:normal}
 .eq-txt input{padding:3px 6px;font-size:12px}
+.eq-txt b i{font-style:normal;font-weight:bold}
+.eq-desc{color:var(--text);opacity:.85;line-height:1.3}
+.eq-pick button{border-width:2px}
+.eq-txt .eq-res{align-self:flex-start;font-size:12px;padding:2px 8px;width:auto}
 .eq-pick{display:flex;flex-wrap:wrap;gap:3px;padding:4px;background:var(--panel2);border-radius:6px;max-height:170px;overflow:auto}
 .eq-pick button{padding:2px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .eq-pick button.on{background:var(--accent);border-color:var(--accent)}
 .eq-pick img{max-width:100%;max-height:100%;image-rendering:pixelated}
 .eq-pick .eq-none{width:auto;font-size:12px;color:var(--text)}
-.ms-equip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.ms-eq{background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.8);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#444;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
-.ms-eq img{height:56px;max-width:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.ms-eq .ms-eq-ic{height:56px;font-size:30px;line-height:56px;opacity:.35}
-.ms-eq b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#666}
-.ms-eq small{font-size:12px;color:#333;line-height:1.2}
+.ms-equip{display:flex;flex-direction:column;gap:6px}
+.ms-eq{background:rgba(255,255,255,.6);border:2px solid rgba(255,255,255,.8);border-left-width:6px;border-radius:12px;padding:6px 8px;display:flex;gap:8px;align-items:center;color:#333;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.ms-eq img{width:56px;height:56px;flex:none;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.ms-eq .ms-eq-ic{width:56px;flex:none;text-align:center;font-size:30px;line-height:56px;opacity:.35}
+.ms-eq-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ms-eq b{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#666}
+.ms-eq b i{font-style:normal;font-weight:bold}
+.ms-eq strong{font-size:14px;color:#222}
+.ms-eq small{font-size:12px;color:#333;line-height:1.25}
 .ms-eq.empty{opacity:.7}

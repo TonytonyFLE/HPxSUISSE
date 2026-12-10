@@ -1,0 +1,131 @@
+/* Catalogue de l'équipement : montres, robes, par-dessus, baguettes.
+   Chaque objet est relié à une image de la bibliothèque (id du jeton) et porte sa rareté,
+   son bonus, son effet. La description affichée dans la table et sur le téléphone est
+   fabriquée ici à partir de ces champs (describe), et le bonus s'ajoute aux jets 🎲 du Carnet.
+
+   Une image pas encore générée (« Tenue pull de ski.png »…) n'apparaît dans la liste de choix
+   qu'une fois déposée dans nouveautes/objets/ et ajoutée à la bibliothèque. */
+(() => {
+'use strict';
+
+const RARITY = {
+  commun: { n: 'Commun', c: '#8a8f98' },
+  peu: { n: 'Peu commun', c: '#3f9d4a' },
+  rare: { n: 'Rare', c: '#2f72d6' },
+  legend: { n: 'Légendaire', c: '#d69a12' },
+  maudit: { n: 'Maudit', c: '#c8322c' },
+};
+const STAT = { int: 'INT', cha: 'CHA', agi: 'AGI', vol: 'VOL' };
+/* Résistance des montres : pas une immunité. Touché par cet élément, le porteur fait un jet
+   d20 + VOL contre un seuil qui baisse avec la rareté ; réussi, dégâts divisés par 2 et effet évité. */
+const RESIST_DC = { commun: 16, peu: 16, rare: 13, legend: 10, maudit: 16 };
+
+/* bonus : { s: stat ou 'sort', v: valeur, si: 'condition' (bonus de situation, pas ajouté au 🎲) }
+   crit : seuil du coup spécial des montres (d20 naturel ≥ crit) ; resist : résistance ;
+   prot : protection des tenues ; coeur : cœur des baguettes ; use : fréquence de l'effet. */
+const ITEMS = [
+  // ⌚ Montres : coup spécial sur un dé haut + résistance
+  { slot: 'watch', id: 's-swatch-magique-06', name: 'Swatch Classique', r: 'commun', crit: 20,
+    fx: 'Précision suisse', txt: 'dégâts doublés. Le MJ prévient 15 min avant le couvre-feu.', resist: '' },
+  { slot: 'watch', id: 's-swatch-magique-01', name: 'Swatch Fluo', r: 'commun', bonus: { s: 'agi', v: 1 }, crit: 20,
+    fx: 'Acide', txt: 'empoisonne, 1 dégât par tour pendant 3 tours.', resist: 'poison' },
+  { slot: 'watch', id: 's-swatch-magique-04', name: 'Swatch Rayée', r: 'peu', bonus: { s: 'cha', v: 1 }, crit: 19,
+    fx: 'Charme', txt: 'la cible ne peut pas attaquer le porteur au tour suivant.', resist: 'peur' },
+  { slot: 'watch', id: 's-swatch-magique-05', name: 'Swatch Hypnose', r: 'peu', bonus: { s: 'vol', v: 1 }, crit: 19,
+    fx: 'Vertige', txt: 'la cible est confuse et perd son prochain tour.', resist: 'contrôle mental' },
+  { slot: 'watch', id: 's-swatch-magique-08', name: 'Swatch Brasier', r: 'rare', bonus: { s: 'agi', v: 1 }, crit: 18,
+    fx: 'Enflammé', txt: 'la cible brûle, 1d4 dégâts de feu au début de ses 2 prochains tours.', resist: 'glace' },
+  { slot: 'watch', id: 's-swatch-magique-07', name: 'Swatch Givrée', r: 'rare', bonus: { s: 'vol', v: 1 }, crit: 18,
+    fx: 'Gel', txt: 'la cible est gelée et perd son prochain tour.', resist: 'feu' },
+  { slot: 'watch', id: 's-swatch-magique-02', name: 'Swatch Holographique', r: 'rare', bonus: { s: 'int', v: 1 }, crit: 18,
+    fx: 'Éblouissement', txt: 'la cible est aveuglée, −2 à ses jets pendant 2 tours.', resist: 'ténèbres et illusions' },
+  { slot: 'watch', id: 's-swatch-magique-03', name: 'Swatch Cosmique', r: 'legend', bonus: { s: 'int', v: 2 }, crit: 17,
+    fx: 'Ralenti', txt: 'la cible n\'a qu\'une action sur ses 2 prochains tours.', resist: 'magie du temps et magie noire',
+    extra: { fx: 'Retourneur de temps', use: '1×/séance', txt: 'recule l\'horloge de jeu d\'1 h, le groupe garde ses souvenirs (coûte 2 PV).' } },
+
+  // 🧥 Robes de sorcier : toujours la même robe, seules les finitions changent (plus simple pour les sprites des joueurs)
+  { slot: 'outfit', id: 's-tenue-1-01', alias: ['s-tenues-2-01', 's-tenues-de-sorciers-01'], name: 'Robe rapiécée', r: 'commun', prot: 0,
+    bonus: { s: 'agi', v: 1, si: 'pour passer inaperçu' }, fx: 'Invisible dans la foule', txt: 'personne ne remarque un élève mal habillé.' },
+  { slot: 'outfit', id: 's-tenue-1-02', alias: ['s-tenues-2-02', 's-tenues-de-sorciers-02', 's-tenue-1-04', 's-tenues-2-04', 's-tenues-de-sorciers-04', 's-tenue-1-07', 's-tenues-2-07', 's-tenues-de-sorciers-07'], name: 'Robe d\'élève de Hörnli', r: 'commun', prot: 1,
+    fx: 'Réglementaire', txt: 'les profs le laissent circuler dans les couloirs avant le couvre-feu.' },
+  { slot: 'outfit', id: 's-tenue-1-03', alias: ['s-tenues-2-03', 's-tenues-de-sorciers-03'], name: 'Robe à liseré tissé', r: 'peu', prot: 1, bonus: { s: 'int', v: 1 },
+    fx: 'Poche secrète', txt: 'un petit objet caché dans la doublure échappe à toute fouille.' },
+  { slot: 'outfit', id: 's-tenue-1-05', alias: ['s-tenues-2-05', 's-tenues-de-sorciers-05'], name: 'Robe de duel surpiquée', r: 'peu', prot: 1, bonus: { s: 'agi', v: 1 },
+    fx: 'Doublure renforcée', use: '1×/scène', txt: 'divise par 2 les dégâts d\'un sort reçu.' },
+  { slot: 'outfit', id: 's-tenue-1-06', alias: ['s-tenues-2-06', 's-tenues-de-sorciers-06'], name: 'Robe de soie d\'aurore', r: 'rare', prot: 2, bonus: { s: 'cha', v: 1 },
+    fx: 'Reflets', use: '1×/scène', txt: 'un sort qui vise le porteur subit −2.' },
+  { slot: 'outfit', id: 's-tenue-1-08', alias: ['s-tenues-2-08', 's-tenues-de-sorciers-08'], name: 'Robe de préfet à liseré d\'argent', r: 'rare', prot: 2, bonus: { s: 'vol', v: 1 },
+    fx: 'Autorité', use: '1×/scène', txt: 'un élève PNJ obéit à un ordre simple.' },
+  { slot: 'outfit', id: 's-tenue-1-09', alias: ['s-tenues-2-09', 's-tenues-de-sorciers-09'], name: 'Robe étoilée de l\'Observatoire', r: 'legend', prot: 2, bonus: { s: 'vol', v: 2 },
+    fx: 'Voile de nuit', use: '1×/séance', txt: 'invisible jusqu\'à la fin du tour suivant.' },
+
+  // 🧣 Par-dessus : se porte sur la robe (pull, tablier, gilet)
+  { slot: 'layer', id: 's-tenue-pull-de-ski-01', name: 'Pull de ski à edelweiss', r: 'peu', bonus: { s: 'vol', v: 1 },
+    fx: 'Douillet', txt: 'ignore le froid et la neige ; 1×/scène, +2 au prochain jet de VOL d\'un allié.' },
+  { slot: 'layer', id: 's-tenue-tablier-de-fromager-01', name: 'Tablier de fromager', r: 'peu', bonus: { s: 'int', v: 1 },
+    fx: 'Anti-taches', use: '1×/scène', txt: 'annule une potion, un poison ou une éclaboussure reçue.' },
+  { slot: 'layer', id: 's-tenue-gilet-de-banquier-01', name: 'Gilet de banquier', r: 'rare', bonus: { s: 'cha', v: 1 },
+    fx: 'Secret bancaire', use: '1×/scène', txt: 'réussit d\'office un jet de CHA contre 13 (négocier, mentir, convaincre).' },
+
+  // 🪄 Baguettes : un pain (le bois) et une mie (le cœur), bonus aux sorts
+  { slot: 'wand', id: 's-baguettes-magiques-07', name: 'Baguette tradition', coeur: 'mie de chêne', r: 'commun',
+    fx: 'Fiable', use: '1×/séance', txt: 'un 1 naturel sur un sort se relance.' },
+  { slot: 'wand', id: 's-baguettes-fines-01', alias: ['s-baguettes-magiques-01'], name: 'Ficelle', coeur: 'mie de noisetier', r: 'commun',
+    bonus: { s: 'sort', v: 1, si: 'en lévitation et désarmement' }, fx: 'Légère', txt: 'se cache dans une manche, impossible à confisquer.' },
+  { slot: 'wand', id: 's-baguettes-magiques-11', name: 'Toast', coeur: 'mie de mie', r: 'commun',
+    fx: 'Grille-pain', txt: 'réchauffe ou grille ce qu\'elle touche ; sur un 1 naturel, elle saute des mains.' },
+  { slot: 'wand', id: 's-baguettes-magiques-05', name: 'Pain de seigle', coeur: 'levain de licorne', r: 'peu', bonus: { s: 'sort', v: 1 },
+    fx: 'Flair', txt: 'sent la magie dans la pièce (objets, sorts, potions).' },
+  { slot: 'wand', id: 's-baguettes-fines-02', alias: ['s-baguettes-magiques-02'], name: 'Baguette Bise', coeur: 'souffle du Foehn', r: 'peu', bonus: { s: 'sort', v: 1 },
+    fx: 'Rafale', use: '1×/scène', txt: 'repousse une cible de 2 cases ou éteint toutes les bougies.' },
+  { slot: 'wand', id: 's-baguettes-fines-04', alias: ['s-baguettes-magiques-04'], name: 'Baguette Source', coeur: 'eau du glacier', r: 'peu', bonus: { s: 'sort', v: 1 },
+    fx: 'Source', use: '1×/scène', txt: 'soigne 1d4 PV à un allié ou éteint un feu.' },
+  { slot: 'wand', id: 's-baguettes-fines-03', alias: ['s-baguettes-magiques-03'], name: 'Baguette Braise', coeur: 'plume de phénix', r: 'rare', bonus: { s: 'sort', v: 1 },
+    fx: 'Flambée', txt: 'les sorts d\'attaque font +1d4 dégâts de feu.' },
+  { slot: 'wand', id: 's-baguette-tresse-01', name: 'Tresse (Zopf)', coeur: 'beurre de Gruyère', r: 'rare', bonus: { s: 'sort', v: 1 },
+    fx: 'Nœud', use: '1×/scène', txt: 'ligote une cible, jet AGI contre 13 pour se libérer.' },
+  { slot: 'wand', id: 's-baguettes-magiques-09', name: 'Bretzel lumineux', coeur: 'sel des Alpes', r: 'rare', bonus: { s: 'sort', v: 1 },
+    fx: 'Renvoi', use: '1×/scène', txt: 'renvoie un sort reçu au lanceur, jet VOL contre 16.' },
+  { slot: 'wand', id: 's-baguettes-magiques-12', name: 'Baguette dorée d\'Helvetia', coeur: 'éclat des 7 flux', r: 'legend', bonus: { s: 'sort', v: 2 },
+    fx: 'Bénédiction d\'Helvetia', use: '1×/séance', txt: 'un sort réussit d\'office au seuil 16.' },
+  { slot: 'wand', id: 's-baguettes-magiques-10', name: 'Baguette carbonisée', coeur: 'cendre inconnue', r: 'maudit', bonus: { s: 'sort', v: 2 },
+    fx: 'Instable', txt: 'sur un 1 ou 2 naturel, elle explose : 1d4 dégâts au lanceur.' },
+];
+
+const byId = new Map();
+for (const it of ITEMS) { byId.set(it.id, it); for (const a of it.alias || []) byId.set(a, it); }
+
+const sign = v => (v >= 0 ? '+' : '−') + Math.abs(v);
+function bonusText(b) {
+  if (!b) return '';
+  return `${sign(b.v)} ${b.s === 'sort' ? 'aux sorts' : STAT[b.s]}${b.si ? ' ' + b.si : ''}`;
+}
+/* Morceaux de la description, pour l'afficher en lignes ou d'un bloc. */
+function parts(it) {
+  const p = [];
+  const stats = [];
+  if (it.prot != null) stats.push(`Protection ${it.prot}`);
+  if (it.bonus) stats.push(bonusText(it.bonus));
+  if (it.coeur) stats.push(`cœur : ${it.coeur}`);
+  if (stats.length) p.push(stats.join(' · '));
+  if (it.fx) p.push(`${it.fx}${it.crit ? ` (${it.crit === 20 ? '20' : it.crit + '+'} au dé)` : it.use ? ` (${it.use})` : ''} : ${it.txt}`);
+  if (it.extra) p.push(`${it.extra.fx} (${it.extra.use}) : ${it.extra.txt}`);
+  if (it.resist) p.push(`Résistance ${it.resist} : jet d20 + VOL contre ${RESIST_DC[it.r]}, réussi = dégâts ÷ 2 et effet évité`);
+  return p;
+}
+const describe = it => it ? parts(it).join(' · ') : '';
+
+window.HSM_EQUIP = {
+  RARITY, ITEMS,
+  get: id => byId.get(id) || null,
+  list: slot => ITEMS.filter(it => it.slot === slot),
+  parts, describe,
+  resistDC: it => (it && it.resist ? RESIST_DC[it.r] : 0),
+  /* Bonus fixe d'une stat donné par l'équipement d'une fiche (les bonus « si … » ne comptent pas). */
+  statBonus(sheet, stat) {
+    let t = 0;
+    for (const k of ['watch', 'outfit', 'layer', 'wand']) { const it = byId.get(sheet[k]); if (it && it.bonus && it.bonus.s === stat && !it.bonus.si) t += it.bonus.v; }
+    return t;
+  },
+};
+})();
