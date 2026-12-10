@@ -32,6 +32,9 @@ Chaque scène garde ses personnages, son ambiance et sa météo. Tout est enregi
 - **Sauvegarder** télécharge un fichier `.json` de la partie (à garder entre deux sessions ou pour changer d'ordinateur).
 - **Charger** recharge ce fichier.
 - **+ Images** ajoute des images de ton ordinateur à la bibliothèque (elles restent dans le navigateur et sont incluses dans la sauvegarde).
+- **↺ Remise à 0** remet la partie à son état de départ, par exemple après une partie de test. Une fenêtre demande « Êtes-vous sûr de vouloir remettre à 0 ? » et propose (case cochée d'office) de télécharger une sauvegarde juste avant : c'est le seul moyen de revenir en arrière, ⌘Z ne l'annule pas.
+  - Remis à zéro : fiches des PJ (PV, niveau, médailles, caractéristiques, maison, équipement, nom et tête choisis), poches et sac magique, cahiers des joueurs, trombinoscope / codex / potions / stickers / plan révélés, cases cochées de la Séance et des événements, horloge (lundi 07:45), scènes posées sur les 3 tables, PV des PNJ (remis au max). Les téléphones connectés redemandent leur personnage.
+  - Gardé : scènes prêtes, textes de la Séance modifiés, intrigue et notes du Carnet, fiches PNJ, bibliothèque et images ajoutées, catalogue d'objets, sorts / recettes / stickers / personnes modifiés ou ajoutés, emploi du temps, langue.
 
 ## Langues : français, anglais, allemand
 
