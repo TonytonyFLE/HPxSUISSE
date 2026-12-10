@@ -56,8 +56,9 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
       ${COURSES.map(c => tocLine(m, c, nav)).join('')}
       <div class="ck-toc-h">Notes</div>
       ${EXTRA.map(c => tocLine(m, c, nav)).join('')}
-      ${m.trombi ? `<div class="ck-toc-h">Références</div>
-      <button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'trombi' ? ' on' : ''}" data-go="sec" data-sec="trombi"><span>👥</span><b>Trombinoscope</b><small>${m.trombi.people.filter(p => p.known).length}</small></button>` : ''}
+      ${m.trombi || m.codex ? '<div class="ck-toc-h">Références</div>' : ''}
+      ${m.codex ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'codex' ? ' on' : ''}" data-go="sec" data-sec="codex"><span>📖</span><b>Codex des sorts</b><small>${m.codex.spells.filter(s => s.known).length}</small></button>` : ''}
+      ${m.trombi ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'trombi' ? ' on' : ''}" data-go="sec" data-sec="trombi"><span>👥</span><b>Trombinoscope</b><small>${m.trombi.people.filter(p => p.known).length}</small></button>` : ''}
     </nav>`;
   let main;
   if (nav.view === 'cover' || (nav.view === 'toc' && gm)) {
@@ -70,6 +71,9 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
     </div>`;
   } else if (nav.view === 'toc') {
     main = '';
+  } else if (nav.sec === 'codex' && m.codex && window.HSM_codex) {
+    if (!nav.cf) nav.cf = 'all';
+    main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">📖 Codex des sorts</span>${gm ? '<small>ce que voit ce joueur (✨ = dans sa fiche)</small>' : ''}</div>` + window.HSM_codex.draw(m.codex, nav, { gm: false });
   } else if (nav.sec === 'trombi' && m.trombi && window.HSM_trombi) {
     main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">👥 Trombinoscope</span>${gm ? '<small>ce que voit ce joueur, et ses notes</small>' : ''}</div>` + window.HSM_trombi.draw(m.trombi, nav, { gm });
   } else {
@@ -144,7 +148,10 @@ function paint(root, html, m) {
 /* Clics communs (navigation). Renvoie true si traité. */
 function navClick(e, nav, m) {
   const g = e.target.closest('[data-go]');
-  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; nav.person = null; } return true; }
+  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; nav.person = null; nav.spell = null; } return true; }
+  const cf = e.target.closest('[data-cf]'); if (cf) { nav.cf = cf.dataset.cf; nav.spell = null; return true; }
+  const sp = e.target.closest('[data-spell]'); if (sp) { nav.spell = sp.dataset.spell; return true; }
+  if (e.target.closest('[data-cx="back"]')) { nav.spell = null; return true; }
   const tf = e.target.closest('[data-tf]'); if (tf) { nav.tf = tf.dataset.tf; nav.person = null; return true; }
   const pe = e.target.closest('[data-person]'); if (pe && !pe.matches('textarea')) { nav.person = pe.dataset.person; return true; }
   if (e.target.closest('[data-tb="back"]')) { nav.person = null; return true; }
@@ -285,7 +292,9 @@ function model(pj, srcOf) {
   return { pj, owner: sheet.name || '', name: b.name || '', color: sheet.color || 'or', rev: b.rev || 0, given,
     portrait: (() => { const r = window.HSM_nb && window.HSM_nb.portraitOf ? window.HSM_nb.portraitOf(sheet) : sheet.portrait; return r && H.hasSprite(r) ? srcOf(r) : ''; })(),
     crest: srcOf(CREST), pages: pages.map(pub), shared: given || !forPhone ? r.shared.pages.map(pub) : [],
-    trombi: !window.HSM_trombi || !given ? null : forPhone ? window.HSM_trombi.public(srcOf, b.tnotes) : window.HSM_trombi.forGM(b.tnotes) };
+    trombi: !window.HSM_trombi || !given ? null : forPhone ? window.HSM_trombi.public(srcOf, b.tnotes) : window.HSM_trombi.forGM(b.tnotes),
+    // Le MJ voit ici ce que voit le joueur (sorts révélés + ceux de sa fiche), le codex complet est dans l'onglet 📖 Codex.
+    codex: !window.HSM_codex || !given ? null : window.HSM_codex.public(pj) };
 }
 function findPage(pj, id) {
   const b = book(pj), r = root();
@@ -334,14 +343,16 @@ const dlg = document.createElement('dialog');
 dlg.id = 'cahier-dialog';
 document.body.appendChild(dlg);
 const TB = '__trombi'; // onglet du trombinoscope dans la fenêtre du MJ
-const ui = { pj: null, navs: {}, tbnav: { tf: 'eleve', person: null } };
+const CX = '__codex'; // onglet du codex des sorts
+const ui = { pj: null, navs: {}, tbnav: { tf: 'eleve', person: null }, cxnav: { cf: 'all', spell: null } };
 const navOf = pj => ui.navs[pj] || (ui.navs[pj] = { view: 'cover', sec: 'sortileges', i: 0, expect: 0 });
 
 function render() {
   if (!dlg.open) return;
   const list = pjs();
-  if (ui.pj !== TB && !list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
+  if (ui.pj !== TB && ui.pj !== CX && !list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
   const tabs = list.map(c => `<button class="ck-tab${c.id === ui.pj ? ' on' : ''}" data-pj="${esc(c.id)}">${esc(c.name || 'Sans nom')}</button>`).join('') +
+    (window.HSM_codex ? `<button class="ck-tab tb-tab${ui.pj === CX ? ' on' : ''}" data-pj="${CX}">📖 Codex</button>` : '') +
     (window.HSM_trombi ? `<button class="ck-tab tb-tab${ui.pj === TB ? ' on' : ''}" data-pj="${TB}">👥 Trombinoscope</button>` : '');
   const head = `<div class="ck-head"><strong>📓 Cahiers magiques</strong><span class="ck-tabs">${tabs}</span><button data-close class="primary">Fermer</button></div>`;
   if (ui.pj === TB) {
@@ -351,6 +362,15 @@ function render() {
         <button data-tb="open" class="${open ? '' : 'primary'}">${open ? 'Le cacher aux joueurs' : 'Le montrer aux joueurs'}</button>
       </div>`;
     paint(dlg, head + bar + `<div class="tb-gm">${T.draw(T.forGM(), ui.tbnav, { gm: true, editor: true })}</div>`, { pages: [], shared: [], name: '' });
+    return;
+  }
+  if (ui.pj === CX) {
+    const C = window.HSM_codex, open = C.isOpen();
+    const bar = `<div class="ck-give${open ? ' on' : ''}">
+        <span>${open ? '✅ Les joueurs voient le codex dans leur cahier (s’ils ont reçu le cahier) : les sorts révélés, et ceux de leur fiche.' : '📖 Le codex des sorts est caché aux joueurs.'}</span>
+        <button data-cx="open" class="${open ? '' : 'primary'}">${open ? 'Le cacher aux joueurs' : 'Le montrer aux joueurs'}</button>
+      </div>`;
+    paint(dlg, head + bar + `<div class="tb-gm">${C.draw(C.forGM(), ui.cxnav, { gm: true, editor: true, sheets: ui.cxnav.spell ? C.sheetsFor(ui.cxnav.spell) : [] })}</div>`, { pages: [], shared: [], name: '' });
     return;
   }
   if (!ui.pj) { dlg._html = ''; dlg.innerHTML = head + '<p class="ck-empty">Crée d’abord des fiches PJ dans le 📖 Carnet (onglet Fiches) : chaque PJ a son cahier.</p>'; return; }
@@ -371,6 +391,7 @@ dlg.addEventListener('click', e => {
   const t = e.target.closest('[data-pj]'); if (t) { ui.pj = t.dataset.pj; render(); return; }
   const z = e.target.closest('[data-zoom]'); if (z) { zoom(z.src); return; }
   if (ui.pj === TB) { window.HSM_trombi.gmClick(e, ui.tbnav, render); return; }
+  if (ui.pj === CX) { window.HSM_codex.gmClick(e, ui.cxnav, render); return; }
   if (!ui.pj) return;
   const nav = navOf(ui.pj), m = model(ui.pj, H.imageSrc);
   if (navClick(e, nav, m)) { render(); return; }
@@ -386,6 +407,7 @@ dlg.addEventListener('click', e => {
   }
 });
 dlg.addEventListener('change', async e => {
+  if (ui.pj === CX) { if (window.HSM_codex.gmInput(e, ui.cxnav) === 'redraw') render(); return; }
   if (e.target.dataset.a !== 'img-file') return;
   const p = curPage(); const files = [...e.target.files]; e.target.value = '';
   if (p && files.length) await addImages(p, files);
@@ -393,6 +415,7 @@ dlg.addEventListener('change', async e => {
 const typing = new Map();
 dlg.addEventListener('input', e => {
   if (ui.pj === TB) { if (window.HSM_trombi.gmInput(e, ui.tbnav) === 'redraw') render(); return; }
+  if (ui.pj === CX) { if (window.HSM_codex.gmInput(e, ui.cxnav) === 'redraw') render(); return; }
   const el = e.target.closest('[data-f]'); if (!el || !ui.pj) return;
   const f = el.dataset.f;
   if (f === 'name') book(ui.pj).name = el.value.slice(0, 40);
@@ -413,6 +436,7 @@ async function addImages(p, files) {
 const dropTypes = e => [...e.dataTransfer.types];
 dlg.addEventListener('dragover', e => {
   if (ui.pj === TB) { if (window.HSM_trombi.canDrop(e)) e.preventDefault(); return; }
+  if (ui.pj === CX) return;
   const pg = e.target.closest('[data-pg]'); if (!pg) return;
   const t = dropTypes(e);
   if (t.includes('text/hsm-sprite') || t.includes('text/hsm-image') || t.includes('Files')) { e.preventDefault(); pg.classList.add('drop'); }
@@ -420,6 +444,7 @@ dlg.addEventListener('dragover', e => {
 dlg.addEventListener('dragleave', e => { const pg = e.target.closest('[data-pg]'); if (pg && !pg.contains(e.relatedTarget)) pg.classList.remove('drop'); });
 dlg.addEventListener('drop', async e => {
   if (ui.pj === TB) { await window.HSM_trombi.gmDrop(e, ui.tbnav, render); return; }
+  if (ui.pj === CX) return;
   const pg = e.target.closest('[data-pg]'); if (!pg) return;
   e.preventDefault(); e.stopPropagation(); pg.classList.remove('drop');
   const p = curPage(); if (!p) return;
