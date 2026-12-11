@@ -13,7 +13,7 @@ const STATS = [['int', 'INT'], ['cha', 'CHA'], ['agi', 'AGI'], ['vol', 'VOL']];
    et lance la pièce : pile = elle relance. Le résultat s'affiche en grand sur la scène et sur les téléphones.
    Secret du MJ : c'est une bénédiction gobeline (Banque Cantonale Gobeline), qu'elle ignore au début. */
 const MEDAL_MAX = 3;
-const MEDAL_RULE = 'Médailles (3 max) : très rares, gagnées sur un exploit ou achetées au Bureau d\'évaluation (15 Or, puis ~20 % de plus à chaque achat). Après un jet raté, dépense une médaille et lance la pièce : pile = tu relances.';
+const MEDAL_RULE = 'Médailles (3 max) : très rares, gagnées sur un exploit ou achetées au Bureau d\'évaluation (15 Batzen, puis ~20 % de plus à chaque achat). Après un jet raté, dépense une médaille et lance la pièce : pile = tu relances.';
 const OLD_FIN = { skills: 'Audit Magique (INT+CHA) : identifier la valeur ou le risque.\nNégociation Helvétique (CHA) : réduire un prix, influencer un PNJ.\nOptimisation Fiscale (INT) : détourner ou économiser une ressource.',
   itemDesc: 'Récupéré au coffre UMS. Starter : Livre de comptes magiques.' };
 const OLD_MEDAL_RULE = 'Médailles (3 max) : 1 gagnée par affrontement. Après un jet raté, dépense une médaille et lance la pièce : pile = tu relances.';

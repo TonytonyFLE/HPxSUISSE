@@ -2,7 +2,7 @@
    - Bureau d'évaluation gobelin, au fond du Sac magique : on y envoie un objet précieux. La fée Morwen
      le porte à Maître Zwick (gobelin estimateur), un d20 fixe son état, donc sa valeur, et l'argent est
      viré 6 h plus tard selon l'horloge du jeu (app/clock.js compte le temps écoulé).
-   - Médailles de Delia : très rares en jeu, mais achetables au bureau : 15 Or la première, ~20 % de plus
+   - Médailles de Delia : très rares en jeu, mais achetables au bureau : 15 Batzen la première, ~20 % de plus
      à chaque achat.
    - Morwen libérée : plus de commission, −20 % sur les médailles.
    - Inflation : 3e année, prix ×1,25 ; 4e année, prix ×1,6. Les expertises suivent moins vite (×1,1, ×1,2).
@@ -91,7 +91,7 @@ function appraise() {
   if (H.dice) H.dice(20, nat);
   e.pending.push({ id: uid(), name: dr.item.name || 'Objet', img: dr.item.img || '', base: dr.base, nat, tot, etat: et.n, value, to: dr.to, due: now() + DELAY });
   e.draft = null;
-  log(`🏦 ${dr.item.name} expertisé : d20 = ${nat}${dr.audit ? ' + 2 (audit de Delia)' : ''} → ${et.n}, ${value} Or (commission ${commission()} %). Virement ${CK() ? CK().labelIn(DELAY) : 'dans 6 h'}.`);
+  log(`🏦 ${dr.item.name} expertisé : d20 = ${nat}${dr.audit ? ' + 2 (audit de Delia)' : ''} → ${et.n}, ${value} Batzen (commission ${commission()} %). Virement ${CK() ? CK().labelIn(DELAY) : 'dans 6 h'}.`);
 }
 function payout(p) {
   const inv = INV(), list = p.to ? pjs().filter(c => c.id === p.to) : pjs();
@@ -105,7 +105,7 @@ function onTime() {
   const e = eco(); if (!e || !e.pending.length) return;
   const t = now(), due = e.pending.filter(p => p.due <= t); if (!due.length) return;
   e.pending = e.pending.filter(p => p.due > t);
-  const out = due.map(p => `${p.value} Or pour ${p.name} → ${payout(p)}`);
+  const out = due.map(p => `${p.value} Batzen pour ${p.name} → ${payout(p)}`);
   const msg = `📬 Virement de la Banque Cantonale Gobeline : ${out.join(' · ')}`;
   log(msg); toast(msg);
   if (window.HSM_nb) window.HSM_nb.render();
@@ -117,9 +117,9 @@ function buyMedal() {
   const e = eco(), c = financier(), inv = INV(); if (!c || !inv) return;
   if ((+c.medals || 0) >= MEDAL_MAX) { flash = `Le médaillier de ${pjName(c)} est plein (${MEDAL_MAX}).`; return; }
   const price = medalPrice(), have = inv.purse(c);
-  if (have < price) { flash = `${pjName(c)} n'a que ${have} Or : la médaille coûte ${price} Or.`; return; }
+  if (have < price) { flash = `${pjName(c)} n'a que ${have} Batzen : la médaille coûte ${price} Batzen.`; return; }
   inv.purse(c, have - price); c.medals = (+c.medals || 0) + 1; e.medalsBought++;
-  log(`🏅 ${pjName(c)} achète une médaille : −${price} Or. La prochaine coûtera ${medalPrice()} Or.`);
+  log(`🏅 ${pjName(c)} achète une médaille : −${price} Batzen. La prochaine coûtera ${medalPrice()} Batzen.`);
 }
 
 /* ---------- Soins ---------- */
@@ -151,14 +151,14 @@ function render() {
     ${msg ? `<p class="iv-flash">${esc(msg)}</p>` : ''}
     ${dr ? `<div class="eco-draft"><b>📦 ${esc(dr.item.name)}</b>
       <div class="iv-set">${TIERS.map(([n, v]) => `<button data-eco="tier" data-v="${v}" class="${dr.base === v ? 'on' : ''}">${n} ${Math.round(v * I.e)}</button>`).join('')}
-        <label>Valeur <input type="number" min="1" max="9999" data-eco-f="base" value="${dr.base}" style="width:64px"> Or</label></div>
+        <label>Valeur <input type="number" min="1" max="9999" data-eco-f="base" value="${dr.base}" style="width:64px"> Batzen</label></div>
       <div class="iv-set"><label><input type="checkbox" data-eco-f="audit"${dr.audit ? ' checked' : ''}> Audit magique de Delia (+2 au d20)</label>
         <label>Virement à <select data-eco-f="to"><option value="">partager entre les PJ</option>${pjs().map(p => `<option value="${esc(p.id)}"${dr.to === p.id ? ' selected' : ''}>${esc(pjName(p))}</option>`).join('')}</select></label></div>
       <div class="iv-set"><button class="primary" data-eco="appraise">🎲 Expertiser</button><button data-eco="cancel">Annuler (retour au sac)</button></div>
       <small class="nb-help">d20 : 1 contrefaçon ×0,1 · 2-5 très abîmé ×0,4 · 6-10 usé ×0,7 · 11-15 bon ×1 · 16-19 excellent ×1,3 · 20 collection ×2</small></div>` : ''}
-    ${e.pending.length ? `<div class="eco-list"><div class="sh-sub">En expertise</div>${e.pending.map(p => `<div class="eco-row"><span>📦 <b>${esc(p.name)}</b> · ${esc(p.etat)} · <b>${p.value} Or</b> → ${esc(p.to ? pjName(pjs().find(x => x.id === p.to)) : 'partagé')}<small> · virement ${CK() ? esc(CK().labelIn(p.due - t)) : ''} (dans ${dur(p.due - t)})</small></span>
+    ${e.pending.length ? `<div class="eco-list"><div class="sh-sub">En expertise</div>${e.pending.map(p => `<div class="eco-row"><span>📦 <b>${esc(p.name)}</b> · ${esc(p.etat)} · <b>${p.value} Batzen</b> → ${esc(p.to ? pjName(pjs().find(x => x.id === p.to)) : 'partagé')}<small> · virement ${CK() ? esc(CK().labelIn(p.due - t)) : ''} (dans ${dur(p.due - t)})</small></span>
       <span><button data-eco="paynow" data-id="${esc(p.id)}" title="Verser tout de suite">⏩</button><button data-eco="drop" data-id="${esc(p.id)}" title="Annuler l'expertise (l'objet est perdu)">✕</button></span></div>`).join('')}</div>` : ''}
-    <div class="iv-set eco-medal">🏅 ${c ? `Médaille pour ${esc(pjName(c))} (${+c.medals || 0}/${MEDAL_MAX}) : <b>${mP} Or</b> <small>(puis ${medalPrice(e.medalsBought + 1)}, ${medalPrice(e.medalsBought + 2)}…)</small> <button data-eco="medal"${full ? ' disabled title="Médaillier plein"' : ''}>Acheter</button>` : 'Pas de financier dans le groupe.'}</div>
+    <div class="iv-set eco-medal">🏅 ${c ? `Médaille pour ${esc(pjName(c))} (${+c.medals || 0}/${MEDAL_MAX}) : <b>${mP} Batzen</b> <small>(puis ${medalPrice(e.medalsBought + 1)}, ${medalPrice(e.medalsBought + 2)}…)</small> <button data-eco="medal"${full ? ' disabled title="Médaillier plein"' : ''}>Acheter</button>` : 'Pas de financier dans le groupe.'}</div>
     <div class="iv-set"><label title="Libérer la fée : plus de commission sur les expertises, −20 % sur les médailles"><input type="checkbox" data-eco-f="fairy"${e.fairyFree ? ' checked' : ''}> 🧚 Morwen est libérée (rabais)</label>
       ${e.medalsBought ? `<small>${e.medalsBought} médaille${e.medalsBought > 1 ? 's' : ''} achetée${e.medalsBought > 1 ? 's' : ''}</small> <button data-eco="medal-" title="Corriger le compteur d'achats">−</button>` : ''}</div>
     ${e.log.length ? `<details class="eco-log"><summary>Historique</summary>${e.log.map(l => `<div>${esc(l.msg)}</div>`).join('')}</details>` : ''}

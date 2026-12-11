@@ -956,9 +956,9 @@ HSM_i18n.add('de', {
  "↺ Remettre à 0": "↺ Zurücksetzen",
  "↺ Remise à 0": "↺ Neustart",
  "⌘Z ne pourra pas annuler la remise à zéro.": "⌘Z kann das Zurücksetzen nicht rückgängig machen.",
- "({0}{1} Or) : pour qui ? {2}": "({0}{1} Gold): für wen? {2}",
+ "({0}{1} Batzen) : pour qui ? {2}": "({0}{1} Batzen): für wen? {2}",
  ". Marchandage, occasion ou emprunt ?": ". Feilschen, gebraucht kaufen oder leihen?",
- ": les pièces d'or de chaque PJ, à part des poches. Les balises 🪙 de l'onglet Séance la remplissent (banques) et la vident (achats).": ": die Goldmünzen jedes SC, getrennt von den Taschen. Die 🪙-Marken im Reiter Sitzung füllen sie (Banken) und leeren sie (Einkäufe).",
+ ": les Batzen de chaque PJ, à part des poches. Les balises 🪙 de l'onglet Séance la remplissent (banques) et la vident (achats).": ": die Batzen jedes SC, getrennt von den Taschen. Die 🪙-Marken im Reiter Sitzung füllen sie (Banken) und leeren sie (Einkäufe).",
  ": qui le prend ? {0}": ": wer nimmt es? {0}",
  "Aucun PJ ne s’appelle « {0} ».": "Kein SC heißt „{0}“.",
  "Bourse": "Geldbeutel",
@@ -966,12 +966,12 @@ HSM_i18n.add('de', {
  "Les poches de {0} sont pleines : {1} est dans le sac.": "Die Taschen von {0} sind voll: {1} ist im Beutel.",
  "Montant illisible (ex. « -10 », « +20 chacun », « +10 Delia »).": "Unlesbarer Betrag (z. B. „-10“, „+20 chacun“, „+10 Delia“).",
  "Poches de {0} pleines : 🎒 {1} rangé dans le Sac magique.": "Taschen von {0} voll: 🎒 {1} in den Zauberbeutel gelegt.",
- "ajoute ou retire des pièces d’or (bourse de chaque PJ, onglet Inventaire)": "fügt Goldmünzen hinzu oder nimmt sie weg (Geldbeutel jedes SC, Reiter Inventar)",
+ "ajoute ou retire des Batzen (bourse de chaque PJ, onglet Inventaire)": "fügt Batzen hinzu oder nimmt sie weg (Geldbeutel jedes SC, Reiter Inventar)",
  "donne l’objet à un PJ (poches) ou le range dans le Sac magique (⇧ clic : le pose sur la scène)": "gibt den Gegenstand einem SC (Taschen) oder legt ihn in den Zauberbeutel (⇧ Klick: auf die Szene legen)",
  "{0} dans les poches de {1}.": "{0} in den Taschen von {1}.",
- "{0} n’a que {1} Or (il manque {2})": "{0} hat nur {1} Gold (es fehlen {2})",
+ "{0} n’a que {1} Batzen (il manque {2})": "{0} hat nur {1} Batzen (es fehlen {2})",
  "🎒 Le sac": "🎒 Der Beutel",
  "👝 {0} dans les poches de {1}.": "👝 {0} in den Taschen von {1}.",
  "🪙 Bourse": "🪙 Geldbeutel",
- "🪙 {0} Or": "🪙 {0} Gold"
+ "🪙 {0} Batzen": "🪙 {0} Batzen"
 });

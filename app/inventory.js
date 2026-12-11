@@ -30,13 +30,13 @@ const PRESETS = [
   { name: 'Chocolat suisse', kind: 'food', desc: 'Rend 1 PV et chasse la peur.' },
   { name: 'Objet précieux', kind: 'tresor', val: 30, desc: 'À envoyer à l\'expertise gobeline (🏦).' },
 ];
-/* Bourse : les pièces d'or de chaque PJ (fiche.gold), un compteur à part des poches. */
+/* Bourse : les Batzen de chaque PJ (fiche.gold), un compteur à part des poches. */
 function purse(c, v) {
   if (!c) return 0;
   if (v != null) c.gold = Math.max(0, Math.min(99999, Math.round(+v || 0)));
   return Math.max(0, +c.gold || 0);
 }
-const RULE = `<b>🪙 Bourse</b> : les pièces d'or de chaque PJ, à part des poches. Les balises 🪙 de l'onglet Séance la remplissent (banques, virements) et la vident (achats).
+const RULE = `<b>🪙 Bourse</b> : les Batzen de chaque PJ, à part des poches. Les balises 🪙 de l'onglet Séance la remplissent (banques, virements) et la vident (achats).
   <b>👝 Poches</b> : ${POCKETS} par élève (les poches de la robe), une pile de ${POCKET_STACK} objets identiques au plus. Utiliser un objet de sa poche = son action.
   <b>💊 Soins enchaînés</b> : un objet qui rend des PV soigne à 100 %, puis 50 %, puis 25 %, puis plus du tout s'il est pris dans la même heure de jeu (menu « Soigner… »).
   <b>🎒 Sac magique</b> : 20 emplacements (une pile d'objets identiques = 1 emplacement). Le groupe y range tout ce qu'il trouve. Seul celui ou celle qui le porte y fouille : en combat, sortir un objet lui prend son action (elle peut le tendre à un allié à côté). Hors combat, c'est libre.`;
@@ -91,7 +91,7 @@ function guessKind(name, ref) {
   if (/swotch|montre/.test(s)) return 'watch';
   if (/carte|lettre|parchemin|livre|document|plan/.test(s)) return 'doc';
   if (/clé|cle |clef/.test(s)) return 'key';
-  if (/pièce|piece|franc|or$/.test(s)) return 'money';
+  if (/pièce|piece|franc|batzen|or$/.test(s)) return 'money';
   if (/tr[ée]sor|relique|calice|joyau|gemme|bijou|lingot|vieille pi[èe]ce|pi[èe]ce ancienne/.test(s)) return 'tresor';
   if (/bague|collier|broche|pendentif|bracelet|sticker|pierre/.test(s)) return 'acc';
   return 'obj';
@@ -245,7 +245,7 @@ function card(loc, x) {
     ${open ? `<div class="iv-form"><input data-iv-f="name" value="${esc(x.name)}" placeholder="Nom">
       <select data-iv-f="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}"${x.kind === k ? ' selected' : ''}>${v.ic} ${v.n}</option>`).join('')}</select>
       <textarea data-iv-f="desc" rows="2" placeholder="Effet, d'où il vient… (vu par les joueurs)">${esc(x.desc)}</textarea>
-      <label class="nb-help">Valeur de base pour l'expertise <input data-iv-f="val" type="number" min="0" max="9999" value="${+x.val || ''}" placeholder="—" style="width:64px"> Or</label>
+      <label class="nb-help">Valeur de base pour l'expertise <input data-iv-f="val" type="number" min="0" max="9999" value="${+x.val || ''}" placeholder="—" style="width:64px"> Batzen</label>
       <small class="nb-help">Glisse une image de la bibliothèque sur l'objet pour changer son image.</small></div>` : ''}
   </div>`;
 }
@@ -293,8 +293,8 @@ function render() {
     </div>
     ${P.map(c => { const PK = pockets(c); return `<div class="nb-card iv-pj" data-iv-pj="${esc(c.id)}">
       <div class="iv-head"><strong>${esc(pjName(c))}</strong><span class="iv-count">${PK.filter(Boolean).length}/${PK.length} poches${b.holder === c.id ? ' · porte le sac 🎒' : ''}</span></div>
-      <div class="iv-purse" title="Bourse : pièces d'or de ${esc(pjName(c))}">🪙 <button data-iv-a="g-" data-n="10">−10</button><button data-iv-a="g-" data-n="1">−1</button>
-        <input type="number" min="0" max="99999" data-iv-gold value="${purse(c)}"> Or<button data-iv-a="g+" data-n="1">+1</button><button data-iv-a="g+" data-n="10">+10</button></div>
+      <div class="iv-purse" title="Bourse : Batzen de ${esc(pjName(c))}">🪙 <button data-iv-a="g-" data-n="10">−10</button><button data-iv-a="g-" data-n="1">−1</button>
+        <input type="number" min="0" max="99999" data-iv-gold value="${purse(c)}"> Batzen<button data-iv-a="g+" data-n="1">+1</button><button data-iv-a="g+" data-n="10">+10</button></div>
       <div class="iv-pockets">${PK.map((_, i) => pocketHtml(c, i)).join('')}</div>
       <div class="iv-eq">${EQ_SLOTS.map(([k, ic, n]) => { const it = c[k] && EQ() ? EQ().get(c[k]) : null; return c[k] ? `<span class="iv-eqs" title="${esc(n + ' : ' + ((it && it.name) || c[k + 'Name'] || ''))}">${H.hasSprite(c[k]) ? `<img src="${esc(H.spriteSrc(c[k]))}" alt="">` : ic}<button data-iv-a="unequip" data-k="${k}" title="Retirer et ranger dans le sac">→🎒</button></span>` : ''; }).join('')}
         <small class="nb-help">Équipé (→🎒 le range dans le sac)</small></div>

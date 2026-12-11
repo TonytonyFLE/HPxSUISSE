@@ -42,7 +42,7 @@ const TYPES = {
   scene: { ic: '🎬', n: 'Scène prête', help: 'pose la scène prête sur la table' },
   titre: { ic: '🎞', n: 'Carton', help: 'affiche le carton titre' },
   jet: { ic: '🎲', n: 'Jet', help: 'lance un d20 pour chaque PJ, avec sa stat' },
-  or: { ic: '🪙', n: 'Argent', help: 'ajoute ou retire des pièces d’or (bourse de chaque PJ, onglet Inventaire)' },
+  or: { ic: '🪙', n: 'Argent', help: 'ajoute ou retire des Batzen (bourse de chaque PJ, onglet Inventaire)' },
 };
 const ALIAS = { decor: 'lieu', 'décor': 'lieu', personnage: 'pnj', pj: 'pnj', 'météo': 'meteo', 'scène': 'scene', carton: 'titre', 'dé': 'jet', de: 'jet', argent: 'or', bourse: 'or', prix: 'or' };
 const typeOf = t => { const k = norm(t); return TYPES[k] ? k : ALIAS[k] || ALIAS[t] || null; };
@@ -121,7 +121,7 @@ function parseHour(ref) {
 }
 /* Balise or : « +20 chacun », « -10 », « +10 Delia ». Sans nom : le MJ choisit qui paie. */
 function parseGold(ref) {
-  const m = /^\s*([+\-−]?)\s*(\d{1,4})\s*(?:or\b)?\s*(.*)$/i.exec(String(ref || '')); if (!m) return null;
+  const m = /^\s*([+\-−]?)\s*(\d{1,4})\s*(?:batzen\b|or\b)?\s*(.*)$/i.exec(String(ref || '')); if (!m) return null;
   const amt = (m[1] === '-' || m[1] === '−' ? -1 : 1) * +m[2];
   let who = norm(m[3]); const raw = /\b(contrebande|sans inflation)\b/.test(who); // prix déjà fixé : pas d'inflation
   if (raw) who = who.replace(/\b(contrebande|sans inflation)\b/g, '').trim();
@@ -359,11 +359,11 @@ function applyGold(amt, label, list) {
   const done = [], short = [];
   for (const c of list) {
     const have = inv.purse(c);
-    if (amt < 0 && have + amt < 0) { short.push(`${c.name || 'PJ'} n’a que ${have} Or (il manque ${-amt - have})`); continue; }
+    if (amt < 0 && have + amt < 0) { short.push(`${c.name || 'PJ'} n’a que ${have} Batzen (il manque ${-amt - have})`); continue; }
     inv.purse(c, have + amt); done.push(`${c.name || 'PJ'} ${have + amt}`);
   }
   if (done.length) H.save();
-  toast(`🪙 ${label} : ${amt > 0 ? '+' : '−'}${Math.abs(amt)} Or${done.length ? ' → ' + done.join(' · ') : ''}${short.length ? '. Pas assez : ' + short.join(' ; ') + '. Marchandage, occasion ou emprunt ?' : ''}`);
+  toast(`🪙 ${label} : ${amt > 0 ? '+' : '−'}${Math.abs(amt)} Batzen${done.length ? ' → ' + done.join(' · ') : ''}${short.length ? '. Pas assez : ' + short.join(' ; ') + '. Marchandage, occasion ou emprunt ?' : ''}`);
 }
 function doGold(tag) {
   const g = parseGold(tag.ref || tag.text); if (!g) { toast('Montant illisible (ex. « -10 », « +20 chacun », « +10 Delia »).'); return; }
@@ -381,7 +381,7 @@ function askHtml() {
   if (ask.kind === 'objet') return `<div class="ss-gold">🎁 <b>${esc(ask.label)}</b> : qui le prend ?
     ${sheets.map(c => `<button data-sx="ask" data-who="${esc(c.id)}">👝 ${esc(c.name || 'PJ')}</button>`).join('')}
     <button data-sx="ask" data-who="bag">🎒 Le sac</button><button data-sx="ask" data-who="">Annuler</button></div>`;
-  return `<div class="ss-gold">🪙 <b>${esc(ask.label)}</b> (${ask.amt > 0 ? '+' : '−'}${Math.abs(ask.amt)} Or) : pour qui ?
+  return `<div class="ss-gold">🪙 <b>${esc(ask.label)}</b> (${ask.amt > 0 ? '+' : '−'}${Math.abs(ask.amt)} Batzen) : pour qui ?
     ${sheets.map(c => `<button data-sx="ask" data-who="${esc(c.id)}">${esc(c.name || 'PJ')} <small>${P ? P(c) : 0}</small></button>`).join('')}
     <button data-sx="ask" data-who="all">Chacun</button><button data-sx="ask" data-who="">Annuler</button></div>`;
 }
@@ -456,7 +456,7 @@ body.addEventListener('click', e => {
     case 'legend': legendOpen = !legendOpen; break;
     case 'fold': { const k = d.id + ':' + sec.dataset.sec; if (folded.has(k)) folded.delete(k); else folded.add(k); break; }
     case 'place': { const p = sections(d.text)[+sec.dataset.sec]; if (p) placeSection(p.lines.join('\n')); return; }
-    case 'ins': { const ta = body.querySelector('.ss-src'); if (ta) insertAt(ta, b.dataset.type === 'titre' ? '[[titre:Titre|Sous-titre]]' : b.dataset.type === 'jet' ? '[[jet:CHA 13]]' : b.dataset.type === 'or' ? '[[or:achat, 10 Or|-10]]' : `[[${b.dataset.type}:${ta.value.slice(ta.selectionStart, ta.selectionEnd) || 'texte'}|]]`); return; }
+    case 'ins': { const ta = body.querySelector('.ss-src'); if (ta) insertAt(ta, b.dataset.type === 'titre' ? '[[titre:Titre|Sous-titre]]' : b.dataset.type === 'jet' ? '[[jet:CHA 13]]' : b.dataset.type === 'or' ? '[[or:achat, 10 Batzen|-10]]' : `[[${b.dataset.type}:${ta.value.slice(ta.selectionStart, ta.selectionEnd) || 'texte'}|]]`); return; }
     case 'insl': { const ta = body.querySelector('.ss-src'); if (ta) { const a = ta.selectionStart; const sol = ta.value.lastIndexOf('\n', a - 1) + 1; ta.selectionStart = ta.selectionEnd = sol; insertAt(ta, b.dataset.l); } return; }
     case 'reset': if (!confirm('Revenir au texte de départ ? Tes modifications de cette page seront perdues (⌘Z pour annuler).')) return; delete s.edits[d.id]; H.save(); break;
     case 'del': if (!confirm(`Supprimer « ${titleOf(d)} » ?`)) return; s.extra = s.extra.filter(x => x.id !== d.id); s.doc = ''; editing = false; H.save(); break;

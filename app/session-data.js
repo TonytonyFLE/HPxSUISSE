@@ -90,54 +90,54 @@ Le **cercle de l'edelweiss** (pin à sept pétales) veut réunir les sept symbol
 ! Page pour toi seul. Les prix sont des repères : change-les ici (✎ Modifier) ou dans les balises 🪙 des chapitres. Écris toujours le prix de base (1re année) : la table applique l'inflation toute seule en 3e et 4e année.
 
 ## Les règles fixées
-- **La bourse de départ** : 200 Or par élève au Chapitre 1 (80 UMS, 60 BCG, 60 PostFinancium). Elle paie la robe, le cahier, le balai (ou sa location) et les friandises. La baguette et la montre sont offertes par le bon d'Éveil ; les manuels sont prêtés par l'école.
+- **La bourse de départ** : 200 Batzen par élève au Chapitre 1 (80 UMS, 60 BCG, 60 PostFinancium). Elle paie la robe, le cahier, le balai (ou sa location) et les friandises. La baguette et la montre sont offertes par le bon d'Éveil ; les manuels sont prêtés par l'école.
 - **Sac magique : 20 emplacements.** Une pile d'objets identiques compte pour un emplacement. Sac plein : on jette, on vend ou on expertise.
 - **Soins enchaînés** : un objet qui rend des PV soigne à 100 %, puis 50 %, puis 25 %, puis plus rien s'il est pris dans la même heure de jeu (en combat, l'horloge ne tourne pas : c'est tout le combat). Dans l'Inventaire, utilise le menu « 💊 Soigner… » : la table calcule.
-- **Médailles** : très rares. Un boss ou un exploit en donne une (bouton + de la fiche). Sinon, le Bureau d'évaluation les vend : 15 Or la première, puis environ 20 % de plus à chaque achat (15, 18, 22, 26, 31, 37, 45…). Toujours 3 au plus dans le médaillier.
+- **Médailles** : très rares. Un boss ou un exploit en donne une (bouton + de la fiche). Sinon, le Bureau d'évaluation les vend : 15 Batzen la première, puis environ 20 % de plus à chaque achat (15, 18, 22, 26, 31, 37, 45…). Toujours 3 au plus dans le médaillier.
 - **Pas d'or qui tombe du ciel** : les ennemis ne lâchent pas de pièces, ils lâchent des objets. L'argent vient des banques, des expertises, des missions et des petits boulots.
 
 ## Où acheter quoi
-- **Le Schräggässli (Lörrach)**, à la rentrée et pendant les vacances : robes et par-dessus (boutiques de vêtements, friperie), balais (Broom Broom Garage), cahiers, livres et papeterie (Orell Füsslium), montres et réparations (Horlogerie Grünwald), baguettes (Brot & Zauber, une seule par élève, remplacement 80 Or), potions (l'apothicaire).
+- **Le Schräggässli (Lörrach)**, à la rentrée et pendant les vacances : robes et par-dessus (boutiques de vêtements, friperie), balais (Broom Broom Garage), cahiers, livres et papeterie (Orell Füsslium), montres et réparations (Horlogerie Grünwald), baguettes (Brot & Zauber, une seule par élève, remplacement 80 Batzen), potions (l'apothicaire).
 - **Le village alpin**, les jours de sortie (samedi après-midi) : friandises, boissons, ingrédients de cuisine et de potions, stickers communs en paquets, petit matériel (gants, lanterne, corde).
-- **L'école** : l'intendance de Herr Furrer (location de balai 40 Or l'année, robe de rechange 50 Or, fournitures), la buvette de la cour (friandises et boissons), l'infirmerie (soins gratuits mais lents : une nuit sur place, et un mot aux parents), le stand de la place devant l'école (produits en promotion, et des missions).
+- **L'école** : l'intendance de Herr Furrer (location de balai 40 Batzen l'année, robe de rechange 50 Batzen, fournitures), la buvette de la cour (friandises et boissons), l'infirmerie (soins gratuits mais lents : une nuit sur place, et un mot aux parents), le stand de la place devant l'école (produits en promotion, et des missions).
 - **Le Bureau d'évaluation**, au fond du Sac magique (onglet Inventaire, 🏦) : expertise des objets précieux, vente de médailles. Tenu par la fée **Morwen**, esclave de **Maître Zwick**, gobelin estimateur.
 - **La boutique de contrebande** (3e année et plus, à faire trouver) : au fond des caves d'affinage du village, tenue par un gobelin noir charbon. Prix de 1re année, sans inflation, mais rien n'est garanti (voir plus bas).
 
 ## La grille des prix (1re et 2e année)
-- **Soins** (les plats soignent, les potions donnent des capacités) : plat ou portion au marché 6 à 12 Or · chocolat suisse 6 Or.
-- **Potions** en boutique : facile 15 Or · moyenne 35 Or · difficile 70 Or.
-- **Friandises et boissons** : 6 à 12 Or (chocolat 6, Rivellum ou Ricolum 8, assortiment 12).
-- **Stickers** : paquet de 3 communs 10 Or · un rare (holo ou maudit) 40 Or chez un collectionneur · légendaire : jamais en boutique (trésor, quête, contrebande).
-- **Robes** : rapiécée 50 Or · classique 70 Or · finitions peu communes 120 Or · rares 250 Or.
-- **Par-dessus** (pulls, tabliers, gilets, écharpes) : 40 à 80 Or.
-- **Balais** : location 40 Or l'année · Minibrum 100 · Scopa 180 · CyberBroom 300 · réglage ou réparation 15 Or.
+- **Soins** (les plats soignent, les potions donnent des capacités) : plat ou portion au marché 6 à 12 Batzen · chocolat suisse 6 Batzen.
+- **Potions** en boutique : facile 15 Batzen · moyenne 35 Batzen · difficile 70 Batzen.
+- **Friandises et boissons** : 6 à 12 Batzen (chocolat 6, Rivellum ou Ricolum 8, assortiment 12).
+- **Stickers** : paquet de 3 communs 10 Batzen · un rare (holo ou maudit) 40 Batzen chez un collectionneur · légendaire : jamais en boutique (trésor, quête, contrebande).
+- **Robes** : rapiécée 50 Batzen · classique 70 Batzen · finitions peu communes 120 Batzen · rares 250 Batzen.
+- **Par-dessus** (pulls, tabliers, gilets, écharpes) : 40 à 80 Batzen.
+- **Balais** : location 40 Batzen l'année · Minibrum 100 · Scopa 180 · CyberBroom 300 · réglage ou réparation 15 Batzen.
 - **Montres Swotch** : commune 60 · peu commune 120 · rare 250 · légendaire : pas à vendre.
-- **Ingrédients** : communs 2 à 4 Or · peu communs 6 à 10 · rares 15 à 25.
-- **Cahier magique** : 30 Or. Manuels d'occasion : 10 Or.
-- **Médailles** : 15, 18, 22, 26, 31, 37, 45 Or…
+- **Ingrédients** : communs 2 à 4 Batzen · peu communs 6 à 10 · rares 15 à 25.
+- **Cahier magique** : 30 Batzen. Manuels d'occasion : 10 Batzen.
+- **Médailles** : 15, 18, 22, 26, 31, 37, 45 Batzen…
 
 ## Gagner de l'argent
 ### L'expertise gobeline
 Un objet précieux récupéré (après un combat, dans une cachette, dans un donjon) part par le Sac magique au Bureau d'évaluation. Dans l'Inventaire : menu « Déplacer… » → 🏦, choisis sa valeur de base, puis 🎲 **Expertiser**.
-- **Valeur de base** : babiole 10 Or · objet de valeur 30 · objet précieux 60 · trésor 150.
+- **Valeur de base** : babiole 10 Batzen · objet de valeur 30 · objet précieux 60 · trésor 150.
 - **L'état, au d20** : 1 contrefaçon (×0,1) · 2-5 très abîmé (×0,4) · 6-10 usé (×0,7) · 11-15 bon état (×1) · 16-19 excellent (×1,3) · 20 pièce de collection (×2). L'**Audit magique** de Delia avant l'envoi donne +2 au dé.
 - **Commission** de Maître Zwick : 10 % (rien si Morwen est libérée).
 - **Le virement** tombe 6 h plus tard sur l'horloge du jeu, dans la bourse d'un PJ ou partagé entre les trois. La table l'annonce toute seule.
 
 ### Missions et objectifs secondaires
-- **Le stand de la place** : faire la promotion d'un produit (voir l'événement EV-DEH-05). 10 à 30 Or selon le jet, et un échantillon.
-- **Réussir en double** : un PJ qui réussit deux potions ou deux plats magiques dans le temps imparti du cours garde le second pour le revendre. On revend environ 60 % du prix boutique : potion facile 9 Or, moyenne 20, difficile 40 ; un plat 5 à 7 Or (à un élève, à la buvette, à l'infirmerie).
-- **Aider en situation critique** : sauver un élève, rattraper un balai fou, retrouver un objet perdu. 10 à 40 Or de récompense (parents reconnaissants, prof, commerçant), ou une faveur.
-- **Petits boulots** : une heure au four de Kessler (15 Or), nettoyer les balais d'Imboden (10 Or), ranger la réserve de Furrer (10 Or). Une fois par semaine de jeu.
-- **Revendre** : un objet du sac se revend à la moitié de son prix de boutique (stickers en double : 5 Or le commun, 20 Or le rare).
+- **Le stand de la place** : faire la promotion d'un produit (voir l'événement EV-DEH-05). 10 à 30 Batzen selon le jet, et un échantillon.
+- **Réussir en double** : un PJ qui réussit deux potions ou deux plats magiques dans le temps imparti du cours garde le second pour le revendre. On revend environ 60 % du prix boutique : potion facile 9 Batzen, moyenne 20, difficile 40 ; un plat 5 à 7 Batzen (à un élève, à la buvette, à l'infirmerie).
+- **Aider en situation critique** : sauver un élève, rattraper un balai fou, retrouver un objet perdu. 10 à 40 Batzen de récompense (parents reconnaissants, prof, commerçant), ou une faveur.
+- **Petits boulots** : une heure au four de Kessler (15 Batzen), nettoyer les balais d'Imboden (10 Batzen), ranger la réserve de Furrer (10 Batzen). Une fois par semaine de jeu.
+- **Revendre** : un objet du sac se revend à la moitié de son prix de boutique (stickers en double : 5 Batzen le commun, 20 Batzen le rare).
 
 ## L'équilibre : la règle du pouce
-Vise environ **30 à 50 Or par PJ et par chapitre** en 1re année : un objet à expertiser par combat (en moyenne 80 % de sa valeur de base après le dé et la commission), plus une mission ou un petit boulot.
-- Une **potion moyenne** (35 Or) = un chapitre de gains : on en garde une ou deux, pas dix. Les soins passent par les plats de Björn, et ils s'essoufflent s'ils s'enchaînent.
+Vise environ **30 à 50 Batzen par PJ et par chapitre** en 1re année : un objet à expertiser par combat (en moyenne 80 % de sa valeur de base après le dé et la commission), plus une mission ou un petit boulot.
+- Une **potion moyenne** (35 Batzen) = un chapitre de gains : on en garde une ou deux, pas dix. Les soins passent par les plats de Björn, et ils s'essoufflent s'ils s'enchaînent.
 - Un **babiole** expertisée paie une friandise ; un **objet de valeur** paie une potion moyenne ; un **objet précieux** paie un par-dessus ; un **trésor** paie un Minibrum.
 - Passer de la location au **Minibrum** prend 2 à 3 chapitres d'économies ; la **Scopa** se vise pour la 2e année ; le **CyberBroom** reste un rêve de groupe.
 - Un **trésor** (150) se donne au plus une fois par année, au donjon ou au boss.
-- Les **médailles** coûtent de plus en plus cher : la 4e (26 Or) vaut déjà un chapitre de gains pour Delia seule. Elle peut les payer avec la caisse commune.
+- Les **médailles** coûtent de plus en plus cher : la 4e (26 Batzen) vaut déjà un chapitre de gains pour Delia seule. Elle peut les payer avec la caisse commune.
 ! Si le groupe roule sur l'or, espace les trésors et donne des babioles. S'il est à sec, glisse un petit boulot ou une bonne action récompensée.
 
 ## L'inflation
@@ -145,7 +145,7 @@ Vise environ **30 à 50 Or par PJ et par chapitre** en 1re année : un objet à 
 - **3e année** (la peur monte, le Sceau se fissure) : prix **×1,25**, expertises seulement ×1,1. Le groupe sent que l'argent fond.
 - **4e année** (danger ouvert) : prix **×1,6**, expertises ×1,2.
 ! L'horloge suit l'année choisie dans 🕰 (emploi du temps de la 3e ou 4e année). Les balises 🪙 d'achat sont multipliées toutes seules ; écris « -40 contrebande » ou « -40 sans inflation » pour un prix fixe.
-- **La contrebande** : prix de 1re année, sans inflation. Mais au moment d'acheter, un d20 : 1-3, l'objet est une contrefaçon (sans effet) ; 4-5, un surveillant a vu (retenue, −20 points) ; 6 et plus, tout va bien. On y trouve aussi ce qui ne se vend nulle part : stickers légendaires (200 Or), potions non homologuées, passe-partout.
+- **La contrebande** : prix de 1re année, sans inflation. Mais au moment d'acheter, un d20 : 1-3, l'objet est une contrefaçon (sans effet) ; 4-5, un surveillant a vu (retenue, −20 points) ; 6 et plus, tout va bien. On y trouve aussi ce qui ne se vend nulle part : stickers légendaires (200 Batzen), potions non homologuées, passe-partout.
 
 ## Les gobelins et la fée
 La couleur de peau d'un gobelin dit sa spécialité :
@@ -215,7 +215,7 @@ Coche ce qui s'est passé. Ce qui n'est pas coché reste disponible : les joueur
 
 ## En bref
 - **Objectif** : les PJ reçoivent leur convocation, se rencontrent à Bâle, retirent leur bourse dans les trois banques, font leurs achats à Lörrach et prennent le train de 17 h 12, après un premier duel sur le quai.
-- **Ce que les PJ doivent obtenir** : 200 Or chacun (80 + 60 + 60), le Sac magique, la Tuppermagie, le Classeur à stickers, une baguette et une montre (offertes par le bon d'Éveil), une robe de sorcier, le cahier magique, et un balai (ou la décision de le louer à l'école).
+- **Ce que les PJ doivent obtenir** : 200 Batzen chacun (80 + 60 + 60), le Sac magique, la Tuppermagie, le Classeur à stickers, une baguette et une montre (offertes par le bon d'Éveil), une robe de sorcier, le cahier magique, et un balai (ou la décision de le louer à l'école).
 - **Durée** : une longue séance (3 h 30 à 4 h). Si besoin, coupe après les banques.
 - **Ton** : premier degré. La magie suisse se cache derrière une administration précise, discrète, un peu froide. L'humour vient des personnages, jamais du décor.
 - **Carton d'ouverture** : [[titre:Chapitre 1 — La Convocation|Mi-août, quelque part en Suisse]]
@@ -226,23 +226,23 @@ Coche ce qui s'est passé. Ce qui n'est pas coché reste disponible : les joueur
 
 ## L'argent de la journée
 ! Chaque PJ a une **bourse** (onglet 🎒 Inventaire, et sur sa fiche de téléphone). Elle commence à 0. Les balises 🪙 de ce chapitre la remplissent dans les banques et la vident dans les boutiques : un clic sur une balise sans nom te demande qui paie. Si la bourse ne suffit pas, la table le dit, et c'est le moment de marchander.
-- **La bourse** : **200 Or** par élève, retirés dans les trois banques (80 à l'UMS, 60 à la BCG, 60 à PostFinancium). Les objets fétiches (Sac magique, Tuppermagie, Classeur) ne coûtent rien. La **baguette** et la **montre** sont réglées par le **bon d'Éveil** de la Confédération, joint à la convocation ; les **manuels** sont prêtés par la bibliothèque de l'école.
+- **La bourse** : **200 Batzen** par élève, retirés dans les trois banques (80 à l'UMS, 60 à la BCG, 60 à PostFinancium). Les objets fétiches (Sac magique, Tuppermagie, Classeur) ne coûtent rien. La **baguette** et la **montre** sont réglées par le **bon d'Éveil** de la Confédération, joint à la convocation ; les **manuels** sont prêtés par la bibliothèque de l'école.
 - **Ce que la bourse doit payer**, au Schräggässli :
-  - Une robe de sorcier (boutiques de vêtements) : **70 Or** la classique, **50 Or** la rapiécée de la friperie du fond de la ruelle (finition « Pièces rapiécées » sur la fiche).
-  - Le cahier magique (Orell Füsslium) : **30 Or**.
-  - Un balai homologué (Broom Broom Garage) : Minibrum **100 Or** (stable, lent), Scopa **180 Or** (rapide, bruyant), CyberBroom **300 Or** (rapide, capricieux par temps froid). Ou rien aujourd'hui : l'école loue un vieux balai **40 Or** pour l'année, au premier cours de Vol.
-  - Les friandises du train (Chapitre 2) : **6 à 12 Or**.
-- **Le compte** : robe, cahier et friandises font 86 à 112 Or. Il reste 88 à 114 Or : un Minibrum en rognant (robe rapiécée), ou la location à l'école et une réserve pour l'année. La Scopa demande de mettre en commun ou d'emprunter ; le CyberBroom est hors de portée d'un élève seul. C'est voulu : chaque PJ fait un choix.
-- **Extras** : un paquet de 3 stickers communs (10 Or), un Rivellum (8 Or), une potion facile à l'apothicaire (15 Or).
+  - Une robe de sorcier (boutiques de vêtements) : **70 Batzen** la classique, **50 Batzen** la rapiécée de la friperie du fond de la ruelle (finition « Pièces rapiécées » sur la fiche).
+  - Le cahier magique (Orell Füsslium) : **30 Batzen**.
+  - Un balai homologué (Broom Broom Garage) : Minibrum **100 Batzen** (stable, lent), Scopa **180 Batzen** (rapide, bruyant), CyberBroom **300 Batzen** (rapide, capricieux par temps froid). Ou rien aujourd'hui : l'école loue un vieux balai **40 Batzen** pour l'année, au premier cours de Vol.
+  - Les friandises du train (Chapitre 2) : **6 à 12 Batzen**.
+- **Le compte** : robe, cahier et friandises font 86 à 112 Batzen. Il reste 88 à 114 Batzen : un Minibrum en rognant (robe rapiécée), ou la location à l'école et une réserve pour l'année. La Scopa demande de mettre en commun ou d'emprunter ; le CyberBroom est hors de portée d'un élève seul. C'est voulu : chaque PJ fait un choix.
+- **Extras** : un paquet de 3 stickers communs (10 Batzen), un Rivellum (8 Batzen), une potion facile à l'apothicaire (15 Batzen).
 ! Grille complète, gains et inflation : page 🗺 **Économie** (menu Campagne).
 
 ### Si l'argent manque
 - **Marchander** : [[jet:CHA 13]] pour −10 % sur un achat, une fois par boutique. Delia a l'avantage (Négociation helvétique).
-- **L'occasion** : la robe rapiécée ci-dessus, ou la location du balai à l'école. Au bac d'occasion d'Orell Füsslium, un lot de manuels annotés pour **10 Or** (facultatif) : ils portent les initiales **S. K.** sur la page de garde, ce sont ceux de Samuel.
-- **Travailler** : Kessler paie [[or:une heure au four, 15 Or|+15]] à qui sait pétrir ([[jet:INT 11]], Björn a l'avantage). Au Broom Broom Garage, nettoyer les balais d'exposition rapporte [[or:10 Or|+10]].
-- **Vendre** : Laura peut revendre un sticker commun en double à un enfant collectionneur, [[or:5 Or|+5 Laura]] sur [[jet:CHA 12]].
-- **Emprunter** : PostFinancium fait un « Prêt étudiant » de 60 Or au plus, à rendre avec 10 % de plus à la fin de l'année. Note la dette dans « Bourse et divers » sur la fiche. Les PJ peuvent aussi se prêter entre eux.
-- **Le rôle de Delia, la Financière** : elle peut tenir la caisse du groupe (les pièces mises en commun vont dans le Sac magique). Avec **Audit magique** [[jet:INT 14]], elle repère une erreur sur l'addition d'Orell Füsslium : [[or:5 Or rendus|+5]]. Avec **Optimisation fiscale** [[jet:INT 13]], elle pense à la détaxe : Lörrach est en Allemagne, et le formulaire vert tamponné à la douane de la gare rend [[or:la détaxe, 3 Or|+3 chacun]]. Avec le coupon de bienvenue de sa lettre, le prêt de PostFinancium est à 0 %.
+- **L'occasion** : la robe rapiécée ci-dessus, ou la location du balai à l'école. Au bac d'occasion d'Orell Füsslium, un lot de manuels annotés pour **10 Batzen** (facultatif) : ils portent les initiales **S. K.** sur la page de garde, ce sont ceux de Samuel.
+- **Travailler** : Kessler paie [[or:une heure au four, 15 Batzen|+15]] à qui sait pétrir ([[jet:INT 11]], Björn a l'avantage). Au Broom Broom Garage, nettoyer les balais d'exposition rapporte [[or:10 Batzen|+10]].
+- **Vendre** : Laura peut revendre un sticker commun en double à un enfant collectionneur, [[or:5 Batzen|+5 Laura]] sur [[jet:CHA 12]].
+- **Emprunter** : PostFinancium fait un « Prêt étudiant » de 60 Batzen au plus, à rendre avec 10 % de plus à la fin de l'année. Note la dette dans « Bourse et divers » sur la fiche. Les PJ peuvent aussi se prêter entre eux.
+- **Le rôle de Delia, la Financière** : elle peut tenir la caisse du groupe (les pièces mises en commun vont dans le Sac magique). Avec **Audit magique** [[jet:INT 14]], elle repère une erreur sur l'addition d'Orell Füsslium : [[or:5 Batzen rendus|+5]]. Avec **Optimisation fiscale** [[jet:INT 13]], elle pense à la détaxe : Lörrach est en Allemagne, et le formulaire vert tamponné à la douane de la gare rend [[or:la détaxe, 3 Batzen|+3 chacun]]. Avec le coupon de bienvenue de sa lettre, le prêt de PostFinancium est à 0 %.
 - **Le Sac magique** : Frau Vogel le remet avec une phrase de règlement : « Relié au Bureau d'évaluation de la BCG. Capacité : vingt emplacements. » Rien à vendre aujourd'hui, mais Delia sait désormais qu'un objet précieux trouvé plus tard pourra être expertisé par le sac (onglet Inventaire, 🏦).
 
 ## Scène 1a — Delia, Zurich : la lettre recommandée
@@ -253,7 +253,7 @@ Décor : [[lieu:la cuisine de Delia|Maison Delia]] · [[ambiance:petit matin|nor
 **Décision** : réveiller sa mère ou garder la lettre. Si elle la montre, sa mère pâlit : « Je pensais qu'ils avaient oublié. » Et rien de plus.
 **Jets** : [[jet:INT 13]] sur la lettre : sous la croix blanche, sept traits gravés dans le papier (les 7 flux).
 **Ce qu'elle emporte** : [[objet:la convocation de Delia|]], [[objet:un jeton de banque en laiton|]], et une question : qui est A. R. ?
-**À fouiller** : le tiroir à couverts, sous les factures [[jet:INT 11]] : [[objet:un ticket de tram zurichois avec un numéro griffonné|]] · sous le paillasson [[jet:AGI 12]] : [[or:une pièce d'or oubliée|+1 Delia]] · le frigo : [[objet:un cordon bleu de la veille|s-cordon-bleu-01]].
+**À fouiller** : le tiroir à couverts, sous les factures [[jet:INT 11]] : [[objet:un ticket de tram zurichois avec un numéro griffonné|]] · sous le paillasson [[jet:AGI 12]] : [[or:un Batzen oublié|+1 Delia]] · le frigo : [[objet:un cordon bleu de la veille|s-cordon-bleu-01]].
 
 ## Scène 1b — Björn, Valais : la grand-mère qui savait
 Décor : [[lieu:la cuisine de l'auberge|Maison Björn Valais]] · [[ambiance:l'aube|crepuscule]] · [[heure:5 h 30|samedi 05:30]]
@@ -288,19 +288,19 @@ Décor : [[lieu:Schützenmattpark|Meeting point park]] · [[ambiance:jour|normal
 Décor : [[lieu:la rue cachée des banques|Quartiers des banques]] · [[heure:9 h 40|samedi 09:40]]
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]]
 > Une ruelle derrière l'Aeschenplatz, entre deux immeubles de bureaux. Une porte sans plaque. Derrière, la même rue, mais plus ancienne : façades de grès, enseignes en laiton, et trois bâtiments qui se font face comme s'ils ne se parlaient plus depuis longtemps. Au fond, un vieux composteur orange boulonné au mur.
-**Ordre libre**, 10 à 20 minutes en tout. Total de la journée : **200 Or par élève**, assez pour la liste à condition de choisir (voir « L'argent de la journée »).
+**Ordre libre**, 10 à 20 minutes en tout. Total de la journée : **200 Batzen par élève**, assez pour la liste à condition de choisir (voir « L'argent de la journée »).
 **À fouiller** : le vieux composteur orange : [[objet:un billet composté en 1985|s-carte-cff-07]] (l'année où Ida a fermé son compte) · la gouttière entre les deux banques [[jet:AGI 12]] : [[objet:un sticker maudit qui grimace|s-stickers-maudits-02]].
 
 ### UMS : le coffre de Delia
 Décor : [[lieu:le guichet de l'UMS|UMS Guichet]] puis [[lieu:le coffre n°3|Coffre 3 UMS]] · Présente : [[pnj:Frau Vogel|s-employes-de-gare-02]]
-Marbre, silence, des employés qui parlent bas. Frau Vogel vérifie chaque document deux fois. Bourse : [[or:80 Or chacun|+80 chacun]]. Négocier un geste de bienvenue : [[jet:CHA 14]] pour [[or:+20 Or|+20]] à qui a négocié.
+Marbre, silence, des employés qui parlent bas. Frau Vogel vérifie chaque document deux fois. Bourse : [[or:80 Batzen chacun|+80 chacun]]. Négocier un geste de bienvenue : [[jet:CHA 14]] pour [[or:+20 Batzen|+20]] à qui a négocié.
 **Dans le coffre n°3** : le **Sac magique** (le sac du groupe, 20 emplacements, déjà dans l'onglet Inventaire : Delia le porte ; « relié au Bureau d'évaluation de la BCG », dit Vogel), [[objet:un livre de comptes vierge|]], [[objet:une photo pliée « A. R., 2011 »|]].
 **Indice** : le [[lieu:coffre n°13|Coffre 13 UMS]] voisin est scellé de l'edelweiss à sept pétales. « Ce coffre n'est pas ouvert à la clientèle », répond Vogel, un peu trop vite.
 **À fouiller** : le présentoir de brochures : [[objet:la brochure « Prêt étudiant 10 % »|]] · la corbeille sous le guichet de Frau Vogel [[jet:AGI 14]] : [[objet:un brouillon de lettre au filigrane d'edelweiss|]].
 
 ### BCG : le compte d'Ida
 Décor : [[lieu:le guichet de la BCG|BCG guichet]] puis [[lieu:le coffre|Coffre 3 BCG]] · Présent : [[pnj:Maître Kragg|s-gobelins-banquiers-01]]
-Une banque vieille de quatre siècles, tenue par des gobelins courtois, précis, qui n'oublient rien. Leur peau dit leur métier : vert sapin au guichet, gris granit aux coffres, bleu glacier au Bureau d'évaluation (voir la page Économie). Bourse : [[or:60 Or chacun|+60 chacun]].
+Une banque vieille de quatre siècles, tenue par des gobelins courtois, précis, qui n'oublient rien. Leur peau dit leur métier : vert sapin au guichet, gris granit aux coffres, bleu glacier au Bureau d'évaluation (voir la page Économie). Bourse : [[or:60 Batzen chacun|+60 chacun]].
 **Le Bureau d'évaluation** : si Delia demande à quoi sert le lien avec son sac, Kragg tapote le comptoir : « Ce que vous trouvez, vous l'envoyez. Maître Zwick estime, la Banque vire. Six heures. Commission : dix pour cent. » Derrière lui, une minuscule fée aux ailes ternes porte un registre plus grand qu'elle, une chaînette d'or à la cheville. Elle ne lève pas les yeux.
 **Épreuve de goût** : Kragg ne remet la [[objet:Tuppermagie|s-tupperware-magique-01]] qu'à qui saura dire ce qu'Ida y a laissé. [[jet:INT 13]], Björn a l'avantage grâce au carnet.
 **Indice** : Ida avait un associé au conseil des gobelins, **Ozrik**, « qui siège toujours ». Sur [[jet:CHA 15]], Kragg ajoute que le Conseil fédéral pose beaucoup de questions sur les anciens comptes depuis le printemps.
@@ -308,7 +308,7 @@ Une banque vieille de quatre siècles, tenue par des gobelins courtois, précis,
 
 ### PostFinancium : le compte de Laura
 Décor : [[lieu:le guichet PostFinancium|PostFinancium guichet]] · Présent : [[pnj:le fonctionnaire|s-sprite-jobs-3-03]]
-Bornes, file numérotée, un fonctionnaire derrière une vitre. Bourse : [[or:60 Or chacun|+60 chacun]], et [[objet:le Classeur à stickers|]] de l'école. Au guichet 3, le « Prêt étudiant » : [[or:emprunt de 60 Or|+60]] au plus, à rendre avec 10 % de plus en juin.
+Bornes, file numérotée, un fonctionnaire derrière une vitre. Bourse : [[or:60 Batzen chacun|+60 chacun]], et [[objet:le Classeur à stickers|]] de l'école. Au guichet 3, le « Prêt étudiant » : [[or:emprunt de 60 Batzen|+60]] au plus, à rendre avec 10 % de plus en juin.
 **Jets** : la phrase-code au dos de la convocation [[jet:INT 12]]. Pour Delia, comprendre les transferts [[jet:INT 15]] : un virement mensuel de la Confédération arrive sur le coffre n°13.
 **À fouiller** : la borne n°13, en panne : [[objet:un ticket de file n°13|]] · le bac de la machine à café [[jet:AGI 11]] : [[or:une pièce coincée|+2]].
 
@@ -330,14 +330,14 @@ Une quatrième baguette reste sur le comptoir : elle attend « quelqu'un d'autre
 **À fouiller** : le panier des invendus (Kessler l'offre si on lui parle de levain, [[jet:CHA 11]]) : [[objet:une tarte aux pommes de la veille|s-tarte-aux-pommes-01]] · derrière le comptoir, la boîte à farine [[jet:INT 13]] : [[objet:un sticker en forme d'épi qui bouge|s-sticker-communs-03]].
 
 ### Le reste de la liste
-- [[lieu:Broom Broom Garage|Broom broom garage intérieur]] : balais homologués ([[objet:un balai|s-balais-mix-01]]). [[or:Minibrum, 100 Or|-100]] (stable, lent), [[or:Scopa, 180 Or|-180]] (rapide, bruyant), [[or:CyberBroom, 300 Or|-300]] (rapide, capricieux par temps froid). Le vendeur rappelle que l'école loue de vieux balais à 40 Or l'année. Un balai non homologué est saisi à la gare.
-- [[lieu:Boutiques de vêtements|Boutiques vêtements]] : [[or:une robe de sorcier classique, 70 Or|-70]], ou [[or:une robe rapiécée, 50 Or|-50]] à la friperie. Scène calme pour que les PJ se parlent.
-- [[lieu:Orell Füsslium|Orell Füsslium]] : le cahier magique (plus bas), et au bac d'occasion [[or:des manuels annotés, 10 Or|-10]] (facultatif, l'école prête les siens). Laura tombe sur *Histoire de la magie helvétique*, ouvert à une page sur le Cervin et le Cor des Alpes.
+- [[lieu:Broom Broom Garage|Broom broom garage intérieur]] : balais homologués ([[objet:un balai|s-balais-mix-01]]). [[or:Minibrum, 100 Batzen|-100]] (stable, lent), [[or:Scopa, 180 Batzen|-180]] (rapide, bruyant), [[or:CyberBroom, 300 Batzen|-300]] (rapide, capricieux par temps froid). Le vendeur rappelle que l'école loue de vieux balais à 40 Batzen l'année. Un balai non homologué est saisi à la gare.
+- [[lieu:Boutiques de vêtements|Boutiques vêtements]] : [[or:une robe de sorcier classique, 70 Batzen|-70]], ou [[or:une robe rapiécée, 50 Batzen|-50]] à la friperie. Scène calme pour que les PJ se parlent.
+- [[lieu:Orell Füsslium|Orell Füsslium]] : le cahier magique (plus bas), et au bac d'occasion [[or:des manuels annotés, 10 Batzen|-10]] (facultatif, l'école prête les siens). Laura tombe sur *Histoire de la magie helvétique*, ouvert à une page sur le Cervin et le Cor des Alpes.
 **À fouiller** : Broom Broom Garage, le bac à pièces détachées [[jet:INT 12]] : [[objet:un couteau suisse de réglage|s-couteau-suisse-01]] · boutiques, la poche d'une robe d'essayage : [[objet:un sticker maudit|s-stickers-maudits-01]] (pour Laura) · Orell Füsslium, dans le manuel d'occasion [[jet:INT 13]] : [[objet:un marque-page en forme d'edelweiss à sept pétales|]].
 
 ### Le cahier magique et la montre
 Deux objets à retirer : le cahier se paie, la montre est réglée par le bon d'Éveil.
-- **Le cahier** ([[lieu:au fond d'Orell Füsslium|Orell Füsslium]], [[pnj:l'employée|s-sprite-jobs-6-07]]) : [[or:le cahier magique, 30 Or|-30]]. Vierge, il ne s'ouvre qu'une fois le nom écrit sur la couverture.
+- **Le cahier** ([[lieu:au fond d'Orell Füsslium|Orell Füsslium]], [[pnj:l'employée|s-sprite-jobs-6-07]]) : [[or:le cahier magique, 30 Batzen|-30]]. Vierge, il ne s'ouvre qu'une fois le nom écrit sur la couverture.
 > L'employée pose le cahier devant toi et te tend un stylo. « Le nom d'abord. Ensuite il est à vous, et à personne d'autre. » Quand l'encre sèche, la couverture tiédit, et une première page apparaît : un sommaire, encore vide.
 ! Dans 📓 Cahiers, clique « 🎁 Le donner aux trois » à ce moment-là.
 - **La montre** ([[lieu:Horlogerie Grünwald|Horlogerie Grünwald]], [[pnj:Herr Grünwald|s-sprite-jobs-1-06]]) : [[objet:une Swotch Classique par élève|s-swatch-magique-06]] (un clic par élève, puis Inventaire → Équiper).
@@ -358,7 +358,7 @@ Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · 
 **Fin du duel** : le trio recule dès que Mara tombe à 6 PV ou que Jonas abandonne. Mara laisse tomber [[objet:une page du Magische Bund|]] : le vote du Conseil « concernant le Cervin », reporté « pour raisons de sécurité ».
 ! La femme en gris, sur son banc, n'intervient pas. Elle ne regarde pas le combat : elle regarde Samuel, qui revient juste après. Puis elle monte en première classe.
 > Le train quitte Bâle en fin d'après-midi. Dans le compartiment, personne ne parle beaucoup. Vous avez une baguette qui vous a choisis ce matin, un compte en banque que vous ne compreniez pas hier, et un ennemi qui connaît votre nom. Dehors, la plaine du Rhin cède la place aux premiers contreforts. Quelque part devant, au bout des rails, il y a une école qui vous attend depuis quinze ans.
-**À fouiller** : le distributeur de la gare : [[objet:une barre de chocolat|s-chocolats-mix-02]] ([[or:6 Or|-6]]) · sous le banc de la femme en gris, après son départ [[jet:INT 13]] : [[objet:un ticket de première classe au nom de « E. A. »|]] · entre les rails, après le duel [[jet:AGI 12]] : [[objet:une vieille chevalière ternie|]] (une babiole à faire expertiser : 💎 dans l'Inventaire, valeur de base 10 Or ; le premier virement gobelin arrive pendant le voyage).
+**À fouiller** : le distributeur de la gare : [[objet:une barre de chocolat|s-chocolats-mix-02]] ([[or:6 Batzen|-6]]) · sous le banc de la femme en gris, après son départ [[jet:INT 13]] : [[objet:un ticket de première classe au nom de « E. A. »|]] · entre les rails, après le duel [[jet:AGI 12]] : [[objet:une vieille chevalière ternie|]] (une babiole à faire expertiser : 💎 dans l'Inventaire, valeur de base 10 Batzen ; le premier virement gobelin arrive pendant le voyage).
 
 ## PNJ
 - **[[pnj:Samuel Kägi|s-planche-0-11]]**, 19 ans, accompagnant bénévole. *Veut* repérer les élèves au flux le plus fort, sans se faire remarquer. *Parle* calmement, poli, un peu fatigué : « Ce n'est rien, suivez le panneau. »
@@ -383,13 +383,13 @@ Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · 
 - Si les PJ ratent la plage du composteur de 16 h, alors ils rentrent en S-Bahn par leurs propres moyens et risquent de manquer le train de [[heure:17 h 12|samedi 17:12]].
 - Si un billet dépasse de la poche ou est tenu avec un gant, alors il part sans son propriétaire.
 - Si les PJ perdent le duel, alors Mara prend la photo de Delia ou un sticker et monte dans le train : la rivalité devient personnelle.
-- Si les PJ évitent les banques, alors ils ont moins d'Or, mais gardent un indice gratuit pour le chapitre 2.
+- Si les PJ évitent les banques, alors ils ont moins de Batzen, mais gardent un indice gratuit pour le chapitre 2.
 
 ## À la fin
 - **Points de maison** : aucun, la répartition a lieu au Chapitre 2. Note qui a brillé : ça peut compter dans le choix.
-- **Objets gagnés** : 200 Or chacun (ce qui reste est dans la bourse de chaque PJ), le Sac magique, [[objet:la Tuppermagie|s-tupperware-magique-01]], [[objet:le Classeur à stickers|]], une baguette, une robe, le cahier magique, la montre, et un balai pour ceux qui l'ont acheté.
+- **Objets gagnés** : 200 Batzen chacun (ce qui reste est dans la bourse de chaque PJ), le Sac magique, [[objet:la Tuppermagie|s-tupperware-magique-01]], [[objet:le Classeur à stickers|]], une baguette, une robe, le cahier magique, la montre, et un balai pour ceux qui l'ont acheté.
 - **Stickers** : le cachet-papillon de Laura ; un [[objet:sticker rare|s-stickers-holo-02]] si les PJ ont gagné le duel.
-- **Médaille** : pas pour un simple duel. Les médailles sont rares : un exploit, un boss, ou un achat au Bureau d'évaluation (15 Or la première).
+- **Médaille** : pas pour un simple duel. Les médailles sont rares : un exploit, un boss, ou un achat au Bureau d'évaluation (15 Batzen la première).
 - **Secrets révélés** : A. R. existe ; le coffre n°13 est scellé de l'edelweiss ; Ozrik siège au conseil des gobelins ; un virement fédéral alimente le n°13 ; le vote sur le Cervin est reporté.
 - **Fils posés** : la quatrième baguette, la femme en gris, Jonas l'allié possible, les sept traits.
 - **À préparer pour la suite** : le train et la répartition (Chapitre 2) ; la femme en gris se présente comme professeure ; prévoir les décors du train et de la Grande salle ([[lieu:Grande salle|Grande salle]]).
@@ -413,7 +413,7 @@ Décor : [[lieu:le compartiment du Zug|Train compartiment]] · [[ambiance:fin de
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:Kofi Mensah-Huber|kofi]], [[pnj:Noémie Favre|noemie]], [[pnj:la vendeuse du chariot|s-employes-de-gare-05]]
 > Le compartiment sent le velours chaud et le métal. Les banquettes sont vert sombre, les lampes bleues, comme sur le quai. Le train ne fait presque aucun bruit, il glisse. Vous êtes enfin assis, et vous avez le temps de vous regarder.
 **Ce qui se passe** : c'est le premier vrai moment calme entre les trois PJ. Laisse-les parler de ce qu'ils ont acheté, de leur baguette, du duel. Deux élèves de 1re année frappent à la porte : Kofi, qui a lu tous les manuels pendant l'été et veut comparer ses notes, et Noémie, qui cherche son crapaud.
-**Le chariot** : la vendeuse propose des [[objet:chocolats qui fondent à la bonne température|s-chocolats-mix-01]], du [[objet:Rivellum rouge|s-rivella-rouge-01]] et des [[objet:Ricolum|s-ricola-01]] qui débouchent le nez et les oreilles. Un chocolat : [[or:6 Or|-6]] ; un Rivellum ou des Ricolum : [[or:8 Or|-8]] ; l'assortiment de la vendeuse : [[or:12 Or|-12]].
+**Le chariot** : la vendeuse propose des [[objet:chocolats qui fondent à la bonne température|s-chocolats-mix-01]], du [[objet:Rivellum rouge|s-rivella-rouge-01]] et des [[objet:Ricolum|s-ricola-01]] qui débouchent le nez et les oreilles. Un chocolat : [[or:6 Batzen|-6]] ; un Rivellum ou des Ricolum : [[or:8 Batzen|-8]] ; l'assortiment de la vendeuse : [[or:12 Batzen|-12]].
 **La rumeur** : Kofi raconte ce que dit son oncle : « Le Conseil a peur du Cervin. Il paraît que la montagne a craqué l'hiver dernier, et que personne n'a le droit d'en parler. »
 **Jets** : retrouver le crapaud de Noémie dans le couloir [[jet:AGI 11]] · se souvenir de la page sur le Cor des Alpes lue à Orell Füsslium [[jet:INT 12]].
 ! Si Mara a pris un objet aux PJ sur le quai, joue la Scène 2 comme une poursuite à travers les wagons. Sinon, la Scène 2 est une simple rencontre dans le couloir.
@@ -511,7 +511,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:matin|normal]] · [
 **Ce qui se passe** : Björn reçoit un mot d'Ida, écrit dans la même sténo que le carnet : il ne peut en lire que la signature. Delia reçoit un relevé de l'UMS qui indique que son coffre n°3 « a été consulté » le samedi, à une heure où elle était déjà à Lörrach. Laura reçoit un sticker de ses parents, un vrai sticker de supermarché, qui ne bouge pas.
 **Jets** : sur le relevé de Delia, l'heure de la consultation est 10 h 30 pile, l'heure d'ouverture du composteur [[jet:INT 13]].
 ! Personne n'a rien volé dans le coffre n°3. Quelqu'un a seulement regardé ce qu'il contenait. Si les joueurs veulent un nom, le registre de l'UMS indique « accompagnant agréé », sans plus.
-**L'intendance** : Herr Furrer passe entre les tables avec son registre. Qui n'a pas de balai en loue un vieux pour l'année : [[or:location d'un vieux balai, 40 Or|-40]] (−1 au décollage tant qu'un PJ habile ne l'a pas réglé, [[jet:AGI 12]]).
+**L'intendance** : Herr Furrer passe entre les tables avec son registre. Qui n'a pas de balai en loue un vieux pour l'année : [[or:location d'un vieux balai, 40 Batzen|-40]] (−1 au décollage tant qu'un PJ habile ne l'a pas réglé, [[jet:AGI 12]]).
 **À fouiller** : le tube de laiton coincé au-dessus de la table [[jet:AGI 12]] : [[objet:une lettre pour un élève qui n'existe pas|]] · la corbeille de pain : [[objet:un croissant au beurre|]].
 
 ## Scène 2 — Sortilèges
@@ -608,7 +608,7 @@ Initiative [[jet:AGI]]. Tscharner protège les élèves les plus jeunes et laiss
 - Elle fuit vers la carte des cols suisses au mur. Si elle l'atteint, elle disparaît dedans.
 **Le message** : en passant sur la carte, l'ombre brûle le papier. Il reste des lettres noircies, sur sept cols différents : **L · F · T · A · V · R · A**, et en dessous, gravé plus profond : **777**.
 ! Tscharner reconnaît le message. Il a vu les premières fissures du Sceau, et le Conseil lui a ordonné de se taire. Il arrache la carte, la roule et dit : « Un vieux canular d'élève. » Un PJ qui le regarde bien voit qu'il ment [[jet:INT 14]].
-**Butin** : quand l'ombre disparaît, il reste par terre [[objet:un fermoir d'argent ancien|]] (objet de valeur, 30 Or de base à l'expertise). Pas de médaille.
+**Butin** : quand l'ombre disparaît, il reste par terre [[objet:un fermoir d'argent ancien|]] (objet de valeur, 30 Batzen de base à l'expertise). Pas de médaille.
 
 ## Scène 2 — Cuisine magique
 Décor : [[lieu:la cuisine magique|Salle cuisine magique]] · [[heure:mardi 14 h|mardi 14:00]]
@@ -663,7 +663,7 @@ Décor : [[lieu:l'infirmerie|Salle infirmerie]] · [[ambiance:soir|crepuscule]] 
 ## À la fin
 - **Points de maison** : +10 pour protéger un camarade ou battre l'ombre ; +5 ou +10 en Cuisine ; +20 si la plume revient grâce aux PJ (Ammann).
 - **Objets gagnés** : [[objet:la carte brûlée des cols|]] si les PJ la récupèrent avant Tscharner ; [[objet:un bonbon de l'infirmerie|]].
-- **À expertiser** : le fermoir d'argent de l'ombre (30 Or de base). Virement 6 h après l'envoi.
+- **À expertiser** : le fermoir d'argent de l'ombre (30 Batzen de base). Virement 6 h après l'envoi.
 - **Secrets révélés** : le message 777 et les initiales des flux ; Ida et Lurati se connaissent ; l'Infirmière tient une liste avec une colonne « flux ».
 - **Fils posés** : l'équipe du Concours ; les leçons de sténo ; la porte fermée de l'infirmerie ; Tscharner sait quelque chose.
 - **Événements secondaires possibles** : EV-COUL-05 (le duel improvisé, si le trio cherche sa revanche), EV-COMM-03 (la soirée jeux du vendredi), EV-DEH-01 (le balai fou, le vendredi après le Vol).
@@ -710,7 +710,7 @@ Initiative [[jet:AGI]]. Gloria est lente, mais elle a de l'allonge.
 - **Faiblesses** : la chaleur (Chaleur de Four, Fünkli, double dégâts), et la musique douce (un PJ qui chante ou siffle [[jet:CHA 14]] la fait hésiter 1 tour).
 - **Jonas** est agrippé au deuxième tour. Mara le regarde, puis elle part avec le sac par la porte du fond. Si un PJ libère Jonas, il ne l'oublie pas.
 **Fin du combat** : à 6 PV, Gloria fuit par une bouche d'aération. Elle finira dans les toilettes hantées (quête secondaire « La serre »).
-**Butin** : en fuyant, Gloria laisse tomber [[objet:une graine dorée|]] (objet précieux, 60 Or de base à l'expertise, ou à garder pour Bärtschi). Pas de médaille.
+**Butin** : en fuyant, Gloria laisse tomber [[objet:une graine dorée|]] (objet précieux, 60 Batzen de base à l'expertise, ou à garder pour Bärtschi). Pas de médaille.
 ! Si les PJ perdent, personne n'est grièvement blessé : Herr Furrer arrive avec une lanterne, Gloria se replie, et tout le monde finit à l'infirmerie.
 
 ## Scène 4 — Pris après le couvre-feu
@@ -751,7 +751,7 @@ Décor : [[lieu:le hall de la coupole|Hall de la coupole]] · [[ambiance:matin f
 ## À la fin
 - **Points de maison** : +5 pour la courge ; −10 par élève dehors après le couvre-feu ; +10 pour avoir protégé Jonas ; une partie rendue par Tscharner.
 - **Objets gagnés** : [[objet:un edelweiss à sept pétales|]] (si les PJ en ramassent un dans la serre) ; [[objet:le faux billet|]].
-- **À expertiser** : la graine dorée de Gloria (60 Or de base), si les PJ ne la rendent pas à Bärtschi (qui offre alors [[or:20 Or|+20]] et sa gratitude).
+- **À expertiser** : la graine dorée de Gloria (60 Batzen de base), si les PJ ne la rendent pas à Bärtschi (qui offre alors [[or:20 Batzen|+20]] et sa gratitude).
 - **Secrets révélés** : le cercle de l'edelweiss existe et il est dans l'école ; quelqu'un commande des edelweiss à Bärtschi ; Mara est utilisée sans le savoir.
 - **Fils posés** : Gloria dans les toilettes hantées ; Jonas doute ; Ammann et Tscharner savent ce qu'est « le cercle ».
 - **Événements secondaires possibles** : EV-NUIT-01 (la ronde du concierge), EV-COUL-03 (les toilettes hantées, une fois Gloria réfugiée).
@@ -883,8 +883,8 @@ Décor : [[lieu:le lac|Lac suisse]] · [[ambiance:plein soleil|normal]] · [[heu
 **Le sabotage** : au deuxième tour, le balai d'un PJ part en vrille. Quelqu'un a gratté une rune sous le manche. Si un PJ a été mécanicien (Chapitre 6), il l'a vue et réparée avant la course. Sinon, [[jet:VOL 14]] pour rester en l'air.
 **Imboden** reconnaît la technique de sabotage : la même que le jour de sa chute. Elle regarde vers la tribune. Mattia est là, mais il n'a pas l'air de savoir.
 **Résultat** : premier = +50 points à la maison, deuxième = +20, troisième = +10.
-**Paris** : Delia peut parier contre Mara à la buvette. Gagné : [[or:mise doublée, 20 Or|+20 Delia]]. Perdu : [[or:la mise, 10 Or|-10 Delia]].
-**À fouiller** : le ponton, sous les planches [[jet:AGI 12]] : [[objet:la rune grattée du sabotage, sur un copeau de manche|]] · la tribune, après la course : [[objet:un fanion de la maison gagnante|]] · la buvette : [[objet:un Rivellum jaune|s-rivella-jaune-02]] ([[or:8 Or|-8]]).
+**Paris** : Delia peut parier contre Mara à la buvette. Gagné : [[or:mise doublée, 20 Batzen|+20 Delia]]. Perdu : [[or:la mise, 10 Batzen|-10 Delia]].
+**À fouiller** : le ponton, sous les planches [[jet:AGI 12]] : [[objet:la rune grattée du sabotage, sur un copeau de manche|]] · la tribune, après la course : [[objet:un fanion de la maison gagnante|]] · la buvette : [[objet:un Rivellum jaune|s-rivella-jaune-02]] ([[or:8 Batzen|-8]]).
 
 ## Scène 3 — Le donjon
 Décor : [[lieu:le carrefour souterrain|Carrefour souterrain]] puis [[lieu:la salle des vitraux|Salle fermée vitraux]] · [[ambiance:torches|sombre]] · [[heure:samedi 21 h|samedi 21:00]]
@@ -894,7 +894,7 @@ Décor : [[lieu:le carrefour souterrain|Carrefour souterrain]] puis [[lieu:la sa
 **Les épreuves du donjon** (une par vitrail, choisis-en deux ou trois) :
 - **Le vitrail du Lait** : une flaque blanche qu'il faut traverser sans glisser [[jet:AGI 12]].
 - **Le vitrail du Temps** : une pièce où tout ralentit ; les montres des PJ, elles, tournent normalement. Il suffit de les suivre [[jet:INT 12]].
-- **Le vitrail de l'Argent** : une serrure qui demande un paiement. Delia peut négocier avec la porte [[jet:CHA 13]], ou payer [[or:30 Or|-30]].
+- **Le vitrail de l'Argent** : une serrure qui demande un paiement. Delia peut négocier avec la porte [[jet:CHA 13]], ou payer [[or:30 Batzen|-30]].
 - **Le vitrail du Roc** : un éboulement à retenir le temps que tout le monde passe [[jet:VOL 14]].
 ! Si la séance est longue, résume les épreuves en un seul jet par PJ.
 **À fouiller** : le vitrail du Lait, la flaque blanche [[jet:INT 13]] : [[objet:une goutte de lait figée en perle|]] · la salle des vitraux, le banc de pierre : [[objet:un sticker vitrail|s-stickers-holo-03]] · les couloirs, une torche éteinte [[jet:AGI 12]] : [[objet:une torche de rechange|]].
@@ -904,7 +904,7 @@ Décor : [[lieu:la salle au trésor|Salle du trésor]] · [[ambiance:danger|dang
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
 > La salle est ronde, haute, pleine d'or terni et de vieux objets sous des cloches de verre. Au centre, sur un socle de pierre, une montre. Elle est plus grande que les vôtres, son cadran est bleu nuit et plein d'étoiles, et ses sept traits brillent. Mara est devant elle, la main tendue. La montre ne se laisse pas prendre : chaque fois que Mara approche les doigts, les aiguilles reculent, et Mara avec.
 **Ce qui se passe** : Mara se retourne. Elle n'a plus rien à perdre. « Vous ne comprenez pas. S'il n'a pas la montre, il ne me donnera rien. »
-**À fouiller** : les cloches de verre, une seule s'ouvre [[jet:INT 14]] : [[objet:une vieille pièce d'or du trésor|]] (trésor : 150 Or de base à l'expertise gobeline) · le tas d'or terni [[jet:AGI 13]] : [[objet:un sticker maudit enfermé là depuis un siècle|s-stickers-maudits-04]] · le socle de la montre : une inscription, « Je choisis qui sonne l'heure ».
+**À fouiller** : les cloches de verre, une seule s'ouvre [[jet:INT 14]] : [[objet:une vieille pièce d'or du trésor|]] (trésor : 150 Batzen de base à l'expertise gobeline) · le tas d'or terni [[jet:AGI 13]] : [[objet:un sticker maudit enfermé là depuis un siècle|s-stickers-maudits-04]] · le socle de la montre : une inscription, « Je choisis qui sonne l'heure ».
 
 ### Combat : le trio, dernière manche
 Initiative [[jet:AGI]]. Le trio a progressé pendant l'année.
@@ -958,7 +958,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] puis [[lieu:le quai 35,5|Quai 35,
 - **Points de maison** : Concours (+20 à +50, Lurati) ; course (+10 à +50) ; points cachés de la directrice (+10 à +30 par PJ). Fais le total de l'année : la coupe des maisons est remise.
 - **Objets gagnés** : la louche de Lurati ; la fiole de lait d'Ida (déjà dans la Tuppermagie) ; [[objet:la lettre de A. R.|]].
 - **Médaille** : une pour Delia (le trio), dans la limite de trois.
-- **À expertiser** : la vieille pièce d'or du trésor (150 Or de base), la perle de lait (30 Or).
+- **À expertiser** : la vieille pièce d'or du trésor (150 Batzen de base), la perle de lait (30 Batzen).
 - **Secrets révélés** : A. R. est vivant ; la Swotch Cosmique dort dans la salle au trésor ; Samuel a donné la clé à Mara (la directrice le sait, sans preuve) ; une médaille de Delia porte un poinçon gobelin.
 - **Fils posés pour la 2e année** : la mission d'été (les montres) ; le coffre n°13, qui sera vide à la rentrée ; Jonas allié ; Mara qui doute ; Imboden qui reconnaît le sabotage ; Samuel diplômé, qui reste à l'école comme assistant de Potions.
 - **Événements secondaires possibles** : EV-REPAS-03 (le pari entre maisons, avant la course), EV-DEH-01 (le balai fou, pendant l'entraînement).
@@ -1042,7 +1042,7 @@ Décor : [[lieu:couloir devant la salle|Salle château porte au fond]] · [[ambi
 **Jets** : [[jet:CHA 13]] pour s'excuser sans perdre la face · [[jet:INT 13]] pour réparer la fiole d'un sort · [[jet:CHA 16]] pour lui tenir tête · [[jet:VOL 10]] pour remarquer l'étiquette de l'infirmerie sur la fiole.
 **Issues** :
 - Excuses ou réparation réussies : elle s'en souviendra en bien. +5 si le prof a vu.
-- Échec : elle exige 10 Or pour la fiole, ou promet de « s'en souvenir ». Retard : −5.
+- Échec : elle exige 10 Batzen pour la fiole, ou promet de « s'en souvenir ». Retard : −5.
 - Tenir tête : réussite, les 4e rient et laissent tomber ; échec, retenue avec le concierge le soir.
 ! Suite : la fiole de l'infirmerie, à garder pour la 3e année.
 
@@ -1115,7 +1115,7 @@ Décor : [[lieu:couloir vide|Couloir vertical]] · [[ambiance:danger|danger]]
 **Quand** : 1re ou 2e année.
 > Mattia lance un sort de croche-pied « pour rire ». Mara ne dit rien. Des pas approchent au bout du couloir.
 **Jets** : duel normal, 3 tours maximum · [[jet:AGI 13]] pour fuir avant le prof · [[jet:CHA 16]] pour arrêter avec des mots · [[jet:VOL 16]] pour voir que Jonas rate exprès.
-**Issues** : le prof arrive au tour 3 : −10 par duelliste, des deux côtés. Gagner sans se faire prendre : le respect des grands, et le perdant paie le pari, [[or:10 Or|+10]].
+**Issues** : le prof arrive au tour 3 : −10 par duelliste, des deux côtés. Gagner sans se faire prendre : le respect des grands, et le perdant paie le pari, [[or:10 Batzen|+10]].
 ` },
 
 { id: 'ev-repas', kind: 'evenements', text: `# Événements : repas à la Grande Salle
@@ -1258,11 +1258,11 @@ Décor : [[lieu:la cour|Académie cour jour]] · [[ambiance:jour|normal]]
 > Un stand rayé rouge et blanc a poussé sur la place devant l'école pendant la nuit. Une représentante en tablier distribue des échantillons et cherche « des ambassadeurs motivés, payés à la commission ».
 **La mission** : vendre ou faire goûter le produit aux élèves pendant une heure de jeu. Chaque PJ choisit sa manière : bagou [[jet:CHA 12]], démonstration magique [[jet:INT 13]], acrobatie sur balai [[jet:AGI 14]].
 **Issues** :
-- Une réussite dans le groupe : [[or:10 Or|+10]] et un échantillon.
-- Deux réussites : [[or:20 Or chacun|+20 chacun]].
-- Trois réussites, ou un 20 naturel : [[or:30 Or chacun|+30 chacun]], et la représentante revient au prochain chapitre avec une nouvelle mission.
+- Une réussite dans le groupe : [[or:10 Batzen|+10]] et un échantillon.
+- Deux réussites : [[or:20 Batzen chacun|+20 chacun]].
+- Trois réussites, ou un 20 naturel : [[or:30 Batzen chacun|+30 chacun]], et la représentante revient au prochain chapitre avec une nouvelle mission.
 - Un 1 naturel : l'échantillon explose (mousse, fumée violette ou chanson). −5 points, mais toute l'école en parle.
-! Le stand est aussi une boutique : friandises 6 à 12 Or, produit du mois à moitié prix pour les ambassadeurs.
+! Le stand est aussi une boutique : friandises 6 à 12 Batzen, produit du mois à moitié prix pour les ambassadeurs.
 ` },
 
 { id: 'ev-annees', kind: 'evenements', text: `# Événements : selon l'année
