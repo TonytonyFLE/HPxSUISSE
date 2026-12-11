@@ -545,6 +545,8 @@ HSM_i18n.add('en', {
  "Problème réseau ({0}). Vérifie la connexion internet.": "Network problem ({0}). Check your internet connection.",
  "Prochain :": "Next:",
  "Prof de potions…": "Potions teacher…",
+ "Fantômes": "Ghosts",
+ "Fantôme": "Ghost",
  "Prof ou staff": "Teacher or staff",
  "Profs et staff": "Teachers and staff",
  "Préparation": "Method",
