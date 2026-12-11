@@ -40,7 +40,7 @@ const FIG_NAMES = {
   fig2a: 'Gian Casutt', fig2b: 'Zoé Perret', fig2c: 'Noa Kälin', fig2d: 'Lara Widmer',
   fig3a: 'Inès Chappuis', fig3b: 'Simon Roth', fig3c: 'Amina Diallo', fig3d: 'Lukas Frei',
   fig4a: 'Selina Huber', fig4b: 'Dario Bianchi', fig4c: 'Yasmin Haddad', fig4d: 'Leon Schmid',
-  fig5a: 'Flurina Sutter', fig5b: 'Reto Caduff', fig5c: 'Jade Monnier', fig5d: 'Marco Pedrazzini',
+  fig5a: 'Morwen Sutter', fig5b: 'Reto Caduff', fig5c: 'Jade Monnier', fig5d: 'Marco Pedrazzini',
   fig6a: 'Tim Zbinden', fig6b: 'Nora Aebi', fig6c: 'Valentin Rey', fig6d: 'Céline Bovet',
   fig7a: 'Robin Kunz', fig7b: 'Sara Gerber', fig7c: 'Yanis Mercier', fig7d: 'Lea Imhof',
 };

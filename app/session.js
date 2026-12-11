@@ -12,6 +12,7 @@
      titre     le titre du carton ; la référence est le sous-titre   → le carton s'affiche
      jet       « CHA 13 », « AGI 10 », « VOL »                       → un d20 pour chaque PJ, avec sa stat
      or        « +20 chacun », « -10 », « +10 Delia »                → la bourse des PJ (sans nom : on choisit qui paie)
+               achats (montant négatif) × inflation en 3e/4e année, sauf « -40 contrebande » ou « sans inflation »
    - Le reste du texte n'est que de la description. Mise en forme légère : « # » titre, « ## » partie
      (une partie « Scène… », ou qui a une ligne « Décor : », a son bouton ▶ Poser la scène), « ### » sous-titre, « > » texte à lire,
      « ! » note pour le MJ seul, « - » liste, « - [ ] » événement à cocher, « **gras** », « *italique* ».
@@ -122,8 +123,9 @@ function parseHour(ref) {
 function parseGold(ref) {
   const m = /^\s*([+\-−]?)\s*(\d{1,4})\s*(?:or\b)?\s*(.*)$/i.exec(String(ref || '')); if (!m) return null;
   const amt = (m[1] === '-' || m[1] === '−' ? -1 : 1) * +m[2];
-  const who = norm(m[3]);
-  return { amt, who: !who ? '' : /^(chacun|chacune|tous|toutes|les pj|pj)$/.test(who) ? 'all' : who };
+  let who = norm(m[3]); const raw = /\b(contrebande|sans inflation)\b/.test(who); // prix déjà fixé : pas d'inflation
+  if (raw) who = who.replace(/\b(contrebande|sans inflation)\b/g, '').trim();
+  return { amt, raw, who: !who ? '' : /^(chacun|chacune|tous|toutes|les pj|pj)$/.test(who) ? 'all' : who };
 }
 function resolvePrepared(ref) { const k = norm(ref); return (H.state.prepared || []).find(p => norm(p.name) === k) || null; }
 function parseRoll(ref) {
@@ -365,8 +367,12 @@ function applyGold(amt, label, list) {
 }
 function doGold(tag) {
   const g = parseGold(tag.ref || tag.text); if (!g) { toast('Montant illisible (ex. « -10 », « +20 chacun », « +10 Delia »).'); return; }
-  if (g.who) { const list = goldTargets(g.who); if (!list.length) { toast(`Aucun PJ ne s’appelle « ${g.who} ».`); return; } applyGold(g.amt, tag.text, list); return; }
-  ask = { kind: 'gold', amt: g.amt, label: tag.text }; rerenderAsk();
+  // Inflation (app/economy.js) : en 3e et 4e année, les achats coûtent plus cher que le prix écrit.
+  const k = window.HSM_eco && g.amt < 0 && !g.raw ? window.HSM_eco.priceMult() : 1;
+  let label = tag.text;
+  if (k !== 1) { g.amt = Math.round(g.amt * k); label += ` (inflation ×${String(k).replace('.', ',')})`; }
+  if (g.who) { const list = goldTargets(g.who); if (!list.length) { toast(`Aucun PJ ne s’appelle « ${g.who} ».`); return; } applyGold(g.amt, label, list); return; }
+  ask = { kind: 'gold', amt: g.amt, label }; rerenderAsk();
 }
 function askHtml() {
   if (!ask) return '';

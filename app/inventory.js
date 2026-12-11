@@ -1,7 +1,7 @@
 /* Inventaire des PJ : 3 poches par élève (les poches de la robe de sorcier) et le Sac magique de Delia.
    - Poches : ce que le PJ a sur lui, utilisable tout de suite. Une poche = un objet, ou une petite pile
      d'objets identiques (3 au plus). La robe « Poche secrète » ajoute une 4e poche, invisible à la fouille.
-   - Sac magique : sans fond (capacité réglable), le groupe y range ses trouvailles. Par défaut seule sa
+   - Sac magique : 20 emplacements (réglable ; une pile d'objets identiques = 1 emplacement), le groupe y range ses trouvailles. Par défaut seule sa
      porteuse (Delia) y fouille : en combat, sortir un objet lui coûte son action.
    Rangé dans state.notebook (sac : notebook.bag, poches : fiche.pockets) : sauvegardé avec la partie,
    annulable (⌘Z), envoyé aux téléphones via HSM_nb.publicSheets (poches du joueur + contenu du sac).
@@ -19,7 +19,7 @@ const POCKETS = 3, POCKET_STACK = 3;
 const KINDS = {
   potion: { ic: '🧪', n: 'Potion' }, ingr: { ic: '🌿', n: 'Ingrédient' }, food: { ic: '🍫', n: 'Nourriture' }, acc: { ic: '💍', n: 'Accessoire' },
   watch: { ic: '⌚', n: 'Montre' }, doc: { ic: '📜', n: 'Document' }, key: { ic: '🗝️', n: 'Clé' },
-  money: { ic: '🪙', n: 'Argent' }, equip: { ic: '🎽', n: 'Équipement' }, obj: { ic: '📦', n: 'Objet' },
+  tresor: { ic: '💎', n: 'Objet précieux' }, money: { ic: '🪙', n: 'Argent' }, equip: { ic: '🎽', n: 'Équipement' }, obj: { ic: '📦', n: 'Objet' },
 };
 const EQ_SLOTS = [['watch', '⌚', 'Montre'], ['outfit', '🧥', 'Robe'], ['layer', '🧣', 'Par-dessus'], ['wand', '🪄', 'Baguette']];
 /* Objets prêts à ajouter (modifiables ensuite). */
@@ -28,7 +28,7 @@ const PRESETS = [
   { name: 'Potion de vigueur', kind: 'potion', desc: '+2 au prochain jet d\'AGI.' },
   { name: 'Antidote', kind: 'potion', desc: 'Guérit le poison.' },
   { name: 'Chocolat suisse', kind: 'food', desc: 'Rend 1 PV et chasse la peur.' },
-  { name: 'Pièces d\'or', kind: 'money', qty: 10, desc: '' },
+  { name: 'Objet précieux', kind: 'tresor', val: 30, desc: 'À envoyer à l\'expertise gobeline (🏦).' },
 ];
 /* Bourse : les pièces d'or de chaque PJ (fiche.gold), un compteur à part des poches. */
 function purse(c, v) {
@@ -36,9 +36,10 @@ function purse(c, v) {
   if (v != null) c.gold = Math.max(0, Math.min(99999, Math.round(+v || 0)));
   return Math.max(0, +c.gold || 0);
 }
-const RULE = `<b>🪙 Bourse</b> : les pièces d'or de chaque PJ, à part des poches. Les balises 🪙 de l'onglet Séance la remplissent (banques) et la vident (achats).
+const RULE = `<b>🪙 Bourse</b> : les pièces d'or de chaque PJ, à part des poches. Les balises 🪙 de l'onglet Séance la remplissent (banques, virements) et la vident (achats).
   <b>👝 Poches</b> : ${POCKETS} par élève (les poches de la robe), une pile de ${POCKET_STACK} objets identiques au plus. Utiliser un objet de sa poche = son action.
-  <b>🎒 Sac magique</b> : le groupe y range tout ce qu'il trouve. Seul celui ou celle qui le porte y fouille : en combat, sortir un objet lui prend son action (elle peut le tendre à un allié à côté). Hors combat, c'est libre.`;
+  <b>💊 Soins enchaînés</b> : un objet qui rend des PV soigne à 100 %, puis 50 %, puis 25 %, puis plus du tout s'il est pris dans la même heure de jeu (menu « Soigner… »).
+  <b>🎒 Sac magique</b> : 20 emplacements (une pile d'objets identiques = 1 emplacement). Le groupe y range tout ce qu'il trouve. Seul celui ou celle qui le porte y fouille : en combat, sortir un objet lui prend son action (elle peut le tendre à un allié à côté). Hors combat, c'est libre.`;
 
 /* ---------- Données ---------- */
 function nb() { return H.state.notebook || null; }
@@ -47,7 +48,8 @@ function bag() {
   const n = nb(); if (!n) return null;
   const b = n.bag && typeof n.bag === 'object' ? n.bag : (n.bag = {});
   if (!Array.isArray(b.items)) b.items = [];
-  if (b.cap == null) b.cap = 0; // 0 = sans fond
+  if (b.cap == null) b.cap = 20;
+  if (!b.cap20) { if (!(+b.cap > 0)) b.cap = 20; b.cap20 = 1; } // anciennes parties : le sac sans fond passe à 20 emplacements
   if (!b.access) b.access = 'holder'; // holder : seule la porteuse ; all : tout le groupe
   if (b.holder == null || !pjs().some(c => c.id === b.holder)) {
     const pk = NB() && NB().pjKey;
@@ -90,6 +92,7 @@ function guessKind(name, ref) {
   if (/carte|lettre|parchemin|livre|document|plan/.test(s)) return 'doc';
   if (/clé|cle |clef/.test(s)) return 'key';
   if (/pièce|piece|franc|or$/.test(s)) return 'money';
+  if (/tr[ée]sor|relique|calice|joyau|gemme|bijou|lingot|vieille pi[èe]ce|pi[èe]ce ancienne/.test(s)) return 'tresor';
   if (/bague|collier|broche|pendentif|bracelet|sticker|pierre/.test(s)) return 'acc';
   return 'obj';
 }
@@ -227,6 +230,7 @@ function moveOptions(loc, x) {
   }
   if (EQ() && x.img && EQ().get(x.img)) for (const c of pjs()) o.push(`<option value="eq:${esc(c.id)}">🎽 Équiper sur ${esc(pjName(c))}</option>`);
   if (x.img && H.hasSprite(x.img)) o.push('<option value="scene">📍 Poser sur la scène</option>');
+  if (window.HSM_eco) o.push(`<option value="eco">🏦 Envoyer à l'expertise gobeline</option>`);
   o.push('<option value="drop">🗑 Jeter / donner</option>');
   return o.join('');
 }
@@ -236,10 +240,12 @@ function card(loc, x) {
     <div class="iv-row"><div class="iv-img">${imgHtml(x)}${(+x.qty || 1) > 1 ? `<i class="iv-qty">×${+x.qty}</i>` : ''}</div>
       <div class="iv-txt"><b>${esc(x.name || 'Objet')}</b><small>${kindOf(x).ic} ${kindOf(x).n}${x.desc ? ' · ' + esc(x.desc) : ''}</small></div></div>
     <div class="iv-acts"><button data-iv-a="use" title="Utiliser (retire 1)">Utiliser</button><button data-iv-a="q-" title="−1">−</button><button data-iv-a="q+" title="+1">+</button>
+      ${window.HSM_eco && window.HSM_eco.healOf(x) ? `<select data-iv-heal title="Soigner un PJ (efficacité réduite si les soins s'enchaînent dans l'heure)"><option value="">💊 Soigner…</option>${pjs().map(c => `<option value="${esc(c.id)}">${esc(pjName(c))} ${+c.hp || 0}/${+c.hpMax || 0}</option>`).join('')}</select>` : ''}
       <select data-iv-move>${moveOptions(loc, x)}</select><button data-iv-a="edit" title="Modifier">${open ? 'OK' : '✎'}</button></div>
     ${open ? `<div class="iv-form"><input data-iv-f="name" value="${esc(x.name)}" placeholder="Nom">
       <select data-iv-f="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}"${x.kind === k ? ' selected' : ''}>${v.ic} ${v.n}</option>`).join('')}</select>
       <textarea data-iv-f="desc" rows="2" placeholder="Effet, d'où il vient… (vu par les joueurs)">${esc(x.desc)}</textarea>
+      <label class="nb-help">Valeur de base pour l'expertise <input data-iv-f="val" type="number" min="0" max="9999" value="${+x.val || ''}" placeholder="—" style="width:64px"> Or</label>
       <small class="nb-help">Glisse une image de la bibliothèque sur l'objet pour changer son image.</small></div>` : ''}
   </div>`;
 }
@@ -267,10 +273,11 @@ function render() {
       <div class="iv-set">
         <label>Porté par <select data-iv-bag="holder"><option value="">personne</option>${P.map(c => `<option value="${esc(c.id)}"${b.holder === c.id ? ' selected' : ''}>${esc(pjName(c))}</option>`).join('')}</select></label>
         <label>Accès <select data-iv-bag="access"><option value="holder"${b.access === 'holder' ? ' selected' : ''}>le porteur seul</option><option value="all"${b.access === 'all' ? ' selected' : ''}>tout le groupe</option></select></label>
-        <label title="0 = sans fond">Capacité <input type="number" min="0" max="99" data-iv-bag="cap" value="${+b.cap || 0}" style="width:52px"></label>
+        <label title="Nombre d'emplacements (une pile d'objets identiques = 1). 0 = sans fond">Capacité <input type="number" min="0" max="99" data-iv-bag="cap" value="${+b.cap || 0}" style="width:52px"></label>
       </div>
       <div class="iv-list">${b.items.map(x => card('bag', x)).join('') || '<p class="nb-empty">Le sac est vide. Glisse ici un objet de la bibliothèque, ou ramasse un objet sur la scène (clic droit → 🎒).</p>'}</div>
     </div>
+    ${window.HSM_eco ? window.HSM_eco.render() : ''}
     <div class="nb-card iv-add">
       <button data-iv-a="add-toggle" class="${addOpen ? '' : 'primary'}">${addOpen ? 'Fermer' : '✚ Ajouter un objet'}</button>
       ${addOpen ? `<div class="iv-presets">${PRESETS.map((p, i) => `<button data-iv-a="preset" data-i="${i}" title="${esc(p.desc)}">${KINDS[p.kind].ic} ${esc(p.name)}</button>`).join('')}</div>
@@ -286,8 +293,8 @@ function render() {
     </div>
     ${P.map(c => { const PK = pockets(c); return `<div class="nb-card iv-pj" data-iv-pj="${esc(c.id)}">
       <div class="iv-head"><strong>${esc(pjName(c))}</strong><span class="iv-count">${PK.filter(Boolean).length}/${PK.length} poches${b.holder === c.id ? ' · porte le sac 🎒' : ''}</span></div>
-      <div class="iv-purse" title="Bourse : pièces d'or de ${esc(pjName(c))}">🪙 <button data-iv-a="g-" data-n="5">−5</button><button data-iv-a="g-" data-n="1">−1</button>
-        <input type="number" min="0" max="99999" data-iv-gold value="${purse(c)}"> Or<button data-iv-a="g+" data-n="1">+1</button><button data-iv-a="g+" data-n="5">+5</button></div>
+      <div class="iv-purse" title="Bourse : pièces d'or de ${esc(pjName(c))}">🪙 <button data-iv-a="g-" data-n="10">−10</button><button data-iv-a="g-" data-n="1">−1</button>
+        <input type="number" min="0" max="99999" data-iv-gold value="${purse(c)}"> Or<button data-iv-a="g+" data-n="1">+1</button><button data-iv-a="g+" data-n="10">+10</button></div>
       <div class="iv-pockets">${PK.map((_, i) => pocketHtml(c, i)).join('')}</div>
       <div class="iv-eq">${EQ_SLOTS.map(([k, ic, n]) => { const it = c[k] && EQ() ? EQ().get(c[k]) : null; return c[k] ? `<span class="iv-eqs" title="${esc(n + ' : ' + ((it && it.name) || c[k + 'Name'] || ''))}">${H.hasSprite(c[k]) ? `<img src="${esc(H.spriteSrc(c[k]))}" alt="">` : ic}<button data-iv-a="unequip" data-k="${k}" title="Retirer et ranger dans le sac">→🎒</button></span>` : ''; }).join('')}
         <small class="nb-help">Équipé (→🎒 le range dans le sac)</small></div>
@@ -327,7 +334,7 @@ if (body) {
       case 'q+': if (x) { if (loc !== 'bag' && (+x.qty || 1) >= POCKET_STACK) { say(`Une poche tient ${POCKET_STACK} objets identiques au plus.`); break; } x.qty = (+x.qty || 1) + 1; } break;
       case 'edit': editId = editId === id ? null : id; NB().render(); return;
       case 'add-toggle': addOpen = !addOpen; NB().render(); return;
-      case 'preset': { const p = PRESETS[+b.dataset.i]; if (p) addTo({ id: uid(), name: p.name, img: '', kind: p.kind, qty: p.qty || 1, desc: p.desc }, 'bag'); break; }
+      case 'preset': { const p = PRESETS[+b.dataset.i]; if (p) addTo({ id: uid(), name: p.name, img: '', kind: p.kind, qty: p.qty || 1, desc: p.desc, ...(p.val ? { val: p.val } : {}) }, 'bag'); break; }
       case 'create': newFromForm(); addImg = ''; break;
       case 'g-': case 'g+': { const c = pjs().find(y => y.id === b.closest('[data-iv-pj]').dataset.ivPj); if (c) purse(c, purse(c) + (a === 'g+' ? 1 : -1) * (+b.dataset.n || 1)); break; }
       case 'unequip': { const c = pjs().find(y => y.id === b.closest('[data-iv-pj]').dataset.ivPj); if (c) unequip(c, b.dataset.k); break; }
@@ -344,8 +351,14 @@ if (body) {
       else if (v.startsWith('pk:')) { const c = pjs().find(y => y.id === v.slice(3)); if (c) toPockets(loc, id, c); }
       else if (v.startsWith('eq:')) equip(loc, id, pjs().find(y => y.id === v.slice(3)));
       else if (v === 'scene') { const n = take(loc, id, 1); const tk = H.addToken(n.img, 50, 85); if (tk) { tk.name = n.name; tk.showLabel = true; H.renderTokens(); } }
+      else if (v === 'eco' && window.HSM_eco) { const n = take(loc, id, 1); if (n) { window.HSM_eco.send(n); say(`${n.name} part au bureau d'évaluation : choisis sa valeur et lance l'expertise.`); } }
       else if (v === 'drop') { if (!confirm(`Retirer ${x.name}${(+x.qty || 1) > 1 ? ' (×' + x.qty + ')' : ''} de l'inventaire ?`)) { t.value = ''; return; } take(loc, id); }
       rerender(); return;
+    }
+    if (t.matches('[data-iv-heal]')) {
+      const ce = cardEl(t), c = pjs().find(y => y.id === t.value); if (!ce || !c || !window.HSM_eco) return;
+      const loc = ce.dataset.ivLoc, id = ce.dataset.ivId, x = itemAt(loc, id); if (!x) return;
+      const msg = window.HSM_eco.heal(c, x); take(loc, id, 1); say(msg); rerender(); H.renderTokens(); return;
     }
     if (t.matches('[data-iv-gold]')) { const c = pjs().find(y => y.id === t.closest('[data-iv-pj]').dataset.ivPj); if (c) purse(c, t.value); rerender(); return; }
     if (t.dataset.ivBag) {
@@ -414,7 +427,8 @@ function publicPockets(c) { return pockets(c).map((x, i) => ({ secret: i === sec
 function publicBag() {
   const b = bag(); if (!b) return null;
   const hd = holder();
-  return { holder: hd ? hd.id : '', holderName: hd ? pjName(hd) : '', access: b.access, cap: +b.cap || 0, items: b.items.map(pub) };
+  return { holder: hd ? hd.id : '', holderName: hd ? pjName(hd) : '', access: b.access, cap: +b.cap || 0, items: b.items.map(pub),
+    pending: window.HSM_eco ? window.HSM_eco.publicPending() : [] };
 }
 
 window.HSM_inv = { render, pickup, pickupTo, purse, publicPockets, publicBag, flash: () => flash };
