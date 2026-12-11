@@ -55,6 +55,7 @@ function fresh(old) {
       return c;
     });
     if (n.bag && typeof n.bag === 'object') n.bag = { cap: n.bag.cap, access: n.bag.access, items: [] };
+    delete n.pantry; // compartiment à ingrédients de la Tuppermagie
     if (n.eco && typeof n.eco === 'object') n.eco = { commission: n.eco.commission }; // expertises, médailles achetées, fée
     if (Array.isArray(n.events)) n.events.forEach(e => { if (e) e.done = false; });
     if (n.session && typeof n.session === 'object') { n.session.checks = {}; n.session.played = {}; }
@@ -63,6 +64,7 @@ function fresh(old) {
   st.trombi = keepEdits(st.trombi, ['edits', 'removed', 'added']);
   st.codex = keepEdits(st.codex, ['edits', 'removed', 'added']);
   st.potions = keepEdits(st.potions, ['edits', 'removed', 'added']);
+  st.cuisine = keepEdits(st.cuisine, ['edits', 'removed', 'added']);
   st.album = keepEdits(st.album, ['edits', 'removed', 'added', 'order']);
   delete st.plan;
   // Cahiers des joueurs et propositions des téléphones.

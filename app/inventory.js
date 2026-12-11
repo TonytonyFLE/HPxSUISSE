@@ -24,9 +24,9 @@ const KINDS = {
 const EQ_SLOTS = [['watch', '⌚', 'Montre'], ['outfit', '🧥', 'Robe'], ['layer', '🧣', 'Par-dessus'], ['wand', '🪄', 'Baguette']];
 /* Objets prêts à ajouter (modifiables ensuite). */
 const PRESETS = [
-  { name: 'Potion de soin', kind: 'potion', desc: 'Rend 1d4 + 1 PV.' },
-  { name: 'Potion de vigueur', kind: 'potion', desc: '+2 au prochain jet d\'AGI.' },
-  { name: 'Antidote', kind: 'potion', desc: 'Guérit le poison.' },
+  { name: 'Bouillon d’edelweiss', kind: 'food', desc: 'Rend 1d4 + 1 PV.' },
+  { name: 'Rivellum rouge', kind: 'potion', desc: 'Pétillant : agit en premier au prochain tour, et ne peut pas être Déséquilibré pendant la scène.' },
+  { name: 'Tisane de gentiane', kind: 'food', desc: 'Retire Empoisonné.' },
   { name: 'Chocolat suisse', kind: 'food', desc: 'Rend 1 PV et chasse la peur.' },
   { name: 'Objet précieux', kind: 'tresor', val: 30, desc: 'À envoyer à l\'expertise gobeline (🏦).' },
 ];

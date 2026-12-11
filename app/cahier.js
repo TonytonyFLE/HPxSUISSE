@@ -56,9 +56,10 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
       ${COURSES.map(c => tocLine(m, c, nav)).join('')}
       <div class="ck-toc-h">Notes</div>
       ${EXTRA.map(c => tocLine(m, c, nav)).join('')}
-      ${m.trombi || m.codex || m.potions || m.album ? '<div class="ck-toc-h">Références</div>' : ''}
+      ${m.trombi || m.codex || m.potions || m.cuisine || m.album ? '<div class="ck-toc-h">Références</div>' : ''}
       ${m.codex ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'codex' ? ' on' : ''}" data-go="sec" data-sec="codex"><span>📖</span><b>Codex des sorts</b><small>${m.codex.spells.filter(s => s.known).length}</small></button>` : ''}
       ${m.potions ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'registre' ? ' on' : ''}" data-go="sec" data-sec="registre"><span>🧪</span><b>Registre des potions</b><small>${m.potions.recipes.filter(r => r.known).length}</small></button>` : ''}
+      ${m.cuisine ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'recettes' ? ' on' : ''}" data-go="sec" data-sec="recettes"><span>🍲</span><b>Livre de cuisine</b><small>${m.cuisine.recipes.filter(r => r.known).length}</small></button>` : ''}
       ${m.album ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'album' ? ' on' : ''}" data-go="sec" data-sec="album"><span>🃏</span><b>Album de stickers</b><small>${m.album.slots.filter(s => s.found).length}/${m.album.slots.length}</small></button>` : ''}
       ${m.trombi ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'trombi' ? ' on' : ''}" data-go="sec" data-sec="trombi"><span>👥</span><b>Trombinoscope</b><small>${m.trombi.people.filter(p => p.known).length}</small></button>` : ''}
     </nav>`;
@@ -78,6 +79,8 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
     main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">📖 Codex des sorts</span>${gm ? '<small>ce que voit ce joueur (✨ = dans sa fiche)</small>' : ''}</div>` + window.HSM_codex.draw(m.codex, nav, { gm: false });
   } else if (nav.sec === 'registre' && m.potions && window.HSM_potions) {
     main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">🧪 Registre des potions</span>${gm ? '<small>ce que voit ce joueur, et ses ingrédients</small>' : ''}</div>` + window.HSM_potions.draw(m.potions, nav, {});
+  } else if (nav.sec === 'recettes' && m.cuisine && window.HSM_cuisine) {
+    main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">🍲 Livre de cuisine</span>${gm ? '<small>ce que voit ce joueur, et ses ingrédients</small>' : ''}</div>` + window.HSM_cuisine.draw(m.cuisine, nav, {});
   } else if (nav.sec === 'album' && m.album && window.HSM_album) {
     main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">🃏 Album de stickers</span>${gm ? '<small>ce que voit ce joueur</small>' : ''}</div>` + window.HSM_album.draw(m.album, nav, {});
   } else if (nav.sec === 'trombi' && m.trombi && window.HSM_trombi) {
@@ -223,8 +226,9 @@ if (H.viewer) {
     if (!m) return;
     const tk = e.target.closest('[data-ptick]');
     if (tk) { // ingrédient coché : tout de suite ici, puis chez le MJ
-      const rid = tk.closest('[data-recipe-page]').dataset.recipePage, r = m.potions && m.potions.recipes.find(x => x.id === rid), k = +tk.dataset.ptick;
-      if (r && r.ingr[k] && r.ingr[k].have !== 'inv') { r.ingr[k].have = tk.checked ? 'tick' : ''; r.ready = r.ingr.every(i => i.have); send({ op: 'ptick', recipe: rid, k, v: tk.checked }); render(); }
+      const cu = nav.sec === 'recettes', reg = cu ? m.cuisine : m.potions;
+      const rid = tk.closest('[data-recipe-page]').dataset.recipePage, r = reg && reg.recipes.find(x => x.id === rid), k = +tk.dataset.ptick;
+      if (r && r.ingr[k] && r.ingr[k].have !== 'inv') { r.ingr[k].have = tk.checked ? 'tick' : ''; r.ready = r.ingr.every(i => i.have); send({ op: cu ? 'ctick' : 'ptick', recipe: rid, k, v: tk.checked }); render(); }
       return;
     }
     if (navClick(e, nav, m)) { render(); return; }
@@ -313,6 +317,7 @@ function model(pj, srcOf) {
     // Le MJ voit ici ce que voit le joueur (sorts révélés + ceux de sa fiche), le codex complet est dans l'onglet 📖 Codex.
     codex: !window.HSM_codex || !given ? null : window.HSM_codex.public(pj),
     potions: !window.HSM_potions || !given ? null : window.HSM_potions.public(pj, b.ptick),
+    cuisine: !window.HSM_cuisine || !given ? null : window.HSM_cuisine.public(pj, b.ctick),
     album: !window.HSM_album || !given ? null : window.HSM_album.public(pj, srcOf) };
 }
 function findPage(pj, id) {
@@ -336,8 +341,9 @@ function fromPlayer(pj, msg) {
     if (msg.op === 'name' || (msg.op === 'add' && msg.sec !== 'libre')) return;
     if (msg.op !== 'add') { const p = findPage(pj, String(msg.pg || '')); if (!p || p.sec !== 'libre') return; }
   }
-  if (msg.op === 'ptick') {
-    if (!window.HSM_potions || !window.HSM_potions.tick(book(pj), String(msg.recipe || ''), +msg.k, !!msg.v)) return;
+  if (msg.op === 'ptick' || msg.op === 'ctick') {
+    const R = msg.op === 'ctick' ? window.HSM_cuisine : window.HSM_potions;
+    if (!R || !R.tick(book(pj), String(msg.recipe || ''), +msg.k, !!msg.v)) return;
     H.save(); render(); return;
   }
   if (msg.op === 'tnote') {
@@ -368,9 +374,10 @@ document.body.appendChild(dlg);
 const TB = '__trombi'; // onglet du trombinoscope dans la fenêtre du MJ
 const CX = '__codex'; // onglet du codex des sorts
 const PT = '__potions'; // onglet du registre des potions
+const CU = '__cuisine'; // onglet du livre de cuisine
 const AL = '__album'; // onglet de l'album de stickers
-const REF = [TB, CX, PT, AL];
-const ui = { pj: null, navs: {}, tbnav: { tf: 'eleve', person: null }, cxnav: { cf: 'all', spell: null }, ptnav: { pf: 'all', recipe: null }, alnav: { sticker: null } };
+const REF = [TB, CX, PT, CU, AL];
+const ui = { pj: null, navs: {}, tbnav: { tf: 'eleve', person: null }, cxnav: { cf: 'all', spell: null }, ptnav: { pf: 'all', recipe: null }, cunav: { pf: 'all', recipe: null }, alnav: { sticker: null } };
 const navOf = pj => ui.navs[pj] || (ui.navs[pj] = { view: 'cover', sec: 'sortileges', i: 0, expect: 0 });
 
 function render() {
@@ -380,6 +387,7 @@ function render() {
   const tabs = list.map(c => `<button class="ck-tab${c.id === ui.pj ? ' on' : ''}" data-pj="${esc(c.id)}">${esc(c.name || 'Sans nom')}</button>`).join('') +
     (window.HSM_codex ? `<button class="ck-tab tb-tab${ui.pj === CX ? ' on' : ''}" data-pj="${CX}">📖 Codex</button>` : '') +
     (window.HSM_potions ? `<button class="ck-tab tb-tab${ui.pj === PT ? ' on' : ''}" data-pj="${PT}">🧪 Potions</button>` : '') +
+    (window.HSM_cuisine ? `<button class="ck-tab tb-tab${ui.pj === CU ? ' on' : ''}" data-pj="${CU}">🍲 Cuisine</button>` : '') +
     (window.HSM_album ? `<button class="ck-tab tb-tab${ui.pj === AL ? ' on' : ''}" data-pj="${AL}">🃏 Stickers</button>` : '') +
     (window.HSM_trombi ? `<button class="ck-tab tb-tab${ui.pj === TB ? ' on' : ''}" data-pj="${TB}">👥 Trombinoscope</button>` : '');
   const head = `<div class="ck-head"><strong>📓 Cahiers magiques</strong><span class="ck-tabs">${tabs}</span><button data-close class="primary">Fermer</button></div>`;
@@ -408,6 +416,15 @@ function render() {
         <button data-pt="open" class="${open ? '' : 'primary'}">${open ? 'Le cacher aux joueurs' : 'Le montrer aux joueurs'}</button>
       </div>`;
     paint(dlg, head + bar + `<div class="tb-gm">${P.draw(P.forGM(), ui.ptnav, { gm: true, editor: true })}</div>`, { pages: [], shared: [], name: '' });
+    return;
+  }
+  if (ui.pj === CU) {
+    const P = window.HSM_cuisine, open = P.isOpen();
+    const bar = `<div class="ck-give${open ? ' on' : ''}">
+        <span>${open ? '✅ Les joueurs voient le livre de cuisine dans leur cahier (s’ils ont reçu le cahier), avec seulement les recettes révélées et les ingrédients de la Tuppermagie.' : '🍲 Le livre de cuisine est caché aux joueurs.'}</span>
+        <button data-pt="open" class="${open ? '' : 'primary'}">${open ? 'Le cacher aux joueurs' : 'Le montrer aux joueurs'}</button>
+      </div>`;
+    paint(dlg, head + bar + `<div class="tb-gm">${P.draw(P.forGM(), ui.cunav, { gm: true, editor: true })}</div>`, { pages: [], shared: [], name: '' });
     return;
   }
   if (ui.pj === AL) {
@@ -440,10 +457,12 @@ dlg.addEventListener('click', e => {
   if (ui.pj === TB) { window.HSM_trombi.gmClick(e, ui.tbnav, render); return; }
   if (ui.pj === CX) { window.HSM_codex.gmClick(e, ui.cxnav, render); return; }
   if (ui.pj === PT) { window.HSM_potions.gmClick(e, ui.ptnav, render); return; }
+  if (ui.pj === CU) { window.HSM_cuisine.gmClick(e, ui.cunav, render); return; }
   if (ui.pj === AL) { window.HSM_album.gmClick(e, ui.alnav, render); return; }
   if (!ui.pj) return;
   const tk = e.target.closest('[data-ptick]');
-  if (tk && window.HSM_potions) { if (window.HSM_potions.tick(book(ui.pj), tk.closest('[data-recipe-page]').dataset.recipePage, +tk.dataset.ptick, tk.checked)) { H.save(); render(); } return; }
+  const R = navOf(ui.pj).sec === 'recettes' ? window.HSM_cuisine : window.HSM_potions;
+  if (tk && R) { if (R.tick(book(ui.pj), tk.closest('[data-recipe-page]').dataset.recipePage, +tk.dataset.ptick, tk.checked)) { H.save(); render(); } return; }
   const nav = navOf(ui.pj), m = model(ui.pj, H.imageSrc);
   if (navClick(e, nav, m)) { render(); return; }
   const a = e.target.closest('[data-a]'); if (!a) return;
@@ -460,6 +479,7 @@ dlg.addEventListener('click', e => {
 dlg.addEventListener('change', async e => {
   if (ui.pj === CX) { if (window.HSM_codex.gmInput(e, ui.cxnav) === 'redraw') render(); return; }
   if (ui.pj === PT) { if (window.HSM_potions.gmInput(e, ui.ptnav) === 'redraw') render(); return; }
+  if (ui.pj === CU) { if (window.HSM_cuisine.gmInput(e, ui.cunav) === 'redraw') render(); return; }
   if (ui.pj === AL) { if (window.HSM_album.gmInput(e, ui.alnav) === 'redraw') render(); return; }
   if (e.target.dataset.a !== 'img-file') return;
   const p = curPage(); const files = [...e.target.files]; e.target.value = '';
@@ -470,6 +490,7 @@ dlg.addEventListener('input', e => {
   if (ui.pj === TB) { if (window.HSM_trombi.gmInput(e, ui.tbnav) === 'redraw') render(); return; }
   if (ui.pj === CX) { if (window.HSM_codex.gmInput(e, ui.cxnav) === 'redraw') render(); return; }
   if (ui.pj === PT) { if (window.HSM_potions.gmInput(e, ui.ptnav) === 'redraw') render(); return; }
+  if (ui.pj === CU) { if (window.HSM_cuisine.gmInput(e, ui.cunav) === 'redraw') render(); return; }
   if (ui.pj === AL) { if (window.HSM_album.gmInput(e, ui.alnav) === 'redraw') render(); return; }
   const el = e.target.closest('[data-f]'); if (!el || !ui.pj) return;
   const f = el.dataset.f;

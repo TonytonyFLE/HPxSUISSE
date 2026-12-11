@@ -35,7 +35,7 @@ function render() {
   const stat = v => `${(+v || 0) >= 0 ? '+' : '−'}${Math.abs(+v || 0)}`;
   const slots = (Array.isArray(c.slots) ? c.slots : []).map(sl => sl && sl.open
     ? `<div class="ms-slot open"><span class="ms-ic">✨</span><div><b>${esc(sl.name)}</b>${sl.desc ? `<small>${esc(sl.desc)}</small>` : ''}</div></div>`
-    : `<div class="ms-slot"><span class="ms-ic">🔒</span><b>${sl && +sl.lvl > 0 ? 'Lv. ' + (+sl.lvl) : '???'}</b></div>`).join('');
+    : `<div class="ms-slot"><span class="ms-ic">🔒</span><b>${sl && +sl.lvl > 0 ? 'Lv. ' + String(+sl.lvl).replace('.', ',') : '???'}</b></div>`).join('');
   const col = v => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) ? v : '';
   const equip = Array.isArray(c.equip) && c.equip.some(q => q && (safeSrc(q.src) || q.name)) ? `<div class="ms-equip">${c.equip.filter(q => q && typeof q === 'object' && !(q.k === 'layer' && !safeSrc(q.src) && !q.name)).slice(0, 6).map(q =>
     `<div class="ms-eq${safeSrc(q.src) ? '' : ' empty'}"${col(q.col) ? ` style="border-color:${col(q.col)}"` : ''}>${safeSrc(q.src) ? `<img src="${esc(safeSrc(q.src))}" alt="">` : `<span class="ms-eq-ic">${esc(q.ic)}</span>`}
@@ -64,7 +64,7 @@ function render() {
       <div class="ms-head"><span class="ms-name">${esc(c.name)}</span><span class="ms-bar"><i style="width:${pct}%"></i></span></div>
       <div class="ms-body">
         ${safeSrc(c.portrait) ? `<img class="ms-portrait" src="${esc(safeSrc(c.portrait))}" alt="">` : '<div class="ms-portrait"></div>'}
-        <div class="ms-info"><span class="ms-hp">${+c.hp || 0}/${+c.hpMax || 0}</span>${c.role ? `<span class="ms-role">${esc(c.role)}</span>` : ''}${c.house ? `<span class="ms-house">${esc(c.house)}</span>` : ''}<span class="ms-lv">Lv. ${+c.level || 1}</span><span class="ms-gold" title="Bourse">🪙 ${+c.gold || 0} Batzen</span></div>
+        <div class="ms-info"><span class="ms-hp">${+c.hp || 0}/${+c.hpMax || 0}</span>${c.role ? `<span class="ms-role">${esc(c.role)}</span>` : ''}${c.house ? `<span class="ms-house">${esc(c.house)}</span>` : ''}<span class="ms-lv">Lv. ${String(+c.level || 1).replace('.', ',')}${+c.stars ? ` · ⭐ ${+c.stars}` : ''}</span><span class="ms-gold" title="Bourse">🪙 ${+c.gold || 0} Batzen</span></div>
       </div>
     </div>
     ${equip}
