@@ -12,33 +12,41 @@ if (!H) return;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeSrc = s => typeof s === 'string' && /^(data:image\/|assets\/|https?:|blob:)/.test(s);
 const uid = () => Math.random().toString(36).slice(2, 10);
-const RARITY = { commun: { n: 'Commun', ic: '⚪' }, holo: { n: 'Holo', ic: '🌈' }, maudit: { n: 'Maudit', ic: '💀' } };
+/* Raretés (règle validée par Tony) : les stickers ne soignent jamais (c'est le rôle des Tuppermagies de Björn),
+   ils donnent un bonus à un allié ou un malus à un ennemi.
+   - Commun : +1 ou −1 pendant 1 tour.  - Rare (holo ou maudit) : avantage ou désavantage pendant toute la scène.
+   - Légendaire : un effet unique, une seule fois.
+   Un seul sticker actif par personnage (le nouveau remplace l'ancien) ; il se décolle quand son effet est fini, sans réutilisation.
+   Maudit : sur 1 à 3 au d20 de pose, l'effet se retourne (il frappe la lanceuse ou profite à l'ennemi). */
+const RARITY = { commun: { n: 'Commun', ic: '⚪' }, holo: { n: 'Rare', ic: '🌈' }, maudit: { n: 'Rare maudit', ic: '💀' }, legendaire: { n: 'Légendaire', ic: '🌟' } };
+const RULE = 'Un seul sticker actif par personnage : le nouveau remplace l’ancien. Il se décolle quand son effet est fini (pas de réutilisation). Commun : ±1 pendant 1 tour. Rare : avantage ou désavantage toute la scène. Légendaire : un effet unique. Maudit : sur 1 à 3 au d20 de pose, l’effet se retourne.';
+const M = ' Maudit : sur 1 à 3, il se retourne contre la lanceuse.';
 
-/* Cases de départ, dans l'ordre de l'album. Les effets sont une première proposition. */
+/* Cases de départ, dans l'ordre de l'album. */
 const STICKERS = [
-  ['sticker-communs-01', 'commun', 'Tête de mort', 'Empoisonné pendant 1 tour (1d4 dégâts au début de son tour).'],
-  ['sticker-communs-02', 'commun', 'Éclair de givre', 'Gelé pendant 1 tour.'],
-  ['sticker-communs-03', 'commun', 'Flamme', 'Brûlé pendant 1 tour (1d4 dégâts).'],
-  ['sticker-communs-04', 'commun', 'Lune dormeuse', 'Endormi pendant 1 tour (se réveille si on le touche).'],
-  ['sticker-communs-05', 'commun', 'Smiley', 'Hilare pendant 1 tour : ne peut pas lancer de sort.'],
-  ['sticker-communs-06', 'commun', 'Verre renversé', 'Déséquilibré pendant 1 tour.'],
-  ['sticker-communs-07', 'commun', 'Spirale', 'Tournis : la cible tombe À terre.'],
-  ['sticker-communs-08', 'commun', 'Cœur scintillant', 'Collé sur un allié : il récupère 1d4 PV.'],
-  ['sticker-communs-09', 'commun', 'Araignée', 'Une toile colle la cible au sol : Collé pendant 1 tour.'],
-  ['stickers-holo-01', 'holo', 'Tête de mort holo', 'Empoisonné pendant 2 tours, 1d6 dégâts par tour.'],
-  ['stickers-holo-02', 'holo', 'Éclair holo', '1d6 dégâts, et la cible tombe À terre.'],
-  ['stickers-maudits-01', 'maudit', 'Crâne maudit', 'Empoisonné pendant 2 tours. Maudit : sur 1 à 3 au d20, il se colle sur la lanceuse.'],
-  ['stickers-maudits-02', 'maudit', 'Foudre rouge', '1d8 dégâts et À terre. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-03', 'maudit', 'Flocon noir', 'Gelé pendant 2 tours. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-04', 'maudit', 'Feu follet', 'Brûlé pendant 2 tours. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-05', 'maudit', 'Brasier vert', 'Brûlé et Aveuglé pendant 1 tour. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-06', 'maudit', 'Lune noire', 'Endormi pendant 2 tours, même si on le touche. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-07', 'maudit', 'Sourire fêlé', 'Hilare pendant 2 tours. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-08', 'maudit', 'Pentacle', '−2 à tous les jets de la cible pendant la scène. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-09', 'maudit', 'Vortex', 'Le porteur devient Invisible pendant 1 tour. Maudit : sur 1 à 3, c’est la cible qui disparaît.'],
-  ['stickers-maudits-10', 'maudit', 'Spirale maudite', 'Déséquilibré pendant 2 tours. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-11', 'maudit', 'Œil fermé', 'Aveuglé pendant 2 tours. Maudit : sur 1 à 3, il se colle sur la lanceuse.'],
-  ['stickers-maudits-12', 'maudit', 'Bouclier brisé', 'Brise une protection (bouclier, sort de défense, porte scellée). Maudit : sur 1 à 3, c’est la protection du groupe qui casse.'],
+  ['sticker-communs-01', 'commun', 'Tête de mort', 'Sur un ennemi : −1 à tous ses jets pendant 1 tour (nausée).'],
+  ['sticker-communs-02', 'commun', 'Éclair de givre', 'Sur un ennemi : −1 AGI pendant 1 tour (doigts gelés).'],
+  ['sticker-communs-03', 'commun', 'Flamme', 'Sur un allié : +1 à son prochain jet d’attaque ou de sort (1 tour).'],
+  ['sticker-communs-04', 'commun', 'Lune dormeuse', 'Sur un ennemi : −1 VOL pendant 1 tour (il bâille).'],
+  ['sticker-communs-05', 'commun', 'Smiley', 'Sur un allié : +1 CHA pendant 1 tour.'],
+  ['sticker-communs-06', 'commun', 'Verre renversé', 'Sur un ennemi : −1 AGI pendant 1 tour (il glisse).'],
+  ['sticker-communs-07', 'commun', 'Spirale', 'Sur un ennemi : −1 INT pendant 1 tour (tournis).'],
+  ['sticker-communs-08', 'commun', 'Cœur scintillant', 'Sur un allié : +1 VOL pendant 1 tour (courage, pas de soin).'],
+  ['sticker-communs-09', 'commun', 'Araignée', 'Sur un ennemi : −1 à ses déplacements et à l’AGI pendant 1 tour (toile).'],
+  ['stickers-holo-01', 'holo', 'Tête de mort holo', 'Sur un ennemi : désavantage à ses jets de VOL pendant toute la scène.'],
+  ['stickers-holo-02', 'holo', 'Éclair holo', 'Sur un allié : avantage à ses jets d’AGI pendant toute la scène.'],
+  ['stickers-maudits-01', 'maudit', 'Crâne maudit', 'Sur un ennemi : désavantage à ses attaques pendant toute la scène.' + M],
+  ['stickers-maudits-02', 'legendaire', 'Foudre rouge', 'Sur un allié : sa prochaine attaque touche d’office et fait le maximum de dégâts.' + M],
+  ['stickers-maudits-03', 'maudit', 'Flocon noir', 'Sur un ennemi : désavantage en AGI pendant toute la scène.' + M],
+  ['stickers-maudits-04', 'maudit', 'Feu follet', 'Sur un allié : avantage à ses sorts d’attaque pendant toute la scène.' + M],
+  ['stickers-maudits-05', 'maudit', 'Brasier vert', 'Sur un ennemi : désavantage en INT pendant toute la scène.' + M],
+  ['stickers-maudits-06', 'legendaire', 'Lune noire', 'Sur un ennemi : il passe son prochain tour, sans rien faire.' + M],
+  ['stickers-maudits-07', 'maudit', 'Sourire fêlé', 'Sur un ennemi : désavantage en CHA pendant toute la scène (il ne peut plus garder son sérieux).' + M],
+  ['stickers-maudits-08', 'legendaire', 'Pentacle', 'Sur un allié : il ignore complètement la prochaine attaque ou le prochain sort qui le vise.' + M],
+  ['stickers-maudits-09', 'legendaire', 'Vortex', 'Sur un allié : il échange sa place avec n’importe quel personnage visible et ne peut pas être visé avant son prochain tour.' + M],
+  ['stickers-maudits-10', 'maudit', 'Spirale maudite', 'Sur un ennemi : désavantage en VOL pendant toute la scène.' + M],
+  ['stickers-maudits-11', 'maudit', 'Œil fermé', 'Sur un ennemi : désavantage à tout ce qui demande de voir (viser, repérer) pendant toute la scène.' + M],
+  ['stickers-maudits-12', 'legendaire', 'Bouclier brisé', 'Brise une protection d’un coup (bouclier, sort de défense, porte scellée).' + M.replace('contre la lanceuse', 'contre le groupe : c’est sa protection qui casse')],
 ].map(([img, rarity, name, effect]) => ({ id: 'k-' + img.replace(/^stickers?-/, ''), img: 's-' + img, rarity, name, effect }));
 
 /* ---------- Dessin (commun) ----------
@@ -59,7 +67,7 @@ function draw(a, nav, { gm = false, editor = false } = {}) {
   for (let i = 0; i < list.length; i += 12) pages.push(list.slice(i, i + 12));
   return `<div class="tb al">
     <div class="al-top"><span class="al-count">${list.filter(x => x.found).length} / ${list.length}</span>
-      ${['commun', 'holo', 'maudit'].map(r => `<small class="al-leg al-leg-${r}">${RARITY[r].ic} ${list.filter(x => x.found && x.rarity === r).length}${gm ? '/' + list.filter(x => x.rarity === r).length : ''}</small>`).join('')}</div>
+      ${[['commun', ['commun']], ['holo', ['holo', 'maudit']], ['legendaire', ['legendaire']]].map(([r, ks]) => `<small class="al-leg al-leg-${r}" title="${esc(RARITY[r].n)}">${RARITY[r].ic} ${list.filter(x => x.found && ks.includes(x.rarity)).length}${gm ? '/' + list.filter(x => ks.includes(x.rarity)).length : ''}</small>`).join('')}</div>
     ${editor ? `<div class="tb-tools">
         <button data-al="add">+ Case</button>
         <span class="tb-hint">Clic sur une case : coller le sticker (trouvé), le modifier, changer son image…</span>
@@ -76,6 +84,7 @@ function drawSticker(s) {
       <h3>n° ${s.no} · ${esc(s.name)}</h3>
       <p class="tb-meta">${r.ic} ${r.n}</p>
       <p class="cx-effect">${esc(s.effect)}</p>
+      <p class="tb-hint">${esc(RULE)}</p>
     </div>
   </div>`;
 }

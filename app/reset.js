@@ -2,7 +2,7 @@
    Pour tester une partie avec n'importe qui, puis revenir à l'état de départ.
    - Remis à zéro : tables et scènes posées, carton titre, fiches des PJ (PV, niveau, médailles,
      caractéristiques, maison, équipement, poches, nom et tête choisis), PV des PNJ (remis au max),
-     sac magique, cahiers des joueurs, ce qui a été révélé (trombinoscope, codex, potions, stickers,
+     sac magique, bureau d'évaluation (expertises en cours, médailles achetées, fée), cahiers des joueurs, ce qui a été révélé (trombinoscope, codex, potions, stickers,
      plan), cases cochées et parties jouées de la Séance, événements cochés, horloge (lundi 07:45),
      propositions des téléphones. Les téléphones connectés redemandent leur personnage.
    - Gardé : scènes prêtes, textes de la Séance modifiés et séances ajoutées, intrigue et notes du
@@ -56,6 +56,7 @@ function fresh(old) {
     });
     if (n.bag && typeof n.bag === 'object') n.bag = { cap: n.bag.cap, access: n.bag.access, items: [] };
     delete n.pantry; // compartiment à ingrédients de la Tuppermagie
+    if (n.eco && typeof n.eco === 'object') n.eco = { commission: n.eco.commission }; // expertises, médailles achetées, fée
     if (Array.isArray(n.events)) n.events.forEach(e => { if (e) e.done = false; });
     if (n.session && typeof n.session === 'object') { n.session.checks = {}; n.session.played = {}; }
   }
@@ -70,7 +71,7 @@ function fresh(old) {
   delete st.cahiers;
   st.players = { open: false, pending: {} };
   // Horloge : retour au lundi 07:45 (emploi du temps et réglages gardés).
-  if (st.clock && typeof st.clock === 'object') { delete st.clock.day; delete st.clock.min; }
+  if (st.clock && typeof st.clock === 'object') { delete st.clock.day; delete st.clock.min; delete st.clock.elapsed; delete st.clock.last; }
   for (const k of Object.keys(st)) if (st[k] === undefined) delete st[k];
   return st;
 }

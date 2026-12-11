@@ -9,13 +9,14 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10);
 const STATS = [['int', 'INT'], ['cha', 'CHA'], ['agi', 'AGI'], ['vol', 'VOL']];
-/* Médailles du financier (Delia) : 1 gagnée par affrontement, 3 au plus. Après un jet raté, elle en dépense une
+/* Médailles du financier (Delia) : très rares (un exploit, un boss), ou achetées au Bureau d'évaluation (app/economy.js), 3 au plus. Après un jet raté, elle en dépense une
    et lance la pièce : pile = elle relance. Le résultat s'affiche en grand sur la scène et sur les téléphones.
    Secret du MJ : c'est une bénédiction gobeline (Banque Cantonale Gobeline), qu'elle ignore au début. */
 const MEDAL_MAX = 3;
-const MEDAL_RULE = 'Médailles (3 max) : 1 gagnée par affrontement. Après un jet raté, dépense une médaille et lance la pièce : pile = tu relances.';
+const MEDAL_RULE = 'Médailles (3 max) : très rares, gagnées sur un exploit ou achetées au Bureau d\'évaluation (15 Batzen, puis ~20 % de plus à chaque achat). Après un jet raté, dépense une médaille et lance la pièce : pile = tu relances.';
 const OLD_FIN = { skills: 'Audit Magique (INT+CHA) : identifier la valeur ou le risque.\nNégociation Helvétique (CHA) : réduire un prix, influencer un PNJ.\nOptimisation Fiscale (INT) : détourner ou économiser une ressource.',
   itemDesc: 'Récupéré au coffre UMS. Starter : Livre de comptes magiques.' };
+const OLD_MEDAL_RULE = 'Médailles (3 max) : 1 gagnée par affrontement. Après un jet raté, dépense une médaille et lance la pièce : pile = tu relances.';
 const hasMedals = c => c && c.kind === 'PJ' && c.role === 'financier';
 /* Spécialités (document « Projet Dnd ») */
 const ROLES = {
@@ -54,10 +55,11 @@ function fillSheet(c) {
   if (c.skills == null) c.skills = R ? R.skills : '';
   if (c.item == null) c.item = R ? R.item : '';
   if (c.itemDesc == null) c.itemDesc = R ? R.itemDesc : '';
-  if (c.inventory == null) c.inventory = 'Baguette de pain\n50 pièces d\'or';
+  if (c.inventory == null) c.inventory = 'Baguette de pain';
   if (c.role === 'financier') { // anciennes fiches : le livre de comptes devient le médaillier
     if (c.skills === OLD_FIN.skills) c.skills = ROLES.financier.skills;
     if (c.itemDesc === OLD_FIN.itemDesc) c.itemDesc = ROLES.financier.itemDesc;
+    if (typeof c.skills === 'string' && c.skills.includes(OLD_MEDAL_RULE)) c.skills = c.skills.replace(OLD_MEDAL_RULE, MEDAL_RULE);
   }
   if (hasMedals(c) && c.medals == null) c.medals = 0;
   return c;
@@ -88,6 +90,8 @@ const pjKey = c => { if (!WR || !c || c.kind !== 'PJ') return null; if (c.body &
 const headOf = c => { const k = pjKey(c); return k && c.head && (WR.pjs[k].heads || []).some(h => h.id === c.head) ? c.head : ''; };
 function dressOfSheet(c) {
   const lay = EQ && c.layer ? EQ.get(c.layer) : null, out = EQ && c.outfit ? EQ.get(c.outfit) : null, w = EQ && c.wand ? EQ.get(c.wand) : null;
+  // Habits civils (début de l'histoire, avant l'achat des robes) : pas de par-dessus ni d'effet de robe.
+  if (c.civil) return { layer: 'civil', robe: '', rar: '', wand: w ? w.look || 'blanc' : 'blanc', head: headOf(c), name: String(c.name || '').trim() };
   return { layer: c.layer ? (lay ? EQ.dressOf(lay) : 'socle') : 'socle', robe: out ? out.look || '' : '', rar: out ? out.r : '', wand: w ? w.look || 'blanc' : 'blanc',
     head: headOf(c), name: String(c.name || '').trim() };
 }
@@ -223,10 +227,10 @@ function renderSheets(n) {
         <label>PV<span class="stepper"><button data-a="hp-">−</button><b>${c.hp}/${c.hpMax}</b><button data-a="hp+">+</button></span><button class="roll" data-a="hpmax" title="PV max +1">max+</button></label>
       </div>
       <div class="sh-roll" hidden></div>
-      ${hasMedals(c) ? `<div class="sh-medals" title="1 médaille par affrontement, ${MEDAL_MAX} au plus. Après un jet raté : dépense une médaille, pile = relance.">
+      ${hasMedals(c) ? `<div class="sh-medals" title="Médailles rares (exploit, boss) ou achetées au Bureau d'évaluation (onglet Inventaire), ${MEDAL_MAX} au plus. Après un jet raté : dépense une médaille, pile = relance.">
         <span class="sh-sub">🏅 Médailles</span>
         <span class="md-pips">${Array.from({ length: MEDAL_MAX }, (_, i) => `<i class="${i < c.medals ? 'on' : ''}">🏅</i>`).join('')}</span>
-        <span class="stepper"><button data-a="md-" title="Retirer une médaille">−</button><b>${c.medals}/${MEDAL_MAX}</b><button data-a="md+" title="Affrontement gagné : +1 médaille">+</button></span>
+        <span class="stepper"><button data-a="md-" title="Retirer une médaille">−</button><b>${c.medals}/${MEDAL_MAX}</b><button data-a="md+" title="Exploit : +1 médaille">+</button></span>
         <button class="roll md-coin" data-a="coin" ${c.medals > 0 ? '' : 'disabled'} title="Après un jet raté : dépense une médaille et lance la pièce (vu par les joueurs)">🪙 Lancer la pièce</button>
       </div>` : ''}
       ${c.kind === 'PJ' ? `<div class="sh-row sh-lv">

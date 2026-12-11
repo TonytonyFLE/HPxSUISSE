@@ -84,7 +84,19 @@ function clock() {
   if (typeof c.watch !== 'string') c.watch = ''; // '' : montre du premier PJ équipé, 'none' : sans montre, sinon un objet
   if (!YEARS[c.year]) c.year = 1;
   if (!Array.isArray(st.timetable)) st.timetable = defaultTimetable(c.year);
+  if (!Number.isFinite(c.elapsed)) c.elapsed = 0; // minutes de jeu écoulées depuis le début (virements gobelins, soins)
+  if (!Number.isFinite(c.last)) c.last = c.day * DAY_MIN + c.min;
   return c;
+}
+/* Temps de jeu écoulé : l'horloge ne garde que le jour de la semaine, alors on compte à part les minutes
+   qui passent. Un saut en avant de moins de 3 jours et demi avance le compteur ; un réglage en arrière
+   (correction du MJ) le recule d'autant. Les virements dus (app/economy.js) tombent à ce moment-là. */
+function tick() {
+  const c = clock(), W = 7 * DAY_MIN, now = c.day * DAY_MIN + c.min;
+  let d = ((now - c.last) % W + W) % W; if (d > W / 2) d -= W;
+  c.last = now; if (!d) return;
+  c.elapsed = Math.max(0, c.elapsed + d);
+  if (d > 0 && window.HSM_eco && window.HSM_eco.onTime) window.HSM_eco.onTime();
 }
 // Avance l'horloge (minutes, négatif pour reculer) en changeant de jour si besoin.
 function advance(mins) {
@@ -256,7 +268,7 @@ function renderGM() {
     </tbody></table></div>`;
   if (focus) { const el = dlg.querySelector(`[data-f="${focus}"]`); if (el) el.focus(); }
 }
-function changed() { H.save(); renderGM(); }
+function changed() { tick(); H.save(); renderGM(); }
 
 dlg.addEventListener('click', e => {
   const a = e.target.closest('[data-add]');
@@ -308,7 +320,11 @@ window.HSM_clock = {
   public: pub,
   render: renderGM,
   // Appelé par le plan quand le groupe se déplace : n salles traversées.
-  move(n) { const c = clock(); const m = Math.max(0, n) * c.step; if (m) advance(m); return m; },
+  move(n) { const c = clock(); const m = Math.max(0, n) * c.step; if (m) { advance(m); tick(); } return m; },
+  // Minutes de jeu écoulées depuis le début de la partie, et l'heure qu'il sera dans « mins » minutes.
+  elapsed: () => clock().elapsed,
+  labelIn(mins) { const c = clock(), t = c.day * DAY_MIN + c.min + Math.max(0, Math.round(+mins || 0)), w = ((t % (7 * DAY_MIN)) + 7 * DAY_MIN) % (7 * DAY_MIN); return `${DAYS[Math.floor(w / DAY_MIN)].toLowerCase()} ${hm(w % DAY_MIN)}`; },
+  year: () => clock().year,
   label: () => { const c = clock(); return `${DAYS[c.day]} ${hm(c.min)}`; },
   watches,
   // Scènes préparées (app/prepared.js) : lire et régler l'heure d'un coup.
