@@ -201,6 +201,8 @@ Coche ce qui s'est passé. Ce qui n'est pas coché reste disponible : les joueur
 - [ ] Les PJ trouvent un premier passage secret sur le [[lieu:plan|Passage secret]].
 - [ ] Les PJ croisent Samuel à l'école et il leur rend un service.
   - Indice : il « passait par là » ; il sait toujours où ils sont.
+- [ ] Les PJ gagnent un fantôme informateur sur un palier (EV-COUL-06).
+  - Indice : Seppi ou Fridolin les abordent d'eux-mêmes, par curiosité ; Gottlieb ne parle qu'à ceux qui descendent seuls aux caves.
 
 ## Quêtes secondaires à placer
 - [ ] **Le stagiaire** : un apprenti de Grünwald a perdu une montre d'élève ; la retrouver rapporte un contact.
@@ -1116,6 +1118,21 @@ Décor : [[lieu:couloir vide|Couloir vertical]] · [[ambiance:danger|danger]]
 > Mattia lance un sort de croche-pied « pour rire ». Mara ne dit rien. Des pas approchent au bout du couloir.
 **Jets** : duel normal, 3 tours maximum · [[jet:AGI 13]] pour fuir avant le prof · [[jet:CHA 16]] pour arrêter avec des mots · [[jet:VOL 16]] pour voir que Jonas rate exprès.
 **Issues** : le prof arrive au tour 3 : −10 par duelliste, des deux côtés. Gagner sans se faire prendre : le respect des grands, et le perdant paie le pari, [[or:10 Batzen|+10]].
+
+## EV-COUL-06 · Les fantômes des paliers
+Décor : [[lieu:palier de l'étage 1|Palier de l'étage 1]], [[lieu:palier de l'étage 2|Palier de l'étage 2]] ou [[lieu:palier des caves|Palier des caves]] · [[ambiance:sombre|sombre]]
+**Quand** : toute l'année, dès que les PJ cherchent une info. Deux fantômes par palier ; on les trouve presque toujours là.
+> Un courant d'air froid traverse le palier. Une silhouette pâle s'arrête, vous regarde, et décide que vous valez la peine qu'on vous parle.
+**Les six informateurs** (caractère poussé au maximum, joue-le sans retenue) :
+- **[[pnj:Ulrich von Tobel|s-profs-fantomes-03]]** (étage 1), mercenaire bernois mort en 1515. *Vantard* : chaque histoire finit par « et je les ai tous vaincus », il triple tous les chiffres. *Sait* : les duels, les bagarres, les forces et faiblesses du trio de Mara. *Veut* : qu'on l'appelle « Capitaine » et qu'on applaudisse. *Dit* : « Douze contre moi seul ! Enfin, trois. Mais très grands. »
+- **[[pnj:Frau Adelheid Wyss|s-profs-fantomes-10]]** (étage 1), intendante de l'école en 1890. *Commère scandalisée* de tout, elle note dans un carnet invisible. *Sait* : les amitiés, les disputes, les amours, qui sort la nuit et avec qui. *Veut* : un ragot en échange d'un ragot. *Dit* : « Je ne dis rien, je constate. »
+- **[[pnj:Fridolin Blatter|s-profs-fantomes-06]]** (étage 2), moniteur de ski mort en 1924. *Hyperactif*, toujours essoufflé, il coupe la parole. *Sait* : les raccourcis, les escaliers qui bougent, les passages secrets, les horaires des profs. *Veut* : faire la course jusqu'au bout du couloir ([[jet:AGI 13]] pour le suivre). *Dit* : « Vite, vite, vite, on y va ! »
+- **[[pnj:Dame Ailis Mac Ruairí|s-profs-fantomes-07]]** (étage 2), harpiste écossaise de passage en 1760. *Tragique* : elle pleure à chaque phrase et répond en vers. *Sait* : tout ce qui se passe après le couvre-feu, qui rôde, quelles portes s'ouvrent. *Veut* : qu'on l'écoute chanter jusqu'au bout sans rire ([[jet:VOL 13]]). *Dit* : « Hélas, hélas, encore hélas… »
+- **[[pnj:Gottlieb Zurbriggen|s-profs-fantomes-12]]** (caves), affineur de fromage mort en 1953. *Paranoïaque* : il soupçonne tout le monde et chuchote des complots, dont la moitié sont vrais. *Sait* : qui descend aux sous-sols, l'edelweiss à sept pétales, les allers-retours de l'Infirmière. *Veut* : qu'on lui jure le secret et qu'on vérifie qu'on n'a pas été suivi. *Dit* : « Ils écoutent. Les meules écoutent. »
+- **[[pnj:Seppi|s-profs-fantomes-05]]** (caves), petit ramoneur mort en 1871, à 10 ans. *Farceur et menteur* : il ment une fois sur deux, et le dit après, ravi. *Sait* : les cachettes, les conduits, les objets perdus. *Veut* : des bonbons (un [[objet:Ricolum|s-ricola-01]] suffit) ou une bonne farce faite à un prof. *Dit* : « C'est vrai ! … Ou pas. »
+**Jets** : donner au fantôme ce qu'il veut = une vraie info, sans jet · sinon [[jet:CHA 13]] pour le faire parler, mais il exagère : ajoute un détail faux · [[jet:INT 13]] pour démêler le vrai du faux ensuite.
+**Issues** : un fantôme bien traité devient une source fidèle (coche-le dans l'année) ; vexé, il se tait jusqu'au chapitre suivant. Les fantômes ne mentent jamais à un PJ qui les a aidés à « finir » quelque chose qu'ils ont laissé en plan de leur vivant.
+! Ils sont dans le trombinoscope (onglet Fantômes) : révèle chacun à la première rencontre.
 ` },
 
 { id: 'ev-repas', kind: 'evenements', text: `# Événements : repas à la Grande Salle

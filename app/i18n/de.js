@@ -545,6 +545,8 @@ HSM_i18n.add('de', {
  "Problème réseau ({0}). Vérifie la connexion internet.": "Netzwerkproblem ({0}). Prüfe die Internetverbindung.",
  "Prochain :": "Als Nächstes:",
  "Prof de potions…": "Lehrkraft für Zaubertränke…",
+ "Fantômes": "Geister",
+ "Fantôme": "Geist",
  "Prof ou staff": "Lehrkraft oder Personal",
  "Profs et staff": "Lehrkräfte und Personal",
  "Préparation": "Zubereitung",

@@ -17,7 +17,7 @@ const safeSrc = s => (typeof s === 'string' && (/^(data:image\/|blob:)/.test(s) 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 const HOUSES = ['Schmitelingrrr', 'Zurichatt', 'Pescolupi', 'Barryland'];
-const KINDS = { eleve: 'Élèves', prof: 'Profs et staff' };
+const KINDS = { eleve: 'Élèves', prof: 'Profs et staff', fantome: 'Fantômes' };
 
 /* Staff de départ (une image par personne, prise dans la bibliothèque). */
 const STAFF = [
@@ -33,6 +33,16 @@ const STAFF = [
   { id: 'prof-histoire', name: 'Prof d’histoire de la magie', role: 'Histoire de la magie', img: 's-historien-magique-01' },
   { id: 'prof-droit', name: 'Prof de droit magique', role: 'Droit magique', img: 's-prof-droit-magique-04' },
   { id: 'prof-soins', name: 'Prof de soins aux créatures', role: 'Soins aux créatures magiques', img: 's-prof-soins-aux-creatures-magique-01' },
+];
+/* Fantômes informateurs des paliers (deux par palier). Images provisoires : planche « Profs fantômes »,
+   à remplacer par la planche « Fantomes des paliers » quand elle sera générée. */
+const GHOSTS = [
+  { id: 'ulrich', name: 'Ulrich von Tobel', role: 'Palier de l’étage 1', desc: 'Mercenaire bernois mort en 1515. Vantard : il triple tous les chiffres. Se fait appeler « Capitaine ».', img: 's-profs-fantomes-03' },
+  { id: 'adelheid', name: 'Frau Adelheid Wyss', role: 'Palier de l’étage 1', desc: 'Intendante de l’école en 1890. Commère scandalisée de tout : un ragot contre un ragot.', img: 's-profs-fantomes-10' },
+  { id: 'fridolin', name: 'Fridolin Blatter', role: 'Palier de l’étage 2', desc: 'Moniteur de ski mort en 1924. Hyperactif, toujours essoufflé, il parle trop vite.', img: 's-profs-fantomes-06' },
+  { id: 'ailis', name: 'Dame Ailis Mac Ruairí', role: 'Palier de l’étage 2', desc: 'Harpiste écossaise de passage en 1760. Tragique : elle pleure et répond en vers.', img: 's-profs-fantomes-07' },
+  { id: 'gottlieb', name: 'Gottlieb Zurbriggen', role: 'Palier des caves', desc: 'Affineur de fromage mort en 1953. Paranoïaque : il chuchote des complots.', img: 's-profs-fantomes-12' },
+  { id: 'seppi', name: 'Seppi', role: 'Palier des caves', desc: 'Petit ramoneur mort en 1871, à 10 ans. Farceur : il ment une fois sur deux.', img: 's-profs-fantomes-05' },
 ];
 /* Noms des figurants (dans l'ordre des planches, de gauche à droite). Modifiables par le MJ. */
 const FIG_NAMES = {
@@ -60,6 +70,7 @@ function defaults() {
   // Tant que sa planche n'est pas dans la garde-robe, il apparaît sans image (le MJ peut en glisser une).
   if (!(W.pjs || {}).samuel) out.push({ id: 'x-samuel', kind: 'eleve', name: 'Samuel Kägi', house: '', year: '4e année', role: '', desc: 'Accompagnant de la rentrée, préfet', img: '' });
   for (const s of STAFF) out.push({ id: 's-' + s.id, kind: 'prof', name: s.name, house: '', year: '', role: s.role, desc: '', img: s.img });
+  for (const g of GHOSTS) out.push({ id: 'g-' + g.id, kind: 'fantome', name: g.name, house: '', year: '', role: g.role, desc: g.desc, img: g.img });
   return out;
 }
 
@@ -71,7 +82,7 @@ function card(p, gm) {
   return `<button class="tb-card${p.known ? '' : ' unknown'}${p.house ? ' tb-h-' + p.house.toLowerCase() : ''}" data-person="${esc(p.id)}">
     <span class="tb-ph">${known && safeSrc(p.src) ? `<img src="${esc(p.src)}" alt="">` : '<i>?</i>'}</span>
     <b>${known ? esc(p.name || 'Sans nom') : '???'}</b>
-    <small>${known ? esc(p.kind === 'prof' ? p.role : [p.house, p.year].filter(Boolean).join(' · ')) : ''}</small>
+    <small>${known ? esc(p.kind !== 'eleve' ? p.role : [p.house, p.year].filter(Boolean).join(' · ')) : ''}</small>
   </button>`;
 }
 function draw(t, nav, { gm = false, editor = false } = {}) {
@@ -95,7 +106,7 @@ function draw(t, nav, { gm = false, editor = false } = {}) {
   return `<div class="tb">
     <div class="tb-filters">${filters}</div>
     ${editor ? `<div class="tb-tools">
-        <button data-tb="add" data-kind="${nav.tf}">+ ${nav.tf === 'prof' ? 'Prof ou staff' : 'Élève'}</button>
+        <button data-tb="add" data-kind="${nav.tf}">+ ${nav.tf === 'prof' ? 'Prof ou staff' : nav.tf === 'fantome' ? 'Fantôme' : 'Élève'}</button>
         <button data-tb="reveal-all" data-kind="${nav.tf}">Tout révéler</button>
         <button data-tb="hide-all" data-kind="${nav.tf}">Tout cacher</button>
         <span class="tb-hint">Clic sur une tête : la révéler, modifier son nom, sa maison, son image…</span>
@@ -110,7 +121,7 @@ function drawPerson(p, notes, gm) {
       <div class="tb-big">${safeSrc(p.src) ? `<img src="${esc(p.src)}" alt="">` : '<i>?</i>'}</div>
       <div class="tb-info">
         <h3>${esc(p.name || 'Sans nom')}</h3>
-        <p class="tb-meta">${esc([p.kind === 'prof' ? p.role : '', p.house, p.year].filter(Boolean).join(' · '))}</p>
+        <p class="tb-meta">${esc([p.kind !== 'eleve' ? p.role : '', p.house, p.year].filter(Boolean).join(' · '))}</p>
         ${p.desc ? `<p class="tb-desc">${esc(p.desc)}</p>` : ''}
         ${gm ? '' : `<label class="tb-notes">Mes notes<textarea data-f="tnote" data-person="${esc(p.id)}" maxlength="1500" placeholder="Ce que je sais sur cette personne…"></textarea></label>`}
         ${gm && notes[p.id] ? `<div class="tb-notes-ro"><b>Ses notes</b><p>${esc(notes[p.id])}</p></div>` : ''}
