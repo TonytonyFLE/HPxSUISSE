@@ -97,21 +97,22 @@ Le **cercle de l'edelweiss** (pin à sept pétales) veut réunir les sept symbol
 - **Pas d'or qui tombe du ciel** : les ennemis ne lâchent pas de pièces, ils lâchent des objets. L'argent vient des banques, des expertises, des missions et des petits boulots.
 
 ## Où acheter quoi
-- **Le Schräggässli (Lörrach)**, à la rentrée et pendant les vacances : robes et par-dessus (boutiques de vêtements, friperie), balais (Broom Broom Garage), cahiers, livres et papeterie (Orell Füsslium), montres et réparations (Horlogerie Grünwald), baguettes (Brot & Zauber, une seule par élève, remplacement 80 Or), potions de base (l'apothicaire).
+- **Le Schräggässli (Lörrach)**, à la rentrée et pendant les vacances : robes et par-dessus (boutiques de vêtements, friperie), balais (Broom Broom Garage), cahiers, livres et papeterie (Orell Füsslium), montres et réparations (Horlogerie Grünwald), baguettes (Brot & Zauber, une seule par élève, remplacement 80 Or), potions (l'apothicaire).
 - **Le village alpin**, les jours de sortie (samedi après-midi) : friandises, boissons, ingrédients de cuisine et de potions, stickers communs en paquets, petit matériel (gants, lanterne, corde).
 - **L'école** : l'intendance de Herr Furrer (location de balai 40 Or l'année, robe de rechange 50 Or, fournitures), la buvette de la cour (friandises et boissons), l'infirmerie (soins gratuits mais lents : une nuit sur place, et un mot aux parents), le stand de la place devant l'école (produits en promotion, et des missions).
 - **Le Bureau d'évaluation**, au fond du Sac magique (onglet Inventaire, 🏦) : expertise des objets précieux, vente de médailles. Tenu par la fée **Morwen**, esclave de **Maître Zwick**, gobelin estimateur.
 - **La boutique de contrebande** (3e année et plus, à faire trouver) : au fond des caves d'affinage du village, tenue par un gobelin noir charbon. Prix de 1re année, sans inflation, mais rien n'est garanti (voir plus bas).
 
 ## La grille des prix (1re et 2e année)
-- **Soins** : Chocolat suisse (rend 1 PV, chasse la peur) 6 Or · Potion de soin (rend 1d4 + 1 PV) 25 Or · Antidote 30 Or · Potion de vigueur 35 Or.
-- **Friandises et boissons** : 6 à 12 Or (chocolat ou Rivellum 6, Ricolum 8, assortiment 12).
+- **Soins** (les plats soignent, les potions donnent des capacités) : plat ou portion au marché 6 à 12 Or · chocolat suisse 6 Or.
+- **Potions** en boutique : facile 15 Or · moyenne 35 Or · difficile 70 Or.
+- **Friandises et boissons** : 6 à 12 Or (chocolat 6, Rivellum ou Ricolum 8, assortiment 12).
 - **Stickers** : paquet de 3 communs 10 Or · un rare (holo ou maudit) 40 Or chez un collectionneur · légendaire : jamais en boutique (trésor, quête, contrebande).
 - **Robes** : rapiécée 50 Or · classique 70 Or · finitions peu communes 120 Or · rares 250 Or.
 - **Par-dessus** (pulls, tabliers, gilets, écharpes) : 40 à 80 Or.
 - **Balais** : location 40 Or l'année · Minibrum 100 · Scopa 180 · CyberBroom 300 · réglage ou réparation 15 Or.
 - **Montres Swotch** : commune 60 · peu commune 120 · rare 250 · légendaire : pas à vendre.
-- **Ingrédients** : 5 à 20 Or pièce selon la rareté.
+- **Ingrédients** : communs 2 à 4 Or · peu communs 6 à 10 · rares 15 à 25.
 - **Cahier magique** : 30 Or. Manuels d'occasion : 10 Or.
 - **Médailles** : 15, 18, 22, 26, 31, 37, 45 Or…
 
@@ -125,15 +126,15 @@ Un objet précieux récupéré (après un combat, dans une cachette, dans un don
 
 ### Missions et objectifs secondaires
 - **Le stand de la place** : faire la promotion d'un produit (voir l'événement EV-DEH-05). 10 à 30 Or selon le jet, et un échantillon.
-- **Réussir en double** : un PJ qui réussit deux potions ou deux plats magiques dans le temps imparti du cours garde le second pour le revendre. Potion de soin 15 Or, plat simple 10 Or, recette rare 30 Or (à un élève, à la buvette, à l'infirmerie).
+- **Réussir en double** : un PJ qui réussit deux potions ou deux plats magiques dans le temps imparti du cours garde le second pour le revendre. On revend environ 60 % du prix boutique : potion facile 9 Or, moyenne 20, difficile 40 ; un plat 5 à 7 Or (à un élève, à la buvette, à l'infirmerie).
 - **Aider en situation critique** : sauver un élève, rattraper un balai fou, retrouver un objet perdu. 10 à 40 Or de récompense (parents reconnaissants, prof, commerçant), ou une faveur.
 - **Petits boulots** : une heure au four de Kessler (15 Or), nettoyer les balais d'Imboden (10 Or), ranger la réserve de Furrer (10 Or). Une fois par semaine de jeu.
 - **Revendre** : un objet du sac se revend à la moitié de son prix de boutique (stickers en double : 5 Or le commun, 20 Or le rare).
 
 ## L'équilibre : la règle du pouce
 Vise environ **30 à 50 Or par PJ et par chapitre** en 1re année : un objet à expertiser par combat (en moyenne 80 % de sa valeur de base après le dé et la commission), plus une mission ou un petit boulot.
-- Une **potion de soin** (25 Or) = la moitié d'un chapitre de gains : on en garde une ou deux, pas dix.
-- Un **babiole** expertisée paie une friandise ; un **objet de valeur** paie une potion ; un **objet précieux** paie un par-dessus ; un **trésor** paie un Minibrum.
+- Une **potion moyenne** (35 Or) = un chapitre de gains : on en garde une ou deux, pas dix. Les soins passent par les plats de Björn, et ils s'essoufflent s'ils s'enchaînent.
+- Un **babiole** expertisée paie une friandise ; un **objet de valeur** paie une potion moyenne ; un **objet précieux** paie un par-dessus ; un **trésor** paie un Minibrum.
 - Passer de la location au **Minibrum** prend 2 à 3 chapitres d'économies ; la **Scopa** se vise pour la 2e année ; le **CyberBroom** reste un rêve de groupe.
 - Un **trésor** (150) se donne au plus une fois par année, au donjon ou au boss.
 - Les **médailles** coûtent de plus en plus cher : la 4e (26 Or) vaut déjà un chapitre de gains pour Delia seule. Elle peut les payer avec la caisse commune.
@@ -232,7 +233,7 @@ Coche ce qui s'est passé. Ce qui n'est pas coché reste disponible : les joueur
   - Un balai homologué (Broom Broom Garage) : Minibrum **100 Or** (stable, lent), Scopa **180 Or** (rapide, bruyant), CyberBroom **300 Or** (rapide, capricieux par temps froid). Ou rien aujourd'hui : l'école loue un vieux balai **40 Or** pour l'année, au premier cours de Vol.
   - Les friandises du train (Chapitre 2) : **6 à 12 Or**.
 - **Le compte** : robe, cahier et friandises font 86 à 112 Or. Il reste 88 à 114 Or : un Minibrum en rognant (robe rapiécée), ou la location à l'école et une réserve pour l'année. La Scopa demande de mettre en commun ou d'emprunter ; le CyberBroom est hors de portée d'un élève seul. C'est voulu : chaque PJ fait un choix.
-- **Extras** : un paquet de 3 stickers communs (10 Or), un Rivellum (6 Or), une potion de soin à l'apothicaire (25 Or).
+- **Extras** : un paquet de 3 stickers communs (10 Or), un Rivellum (8 Or), une potion facile à l'apothicaire (15 Or).
 ! Grille complète, gains et inflation : page 🗺 **Économie** (menu Campagne).
 
 ### Si l'argent manque
@@ -412,7 +413,7 @@ Décor : [[lieu:le compartiment du Zug|Train compartiment]] · [[ambiance:fin de
 **Présents** : [[pnj:les PJ|PJ]], [[pnj:Kofi Mensah-Huber|kofi]], [[pnj:Noémie Favre|noemie]], [[pnj:la vendeuse du chariot|s-employes-de-gare-05]]
 > Le compartiment sent le velours chaud et le métal. Les banquettes sont vert sombre, les lampes bleues, comme sur le quai. Le train ne fait presque aucun bruit, il glisse. Vous êtes enfin assis, et vous avez le temps de vous regarder.
 **Ce qui se passe** : c'est le premier vrai moment calme entre les trois PJ. Laisse-les parler de ce qu'ils ont acheté, de leur baguette, du duel. Deux élèves de 1re année frappent à la porte : Kofi, qui a lu tous les manuels pendant l'été et veut comparer ses notes, et Noémie, qui cherche son crapaud.
-**Le chariot** : la vendeuse propose des [[objet:chocolats qui fondent à la bonne température|s-chocolats-mix-01]], du [[objet:Rivellum rouge|s-rivella-rouge-01]] et des [[objet:Ricolum|s-ricola-01]] qui débouchent le nez et les oreilles. Un chocolat ou un Rivellum : [[or:6 Or|-6]] ; les Ricolum : [[or:8 Or|-8]] ; l'assortiment de la vendeuse : [[or:12 Or|-12]].
+**Le chariot** : la vendeuse propose des [[objet:chocolats qui fondent à la bonne température|s-chocolats-mix-01]], du [[objet:Rivellum rouge|s-rivella-rouge-01]] et des [[objet:Ricolum|s-ricola-01]] qui débouchent le nez et les oreilles. Un chocolat : [[or:6 Or|-6]] ; un Rivellum ou des Ricolum : [[or:8 Or|-8]] ; l'assortiment de la vendeuse : [[or:12 Or|-12]].
 **La rumeur** : Kofi raconte ce que dit son oncle : « Le Conseil a peur du Cervin. Il paraît que la montagne a craqué l'hiver dernier, et que personne n'a le droit d'en parler. »
 **Jets** : retrouver le crapaud de Noémie dans le couloir [[jet:AGI 11]] · se souvenir de la page sur le Cor des Alpes lue à Orell Füsslium [[jet:INT 12]].
 ! Si Mara a pris un objet aux PJ sur le quai, joue la Scène 2 comme une poursuite à travers les wagons. Sinon, la Scène 2 est une simple rencontre dans le couloir.
@@ -883,7 +884,7 @@ Décor : [[lieu:le lac|Lac suisse]] · [[ambiance:plein soleil|normal]] · [[heu
 **Imboden** reconnaît la technique de sabotage : la même que le jour de sa chute. Elle regarde vers la tribune. Mattia est là, mais il n'a pas l'air de savoir.
 **Résultat** : premier = +50 points à la maison, deuxième = +20, troisième = +10.
 **Paris** : Delia peut parier contre Mara à la buvette. Gagné : [[or:mise doublée, 20 Or|+20 Delia]]. Perdu : [[or:la mise, 10 Or|-10 Delia]].
-**À fouiller** : le ponton, sous les planches [[jet:AGI 12]] : [[objet:la rune grattée du sabotage, sur un copeau de manche|]] · la tribune, après la course : [[objet:un fanion de la maison gagnante|]] · la buvette : [[objet:un Rivellum jaune|s-rivella-jaune-02]] ([[or:6 Or|-6]]).
+**À fouiller** : le ponton, sous les planches [[jet:AGI 12]] : [[objet:la rune grattée du sabotage, sur un copeau de manche|]] · la tribune, après la course : [[objet:un fanion de la maison gagnante|]] · la buvette : [[objet:un Rivellum jaune|s-rivella-jaune-02]] ([[or:8 Or|-8]]).
 
 ## Scène 3 — Le donjon
 Décor : [[lieu:le carrefour souterrain|Carrefour souterrain]] puis [[lieu:la salle des vitraux|Salle fermée vitraux]] · [[ambiance:torches|sombre]] · [[heure:samedi 21 h|samedi 21:00]]
