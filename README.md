@@ -85,7 +85,7 @@ Bouton **📖 Carnet** (ou touche `N`) : un volet à droite, visible par toi seu
 
 ### Médailles de Delia (financier)
 
-La fiche du financier (Delia) a un compteur **🏅 Médailles** : **+1** par affrontement, **3 au plus**. Après un jet raté, **🪙 Lancer la pièce** dépense une médaille et lance une pièce : **pile = elle relance**, face = rien. Le résultat s'affiche en grand sur la scène (mode joueurs compris) et sur tous les téléphones.
+La fiche du financier (Delia) a un compteur **🏅 Médailles**, **3 au plus**. Les médailles sont **très rares** : **+1** sur un exploit ou un boss, sinon elles s'achètent au **Bureau d'évaluation** (onglet Inventaire) : 15 Batzen la première, puis environ 20 % de plus à chaque achat. Après un jet raté, **🪙 Lancer la pièce** dépense une médaille et lance une pièce : **pile = elle relance**, face = rien. Le résultat s'affiche en grand sur la scène (mode joueurs compris) et sur tous les téléphones.
 
 Sur son téléphone, **📜 Ma fiche** montre son **médaillier** (son ancien livre de comptes) avec ses médailles et un bouton pour dépenser une médaille et lancer la pièce elle-même.
 
@@ -134,15 +134,27 @@ Carnet → **Objets** : tout le catalogue, rangé par emplacement.
 Carnet → onglet **Inventaire** : tout ce que les élèves transportent.
 
 - **👝 Poches** : 3 par élève (les poches de la robe de sorcier). Une poche tient un objet, ou une pile de 3 objets identiques au plus (3 potions de soin). Utiliser un objet de sa poche = son action. La **Robe à liseré tissé** (effet « Poche secrète ») ajoute une 4e poche, cachée à toute fouille.
-- **🎒 Sac magique** : sans fond, le groupe y range tout ce qu'il trouve. Il est porté par Delia (réglable) et seul son porteur y fouille : en combat, sortir un objet lui prend son action (il peut le tendre à un allié à côté). Hors combat, c'est libre. Tu peux ouvrir l'accès à tout le groupe ou fixer une capacité (0 = sans fond).
-- **Ajouter un objet** : objets prêts (potion de soin, antidote, chocolat, pièces d'or…), ou un objet à toi avec nom, type, quantité, effet et image (cherche dans la bibliothèque ou glisses-en une). Tu peux aussi **glisser une image de la bibliothèque** directement sur le sac ou sur une poche.
+- **🎒 Sac magique** : **20 emplacements** (une pile d'objets identiques = 1 emplacement), le groupe y range tout ce qu'il trouve. Il est porté par Delia (réglable) et seul son porteur y fouille : en combat, sortir un objet lui prend son action (il peut le tendre à un allié à côté). Hors combat, c'est libre. Tu peux ouvrir l'accès à tout le groupe ou changer la capacité (0 = sans fond).
+- **Ajouter un objet** : objets prêts (potion de soin, antidote, chocolat…), ou un objet à toi avec nom, type, quantité, effet et image (cherche dans la bibliothèque ou glisses-en une). Tu peux aussi **glisser une image de la bibliothèque** directement sur le sac ou sur une poche.
 - **Ramasser sur la scène** : clic droit sur un objet posé sur la scène → **🎒 Ranger dans le sac**.
 - **Déplacer** : glisse un objet d'une poche à l'autre ou vers le sac (sur une poche occupée, les deux objets s'échangent), ou utilise le menu « Déplacer… » (poches d'un PJ, sac, poser sur la scène, jeter).
 - **Utiliser**, **−** / **+** gèrent la quantité ; ✎ change le nom, le type et l'effet (glisse une image sur l'objet ouvert pour changer son image).
 - **Équipement** : une montre, une robe, un par-dessus ou une baguette du catalogue rangé dans le sac peut être **équipé** sur un PJ (menu « Déplacer… ») ; l'ancien équipement prend sa place. Sous chaque PJ, **→🎒** range un équipement porté dans le sac.
 - Sur le téléphone, **📜 Ma fiche** montre **Mes poches** sous l'équipement et le contenu du **Sac magique** (tout le groupe le voit). Le champ texte « Bourse et divers » de la fiche reste pour l'argent et le reste.
 
+- **💊 Soigner…** (sur un objet qui « rend X PV ») : choisis le PJ, la table lance le dé et met ses PV à jour. Soins enchaînés dans la même heure de jeu : 100 %, puis 50 %, 25 %, puis plus rien.
+
 Tout est enregistré avec la partie et annulable (⌘Z).
+
+## Économie : bourses, expertise gobeline, inflation
+
+Repères complets dans Carnet → 🎬 Séance → 🗺 **Économie** (prix, boutiques, gains, équilibre, inflation, gobelins).
+
+- **Bourse de départ** : 200 Batzen par élève au Chapitre 1 (robe 50-70, cahier 30, balai 100-300 ou location 40 à l'école, friandises 6-12). La baguette et la montre sont offertes (bon d'Éveil).
+- **🏦 Bureau d'évaluation** (onglet Inventaire, sous le sac) : un objet part par le menu « Déplacer… » → 🏦. Choisis sa valeur de base (babiole 10, objet de valeur 30, précieux 60, trésor 150), coche l'audit de Delia (+2), puis 🎲 **Expertiser** : un d20 fixe l'état (×0,1 à ×2), Maître Zwick prend 10 %. Le virement arrive **6 h plus tard sur l'horloge du jeu**, dans la bourse d'un PJ ou partagé, avec un message à l'écran. ⏩ verse tout de suite.
+- **Médailles** à acheter au même endroit ; case **🧚 Morwen est libérée** : plus de commission, −20 % sur les médailles.
+- **Inflation** : quand l'horloge passe à l'emploi du temps de 3e année, les balises 🪙 d'achat coûtent ×1,25 (×1,6 en 4e année) ; les expertises suivent moins vite. `-40 contrebande` ou `-40 sans inflation` garde le prix écrit.
+- **Stickers** : commun (+1/−1 pendant 1 tour), rare (avantage ou désavantage toute la scène), légendaire (effet unique). Jamais de soin ; un seul sticker actif par personnage ; il se décolle une fois l'effet fini.
 
 ## Sprites des joueurs (garde-robe)
 

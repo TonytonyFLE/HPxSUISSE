@@ -51,19 +51,20 @@ function render() {
   const mineBag = bg && bg.holder === c.id;
   const bagHtml = bg && (bg.holder || bg.items.length) ? `<h4>🎒 Sac magique${bg.holderName ? ' de ' + esc(bg.holderName) : ''}${+bg.cap > 0 ? ` <small>(${bg.items.length}/${+bg.cap})</small>` : ''}</h4>
       <p class="ms-rule">${bg.access === 'all' ? 'Tout le groupe peut y prendre un objet.' : mineBag ? 'C\'est toi qui le portes : personne d\'autre n\'y fouille. En combat, sortir un objet prend ton action.' : `Seul·e ${esc(bg.holderName || 'son porteur')} y fouille : demande ! En combat, sortir un objet lui prend son action.`}</p>
-      ${bg.items.length ? `<div class="ms-bag">${bg.items.slice(0, 200).filter(x => x && typeof x === 'object').map(x => `<div class="ms-bag-it"${col(x.col) ? ` style="border-color:${col(x.col)}"` : ''}><div class="ms-bag-img">${invItem(x)}</div><div><b>${esc(x.name)}</b>${x.desc ? `<small>${esc(x.desc)}</small>` : ''}</div></div>`).join('')}</div>` : '<p>Vide pour l\'instant.</p>'}` : '';
+      ${bg.items.length ? `<div class="ms-bag">${bg.items.slice(0, 200).filter(x => x && typeof x === 'object').map(x => `<div class="ms-bag-it"${col(x.col) ? ` style="border-color:${col(x.col)}"` : ''}><div class="ms-bag-img">${invItem(x)}</div><div><b>${esc(x.name)}</b>${x.desc ? `<small>${esc(x.desc)}</small>` : ''}</div></div>`).join('')}</div>` : '<p>Vide pour l\'instant.</p>'}
+      ${Array.isArray(bg.pending) && bg.pending.length ? `<h4>🏦 En expertise chez les gobelins</h4><ul>${bg.pending.slice(0, 20).filter(p => p && typeof p === 'object').map(p => `<li><b>${esc(p.name)}</b> · ${esc(p.etat)} · ${+p.value || 0} Batzen <small>(virement ${esc(p.when)})</small></li>`).join('')}</ul>` : ''}` : '';
   /* Médailles (Delia) : 1 par affrontement, 3 au plus ; après un jet raté, en dépenser une pour lancer la pièce. */
   const mMax = Math.max(1, Math.min(5, +c.medalMax || 3)), mN = Math.max(0, Math.min(mMax, +c.medals || 0));
   const medals = c.medals != null ? `<div class="ms-medals"><h4>🏅 Mon médaillier <small>${mN}/${mMax}</small></h4>
       <div class="ms-md-pips">${Array.from({ length: mMax }, (_, i) => `<i class="${i < mN ? 'on' : ''}">🏅</i>`).join('')}</div>
-      <p class="ms-rule">1 médaille par affrontement. Après un jet raté, dépense-en une et lance la pièce : pile = tu relances.</p>
+      <p class="ms-rule">Les médailles sont rares : un exploit en rapporte parfois une, sinon le Bureau d'évaluation en vend (de plus en plus cher). Après un jet raté, dépense-en une et lance la pièce : pile = tu relances.</p>
       <button class="ms-coin" data-coin ${mN > 0 ? '' : 'disabled'}>🪙 Dépenser une médaille et lancer la pièce</button></div>` : '';
   ov.innerHTML = `<div class="ms-card ms-${COLORS.includes(c.color) ? c.color : 'or'}">
     <div class="ms-top">
       <div class="ms-head"><span class="ms-name">${esc(c.name)}</span><span class="ms-bar"><i style="width:${pct}%"></i></span></div>
       <div class="ms-body">
         ${safeSrc(c.portrait) ? `<img class="ms-portrait" src="${esc(safeSrc(c.portrait))}" alt="">` : '<div class="ms-portrait"></div>'}
-        <div class="ms-info"><span class="ms-hp">${+c.hp || 0}/${+c.hpMax || 0}</span>${c.role ? `<span class="ms-role">${esc(c.role)}</span>` : ''}${c.house ? `<span class="ms-house">${esc(c.house)}</span>` : ''}<span class="ms-lv">Lv. ${+c.level || 1}</span><span class="ms-gold" title="Bourse">🪙 ${+c.gold || 0} Or</span></div>
+        <div class="ms-info"><span class="ms-hp">${+c.hp || 0}/${+c.hpMax || 0}</span>${c.role ? `<span class="ms-role">${esc(c.role)}</span>` : ''}${c.house ? `<span class="ms-house">${esc(c.house)}</span>` : ''}<span class="ms-lv">Lv. ${+c.level || 1}</span><span class="ms-gold" title="Bourse">🪙 ${+c.gold || 0} Batzen</span></div>
       </div>
     </div>
     ${equip}
