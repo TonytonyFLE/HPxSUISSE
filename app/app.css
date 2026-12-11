@@ -873,3 +873,6 @@ body.players:not(.viewer) .lp-phone{display:none}
 #reset-dialog label.rs-backup{display:flex;align-items:center;gap:8px;color:var(--text)}
 #reset-dialog label.rs-backup input{width:auto;margin:0}
 #reset-dialog .danger-btn{background:var(--accent2);border-color:var(--accent2);color:#fff}
+#players-dialog .pl-civil-all{display:flex;gap:8px;align-items:center;margin:6px 0 4px;font-size:13px;color:var(--muted)}
+.pl-civil{white-space:nowrap;padding:4px 8px}
+.pl-civil.on{outline:2px solid var(--accent)}

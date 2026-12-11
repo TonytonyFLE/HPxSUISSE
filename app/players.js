@@ -103,6 +103,7 @@ function render() {
   dlg.innerHTML = `<h3>Joueurs</h3>
     <p class="live-help">Chaque joueur garde un corps (Laura, Delia ou Björn) et ses tenues, mais choisit son nom et sa tête.</p>
     <label class="pl-open"><input type="checkbox" data-open ${r.open ? 'checked' : ''}> Ouvrir le choix sur les téléphones (bouton « 🎭 Mon perso »)</label>
+    <div class="pl-civil-all"><span>Tenue de tout le monde :</span><button data-all="civil">👕 Habits civils</button><button data-all="robe">🧙 Robes de sorcier</button></div>
     ${list.length ? '' : '<p class="live-help">Aucune fiche de PJ avec des sprites dans le Carnet.</p>'}
     ${list.map(c => {
       const body = NB().pjKey(c), head = NB().headOf(c), p = r.pending[c.id];
@@ -110,7 +111,8 @@ function render() {
       return `<div class="pl-row" data-id="${esc(c.id)}">
         <img class="pl-face" src="${esc(H.spriteSrc(faceRef(body, head)))}" alt="">
         <div class="pl-main">
-          <div class="pl-line"><input data-f="name" maxlength="${MAX_NAME}" value="${esc(c.name)}"><span class="pl-body">corps de ${esc(W.pjs[body].name)}</span></div>
+          <div class="pl-line"><input data-f="name" maxlength="${MAX_NAME}" value="${esc(c.name)}"><button data-civil class="pl-civil ${c.civil ? 'on' : ''}" title="Habits civils : avant l'achat des robes">${c.civil ? '👕 Civil' : '🧙 Robe'}</button><span class="pl-body">corps de ${esc(W.pjs[body].name)}</span></div>
+          ${c.civil && !(W.pjs[body].layers || []).includes('civil') ? '<p class="pl-hint">Les sprites en habits civils ne sont pas encore là : le jeton garde la robe en attendant.</p>' : ''}
           <div class="pl-heads">${headsOf(body).map(h => `<button data-head="${esc(h.id)}" class="${h.id === head ? 'on' : ''}" title="${esc(h.name)}"><i><img src="${esc(H.spriteSrc(faceRef(body, h.id)))}" alt=""></i><span>${esc(h.name)}</span></button>`).join('')}</div>
           ${headsOf(body).length < 2 ? '<p class="pl-hint">Pas encore d’autre tête : voir le plan des sprites (« Laura tête Rose.png »…).</p>' : ''}
           ${p ? `<div class="pl-req">📱 Proposé : <b>${esc(p.name)}</b>&nbsp;· tête ${esc(ph ? ph.name : 'd’origine')}
@@ -128,10 +130,13 @@ dlg.addEventListener('change', e => {
   c.name = n; changed();
 });
 dlg.addEventListener('click', e => {
-  const b = e.target.closest('button'); const row = b && b.closest('[data-id]'); if (!row) return;
+  const b = e.target.closest('button');
+  if (b && b.dataset.all) { for (const c of sheets()) c.civil = b.dataset.all === 'civil'; changed(); return; }
+  const row = b && b.closest('[data-id]'); if (!row) return;
   const c = sheets().find(x => x.id === row.dataset.id); if (!c) return;
   const r = root();
-  if ('head' in b.dataset) { apply(c, c.name, b.dataset.head); changed(); }
+  if ('civil' in b.dataset) { c.civil = !c.civil; changed(); }
+  else if ('head' in b.dataset) { apply(c, c.name, b.dataset.head); changed(); }
   else if ('ok' in b.dataset && r.pending[c.id]) { apply(c, r.pending[c.id].name, r.pending[c.id].head); delete r.pending[c.id]; changed(); }
   else if ('no' in b.dataset) { delete r.pending[c.id]; H.save(); render(); }
 });

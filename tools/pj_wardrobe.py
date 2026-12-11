@@ -60,6 +60,7 @@ FIGURANTS = {
 # mot-clé du fichier -> (clé du calque, nom affiché, id du par-dessus dans le catalogue)
 LAYERS = [
     ('socle', 'socle', 'Robe seule', None),
+    ('civil', 'civil', 'Habits civils', None),  # « Laura - civil.png » : avant l'achat des robes (case Civil dans 🎭 Joueurs)
     ('pull', 'pull', 'Pull de ski', 's-tenue-pull-de-ski-01'),
     ('tablier', 'tablier', 'Tablier de fromager', 's-tenue-tablier-de-fromager-01'),
     ('gilet', 'gilet', 'Gilet de banquier', 's-tenue-gilet-de-banquier-01'),

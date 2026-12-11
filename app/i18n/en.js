@@ -973,5 +973,14 @@ HSM_i18n.add('en', {
  "🎒 Le sac": "🎒 The bag",
  "👝 {0} dans les poches de {1}.": "👝 {0} in {1}'s pockets.",
  "🪙 Bourse": "🪙 Purse",
- "🪙 {0} Or": "🪙 {0} gold"
+ "🪙 {0} Or": "🪙 {0} gold",
+ "Tenue de tout le monde :": "Everyone's outfit:",
+ "👕 Habits civils": "👕 Everyday clothes",
+ "🧙 Robes de sorcier": "🧙 Wizard robes",
+ "👕 Civil": "👕 Casual",
+ "🧙 Robe": "🧙 Robe",
+ "Habits civils : avant l'achat des robes": "Everyday clothes: before buying the robes",
+ "Les sprites en habits civils ne sont pas encore là : le jeton garde la robe en attendant.": "The everyday-clothes sprites aren't there yet: the token keeps its robe for now.",
+ "corps de {0}": "{0}'s body",
+ "Habits civils": "Everyday clothes"
 });
