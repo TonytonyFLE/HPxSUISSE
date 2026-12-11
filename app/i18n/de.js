@@ -973,5 +973,14 @@ HSM_i18n.add('de', {
  "🎒 Le sac": "🎒 Der Beutel",
  "👝 {0} dans les poches de {1}.": "👝 {0} in den Taschen von {1}.",
  "🪙 Bourse": "🪙 Geldbeutel",
- "🪙 {0} Batzen": "🪙 {0} Batzen"
+ "🪙 {0} Batzen": "🪙 {0} Batzen",
+ "Tenue de tout le monde :": "Kleidung für alle:",
+ "👕 Habits civils": "👕 Alltagskleidung",
+ "🧙 Robes de sorcier": "🧙 Zauberumhänge",
+ "👕 Civil": "👕 Zivil",
+ "🧙 Robe": "🧙 Umhang",
+ "Habits civils : avant l'achat des robes": "Alltagskleidung: bevor die Umhänge gekauft sind",
+ "Les sprites en habits civils ne sont pas encore là : le jeton garde la robe en attendant.": "Die Sprites in Alltagskleidung fehlen noch: Die Spielfigur behält vorerst den Umhang.",
+ "corps de {0}": "Körper von {0}",
+ "Habits civils": "Alltagskleidung"
 });

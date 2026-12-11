@@ -80,6 +80,8 @@ const pjKey = c => { if (!WR || !c || c.kind !== 'PJ') return null; if (c.body &
 const headOf = c => { const k = pjKey(c); return k && c.head && (WR.pjs[k].heads || []).some(h => h.id === c.head) ? c.head : ''; };
 function dressOfSheet(c) {
   const lay = EQ && c.layer ? EQ.get(c.layer) : null, out = EQ && c.outfit ? EQ.get(c.outfit) : null, w = EQ && c.wand ? EQ.get(c.wand) : null;
+  // Habits civils (début de l'histoire, avant l'achat des robes) : pas de par-dessus ni d'effet de robe.
+  if (c.civil) return { layer: 'civil', robe: '', rar: '', wand: w ? w.look || 'blanc' : 'blanc', head: headOf(c), name: String(c.name || '').trim() };
   return { layer: c.layer ? (lay ? EQ.dressOf(lay) : 'socle') : 'socle', robe: out ? out.look || '' : '', rar: out ? out.r : '', wand: w ? w.look || 'blanc' : 'blanc',
     head: headOf(c), name: String(c.name || '').trim() };
 }

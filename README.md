@@ -176,6 +176,8 @@ Bouton **🎭 Joueurs** : chaque joueur garde un corps (Laura, Delia ou Björn) 
 
 Les têtes se génèrent avec ChatLLM à partir du socle (prompts dans le plan des sprites) et se nomment `Laura tête Rose.png`, `Bjorn tête Bonnet.png`… ; `tools/pj_wardrobe.py` cale la tête sur le corps et la colle sur toutes les tenues et toutes les poses. Les nouveaux cheveux doivent couvrir ceux d'origine.
 
+**Habits civils** (début de l'histoire, avant l'achat des robes) : dans 🎭 Joueurs, le bouton « 🧙 Robe / 👕 Civil » de chaque PJ, ou « 👕 Habits civils » pour tout le monde. Les planches `Laura - civil.png`, `Delia - civil.png`, `Bjorn - civil.png` (mêmes 4 poses que le socle) passent par `tools/pj_wardrobe.py` comme les autres tenues ; les têtes au choix s'y collent aussi. Tant qu'elles manquent, le jeton garde la robe.
+
 Pour refaire ou ajouter des variantes : planches ChatLLM de 4 poses sur fond blanc, nommées `Laura socle.png`, `Delia pull.png`, `Bjorn écharpe Pescolupi.png`…, puis `python3 tools/pj_wardrobe.py "dossier des planches"` (détourage, calage sur le socle, calques robe, `assets/wardrobe.js`).
 
 ## Plan de l'école
