@@ -235,11 +235,12 @@ function renderSheets(n) {
       </div>` : ''}
       ${c.kind === 'PJ' ? `<div class="sh-row sh-lv">
         <label title="Un demi-niveau par certification (Noël et Examens), du niveau 1 au niveau ${LV_MAX}">Niveau<span class="stepper"><button data-a="lv-">−</button><b>${lvTxt(c.level)}</b><button data-a="lv+">+</button></span></label>
-        <label title="Étoiles gagnées en jeu (objectif, quête, belle idée) : +1 chacune au jet de certification, 3 au plus">⭐ Étoiles<span class="stepper"><button data-a="star-">−</button><b>${+c.stars || 0}</b><button data-a="star+">+</button></span></label>
         <select data-sf="role"><option value="">Spécialité…</option>${Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${c.role === k ? ' selected' : ''}>${r.label}</option>`).join('')}</select>
         <select data-sf="color" title="Couleur de la carte">${Object.entries(COLORS).map(([k, l]) => `<option value="${k}"${c.color === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
       </div>
-      ${c.kind === 'PJ' ? `<input data-sf="certs" value="${esc(c.certs || '')}" placeholder="Certifications obtenues (ex. Sortilèges, Noël 1re)">` : ''}
+      ${c.kind === 'PJ' ? `<div class="sh-row sh-lv"><label title="Étoiles gagnées en jeu (objectif, quête, belle idée) : +1 chacune au jet de certification, 3 au plus">⭐ Étoiles<span class="stepper"><button data-a="star-">−</button><b>${+c.stars || 0}</b><button data-a="star+">+</button></span></label>
+        <input data-sf="certs" value="${esc(c.certs || '')}" placeholder="Certifications obtenues (ex. Sortilèges, Noël 1re)">
+      </div>` : ''}
       <div class="sh-slots"><div class="sh-sub">Sorts préparés (4 emplacements, un 5e au niveau 3 ; vide = ???)</div>${c.slots.map((sl, i) => `<div class="slot${slotOpen(c, sl) ? ' open' : ''}" data-slot="${i}">
         <span class="slot-ic">${slotOpen(c, sl) ? '✨' : '🔒'}</span>
         <input data-slf="name" value="${esc(sl.name)}" placeholder="Nom du sort">

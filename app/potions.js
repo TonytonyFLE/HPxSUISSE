@@ -27,7 +27,7 @@ const MAX_ING = 8;
 
 /* ---------- Les ingrédients (compartiment de la Tuppermagie) ----------
    [emoji, nom exact, famille, où le trouver, prix en Batzen] */
-const FAMS = { base: 'Base', cueillette: 'Cueillette', creature: 'Créature', rare: 'Rare', histoire: 'Histoire' };
+const FAMS = { base: 'Base', cueillette: 'Cueillette', creature: 'Créature', rare: 'Rare', histoire: 'Quête' };
 const INGREDIENTS = [
   ['🥛', 'Lait d’alpage', 'base', 'Cuisines de l’école, marché', 2],
   ['🧀', 'Fromage d’alpage', 'base', 'Cuisines, marché, caves d’affinage', 3],
