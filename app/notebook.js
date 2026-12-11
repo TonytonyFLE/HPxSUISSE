@@ -28,18 +28,28 @@ const ROLES = {
 };
 const COLORS = { bleu: 'Bleu', violet: 'Violet', vert: 'Vert', or: 'Or', rouge: 'Rouge' };
 const PJ_DEFAULTS = {
-  laura: { role: 'stickers', color: 'bleu', slots: [0, 2, 4, 0] },
-  delia: { role: 'financier', color: 'violet', slots: [0, 2, 3, 0] },
-  bjorn: { role: 'cuisinier', color: 'vert', slots: [0, 3, 5, 0] },
-  'björn': { role: 'cuisinier', color: 'vert', slots: [0, 3, 5, 0] },
+  laura: { role: 'stickers', color: 'bleu' },
+  delia: { role: 'financier', color: 'violet' },
+  bjorn: { role: 'cuisinier', color: 'vert' },
+  'björn': { role: 'cuisinier', color: 'vert' },
 };
+/* Progression : un demi-niveau par certification (Noël et Examens), du niveau 1 (rentrée de 1re année)
+   au niveau 5 (Maturité). Les étoiles (2 à 4 par chapitre) donnent +1 chacune au jet de certification, 3 au plus.
+   Emplacements = sorts préparés : 4 jusqu'au niveau 2,5, un 5e à partir du niveau 3. */
+const SLOT_LVLS = [1, 1, 1, 1, 3];
+const LV_MAX = 5;
+const lvTxt = v => String(+v || 0).replace('.', ',');
 function fillSheet(c) {
   const d = PJ_DEFAULTS[(c.name || '').trim().toLowerCase()] || {};
   if (c.body == null && c.kind === 'PJ' && WR && WR.pjs[nameKey(c)] && !WR.pjs[nameKey(c)].group) c.body = nameKey(c);
   if (c.level == null) c.level = 1;
   if (c.role == null) c.role = d.role || '';
   if (c.color == null) c.color = d.color || 'or';
-  if (!Array.isArray(c.slots) || c.slots.length !== 4) c.slots = (d.slots || [0, 2, 3, 0]).map(l => ({ name: '', desc: '', lvl: l, open: false }));
+  if (!Array.isArray(c.slots)) c.slots = [];
+  if (c.slots.length !== SLOT_LVLS.length) { // anciennes fiches (4 emplacements par niveaux entiers) : on garde les sorts, on recale les niveaux
+    c.slots = SLOT_LVLS.map((l, i) => { const o = c.slots[i] || {}; return { name: o.name || '', desc: o.desc || '', codex: o.codex || null, lvl: l, open: false }; });
+  }
+  if (c.kind === 'PJ' && c.stars == null) c.stars = 0;
   const R = ROLES[c.role];
   if (c.skills == null) c.skills = R ? R.skills : '';
   if (c.item == null) c.item = R ? R.item : '';
@@ -99,7 +109,7 @@ const slotOpen = (c, sl) => sl.open || (sl.lvl > 0 && c.level >= sl.lvl);
 function publicSheets() {
   const n = H.state.notebook; if (!n) return [];
   return n.sheets.filter(c => c.kind === 'PJ').map(c => { fillSheet(c); return {
-    id: c.id, name: c.name, house: c.house, level: c.level, color: c.color, hp: c.hp, hpMax: c.hpMax,
+    id: c.id, name: c.name, house: c.house, level: c.level, stars: +c.stars || 0, color: c.color, hp: c.hp, hpMax: c.hpMax,
     role: ROLES[c.role] ? ROLES[c.role].label : '', skills: c.skills, item: c.item, itemDesc: c.itemDesc, inventory: c.inventory, gold: Math.max(0, +c.gold || 0),
     int: c.int, cha: c.cha, agi: c.agi, vol: c.vol, fetish: c.fetish,
     medals: hasMedals(c) ? Math.max(0, Math.min(MEDAL_MAX, +c.medals || 0)) : null, medalMax: MEDAL_MAX,
@@ -220,14 +230,16 @@ function renderSheets(n) {
         <button class="roll md-coin" data-a="coin" ${c.medals > 0 ? '' : 'disabled'} title="Après un jet raté : dépense une médaille et lance la pièce (vu par les joueurs)">🪙 Lancer la pièce</button>
       </div>` : ''}
       ${c.kind === 'PJ' ? `<div class="sh-row sh-lv">
-        <label>Niveau<span class="stepper"><button data-a="lv-">−</button><b>${c.level}</b><button data-a="lv+">+</button></span></label>
+        <label title="Un demi-niveau par certification (Noël et Examens), du niveau 1 au niveau ${LV_MAX}">Niveau<span class="stepper"><button data-a="lv-">−</button><b>${lvTxt(c.level)}</b><button data-a="lv+">+</button></span></label>
+        <label title="Étoiles gagnées en jeu (objectif, quête, belle idée) : +1 chacune au jet de certification, 3 au plus">⭐ Étoiles<span class="stepper"><button data-a="star-">−</button><b>${+c.stars || 0}</b><button data-a="star+">+</button></span></label>
         <select data-sf="role"><option value="">Spécialité…</option>${Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${c.role === k ? ' selected' : ''}>${r.label}</option>`).join('')}</select>
         <select data-sf="color" title="Couleur de la carte">${Object.entries(COLORS).map(([k, l]) => `<option value="${k}"${c.color === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
       </div>
-      <div class="sh-slots"><div class="sh-sub">Sorts (débloqués au niveau indiqué ; vide = ???)</div>${c.slots.map((sl, i) => `<div class="slot${slotOpen(c, sl) ? ' open' : ''}" data-slot="${i}">
+      ${c.kind === 'PJ' ? `<input data-sf="certs" value="${esc(c.certs || '')}" placeholder="Certifications obtenues (ex. Sortilèges, Noël 1re)">` : ''}
+      <div class="sh-slots"><div class="sh-sub">Sorts préparés (4 emplacements, un 5e au niveau 3 ; vide = ???)</div>${c.slots.map((sl, i) => `<div class="slot${slotOpen(c, sl) ? ' open' : ''}" data-slot="${i}">
         <span class="slot-ic">${slotOpen(c, sl) ? '✨' : '🔒'}</span>
         <input data-slf="name" value="${esc(sl.name)}" placeholder="Nom du sort">
-        <input data-slf="lvl" type="number" min="0" max="20" value="${sl.lvl || ''}" placeholder="???" title="Niveau de déblocage (vide = ???)">
+        <input data-slf="lvl" type="number" min="0" max="${LV_MAX}" step="0.5" value="${sl.lvl || ''}" placeholder="???" title="Niveau de déblocage (vide = ???)">
         <label title="Débloquer maintenant"><input type="checkbox" data-a="slot-open" ${sl.open ? 'checked' : ''}>ouvert</label>
         <input class="slot-desc" data-slf="desc" value="${esc(sl.desc)}" placeholder="Effet du sort (vu par le joueur une fois débloqué)">
       </div>`).join('')}</div>
@@ -265,7 +277,7 @@ body.addEventListener('input', e => {
   else if (t.dataset.slf) {
     const c = n.sheets.find(x => x.id === t.closest('[data-sh]').dataset.sh); if (!c) return;
     const sl = c.slots[+t.closest('[data-slot]').dataset.slot];
-    sl[t.dataset.slf] = t.dataset.slf === 'lvl' ? Math.max(0, parseInt(t.value, 10) || 0) : t.value;
+    sl[t.dataset.slf] = t.dataset.slf === 'lvl' ? Math.max(0, Math.round((parseFloat(t.value) || 0) * 2) / 2) : t.value;
   }
   else if (t.dataset.sf) {
     const c = n.sheets.find(x => x.id === t.closest('[data-sh]').dataset.sh); if (!c) return;
@@ -317,8 +329,10 @@ body.addEventListener('click', e => {
     case 'md-': c.medals = Math.max(0, (+c.medals || 0) - 1); break;
     case 'md+': c.medals = Math.min(MEDAL_MAX, (+c.medals || 0) + 1); break;
     case 'coin': { const r = flipCoin(c); if (!r) return; render(); const o2 = body.querySelector(`[data-sh="${c.id}"] .sh-roll`); if (o2) { o2.hidden = false; o2.textContent = r; } return; }
-    case 'lv-': c.level = Math.max(1, c.level - 1); break;
-    case 'lv+': c.level = Math.min(20, c.level + 1); break;
+    case 'lv-': c.level = Math.max(1, (+c.level || 1) - 0.5); break;
+    case 'lv+': c.level = Math.min(LV_MAX, (+c.level || 1) + 0.5); break;
+    case 'star-': c.stars = Math.max(0, (+c.stars || 0) - 1); break;
+    case 'star+': c.stars = Math.min(99, (+c.stars || 0) + 1); break;
     case 'roll': {
       const a32 = new Uint32Array(1); crypto.getRandomValues(a32);
       const eqB = EQ ? EQ.statBonus(c, b.dataset.k) : 0; // bonus fixe de l'équipement

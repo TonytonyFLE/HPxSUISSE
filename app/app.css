@@ -699,6 +699,15 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .pt-steps{font-style:italic}
 .pt-bag{align-self:flex-start;text-align:left}
 .pt-bag.done{background:#3f9a55;border-color:#3f9a55;color:#fff}
+.pt-rules{margin:0 0 6px;font-size:12px;line-height:1.35}
+.pan{margin:0 0 8px;padding:6px 8px;border:1px solid #d9c9a3;border-radius:6px;background:rgba(251,244,226,.08)}
+.pan summary{cursor:pointer;font-weight:bold}
+.pan summary small{font-weight:normal;opacity:.75;margin-left:4px}
+.pan-fam{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:5px}
+.pan-fam>small{flex:0 0 72px;opacity:.75}
+.pan-i{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:10px;border:1px dashed #8a7250;font-size:12px;opacity:.6}
+.pan-i.on{opacity:1;border-style:solid;border-color:#9cc98c}
+.pan-i button{padding:0 5px;min-width:0;line-height:1.3;font-size:11px}
 
 /* ---------- Album de stickers (app/album.js) ---------- */
 .al-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:Georgia,serif;color:var(--accent)}

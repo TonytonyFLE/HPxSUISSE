@@ -63,7 +63,7 @@ function render() {
       <div class="ms-head"><span class="ms-name">${esc(c.name)}</span><span class="ms-bar"><i style="width:${pct}%"></i></span></div>
       <div class="ms-body">
         ${safeSrc(c.portrait) ? `<img class="ms-portrait" src="${esc(safeSrc(c.portrait))}" alt="">` : '<div class="ms-portrait"></div>'}
-        <div class="ms-info"><span class="ms-hp">${+c.hp || 0}/${+c.hpMax || 0}</span>${c.role ? `<span class="ms-role">${esc(c.role)}</span>` : ''}${c.house ? `<span class="ms-house">${esc(c.house)}</span>` : ''}<span class="ms-lv">Lv. ${+c.level || 1}</span><span class="ms-gold" title="Bourse">🪙 ${+c.gold || 0} Or</span></div>
+        <div class="ms-info"><span class="ms-hp">${+c.hp || 0}/${+c.hpMax || 0}</span>${c.role ? `<span class="ms-role">${esc(c.role)}</span>` : ''}${c.house ? `<span class="ms-house">${esc(c.house)}</span>` : ''}<span class="ms-lv">Lv. ${String(+c.level || 1).replace('.', ',')}${+c.stars ? ` · ⭐ ${+c.stars}` : ''}</span><span class="ms-gold" title="Bourse">🪙 ${+c.gold || 0} Or</span></div>
       </div>
     </div>
     ${equip}

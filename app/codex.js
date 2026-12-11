@@ -16,36 +16,51 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const COURSES = [
   ['sortileges', 'Sortilèges', '✨'], ['metamorphose', 'Métamorphose', '🦋'], ['defense', 'Défense contre les forces du mal', '🛡️'],
   ['histoire', 'Histoire de la magie', '📜'], ['droit', 'Droit magique', '⚖️'], ['soins', 'Soins aux créatures magiques', '🐾'],
-  ['cuisine', 'Cuisine magique', '🍲'], ['botanique', 'Botanique', '🌿'], ['astronomie', 'Astronomie', '🔭'], ['vol', 'Vol sur balai', '🧹'],
+  ['cuisine', 'Cuisine magique', '🍲'], ['potions', 'Potions', '⚗️'], ['hors', 'Hors programme', '🌀'], ['botanique', 'Botanique', '🌿'], ['astronomie', 'Astronomie', '🔭'], ['vol', 'Vol sur balai', '🧹'],
 ].map(([id, n, ic]) => ({ id, n, ic }));
 const courseOf = id => COURSES.find(c => c.id === id) || { id, n: id || 'Autre', ic: '🪄' };
 const STATS = { int: 'INT', cha: 'CHA', agi: 'AGI', vol: 'VOL' };
 const DIFFS = { 10: 'Facile 10', 13: 'Moyen 13', 16: 'Difficile 16' };
+const lv = v => String(+v || 0).replace('.', ','); // 1.5 → « 1,5 »
 
-/* Sorts de départ. lvl : niveau à partir duquel un PJ peut l'apprendre. */
+/* Sorts de départ. lvl : niveau à partir duquel un PJ peut l'apprendre (demi-niveaux : 1 à 5,
+   un demi-niveau par certification, à Noël et aux Examens). 1re année 1-1,5 · 2e 2-2,5 · 3e 3-3,5 · 4e 4-4,5.
+   Formules aux sonorités germaniques, alémaniques ou celtes. */
 const SPELLS = [
-  ['lucerna', 'sortileges', 'Lucerna', 'Lucerna !', 'int', 10, 0, 'La pointe de la baguette éclaire comme une lanterne pendant toute la scène.'],
-  ['levitas', 'sortileges', 'Lévitation', 'Levitas !', 'int', 13, 0, 'Soulève un objet (jusqu’à la taille d’un sac) et le déplace lentement pendant la scène.'],
-  ['desarmo', 'sortileges', 'Désarmement', 'Desarmo !', 'agi', 13, 2, 'Fait sauter la baguette ou l’objet tenu par la cible, qui atterrit à 3 mètres.'],
-  ['terra-firma', 'sortileges', 'Terre Ferme', 'Terra Firma !', 'vol', 13, 2, 'Colle les pieds de la cible au sol pendant 1 tour (état Collé).'],
-  ['etincelle', 'defense', 'Étincelle', 'Scintilla !', 'int', 10, 0, 'Petit éclair offensif : 1d6 dégâts.'],
-  ['edelweiss', 'defense', 'Bouclier d’Edelweiss', 'Edelweiss Scutum !', 'vol', 13, 0, 'Un bouclier en pétales argentés : le prochain sort qui vous vise ce tour subit −3.'],
-  ['glacier', 'defense', 'Souffle du Glacier', 'Glacies !', 'int', 13, 2, 'Gèle la cible pendant 1 tour (état Gelé) et inflige 1d4 dégâts.'],
-  ['foehn', 'defense', 'Rafale de Foehn', 'Favonius !', 'agi', 13, 3, 'Un vent chaud repousse la cible de 5 mètres et la déséquilibre (état Déséquilibré).'],
-  ['mutatio', 'metamorphose', 'Petite métamorphose', 'Mutatio Minor !', 'int', 13, 0, 'Change un petit objet en un autre de même taille, jusqu’à la fin de la scène.'],
-  ['caprinus', 'metamorphose', 'Cornes de chamois', 'Caprinus !', 'cha', 13, 2, 'Fait pousser des cornes de chamois à la cible : −1 à ses jets de CHA pendant la scène.'],
-  ['marmotte', 'metamorphose', 'Forme de marmotte', 'Marmota !', 'vol', 16, 4, 'Le lanceur devient une marmotte pendant 1 tour : il passe partout et personne ne le remarque.'],
-  ['memoria', 'histoire', 'Écho du passé', 'Memoria Loci !', 'int', 13, 2, 'Fait apparaître un souvenir du lieu (une scène du passé, en sépia) pendant quelques instants.'],
-  ['flux', 'histoire', 'Lecture des flux', 'Fluxus Lege !', 'vol', 13, 3, 'Sent lequel des sept flux coule ici, et s’il a été troublé.'],
-  ['sceau', 'droit', 'Sceau fédéral', 'Sigillum !', 'int', 13, 2, 'Scelle une porte, un coffre ou une lettre : seul le lanceur peut l’ouvrir avant la fin du jour.'],
-  ['serment', 'droit', 'Serment', 'Jura !', 'cha', 16, 4, 'La cible doit répondre sans mentir à une seule question.'],
-  ['apaisement', 'soins', 'Apaisement', 'Placida !', 'cha', 13, 0, 'Calme une créature agitée. Sur 16 ou plus, elle s’endort (état Endormi).'],
-  ['langue-betes', 'soins', 'Langue des bêtes', 'Bestia Loquere !', 'cha', 13, 2, 'Comprendre un animal et se faire comprendre de lui pendant la scène.'],
-  ['rechauffe', 'cuisine', 'Réchauffe', 'Calefacio !', 'int', 10, 0, 'Réchauffe un plat ou un allié transi : il récupère 1d4 PV (une fois par scène et par personne).'],
-  ['fondue', 'cuisine', 'Fondue collante', 'Caseus Liquidus !', 'agi', 13, 2, 'Une flaque de fromage fondu au sol : qui marche dedans est Collé pendant 1 tour.'],
-  ['croissance', 'botanique', 'Croissance', 'Cresce !', 'vol', 13, 2, 'Fait pousser une plante en quelques secondes ; ses lianes peuvent entraver une cible (état Collé).'],
-  ['carte-ciel', 'astronomie', 'Carte du ciel', 'Stellae Monstra !', 'int', 10, 0, 'Montre le nord et l’heure exacte, même sous terre ou par temps couvert.'],
-  ['appel-balai', 'vol', 'Appel du balai', 'Accurre Scopa !', 'agi', 10, 0, 'Le balai du lanceur vole jusqu’à sa main s’il est à portée de vue.'],
+  // 1re année
+  ['lucerna', 'sortileges', 'Lumière', 'Lioht !', 'int', 10, 1, 'La pointe de la baguette éclaire comme une lanterne pendant toute la scène.'],
+  ['levitas', 'sortileges', 'Lévitation', 'Lyfta !', 'int', 13, 1, 'Soulève un objet (jusqu’à la taille d’un sac) et le déplace lentement pendant la scène.'],
+  ['sloz', 'sortileges', 'Déverrouillage', 'Sloz !', 'int', 13, 1.5, 'Ouvre une serrure simple, un tiroir ou un cadenas. Pas une porte scellée.'],
+  ['etincelle', 'defense', 'Étincelle', 'Funko !', 'int', 10, 1, 'Petit éclair offensif : 1d6 dégâts (2d6 à partir du niveau 3).'],
+  ['edelweiss', 'defense', 'Bouclier d’edelweiss', 'Edelschild !', 'vol', 13, 1, 'Un bouclier en pétales argentés : le prochain sort qui vous vise ce tour subit −3.'],
+  ['memoria', 'histoire', 'Écho du passé', 'Cuimhne !', 'int', 13, 1.5, 'Fait apparaître un souvenir du lieu (une scène du passé, en sépia) pendant quelques instants.'],
+  ['rechauffe', 'cuisine', 'Réchauffe', 'Glüeh !', 'int', 10, 1, 'Retire l’état Gelé d’un allié. Sur un plat de Björn : le plat rend 1 PV de plus.'],
+  ['appel-balai', 'vol', 'Appel du balai', 'Bäse, chumm !', 'agi', 10, 1, 'Le balai du lanceur vole jusqu’à sa main s’il est à portée de vue.'],
+  // 2e année
+  ['desarmo', 'sortileges', 'Désarmement', 'Fortwerf !', 'agi', 13, 2, 'Fait sauter la baguette ou l’objet tenu par la cible, qui atterrit à 3 mètres.'],
+  ['terra-firma', 'sortileges', 'Terre Ferme', 'Erdfast !', 'vol', 13, 2, 'Colle les pieds de la cible au sol pendant 1 tour (état Collé).'],
+  ['snel', 'potions', 'Accélération', 'Snel !', 'int', 13, 2.5, 'Divise par deux le temps d’un brassage ou d’une cuisson.'],
+  ['apaisement', 'soins', 'Apaisement', 'Suan !', 'cha', 13, 2, 'Calme une créature agitée. Sur 16 ou plus, elle s’endort (état Endormi).'],
+  ['langue-betes', 'soins', 'Langue des bêtes', 'Dýramál !', 'cha', 13, 2.5, 'Comprendre un animal et se faire comprendre de lui pendant la scène.'],
+  ['croissance', 'botanique', 'Croissance', 'Wahs !', 'vol', 13, 2.5, 'Une plante pousse en quelques secondes : une échelle, un pont de lianes, ou une haie qui bloque un couloir pendant 1 tour.'],
+  ['mutatio', 'metamorphose', 'Petite métamorphose', 'Wandal !', 'int', 13, 2, 'Change un petit objet en un autre de même taille, jusqu’à la fin de la scène.'],
+  ['caprinus', 'metamorphose', 'Cornes de chamois', 'Gamshorn !', 'cha', 13, 2.5, 'Fait pousser des cornes de chamois à la cible pendant la scène : elle rate tout jet pour mentir ou passer inaperçue.'],
+  // 3e année
+  ['glacier', 'defense', 'Souffle du glacier', 'Gefrir !', 'int', 13, 3, 'Gèle la cible pendant 1 tour (état Gelé) et inflige 1d6 dégâts. Gelé 2 tours à partir du niveau 4.'],
+  ['tilg', 'defense', 'Dissipation', 'Tilg !', 'vol', 13, 3.5, 'Met fin à un sort en cours : bouclier, lévitation, sceau, métamorphose.'],
+  ['foehn', 'defense', 'Rafale de foehn', 'Föhnwint !', 'agi', 13, 3, 'Un vent chaud repousse la cible de 5 mètres et la déséquilibre (état Déséquilibré).'],
+  ['flux', 'histoire', 'Lecture des flux', 'Sruth !', 'vol', 13, 3, 'Sent lequel des sept flux coule ici, et s’il a été troublé.'],
+  ['twifalt', 'potions', 'Double dose', 'Twifalt !', 'int', 16, 3.5, 'Un brassage réussi donne une fiole de plus.'],
+  ['sceau', 'droit', 'Sceau fédéral', 'Insigel !', 'int', 13, 3, 'Scelle une porte, un coffre ou une lettre : seul le lanceur peut l’ouvrir avant la fin du jour.'],
+  ['serment', 'droit', 'Serment', 'Fír !', 'cha', 16, 3.5, 'La cible doit répondre sans mentir à une seule question. Elle sait qu’on l’a forcée.'],
+  ['fondue', 'cuisine', 'Fondue collante', 'Chäsfluss !', 'agi', 13, 3.5, 'Une flaque de fromage fondu de 3 mètres : tous ceux qui y marchent sont Collés pendant 1 tour.'],
+  ['nibul', 'hors', 'Brouillard du Léman', 'Nibul !', 'vol', 16, 3.5, 'Une nappe de brouillard de 5 mètres : tous sont Aveuglés pendant 1 tour. Idéal pour fuir.'],
+  // 4e année
+  ['lauina', 'sortileges', 'Avalanche', 'Lauina !', 'int', 16, 4.5, 'Une vague de neige : 2d6 dégâts et À terre pour tous ceux de la zone.'],
+  ['steibock', 'defense', 'Gardien des Alpes', 'Steibock, wach !', 'vol', 16, 4.5, 'Un bouquetin d’argent protège le groupe pendant 1 tour : dégâts divisés par 2, et les créatures d’ombre reculent.'],
+  ['marmotte', 'metamorphose', 'Forme de marmotte', 'Mungg !', 'vol', 16, 4, 'Le lanceur devient une marmotte pendant 10 minutes : il passe partout et personne ne le remarque.'],
+  ['carte-ciel', 'astronomie', 'Carte du ciel', 'Sternwîs !', 'int', 10, 4, 'Montre le nord et l’heure exacte, même sous terre ou par temps couvert.'],
+  ['leitstern', 'astronomie', 'Étoile du berger', 'Leitstern !', 'int', 16, 4.5, 'Une étoile guide le lanceur vers un lieu ou une personne qu’il nomme, pendant une heure.'],
 ].map(([id, course, name, formula, stat, diff, lvl, effect]) => ({ id: 'c-' + id, course, name, formula, stat, diff, lvl, effect }));
 
 /* ---------- Dessin (commun) ----------
@@ -57,7 +72,7 @@ function card(s, gm) {
   return `<button class="cx-card${s.known ? '' : ' unknown'}${s.mine ? ' mine' : ''}" data-spell="${esc(s.id)}">
     <span class="cx-ic">${co.ic}</span>
     <span class="cx-txt"><b>${k ? esc(s.name) : '???'}</b>${k ? `<i>${esc(s.formula)}</i>` : `<small>${esc(co.n)}</small>`}</span>
-    ${k ? `<small class="cx-roll">${esc(roll(s))}${+s.lvl > 0 ? ` · Lv. ${+s.lvl}` : ''}</small>` : ''}
+    ${k ? `<small class="cx-roll">${esc(roll(s))}${+s.lvl > 0 ? ` · Lv. ${lv(s.lvl)}` : ''}</small>` : ''}
     ${s.mine ? '<span class="cx-mine" title="Dans ma fiche">✨</span>' : ''}
   </button>`;
 }
@@ -89,7 +104,7 @@ function drawSpell(s) {
     <button class="tb-back" data-cx="back">‹ Codex</button>
     <div class="cx-page">
       <div class="cx-head"><span class="cx-big">${co.ic}</span><div><h3>${esc(s.name)}</h3><p class="cx-formula">${esc(s.formula)}</p></div></div>
-      <p class="tb-meta">${esc(co.n)}${+s.lvl > 0 ? ` · à partir du niveau ${+s.lvl}` : ''}</p>
+      <p class="tb-meta">${esc(co.n)}${+s.lvl > 0 ? ` · à partir du niveau ${lv(s.lvl)}` : ''}</p>
       <p class="cx-rollbig">🎲 d20 + ${esc(STATS[s.stat] || '?')} · seuil ${esc(String(s.diff))}</p>
       <p class="cx-effect">${esc(s.effect)}</p>
       ${s.mine ? '<p class="cx-minebig">✨ Ce sort est dans ma fiche.</p>' : ''}
@@ -98,7 +113,7 @@ function drawSpell(s) {
 }
 function drawEdit(s, sheets) {
   const opt = (v, l, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(l)}</option>`;
-  const give = sheets.map(sh => `<label>${esc(sh.name || 'Sans nom')} <select data-cx-give="${esc(sh.id)}">${opt('', '— pas dans sa fiche —', sh.has)}${sh.slots.map((sl, i) => opt(String(i), `Emplacement ${i + 1}${+sl.lvl > 0 ? ` (Lv. ${+sl.lvl})` : ''}${sl.name ? ` : ${sl.name}` : ''}`, sh.has)).join('')}</select></label>`).join('');
+  const give = sheets.map(sh => `<label>${esc(sh.name || 'Sans nom')} <select data-cx-give="${esc(sh.id)}">${opt('', '— pas dans sa fiche —', sh.has)}${sh.slots.map((sl, i) => opt(String(i), `Emplacement ${i + 1}${+sl.lvl > 0 ? ` (Lv. ${lv(sl.lvl)})` : ''}${sl.name ? ` : ${sl.name}` : ''}`, sh.has)).join('')}</select></label>`).join('');
   return `<div class="tb tb-one">
     <button class="tb-back" data-cx="back">‹ Codex</button>
     <div class="tb-sheet cx-edit">
@@ -110,7 +125,7 @@ function drawEdit(s, sheets) {
         <div class="cx-row">
           <label>Stat du jet <select data-cx-edit="stat">${Object.entries(STATS).map(([k, l]) => opt(k, l, s.stat)).join('')}</select></label>
           <label>Seuil <select data-cx-edit="diff">${Object.entries(DIFFS).map(([k, l]) => opt(k, l, s.diff)).join('')}</select></label>
-          <label>Niveau <input type="number" min="0" max="10" data-cx-edit="lvl" value="${+s.lvl || 0}"></label>
+          <label>Niveau <input type="number" min="0" max="10" step="0.5" data-cx-edit="lvl" value="${+s.lvl || 0}"></label>
         </div>
         <label>Effet (vu par les joueurs) <textarea data-cx-edit="effect" rows="3" maxlength="400">${esc(s.effect)}</textarea></label>
         <button class="danger" data-cx="remove">Retirer du codex</button>
@@ -195,7 +210,7 @@ function gmInput(e, nav) {
   const g = e.target.closest('[data-cx-give]');
   if (g && nav.spell) { if (e.type === 'change') { give(nav.spell, g.dataset.cxGive, g.value); H.save(); return 'redraw'; } return true; }
   const el = e.target.closest('[data-cx-edit]'); if (!el || !nav.spell) return false;
-  const f = el.dataset.cxEdit; edit(nav.spell, { [f]: f === 'diff' || f === 'lvl' ? +el.value || 0 : el.value }); H.save();
+  const f = el.dataset.cxEdit; edit(nav.spell, { [f]: f === 'diff' ? +el.value || 0 : f === 'lvl' ? Math.round((+el.value || 0) * 2) / 2 : el.value }); H.save();
   return el.tagName === 'SELECT' ? 'redraw' : true;
 }
 
