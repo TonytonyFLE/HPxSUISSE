@@ -54,9 +54,12 @@ function render() {
       ${bg.items.length ? `<div class="ms-bag">${bg.items.slice(0, 200).filter(x => x && typeof x === 'object').map(x => `<div class="ms-bag-it"${col(x.col) ? ` style="border-color:${col(x.col)}"` : ''}><div class="ms-bag-img">${invItem(x)}</div><div><b>${esc(x.name)}</b>${x.desc ? `<small>${esc(x.desc)}</small>` : ''}</div></div>`).join('')}</div>` : '<p>Vide pour l\'instant.</p>'}
       ${Array.isArray(bg.pending) && bg.pending.length ? `<h4>🏦 En expertise chez les gobelins</h4><ul>${bg.pending.slice(0, 20).filter(p => p && typeof p === 'object').map(p => `<li><b>${esc(p.name)}</b> · ${esc(p.etat)} · ${+p.value || 0} Batzen <small>(virement ${esc(p.when)})</small></li>`).join('')}</ul>` : ''}` : '';
   /* Médailles (Delia) : 1 par affrontement, 3 au plus ; après un jet raté, en dépenser une pour lancer la pièce. */
+  const CO = window.HSM_coins;
+  /* Bourse : les Batzen empilés par valeur (50, 10, 5, 2, 1). */
+  const purseHtml = CO ? `<div class="ms-purse"><h4>🪙 Ma bourse <small>${Math.max(0, Math.floor(+c.gold || 0))} Batzen</small></h4>${CO.stack(c.gold, 'bz-big')}</div>` : '';
   const mMax = Math.max(1, Math.min(5, +c.medalMax || 3)), mN = Math.max(0, Math.min(mMax, +c.medals || 0));
   const medals = c.medals != null ? `<div class="ms-medals"><h4>🏅 Mon médaillier <small>${mN}/${mMax}</small></h4>
-      <div class="ms-md-pips">${Array.from({ length: mMax }, (_, i) => `<i class="${i < mN ? 'on' : ''}">🏅</i>`).join('')}</div>
+      ${CO ? `<div class="md-row">${CO.medal(mN > 0, true)}${CO.medalStack(mN, mMax)}</div>` : `<div class="ms-md-pips">${Array.from({ length: mMax }, (_, i) => `<i class="${i < mN ? 'on' : ''}">🏅</i>`).join('')}</div>`}
       <p class="ms-rule">Les médailles sont rares : un exploit en rapporte parfois une, sinon le Bureau d'évaluation en vend (de plus en plus cher). Après un jet raté, dépense-en une et lance la pièce : pile = tu relances.</p>
       <button class="ms-coin" data-coin ${mN > 0 ? '' : 'disabled'}>🪙 Dépenser une médaille et lancer la pièce</button></div>` : '';
   ov.innerHTML = `<div class="ms-card ms-${COLORS.includes(c.color) ? c.color : 'or'}">
@@ -68,6 +71,7 @@ function render() {
       </div>
     </div>
     ${equip}
+    ${purseHtml}
     ${pockets}
     ${slots}
     ${medals}

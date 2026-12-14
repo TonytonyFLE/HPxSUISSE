@@ -150,6 +150,8 @@ Tout est enregistré avec la partie et annulable (⌘Z).
 
 Repères complets dans Carnet → 🎬 Séance → 🗺 **Économie** (prix, boutiques, gains, équilibre, inflation, gobelins).
 
+- **Les pièces s'empilent** : dans l'inventaire du MJ et sur le téléphone (**🪙 Ma bourse**), la somme s'affiche en piles de pièces en pixel art, une pile par valeur (50, 10, 5, 2, 1 Batzen, le moins de pièces possible : 137 = 2 × 50 + 3 × 10 + 5 + 2). Une pile s'arrête de monter à 12 pièces, le compte exact reste écrit dessous. Images dans `assets/ui/monnaie/`.
+- **Médailles de Delia** : le médaillier les empile de la même façon (places libres en ombre) ; sur le téléphone, une médaille tourne sur elle-même, pile (clé UMS) puis face (visage gobelin). Quand elle en dépense une, la médaille est lancée au centre de la scène, tourne en l'air et retombe sur le résultat (pile = relance).
 - **Bourse de départ** : 200 Batzen par élève au Chapitre 1 (robe 50-70, cahier 30, balai 100-300 ou location 40 à l'école, friandises 6-12). La baguette et la montre sont offertes (bon d'Éveil).
 - **🏦 Bureau d'évaluation** (onglet Inventaire, sous le sac) : un objet part par le menu « Déplacer… » → 🏦. Choisis sa valeur de base (babiole 10, objet de valeur 30, précieux 60, trésor 150), coche l'audit de Delia (+2), puis 🎲 **Expertiser** : un d20 fixe l'état (×0,1 à ×2), Maître Zwick prend 10 %. Le virement arrive **6 h plus tard sur l'horloge du jeu**, dans la bourse d'un PJ ou partagé, avec un message à l'écran. ⏩ verse tout de suite.
 - **Médailles** à acheter au même endroit ; case **🧚 Morwen est libérée** : plus de commission, −20 % sur les médailles.

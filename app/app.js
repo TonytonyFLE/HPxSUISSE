@@ -621,13 +621,13 @@ let diceTimer = null;
 $$('[data-die]').forEach(b => b.onclick = () => {
   const n = +b.dataset.die; const a = new Uint32Array(1); crypto.getRandomValues(a);
   const v = 1 + (a[0] % n); const box = $('#dice-result');
-  box.hidden = true; void box.offsetWidth;
+  box.hidden = true; box.classList.remove('coin-mode'); void box.offsetWidth;
   box.innerHTML = `${v}<small>d${n}${n === 20 && v === 20 ? ' · réussite critique !' : n === 20 && v === 1 ? ' · échec critique…' : ''}</small>`;
   box.hidden = false; clearTimeout(diceTimer); diceTimer = setTimeout(() => box.hidden = true, 5000);
   if (live()) live().dice(n, v);
 });
 function showDice(n, v) {
-  const box = $('#dice-result'); box.hidden = true; void box.offsetWidth;
+  const box = $('#dice-result'); box.hidden = true; box.classList.remove('coin-mode'); void box.offsetWidth;
   box.innerHTML = `${+v}<small>d${+n}${n === 20 && v === 20 ? ' · réussite critique !' : n === 20 && v === 1 ? ' · échec critique…' : ''}</small>`;
   box.hidden = false; clearTimeout(diceTimer); diceTimer = setTimeout(() => box.hidden = true, 5000);
 }
@@ -636,8 +636,10 @@ $('#dice-result').onclick = () => $('#dice-result').hidden = true;
 function showCoin(pile, name) {
   const box = $('#dice-result'); box.hidden = true; void box.offsetWidth;
   const who = String(name || '').slice(0, 40).replace(/[&<>"']/g, '');
-  box.innerHTML = `<span class="coin ${pile ? 'pile' : 'face'}">🪙</span>${pile ? 'PILE' : 'FACE'}<small>${who ? who + ' · ' : ''}${pile ? 'relance !' : 'pas de relance'}</small>`;
-  box.hidden = false; clearTimeout(diceTimer); diceTimer = setTimeout(() => box.hidden = true, 6000);
+  box.classList.toggle('coin-mode', !!window.HSM_coins); // au centre de la scène, le temps du lancer
+  const C = window.HSM_coins; // médaille en 3D qui tourne (app/coins.js), sinon l'ancienne pièce 🪙
+  box.innerHTML = `${C ? C.flip(pile) : `<span class="coin ${pile ? 'pile' : 'face'}">🪙</span>`}<span class="md-verdict">${pile ? 'PILE' : 'FACE'}<small>${who ? who + ' · ' : ''}${pile ? 'relance !' : 'pas de relance'}</small></span>`;
+  box.hidden = false; clearTimeout(diceTimer); diceTimer = setTimeout(() => box.hidden = true, 7500);
 }
 
 /* ---------- Vider / sauvegarder / charger ---------- */
