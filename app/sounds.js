@@ -82,7 +82,8 @@ const G = path => ({ u: `https://actions.google.com/sounds/v1/${path}.ogg`, page
 // Wikimedia Commons : on lit la version MP3 que Commons fabrique (lue par tous les navigateurs, Safari compris).
 const C = (path, lic, by) => {
   const file = path.split('/').pop();
-  return { u: `https://upload.wikimedia.org/wikipedia/commons/transcoded/${path}/${file}.mp3`, page: `https://commons.wikimedia.org/wiki/File:${file}`, by, lic, src: 'commons' };
+  const u = /\.mp3$/i.test(file) ? `https://upload.wikimedia.org/wikipedia/commons/${path}` : `https://upload.wikimedia.org/wikipedia/commons/transcoded/${path}/${file}.mp3`;
+  return { u, page: `https://commons.wikimedia.org/wiki/File:${file}`, by, lic, src: 'commons' };
 };
 // OpenGameArt : sons de jeu, tous en CC0 ici.
 const O = (file, page, by) => ({ u: `https://opengameart.org/sites/default/files/${file}`, page: `https://opengameart.org/content/${page}`, by, lic: 'CC0', src: 'oga' });
@@ -171,9 +172,9 @@ const SOUNDS = [
   S('chaines', 'tension', 'Chaînes', G('foley/chain_on_metal_post')),
   S('chute', 'tension', 'Chute (sifflet)', G('cartoon/falling_whistle')),
   // Ambiances
-  S('feu', 'ambiances', 'Feu de cheminée', G('ambiances/fire'), LOOP),
-  S('nuit', 'ambiances', 'Nuit dehors', G('ambiances/outside_night'), LOOP),
-  S('foret', 'ambiances', 'Forêt au printemps', G('ambiances/spring_day_forest'), LOOP),
+  S('feu', 'ambiances', 'Feu de cheminée', G('ambiences/fire'), LOOP),
+  S('nuit', 'ambiances', 'Nuit dehors', G('ambiences/outside_night'), LOOP),
+  S('foret', 'ambiances', 'Forêt au printemps', G('ambiences/spring_day_forest'), LOOP),
   S('pluie', 'ambiances', 'Pluie sur le toit', G('weather/rain_on_roof'), LOOP),
   S('vent-craque', 'ambiances', 'Vent et craquements', G('weather/wind_quiet_creaks'), LOOP),
   S('vent-fort', 'ambiances', 'Vent fort', G('weather/strong_wind'), LOOP),
