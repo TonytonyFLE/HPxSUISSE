@@ -229,7 +229,7 @@ function renderSheets(n) {
       <div class="sh-roll" hidden></div>
       ${hasMedals(c) ? `<div class="sh-medals" title="Médailles rares (exploit, boss) ou achetées au Bureau d'évaluation (onglet Inventaire), ${MEDAL_MAX} au plus. Après un jet raté : dépense une médaille, pile = relance.">
         <span class="sh-sub">🏅 Médailles</span>
-        <span class="md-pips">${Array.from({ length: MEDAL_MAX }, (_, i) => `<i class="${i < c.medals ? 'on' : ''}">🏅</i>`).join('')}</span>
+        <span class="md-pips">${window.HSM_coins ? window.HSM_coins.medalStack(c.medals, MEDAL_MAX) : Array.from({ length: MEDAL_MAX }, (_, i) => `<i class="${i < c.medals ? 'on' : ''}">🏅</i>`).join('')}</span>
         <span class="stepper"><button data-a="md-" title="Retirer une médaille">−</button><b>${c.medals}/${MEDAL_MAX}</b><button data-a="md+" title="Exploit : +1 médaille">+</button></span>
         <button class="roll md-coin" data-a="coin" ${c.medals > 0 ? '' : 'disabled'} title="Après un jet raté : dépense une médaille et lance la pièce (vu par les joueurs)">🪙 Lancer la pièce</button>
       </div>` : ''}
