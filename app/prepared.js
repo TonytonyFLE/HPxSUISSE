@@ -44,16 +44,19 @@ function cleanPrep(p, okRef) {
   return { id: H.uid(), name: txt(p.name, 80).trim() || H.sceneMeta(decor).name, note: txt(p.note, 2000), decor,
     filter: typeof p.filter === 'string' && H.filters[p.filter] ? p.filter : 'normal',
     weather: ['', 'snow', 'rain', 'sparkles', 'leaves'].includes(p.weather) ? p.weather : '',
-    tokens, title, clock, at: txt(p.at, 30) || new Date().toISOString(), lost: Array.isArray(p.tokens) ? p.tokens.length - tokens.length : 0 };
+    tokens, sounds: SND() ? SND().cleanPins(p.sounds) : [], title, clock, at: txt(p.at, 30) || new Date().toISOString(), lost: Array.isArray(p.tokens) ? p.tokens.length - tokens.length : 0 };
 }
 const copyTokens = tokens => tokens.map(t => ({ ...JSON.parse(JSON.stringify(t)), id: H.uid() }));
+// Déclencheurs sonores (app/sounds.js) : gardés avec la scène, jamais montrés aux joueurs.
+const SND = () => window.HSM_sounds;
+const copyPins = arr => SND() ? SND().copyPins(arr) : [];
 
 /* ---------- Préparer depuis la scène en cours ---------- */
 function fromStage(form) {
   const cur = H.editedScene(); if (!cur) return null;
   const s = cur.scene, meta = H.sceneMeta(cur.decor);
   return { id: H.uid(), name: txt(form.name, 80).trim() || meta.name, note: txt(form.note, 2000), decor: cur.decor,
-    filter: s.filter || 'normal', weather: s.weather || '', tokens: copyTokens(s.tokens),
+    filter: s.filter || 'normal', weather: s.weather || '', tokens: copyTokens(s.tokens), sounds: copyPins(s.sounds),
     title: form.title && form.title.t.trim() ? form.title : null, clock: form.clock, at: new Date().toISOString() };
 }
 
@@ -73,9 +76,11 @@ async function fileFor(items) {
       return { name: p.name, note: p.note, decor: { id: meta.id, name: meta.name, group: meta.group },
         filter: p.filter, filterLabel: H.filters[p.filter] || '', weather: p.weather,
         title: p.title, clock: p.clock ? { ...p.clock, label: `${DAYS[p.clock.day]} ${hm(p.clock.min)}` } : null,
-        tokens: p.tokens.map(({ id, ...t }) => t), at: p.at };
+        tokens: p.tokens.map(({ id, ...t }) => t), sounds: (p.sounds || []).map(({ id, ...x }) => x), at: p.at };
     }),
     images,
+    // Sons ajoutés par le MJ (liens) utilisés par les déclencheurs de ces scènes.
+    soundDefs: SND() ? SND().defsFor(items.flatMap(p => p.sounds || [])) : [],
   };
 }
 const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'scene';
@@ -96,6 +101,7 @@ async function importFiles(files) {
     const okIds = new Set();
     for (const id of Object.keys(images).slice(0, 100)) if (await H.addCustomData(id, images[id])) okIds.add(id);
     const okRef = ref => okIds.has(ref) || H.hasSprite(ref);
+    if (SND()) SND().importDefs(data.soundDefs);
     for (const raw of data.scenes.slice(0, 100)) {
       const p = cleanPrep(raw, okRef); if (!p) { skipped++; continue; }
       lost += p.lost; delete p.lost; list().push(p); added++;
@@ -111,7 +117,7 @@ async function importFiles(files) {
 
 /* ---------- Poser sur une table ---------- */
 function place(p, i) {
-  const ok = H.putScene(i, p.decor, { filter: p.filter, weather: p.weather, tokens: copyTokens(p.tokens),
+  const ok = H.putScene(i, p.decor, { filter: p.filter, weather: p.weather, tokens: copyTokens(p.tokens), sounds: copyPins(p.sounds),
     prep: { id: p.id, name: p.name, note: p.note }, ...(p.title || p.clock ? { cue: { title: p.title, clock: p.clock } } : {}) });
   if (!ok) { flash('Décor introuvable.'); return; }
   flash(`« ${p.name} » posée sur ${H.tableNames[i]}${i === H.state.live ? ' (en direct)' : ''}. ⌘Z pour annuler.`);

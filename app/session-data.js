@@ -475,6 +475,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soirée aux chandel
 > La Grande salle est plus longue qu'un quai de gare. Quatre tables, une par maison, et au fond la table des professeurs. Une vieille dame en violet se lève, et la salle se tait d'un coup. Dans sa main, il y a un petit cor des alpes en bois clair, pas plus long qu'un avant-bras.
 **Le discours** : « Je suis la professeure Grison. Ici, on ne vous demandera pas d'où vous venez, ni combien vous avez sur votre compte. On vous demandera ce que vous faites de ce que vous êtes. » Puis elle appelle les noms, un par un, par ordre alphabétique.
 **Le Cor des Hörnli** : chaque élève souffle. L'écho revient, et le cor laisse échapper un éclat coloré qui monte sous la voûte : la couleur de la maison. La table de la maison applaudit.
+**Sons** : [[son:le cor|Cor des Hörnli]] · [[son:l'éclat de la maison|Éclat de maison]] · [[son:la table applaudit|Applaudissements]]
 - **Barryland** : un éclat rouge. Loyale, chaleureuse, protectrice.
 - **Schmitelingrrr** : un éclat vert. Artistique, rêveuse, végétale.
 - **Pescolupi** : un éclat bleu nuit. Courageuse, stratégique, nocturne.

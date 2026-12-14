@@ -34,6 +34,7 @@ if (H.viewer) {
       if (msg.type === 'state') H.apply(msg.data);
       else if (msg.type === 'dice') H.dice(msg.n, msg.v);
       else if (msg.type === 'coin') H.coin(msg.pile, msg.name);
+      else if (msg.type === 'sound' && window.HSM_sounds) window.HSM_sounds.fromGM(msg.m); // table des sons, option « Aussi sur les téléphones »
       else if (msg.type === 'horn' && window.HSM_ecole) window.HSM_ecole.horn(msg.house, msg.name); // éclat du Cor des Hörnli
       else if (msg.type === 'reset') { // remise à zéro de la partie : le téléphone redemande son personnage
         try { localStorage.removeItem('hsm-my-pj'); localStorage.removeItem('hsm-album-seen'); localStorage.removeItem('hsm-exam-draft'); } catch (e) {}
@@ -127,6 +128,8 @@ window.HSM_live = {
   changed() { if (!conns.size || timer) return; timer = setTimeout(() => { timer = null; sendState(); }, 80); },
   dice(n, v) { send({ type: 'dice', n, v }); },
   coin(pile, name) { send({ type: 'coin', pile, name }); },
+  // Table des sons (app/sounds.js), si le MJ a coché « Aussi sur les téléphones ».
+  sound(m) { send({ type: 'sound', m }); },
   horn(house, name) { send({ type: 'horn', house, name }); },
   // Remise à zéro : chaque téléphone oublie son personnage (il le rechoisit, la connexion reste ouverte).
   reset() { for (const c of conns) c.pj = null; send({ type: 'reset' }); },
