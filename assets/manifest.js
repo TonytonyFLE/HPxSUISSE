@@ -1062,6 +1062,384 @@ window.HSM_ASSETS = {
    "thumb": "assets/thumbs/maps/academie-halls-et-couloirs/salle-des-trophees.webp",
    "w": 2048,
    "h": 1152
+  },
+  {
+   "id": "m-appartement-delia",
+   "name": "Appartement Delia",
+   "group": "Chez les PJ",
+   "src": "assets/maps/chez-les-pj/appartement-delia.webp",
+   "thumb": "assets/thumbs/maps/chez-les-pj/appartement-delia.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-auberge-du-village-alpin",
+   "name": "Auberge du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/auberge-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/auberge-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-bureau-d-evaluation-du-sac",
+   "name": "Bureau d'évaluation du sac",
+   "group": "Bâle et banques",
+   "src": "assets/maps/bale-et-banques/bureau-d-evaluation-du-sac.webp",
+   "thumb": "assets/thumbs/maps/bale-et-banques/bureau-d-evaluation-du-sac.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-cave-d-affinage-du-village-alpin",
+   "name": "Cave d'affinage du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/cave-d-affinage-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/cave-d-affinage-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-train-couloir",
+   "name": "Train couloir",
+   "group": "Gare et train",
+   "src": "assets/maps/gare-et-train/train-couloir.webp",
+   "thumb": "assets/thumbs/maps/gare-et-train/train-couloir.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-fromagerie-du-village-alpin",
+   "name": "Fromagerie du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/fromagerie-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/fromagerie-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-horlogerie-grunwald",
+   "name": "Horlogerie Grünwald",
+   "group": "Bâle et banques",
+   "src": "assets/maps/bale-et-banques/horlogerie-grunwald.webp",
+   "thumb": "assets/thumbs/maps/bale-et-banques/horlogerie-grunwald.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-ruelle-de-droite-du-village-alpin",
+   "name": "Ruelle de droite du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/ruelle-de-droite-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/ruelle-de-droite-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-ruelle-de-gauche-du-village-alpin",
+   "name": "Ruelle de gauche du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/ruelle-de-gauche-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/ruelle-de-gauche-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-temple-du-lac-salle-du-tresor",
+   "name": "Temple du lac, salle du trésor",
+   "group": "Temple du lac",
+   "src": "assets/maps/temple-du-lac/temple-du-lac-salle-du-tresor.webp",
+   "thumb": "assets/thumbs/maps/temple-du-lac/temple-du-lac-salle-du-tresor.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-tour-d-astronomie",
+   "name": "Tour d'astronomie",
+   "group": "Académie : extérieurs",
+   "src": "assets/maps/academie-exterieurs/tour-d-astronomie.webp",
+   "thumb": "assets/thumbs/maps/academie-exterieurs/tour-d-astronomie.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-tour-sous-sol-du-cercle-de-l-edelweiss",
+   "name": "Tour, sous-sol du cercle de l'edelweiss",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/tour-sous-sol-du-cercle-de-l-edelweiss.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/tour-sous-sol-du-cercle-de-l-edelweiss.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-atelier-de-balais-du-village-alpin",
+   "name": "Atelier de balais du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/atelier-de-balais-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/atelier-de-balais-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-belvedere-du-village-alpin",
+   "name": "Belvédère du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/belvedere-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/belvedere-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-boulangerie-du-village-alpin",
+   "name": "Boulangerie du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/boulangerie-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/boulangerie-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-cafe-du-belvedere",
+   "name": "Café du belvédère",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/cafe-du-belvedere.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/cafe-du-belvedere.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-train-compartiment",
+   "name": "Train compartiment",
+   "group": "Gare et train",
+   "src": "assets/maps/gare-et-train/train-compartiment.webp",
+   "thumb": "assets/thumbs/maps/gare-et-train/train-compartiment.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-clairiere-du-village-suspendu",
+   "name": "Clairière du village suspendu",
+   "group": "Village suspendu",
+   "src": "assets/maps/village-suspendu/clairiere-du-village-suspendu.webp",
+   "thumb": "assets/thumbs/maps/village-suspendu/clairiere-du-village-suspendu.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-foret-tombe-d-ulrich-et-tour",
+   "name": "Forêt, tombe d'Ulrich et tour",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/foret-tombe-d-ulrich-et-tour.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/foret-tombe-d-ulrich-et-tour.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-foret-tombe-d-ulrich-tour-cachee",
+   "name": "Forêt, tombe d'Ulrich (tour cachée)",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/foret-tombe-d-ulrich-tour-cachee.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/foret-tombe-d-ulrich-tour-cachee.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-gare-hms-du-village",
+   "name": "Gare HMS du village",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/gare-hms-du-village.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/gare-hms-du-village.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-lac-suisse-montagnes",
+   "name": "Lac suisse (montagnes)",
+   "group": "Lac",
+   "src": "assets/maps/lac/lac-suisse-montagnes.webp",
+   "thumb": "assets/thumbs/maps/lac/lac-suisse-montagnes.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-place-du-village-alpin",
+   "name": "Place du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/place-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/place-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-restaurant-du-village-alpin",
+   "name": "Restaurant du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/restaurant-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/restaurant-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-rue-gourmande-du-village-alpin",
+   "name": "Rue gourmande du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/rue-gourmande-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/rue-gourmande-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-temple-du-lac-hall-central",
+   "name": "Temple du lac, hall central",
+   "group": "Temple du lac",
+   "src": "assets/maps/temple-du-lac/temple-du-lac-hall-central.webp",
+   "thumb": "assets/thumbs/maps/temple-du-lac/temple-du-lac-hall-central.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-temple-du-lac-passage-secret",
+   "name": "Temple du lac, passage secret",
+   "group": "Temple du lac",
+   "src": "assets/maps/temple-du-lac/temple-du-lac-passage-secret.webp",
+   "thumb": "assets/thumbs/maps/temple-du-lac/temple-du-lac-passage-secret.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-temple-du-lac-archives",
+   "name": "Temple du lac, archives",
+   "group": "Temple du lac",
+   "src": "assets/maps/temple-du-lac/temple-du-lac-archives.webp",
+   "thumb": "assets/thumbs/maps/temple-du-lac/temple-du-lac-archives.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-temple-du-lac-vestibule",
+   "name": "Temple du lac, vestibule",
+   "group": "Temple du lac",
+   "src": "assets/maps/temple-du-lac/temple-du-lac-vestibule.webp",
+   "thumb": "assets/thumbs/maps/temple-du-lac/temple-du-lac-vestibule.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-tour-1er-etage-piece-de-vie",
+   "name": "Tour, 1er étage (pièce de vie)",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/tour-1er-etage-piece-de-vie.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/tour-1er-etage-piece-de-vie.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-tour-2e-etage-bibliotheque",
+   "name": "Tour, 2e étage (bibliothèque)",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/tour-2e-etage-bibliotheque.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/tour-2e-etage-bibliotheque.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-tour-3e-etage-atelier",
+   "name": "Tour, 3e étage (atelier)",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/tour-3e-etage-atelier.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/tour-3e-etage-atelier.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-tour-4e-etage-observatoire",
+   "name": "Tour, 4e étage (observatoire)",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/tour-4e-etage-observatoire.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/tour-4e-etage-observatoire.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-tour-rez-de-chaussee-trappe-ouverte",
+   "name": "Tour, rez-de-chaussée (trappe ouverte)",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/tour-rez-de-chaussee-trappe-ouverte.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/tour-rez-de-chaussee-trappe-ouverte.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-tour-rez-de-chaussee",
+   "name": "Tour, rez-de-chaussée",
+   "group": "Tour du Cercle",
+   "src": "assets/maps/tour-abandonnee/tour-rez-de-chaussee.webp",
+   "thumb": "assets/thumbs/maps/tour-abandonnee/tour-rez-de-chaussee.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-village-suspendu-maison-1",
+   "name": "Village suspendu, maison 1",
+   "group": "Village suspendu",
+   "src": "assets/maps/village-suspendu/village-suspendu-maison-1.webp",
+   "thumb": "assets/thumbs/maps/village-suspendu/village-suspendu-maison-1.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-village-suspendu-maison-2-vanniere",
+   "name": "Village suspendu, maison 2 (vannière)",
+   "group": "Village suspendu",
+   "src": "assets/maps/village-suspendu/village-suspendu-maison-2-vanniere.webp",
+   "thumb": "assets/thumbs/maps/village-suspendu/village-suspendu-maison-2-vanniere.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-village-suspendu-maison-3-mage-du-vent",
+   "name": "Village suspendu, maison 3 (mage du vent)",
+   "group": "Village suspendu",
+   "src": "assets/maps/village-suspendu/village-suspendu-maison-3-mage-du-vent.webp",
+   "thumb": "assets/thumbs/maps/village-suspendu/village-suspendu-maison-3-mage-du-vent.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-village-suspendu-marche",
+   "name": "Village suspendu, marché",
+   "group": "Village suspendu",
+   "src": "assets/maps/village-suspendu/village-suspendu-marche.webp",
+   "thumb": "assets/thumbs/maps/village-suspendu/village-suspendu-marche.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-village-suspendu-quartier-des-cocons",
+   "name": "Village suspendu, quartier des cocons",
+   "group": "Village suspendu",
+   "src": "assets/maps/village-suspendu/village-suspendu-quartier-des-cocons.webp",
+   "thumb": "assets/thumbs/maps/village-suspendu/village-suspendu-quartier-des-cocons.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-village-suspendu-place",
+   "name": "Village suspendu, place",
+   "group": "Village suspendu",
+   "src": "assets/maps/village-suspendu/village-suspendu-place.webp",
+   "thumb": "assets/thumbs/maps/village-suspendu/village-suspendu-place.webp",
+   "w": 2048,
+   "h": 1152
+  },
+  {
+   "id": "m-epicerie-du-village-alpin",
+   "name": "Épicerie du village alpin",
+   "group": "Village alpin",
+   "src": "assets/maps/village-alpin/epicerie-du-village-alpin.webp",
+   "thumb": "assets/thumbs/maps/village-alpin/epicerie-du-village-alpin.webp",
+   "w": 2048,
+   "h": 1152
   }
  ],
  "sprites": [
@@ -1990,436 +2368,51 @@ window.HSM_ASSETS = {
    ]
   },
   {
-   "id": "s-balai-ferrari",
-   "name": "Scopa Ferraria",
-   "group": "Objets magiques",
-   "items": [
-    {
-     "id": "s-balai-ferrari-01",
-     "name": "Scopa Ferraria 1",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-01.webp",
-     "w": 512,
-     "h": 96
-    },
-    {
-     "id": "s-balai-ferrari-02",
-     "name": "Scopa Ferraria 2",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-02.webp",
-     "w": 468,
-     "h": 295
-    },
-    {
-     "id": "s-balai-ferrari-03",
-     "name": "Scopa Ferraria 3",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-03.webp",
-     "w": 354,
-     "h": 356
-    },
-    {
-     "id": "s-balai-ferrari-04",
-     "name": "Scopa Ferraria 4",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-04.webp",
-     "w": 233,
-     "h": 288
-    },
-    {
-     "id": "s-balai-ferrari-05",
-     "name": "Scopa Ferraria 5",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-05.webp",
-     "w": 468,
-     "h": 306
-    },
-    {
-     "id": "s-balai-ferrari-06",
-     "name": "Scopa Ferraria 6",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-06.webp",
-     "w": 361,
-     "h": 185
-    },
-    {
-     "id": "s-balai-ferrari-07",
-     "name": "Scopa Ferraria 7",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-07.webp",
-     "w": 397,
-     "h": 154
-    },
-    {
-     "id": "s-balai-ferrari-08",
-     "name": "Scopa Ferraria 8",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-08.webp",
-     "w": 439,
-     "h": 418
-    },
-    {
-     "id": "s-balai-ferrari-09",
-     "name": "Scopa Ferraria 9",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-09.webp",
-     "w": 391,
-     "h": 363
-    },
-    {
-     "id": "s-balai-ferrari-10",
-     "name": "Scopa Ferraria 10",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-10.webp",
-     "w": 412,
-     "h": 481
-    },
-    {
-     "id": "s-balai-ferrari-11",
-     "name": "Scopa Ferraria 11",
-     "src": "assets/sprites/objets-magiques/balai-ferrari-11.webp",
-     "w": 246,
-     "h": 87
-    }
-   ]
-  },
-  {
-   "id": "s-balai-herbie-53",
-   "name": "Balai Coccinelle 53",
-   "group": "Objets magiques",
-   "items": [
-    {
-     "id": "s-balai-herbie-53-01",
-     "name": "Balai Coccinelle 53 1",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-01.webp",
-     "w": 386,
-     "h": 403
-    },
-    {
-     "id": "s-balai-herbie-53-02",
-     "name": "Balai Coccinelle 53 2",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-02.webp",
-     "w": 380,
-     "h": 402
-    },
-    {
-     "id": "s-balai-herbie-53-03",
-     "name": "Balai Coccinelle 53 3",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-03.webp",
-     "w": 384,
-     "h": 404
-    },
-    {
-     "id": "s-balai-herbie-53-04",
-     "name": "Balai Coccinelle 53 4",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-04.webp",
-     "w": 384,
-     "h": 403
-    },
-    {
-     "id": "s-balai-herbie-53-05",
-     "name": "Balai Coccinelle 53 5",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-05.webp",
-     "w": 363,
-     "h": 411
-    },
-    {
-     "id": "s-balai-herbie-53-06",
-     "name": "Balai Coccinelle 53 6",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-06.webp",
-     "w": 272,
-     "h": 373
-    },
-    {
-     "id": "s-balai-herbie-53-07",
-     "name": "Balai Coccinelle 53 7",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-07.webp",
-     "w": 384,
-     "h": 398
-    },
-    {
-     "id": "s-balai-herbie-53-08",
-     "name": "Balai Coccinelle 53 8",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-08.webp",
-     "w": 383,
-     "h": 399
-    },
-    {
-     "id": "s-balai-herbie-53-09",
-     "name": "Balai Coccinelle 53 9",
-     "src": "assets/sprites/objets-magiques/balai-herbie-53-09.webp",
-     "w": 383,
-     "h": 400
-    }
-   ]
-  },
-  {
-   "id": "s-balai-jaguar",
-   "name": "Balai Jaguarus",
-   "group": "Objets magiques",
-   "items": [
-    {
-     "id": "s-balai-jaguar-01",
-     "name": "Balai Jaguarus 1",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-01.webp",
-     "w": 512,
-     "h": 87
-    },
-    {
-     "id": "s-balai-jaguar-02",
-     "name": "Balai Jaguarus 2",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-02.webp",
-     "w": 512,
-     "h": 159
-    },
-    {
-     "id": "s-balai-jaguar-03",
-     "name": "Balai Jaguarus 3",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-03.webp",
-     "w": 246,
-     "h": 283
-    },
-    {
-     "id": "s-balai-jaguar-04",
-     "name": "Balai Jaguarus 4",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-04.webp",
-     "w": 253,
-     "h": 260
-    },
-    {
-     "id": "s-balai-jaguar-05",
-     "name": "Balai Jaguarus 5",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-05.webp",
-     "w": 512,
-     "h": 83
-    },
-    {
-     "id": "s-balai-jaguar-06",
-     "name": "Balai Jaguarus 6",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-06.webp",
-     "w": 360,
-     "h": 58
-    },
-    {
-     "id": "s-balai-jaguar-07",
-     "name": "Balai Jaguarus 7",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-07.webp",
-     "w": 368,
-     "h": 65
-    },
-    {
-     "id": "s-balai-jaguar-08",
-     "name": "Balai Jaguarus 8",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-08.webp",
-     "w": 287,
-     "h": 75
-    },
-    {
-     "id": "s-balai-jaguar-09",
-     "name": "Balai Jaguarus 9",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-09.webp",
-     "w": 512,
-     "h": 85
-    },
-    {
-     "id": "s-balai-jaguar-10",
-     "name": "Balai Jaguarus 10",
-     "src": "assets/sprites/objets-magiques/balai-jaguar-10.webp",
-     "w": 512,
-     "h": 96
-    }
-   ]
-  },
-  {
-   "id": "s-balai-porsche",
-   "name": "Balai Porschum",
-   "group": "Objets magiques",
-   "items": [
-    {
-     "id": "s-balai-porsche-01",
-     "name": "Balai Porschum 1",
-     "src": "assets/sprites/objets-magiques/balai-porsche-01.webp",
-     "w": 512,
-     "h": 113
-    },
-    {
-     "id": "s-balai-porsche-02",
-     "name": "Balai Porschum 2",
-     "src": "assets/sprites/objets-magiques/balai-porsche-02.webp",
-     "w": 512,
-     "h": 80
-    },
-    {
-     "id": "s-balai-porsche-03",
-     "name": "Balai Porschum 3",
-     "src": "assets/sprites/objets-magiques/balai-porsche-03.webp",
-     "w": 107,
-     "h": 512
-    },
-    {
-     "id": "s-balai-porsche-04",
-     "name": "Balai Porschum 4",
-     "src": "assets/sprites/objets-magiques/balai-porsche-04.webp",
-     "w": 512,
-     "h": 172
-    },
-    {
-     "id": "s-balai-porsche-05",
-     "name": "Balai Porschum 5",
-     "src": "assets/sprites/objets-magiques/balai-porsche-05.webp",
-     "w": 245,
-     "h": 240
-    },
-    {
-     "id": "s-balai-porsche-06",
-     "name": "Balai Porschum 6",
-     "src": "assets/sprites/objets-magiques/balai-porsche-06.webp",
-     "w": 512,
-     "h": 183
-    },
-    {
-     "id": "s-balai-porsche-07",
-     "name": "Balai Porschum 7",
-     "src": "assets/sprites/objets-magiques/balai-porsche-07.webp",
-     "w": 512,
-     "h": 194
-    },
-    {
-     "id": "s-balai-porsche-08",
-     "name": "Balai Porschum 8",
-     "src": "assets/sprites/objets-magiques/balai-porsche-08.webp",
-     "w": 512,
-     "h": 151
-    },
-    {
-     "id": "s-balai-porsche-09",
-     "name": "Balai Porschum 9",
-     "src": "assets/sprites/objets-magiques/balai-porsche-09.webp",
-     "w": 512,
-     "h": 270
-    }
-   ]
-  },
-  {
-   "id": "s-balai-tesla",
-   "name": "CyberBroom Teslum",
-   "group": "Objets magiques",
-   "items": [
-    {
-     "id": "s-balai-tesla-01",
-     "name": "CyberBroom Teslum 1",
-     "src": "assets/sprites/objets-magiques/balai-tesla-01.webp",
-     "w": 512,
-     "h": 95
-    },
-    {
-     "id": "s-balai-tesla-02",
-     "name": "CyberBroom Teslum 2",
-     "src": "assets/sprites/objets-magiques/balai-tesla-02.webp",
-     "w": 512,
-     "h": 165
-    },
-    {
-     "id": "s-balai-tesla-03",
-     "name": "CyberBroom Teslum 3",
-     "src": "assets/sprites/objets-magiques/balai-tesla-03.webp",
-     "w": 512,
-     "h": 241
-    },
-    {
-     "id": "s-balai-tesla-04",
-     "name": "CyberBroom Teslum 4",
-     "src": "assets/sprites/objets-magiques/balai-tesla-04.webp",
-     "w": 507,
-     "h": 512
-    },
-    {
-     "id": "s-balai-tesla-05",
-     "name": "CyberBroom Teslum 5",
-     "src": "assets/sprites/objets-magiques/balai-tesla-05.webp",
-     "w": 370,
-     "h": 166
-    },
-    {
-     "id": "s-balai-tesla-06",
-     "name": "CyberBroom Teslum 6",
-     "src": "assets/sprites/objets-magiques/balai-tesla-06.webp",
-     "w": 136,
-     "h": 377
-    }
-   ]
-  },
-  {
    "id": "s-balais-mix",
    "name": "Balais mix",
-   "group": "Objets magiques",
+   "group": "Balais",
    "items": [
     {
      "id": "s-balais-mix-01",
-     "name": "Balais mix 1",
-     "src": "assets/sprites/objets-magiques/balais-mix-01.webp",
-     "w": 401,
-     "h": 352
+     "name": "Balai rouge",
+     "src": "assets/sprites/balais/balais-mix-01.webp",
+     "w": 449,
+     "h": 491
     },
     {
      "id": "s-balais-mix-02",
-     "name": "Balais mix 2",
-     "src": "assets/sprites/objets-magiques/balais-mix-02.webp",
-     "w": 441,
-     "h": 309
+     "name": "Balai noir",
+     "src": "assets/sprites/balais/balais-mix-02.webp",
+     "w": 461,
+     "h": 500
     },
     {
      "id": "s-balais-mix-03",
-     "name": "Balais mix 3",
-     "src": "assets/sprites/objets-magiques/balais-mix-03.webp",
-     "w": 432,
-     "h": 297
+     "name": "Balai argent",
+     "src": "assets/sprites/balais/balais-mix-03.webp",
+     "w": 448,
+     "h": 500
     },
     {
      "id": "s-balais-mix-04",
-     "name": "Balais mix 4",
-     "src": "assets/sprites/objets-magiques/balais-mix-04.webp",
-     "w": 394,
-     "h": 342
+     "name": "Balai de bois",
+     "src": "assets/sprites/balais/balais-mix-04.webp",
+     "w": 458,
+     "h": 507
     },
     {
      "id": "s-balais-mix-05",
-     "name": "Balais mix 5",
-     "src": "assets/sprites/objets-magiques/balais-mix-05.webp",
-     "w": 386,
-     "h": 347
+     "name": "Balai doré",
+     "src": "assets/sprites/balais/balais-mix-05.webp",
+     "w": 504,
+     "h": 512
     },
     {
      "id": "s-balais-mix-06",
-     "name": "Balais mix 6",
-     "src": "assets/sprites/objets-magiques/balais-mix-06.webp",
-     "w": 393,
-     "h": 363
-    },
-    {
-     "id": "s-balais-mix-07",
-     "name": "Balais mix 7",
-     "src": "assets/sprites/objets-magiques/balais-mix-07.webp",
-     "w": 402,
-     "h": 222
-    },
-    {
-     "id": "s-balais-mix-08",
-     "name": "Balais mix 8",
-     "src": "assets/sprites/objets-magiques/balais-mix-08.webp",
-     "w": 409,
-     "h": 224
-    },
-    {
-     "id": "s-balais-mix-09",
-     "name": "Balais mix 9",
-     "src": "assets/sprites/objets-magiques/balais-mix-09.webp",
-     "w": 405,
-     "h": 229
-    },
-    {
-     "id": "s-balais-mix-10",
-     "name": "Balais mix 10",
-     "src": "assets/sprites/objets-magiques/balais-mix-10.webp",
-     "w": 350,
-     "h": 312
-    },
-    {
-     "id": "s-balais-mix-11",
-     "name": "Balais mix 11",
-     "src": "assets/sprites/objets-magiques/balais-mix-11.webp",
-     "w": 410,
-     "h": 236
+     "name": "Balai rafistolé",
+     "src": "assets/sprites/balais/balais-mix-06.webp",
+     "w": 486,
+     "h": 512
     }
    ]
   },
@@ -3263,73 +3256,45 @@ window.HSM_ASSETS = {
    "items": [
     {
      "id": "s-carte-cff-01",
-     "name": "Carte CFZ 1",
+     "name": "Carte CFZ",
      "src": "assets/sprites/objets-magiques/carte-cff-01.webp",
-     "w": 249,
-     "h": 274
+     "w": 477,
+     "h": 272
     },
     {
      "id": "s-carte-cff-02",
-     "name": "Carte CFZ 2",
+     "name": "Billet perforé",
      "src": "assets/sprites/objets-magiques/carte-cff-02.webp",
-     "w": 512,
-     "h": 205
+     "w": 467,
+     "h": 268
     },
     {
      "id": "s-carte-cff-03",
-     "name": "Carte CFZ 3",
+     "name": "Billet doré 35½",
      "src": "assets/sprites/objets-magiques/carte-cff-03.webp",
-     "w": 331,
-     "h": 209
+     "w": 493,
+     "h": 407
     },
     {
      "id": "s-carte-cff-04",
-     "name": "Carte CFZ 4",
+     "name": "Carte CFZ enchantée",
      "src": "assets/sprites/objets-magiques/carte-cff-04.webp",
-     "w": 188,
-     "h": 157
+     "w": 499,
+     "h": 397
     },
     {
      "id": "s-carte-cff-05",
-     "name": "Carte CFZ 5",
+     "name": "Carte CFZ brûlée",
      "src": "assets/sprites/objets-magiques/carte-cff-05.webp",
-     "w": 307,
-     "h": 203
+     "w": 461,
+     "h": 384
     },
     {
      "id": "s-carte-cff-06",
-     "name": "Carte CFZ 6",
+     "name": "Carte CFZ gelée",
      "src": "assets/sprites/objets-magiques/carte-cff-06.webp",
-     "w": 332,
-     "h": 511
-    },
-    {
-     "id": "s-carte-cff-07",
-     "name": "Carte CFZ 7",
-     "src": "assets/sprites/objets-magiques/carte-cff-07.webp",
-     "w": 485,
-     "h": 253
-    },
-    {
-     "id": "s-carte-cff-08",
-     "name": "Carte CFZ 8",
-     "src": "assets/sprites/objets-magiques/carte-cff-08.webp",
-     "w": 407,
-     "h": 280
-    },
-    {
-     "id": "s-carte-cff-09",
-     "name": "Carte CFZ 9",
-     "src": "assets/sprites/objets-magiques/carte-cff-09.webp",
-     "w": 246,
-     "h": 255
-    },
-    {
-     "id": "s-carte-cff-10",
-     "name": "Carte CFZ 10",
-     "src": "assets/sprites/objets-magiques/carte-cff-10.webp",
-     "w": 241,
-     "h": 260
+     "w": 493,
+     "h": 397
     }
    ]
   },
@@ -3340,87 +3305,59 @@ window.HSM_ASSETS = {
    "items": [
     {
      "id": "s-chocolats-mix-01",
-     "name": "Chocolats mix 1",
+     "name": "Cervinette",
      "src": "assets/sprites/objets-magiques/chocolats-mix-01.webp",
-     "w": 333,
-     "h": 270
+     "w": 512,
+     "h": 303
     },
     {
      "id": "s-chocolats-mix-02",
-     "name": "Chocolats mix 2",
+     "name": "Boule d'or",
      "src": "assets/sprites/objets-magiques/chocolats-mix-02.webp",
-     "w": 293,
-     "h": 252
+     "w": 314,
+     "h": 291
     },
     {
      "id": "s-chocolats-mix-03",
-     "name": "Chocolats mix 3",
+     "name": "Frimousse",
      "src": "assets/sprites/objets-magiques/chocolats-mix-03.webp",
-     "w": 335,
-     "h": 269
+     "w": 452,
+     "h": 263
     },
     {
      "id": "s-chocolats-mix-04",
-     "name": "Chocolats mix 4",
+     "name": "Raguzette",
      "src": "assets/sprites/objets-magiques/chocolats-mix-04.webp",
-     "w": 309,
-     "h": 200
+     "w": 485,
+     "h": 289
     },
     {
      "id": "s-chocolats-mix-05",
-     "name": "Chocolats mix 5",
+     "name": "Ovomagic croquant",
      "src": "assets/sprites/objets-magiques/chocolats-mix-05.webp",
-     "w": 336,
-     "h": 173
+     "w": 457,
+     "h": 260
     },
     {
      "id": "s-chocolats-mix-06",
-     "name": "Chocolats mix 6",
+     "name": "Tablette des Alpes",
      "src": "assets/sprites/objets-magiques/chocolats-mix-06.webp",
-     "w": 325,
-     "h": 216
+     "w": 477,
+     "h": 303
     },
     {
      "id": "s-chocolats-mix-07",
-     "name": "Chocolats mix 7",
+     "name": "Carré Mystik",
      "src": "assets/sprites/objets-magiques/chocolats-mix-07.webp",
-     "w": 335,
-     "h": 231
+     "w": 358,
+     "h": 355
     },
     {
      "id": "s-chocolats-mix-08",
-     "name": "Chocolats mix 8",
+     "name": "Chicorette",
      "src": "assets/sprites/objets-magiques/chocolats-mix-08.webp",
-     "w": 291,
-     "h": 186
-    },
-    {
-     "id": "s-chocolats-mix-09",
-     "name": "Chocolats mix 9",
-     "src": "assets/sprites/objets-magiques/chocolats-mix-09.webp",
-     "w": 317,
-     "h": 255
-    },
-    {
-     "id": "s-chocolats-mix-10",
-     "name": "Chocolats mix 10",
-     "src": "assets/sprites/objets-magiques/chocolats-mix-10.webp",
-     "w": 226,
-     "h": 224
-    },
-    {
-     "id": "s-chocolats-mix-11",
-     "name": "Chocolats mix 11",
-     "src": "assets/sprites/objets-magiques/chocolats-mix-11.webp",
-     "w": 360,
-     "h": 192
-    },
-    {
-     "id": "s-chocolats-mix-12",
-     "name": "Chocolats mix 12",
-     "src": "assets/sprites/objets-magiques/chocolats-mix-12.webp",
-     "w": 287,
-     "h": 207
+     "w": 491,
+     "h": 275
     }
    ]
   },
@@ -3648,199 +3585,129 @@ window.HSM_ASSETS = {
    "items": [
     {
      "id": "s-ricola-01",
-     "name": "Ricolum 1",
+     "name": "Ricolum aux herbes",
      "src": "assets/sprites/objets-magiques/ricola-01.webp",
-     "w": 507,
-     "h": 512
+     "w": 378,
+     "h": 369
     },
     {
      "id": "s-ricola-02",
-     "name": "Ricolum 2",
+     "name": "Ricolum citron",
      "src": "assets/sprites/objets-magiques/ricola-02.webp",
-     "w": 337,
-     "h": 320
+     "w": 378,
+     "h": 375
     },
     {
      "id": "s-ricola-03",
-     "name": "Ricolum 3",
+     "name": "Ricolum cerise",
      "src": "assets/sprites/objets-magiques/ricola-03.webp",
-     "w": 273,
-     "h": 287
+     "w": 380,
+     "h": 373
     },
     {
      "id": "s-ricola-04",
-     "name": "Ricolum 4",
+     "name": "Ricolum menthe glacée",
      "src": "assets/sprites/objets-magiques/ricola-04.webp",
-     "w": 297,
-     "h": 295
+     "w": 378,
+     "h": 378
+    },
+    {
+     "id": "s-ricola-05",
+     "name": "Bonbons Ricolum",
+     "src": "assets/sprites/objets-magiques/ricola-05.webp",
+     "w": 446,
+     "h": 351
+    },
+    {
+     "id": "s-ricola-06",
+     "name": "Boîte de Ricolum ouverte",
+     "src": "assets/sprites/objets-magiques/ricola-06.webp",
+     "w": 410,
+     "h": 478
     }
    ]
   },
   {
    "id": "s-rivella-bleue",
    "name": "Rivellum bleue",
-   "group": "Objets magiques",
+   "group": "Potions",
    "items": [
     {
      "id": "s-rivella-bleue-01",
-     "name": "Rivellum bleue 1",
-     "src": "assets/sprites/objets-magiques/rivella-bleue-01.webp",
-     "w": 512,
-     "h": 304
+     "name": "Rivellum bleue (fermée)",
+     "src": "assets/sprites/potions/rivella-bleue-01.webp",
+     "w": 144,
+     "h": 289
     },
     {
      "id": "s-rivella-bleue-02",
-     "name": "Rivellum bleue 2",
-     "src": "assets/sprites/objets-magiques/rivella-bleue-02.webp",
-     "w": 395,
-     "h": 327
+     "name": "Rivellum bleue (ouverte)",
+     "src": "assets/sprites/potions/rivella-bleue-02.webp",
+     "w": 144,
+     "h": 290
     },
     {
      "id": "s-rivella-bleue-03",
-     "name": "Rivellum bleue 3",
-     "src": "assets/sprites/objets-magiques/rivella-bleue-03.webp",
-     "w": 161,
-     "h": 323
-    },
-    {
-     "id": "s-rivella-bleue-04",
-     "name": "Rivellum bleue 4",
-     "src": "assets/sprites/objets-magiques/rivella-bleue-04.webp",
-     "w": 132,
-     "h": 104
-    },
-    {
-     "id": "s-rivella-bleue-05",
-     "name": "Rivellum bleue 5",
-     "src": "assets/sprites/objets-magiques/rivella-bleue-05.webp",
-     "w": 512,
-     "h": 224
-    },
-    {
-     "id": "s-rivella-bleue-06",
-     "name": "Rivellum bleue 6",
-     "src": "assets/sprites/objets-magiques/rivella-bleue-06.webp",
-     "w": 261,
-     "h": 295
-    },
-    {
-     "id": "s-rivella-bleue-07",
-     "name": "Rivellum bleue 7",
-     "src": "assets/sprites/objets-magiques/rivella-bleue-07.webp",
-     "w": 352,
-     "h": 512
+     "name": "Rivellum bleue (activée)",
+     "src": "assets/sprites/potions/rivella-bleue-03.webp",
+     "w": 222,
+     "h": 302
     }
    ]
   },
   {
    "id": "s-rivella-jaune",
    "name": "Rivellum jaune",
-   "group": "Objets magiques",
+   "group": "Potions",
    "items": [
     {
      "id": "s-rivella-jaune-01",
-     "name": "Rivellum jaune 1",
-     "src": "assets/sprites/objets-magiques/rivella-jaune-01.webp",
-     "w": 148,
-     "h": 366
+     "name": "Rivellum jaune (fermée)",
+     "src": "assets/sprites/potions/rivella-jaune-01.webp",
+     "w": 144,
+     "h": 288
     },
     {
      "id": "s-rivella-jaune-02",
-     "name": "Rivellum jaune 2",
-     "src": "assets/sprites/objets-magiques/rivella-jaune-02.webp",
-     "w": 512,
-     "h": 334
+     "name": "Rivellum jaune (ouverte)",
+     "src": "assets/sprites/potions/rivella-jaune-02.webp",
+     "w": 144,
+     "h": 322
     },
     {
      "id": "s-rivella-jaune-03",
-     "name": "Rivellum jaune 3",
-     "src": "assets/sprites/objets-magiques/rivella-jaune-03.webp",
-     "w": 149,
-     "h": 368
-    },
-    {
-     "id": "s-rivella-jaune-04",
-     "name": "Rivellum jaune 4",
-     "src": "assets/sprites/objets-magiques/rivella-jaune-04.webp",
-     "w": 184,
-     "h": 152
-    },
-    {
-     "id": "s-rivella-jaune-05",
-     "name": "Rivellum jaune 5",
-     "src": "assets/sprites/objets-magiques/rivella-jaune-05.webp",
-     "w": 103,
-     "h": 83
-    },
-    {
-     "id": "s-rivella-jaune-06",
-     "name": "Rivellum jaune 6",
-     "src": "assets/sprites/objets-magiques/rivella-jaune-06.webp",
-     "w": 147,
-     "h": 369
-    },
-    {
-     "id": "s-rivella-jaune-07",
-     "name": "Rivellum jaune 7",
-     "src": "assets/sprites/objets-magiques/rivella-jaune-07.webp",
-     "w": 512,
-     "h": 345
+     "name": "Rivellum jaune (activée)",
+     "src": "assets/sprites/potions/rivella-jaune-03.webp",
+     "w": 228,
+     "h": 301
     }
    ]
   },
   {
    "id": "s-rivella-rouge",
    "name": "Rivellum rouge",
-   "group": "Objets magiques",
+   "group": "Potions",
    "items": [
     {
      "id": "s-rivella-rouge-01",
-     "name": "Rivellum rouge 1",
-     "src": "assets/sprites/objets-magiques/rivella-rouge-01.webp",
-     "w": 170,
-     "h": 342
+     "name": "Rivellum rouge (fermée)",
+     "src": "assets/sprites/potions/rivella-rouge-01.webp",
+     "w": 144,
+     "h": 289
     },
     {
      "id": "s-rivella-rouge-02",
-     "name": "Rivellum rouge 2",
-     "src": "assets/sprites/objets-magiques/rivella-rouge-02.webp",
-     "w": 128,
-     "h": 209
+     "name": "Rivellum rouge (ouverte)",
+     "src": "assets/sprites/potions/rivella-rouge-02.webp",
+     "w": 144,
+     "h": 325
     },
     {
      "id": "s-rivella-rouge-03",
-     "name": "Rivellum rouge 3",
-     "src": "assets/sprites/objets-magiques/rivella-rouge-03.webp",
-     "w": 131,
-     "h": 95
-    },
-    {
-     "id": "s-rivella-rouge-04",
-     "name": "Rivellum rouge 4",
-     "src": "assets/sprites/objets-magiques/rivella-rouge-04.webp",
-     "w": 282,
-     "h": 512
-    },
-    {
-     "id": "s-rivella-rouge-05",
-     "name": "Rivellum rouge 5",
-     "src": "assets/sprites/objets-magiques/rivella-rouge-05.webp",
-     "w": 194,
-     "h": 512
-    },
-    {
-     "id": "s-rivella-rouge-06",
-     "name": "Rivellum rouge 6",
-     "src": "assets/sprites/objets-magiques/rivella-rouge-06.webp",
-     "w": 169,
-     "h": 353
-    },
-    {
-     "id": "s-rivella-rouge-07",
-     "name": "Rivellum rouge 7",
-     "src": "assets/sprites/objets-magiques/rivella-rouge-07.webp",
-     "w": 266,
-     "h": 367
+     "name": "Rivellum rouge (activée)",
+     "src": "assets/sprites/potions/rivella-rouge-03.webp",
+     "w": 226,
+     "h": 299
     }
    ]
   },
@@ -8717,69 +8584,6 @@ window.HSM_ASSETS = {
    ]
   },
   {
-   "id": "s-coffres-ouverts",
-   "name": "Coffres ouverts",
-   "group": "Objets magiques",
-   "items": [
-    {
-     "id": "s-coffres-ouverts-01",
-     "name": "Coffres ouverts 1",
-     "src": "assets/sprites/objets-magiques/coffres-ouverts-01.webp",
-     "w": 251,
-     "h": 512
-    },
-    {
-     "id": "s-coffres-ouverts-02",
-     "name": "Coffres ouverts 2",
-     "src": "assets/sprites/objets-magiques/coffres-ouverts-02.webp",
-     "w": 451,
-     "h": 390
-    },
-    {
-     "id": "s-coffres-ouverts-03",
-     "name": "Coffres ouverts 3",
-     "src": "assets/sprites/objets-magiques/coffres-ouverts-03.webp",
-     "w": 414,
-     "h": 392
-    },
-    {
-     "id": "s-coffres-ouverts-04",
-     "name": "Coffres ouverts 4",
-     "src": "assets/sprites/objets-magiques/coffres-ouverts-04.webp",
-     "w": 427,
-     "h": 476
-    },
-    {
-     "id": "s-coffres-ouverts-05",
-     "name": "Coffres ouverts 5",
-     "src": "assets/sprites/objets-magiques/coffres-ouverts-05.webp",
-     "w": 385,
-     "h": 393
-    },
-    {
-     "id": "s-coffres-ouverts-06",
-     "name": "Coffres ouverts 6",
-     "src": "assets/sprites/objets-magiques/coffres-ouverts-06.webp",
-     "w": 429,
-     "h": 416
-    },
-    {
-     "id": "s-coffres-ouverts-07",
-     "name": "Coffres ouverts 7",
-     "src": "assets/sprites/objets-magiques/coffres-ouverts-07.webp",
-     "w": 388,
-     "h": 393
-    },
-    {
-     "id": "s-coffres-ouverts-08",
-     "name": "Coffres ouverts 8",
-     "src": "assets/sprites/objets-magiques/coffres-ouverts-08.webp",
-     "w": 387,
-     "h": 328
-    }
-   ]
-  },
-  {
    "id": "s-sac-magique",
    "name": "Sac magique",
    "group": "Objets magiques",
@@ -8863,31 +8667,31 @@ window.HSM_ASSETS = {
    "items": [
     {
      "id": "s-stickers-holo-01",
-     "name": "Stickers holo 1",
+     "name": "Sticker holo tête de mort",
      "src": "assets/sprites/stickers/stickers-holo-01.webp",
-     "w": 296,
-     "h": 313
+     "w": 459,
+     "h": 453
     },
     {
      "id": "s-stickers-holo-02",
-     "name": "Stickers holo 2",
+     "name": "Sticker holo éclair",
      "src": "assets/sprites/stickers/stickers-holo-02.webp",
-     "w": 240,
-     "h": 313
+     "w": 460,
+     "h": 453
     },
     {
      "id": "s-stickers-holo-03",
-     "name": "Stickers holo 3",
+     "name": "Sticker holo cœur",
      "src": "assets/sprites/stickers/stickers-holo-03.webp",
-     "w": 512,
-     "h": 252
+     "w": 459,
+     "h": 453
     },
     {
      "id": "s-stickers-holo-04",
-     "name": "Stickers holo 4",
+     "name": "Sticker holo flocon",
      "src": "assets/sprites/stickers/stickers-holo-04.webp",
-     "w": 512,
-     "h": 253
+     "w": 460,
+     "h": 453
     }
    ]
   },
@@ -8898,52 +8702,31 @@ window.HSM_ASSETS = {
    "items": [
     {
      "id": "s-classeur-stickers-magiques-01",
-     "name": "Classeur stickers magiques 1",
+     "name": "Classeur fermé",
      "src": "assets/sprites/stickers/classeur-stickers-magiques-01.webp",
-     "w": 330,
-     "h": 388
+     "w": 403,
+     "h": 469
     },
     {
      "id": "s-classeur-stickers-magiques-02",
-     "name": "Classeur stickers magiques 2",
+     "name": "Classeur ouvert",
      "src": "assets/sprites/stickers/classeur-stickers-magiques-02.webp",
-     "w": 316,
-     "h": 396
+     "w": 512,
+     "h": 371
     },
     {
      "id": "s-classeur-stickers-magiques-03",
-     "name": "Classeur stickers magiques 3",
+     "name": "Classeur holographique",
      "src": "assets/sprites/stickers/classeur-stickers-magiques-03.webp",
-     "w": 305,
-     "h": 384
+     "w": 463,
+     "h": 475
     },
     {
      "id": "s-classeur-stickers-magiques-04",
-     "name": "Classeur stickers magiques 4",
+     "name": "Classeur maudit",
      "src": "assets/sprites/stickers/classeur-stickers-magiques-04.webp",
-     "w": 412,
-     "h": 397
-    },
-    {
-     "id": "s-classeur-stickers-magiques-05",
-     "name": "Classeur stickers magiques 5",
-     "src": "assets/sprites/stickers/classeur-stickers-magiques-05.webp",
      "w": 512,
-     "h": 248
-    },
-    {
-     "id": "s-classeur-stickers-magiques-06",
-     "name": "Classeur stickers magiques 6",
-     "src": "assets/sprites/stickers/classeur-stickers-magiques-06.webp",
-     "w": 308,
-     "h": 357
-    },
-    {
-     "id": "s-classeur-stickers-magiques-07",
-     "name": "Classeur stickers magiques 7",
-     "src": "assets/sprites/stickers/classeur-stickers-magiques-07.webp",
-     "w": 346,
-     "h": 393
+     "h": 502
     }
    ]
   },
@@ -8954,66 +8737,66 @@ window.HSM_ASSETS = {
    "items": [
     {
      "id": "s-sticker-communs-01",
-     "name": "Sticker communs 1",
+     "name": "Sticker tête de mort",
      "src": "assets/sprites/stickers/sticker-communs-01.webp",
-     "w": 385,
-     "h": 376
+     "w": 319,
+     "h": 316
     },
     {
      "id": "s-sticker-communs-02",
-     "name": "Sticker communs 2",
+     "name": "Sticker éclair",
      "src": "assets/sprites/stickers/sticker-communs-02.webp",
-     "w": 384,
-     "h": 376
+     "w": 320,
+     "h": 318
     },
     {
      "id": "s-sticker-communs-03",
-     "name": "Sticker communs 3",
+     "name": "Sticker flamme",
      "src": "assets/sprites/stickers/sticker-communs-03.webp",
-     "w": 376,
-     "h": 375
+     "w": 320,
+     "h": 317
     },
     {
      "id": "s-sticker-communs-04",
-     "name": "Sticker communs 4",
+     "name": "Sticker lune",
      "src": "assets/sprites/stickers/sticker-communs-04.webp",
-     "w": 363,
-     "h": 380
+     "w": 320,
+     "h": 317
     },
     {
      "id": "s-sticker-communs-05",
-     "name": "Sticker communs 5",
+     "name": "Sticker sourire",
      "src": "assets/sprites/stickers/sticker-communs-05.webp",
-     "w": 381,
-     "h": 369
+     "w": 320,
+     "h": 317
     },
     {
      "id": "s-sticker-communs-06",
-     "name": "Sticker communs 6",
+     "name": "Sticker potion renversée",
      "src": "assets/sprites/stickers/sticker-communs-06.webp",
-     "w": 252,
-     "h": 396
+     "w": 320,
+     "h": 317
     },
     {
      "id": "s-sticker-communs-07",
-     "name": "Sticker communs 7",
+     "name": "Sticker spirale",
      "src": "assets/sprites/stickers/sticker-communs-07.webp",
-     "w": 392,
-     "h": 378
+     "w": 321,
+     "h": 320
     },
     {
      "id": "s-sticker-communs-08",
-     "name": "Sticker communs 8",
+     "name": "Sticker cœur",
      "src": "assets/sprites/stickers/sticker-communs-08.webp",
-     "w": 384,
-     "h": 375
+     "w": 320,
+     "h": 320
     },
     {
      "id": "s-sticker-communs-09",
-     "name": "Sticker communs 9",
+     "name": "Sticker araignée",
      "src": "assets/sprites/stickers/sticker-communs-09.webp",
-     "w": 381,
-     "h": 377
+     "w": 321,
+     "h": 320
     }
    ]
   },
@@ -9024,87 +8807,87 @@ window.HSM_ASSETS = {
    "items": [
     {
      "id": "s-stickers-maudits-01",
-     "name": "Stickers maudits 1",
+     "name": "Sticker maudit 1",
      "src": "assets/sprites/stickers/stickers-maudits-01.webp",
-     "w": 341,
-     "h": 303
+     "w": 479,
+     "h": 475
     },
     {
      "id": "s-stickers-maudits-02",
-     "name": "Stickers maudits 2",
+     "name": "Sticker maudit 2",
      "src": "assets/sprites/stickers/stickers-maudits-02.webp",
-     "w": 373,
-     "h": 321
+     "w": 478,
+     "h": 477
     },
     {
      "id": "s-stickers-maudits-03",
-     "name": "Stickers maudits 3",
+     "name": "Sticker maudit 3",
      "src": "assets/sprites/stickers/stickers-maudits-03.webp",
-     "w": 356,
-     "h": 319
+     "w": 481,
+     "h": 479
     },
     {
      "id": "s-stickers-maudits-04",
-     "name": "Stickers maudits 4",
+     "name": "Sticker maudit 4",
      "src": "assets/sprites/stickers/stickers-maudits-04.webp",
-     "w": 358,
-     "h": 313
+     "w": 478,
+     "h": 476
     },
     {
      "id": "s-stickers-maudits-05",
-     "name": "Stickers maudits 5",
+     "name": "Sticker maudit 5",
      "src": "assets/sprites/stickers/stickers-maudits-05.webp",
-     "w": 373,
-     "h": 289
+     "w": 481,
+     "h": 481
     },
     {
      "id": "s-stickers-maudits-06",
-     "name": "Stickers maudits 6",
+     "name": "Sticker maudit 6",
      "src": "assets/sprites/stickers/stickers-maudits-06.webp",
-     "w": 363,
-     "h": 313
+     "w": 479,
+     "h": 479
     },
     {
      "id": "s-stickers-maudits-07",
-     "name": "Stickers maudits 7",
+     "name": "Sticker maudit 7",
      "src": "assets/sprites/stickers/stickers-maudits-07.webp",
-     "w": 366,
-     "h": 290
+     "w": 481,
+     "h": 480
     },
     {
      "id": "s-stickers-maudits-08",
-     "name": "Stickers maudits 8",
+     "name": "Sticker maudit 8",
      "src": "assets/sprites/stickers/stickers-maudits-08.webp",
-     "w": 353,
-     "h": 316
+     "w": 480,
+     "h": 480
     },
     {
      "id": "s-stickers-maudits-09",
-     "name": "Stickers maudits 9",
+     "name": "Sticker maudit 9",
      "src": "assets/sprites/stickers/stickers-maudits-09.webp",
-     "w": 337,
-     "h": 321
+     "w": 481,
+     "h": 480
     },
     {
      "id": "s-stickers-maudits-10",
-     "name": "Stickers maudits 10",
+     "name": "Sticker maudit 10",
      "src": "assets/sprites/stickers/stickers-maudits-10.webp",
-     "w": 370,
-     "h": 342
+     "w": 479,
+     "h": 481
     },
     {
      "id": "s-stickers-maudits-11",
-     "name": "Stickers maudits 11",
+     "name": "Sticker maudit 11",
      "src": "assets/sprites/stickers/stickers-maudits-11.webp",
-     "w": 394,
-     "h": 338
+     "w": 480,
+     "h": 481
     },
     {
      "id": "s-stickers-maudits-12",
-     "name": "Stickers maudits 12",
+     "name": "Sticker maudit 12",
      "src": "assets/sprites/stickers/stickers-maudits-12.webp",
-     "w": 365,
-     "h": 322
+     "w": 482,
+     "h": 482
     }
    ]
   },
@@ -10106,6 +9889,2519 @@ window.HSM_ASSETS = {
      "src": "assets/sprites/equipement/echarpe-de-laine-des-alpes-01.webp",
      "w": 512,
      "h": 498
+    }
+   ]
+  },
+  {
+   "id": "s-elsbeth-ammann",
+   "name": "Elsbeth Ammann (Sortilèges)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-elsbeth-ammann-01",
+     "name": "Elsbeth Ammann (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/elsbeth-ammann-01.webp",
+     "w": 212,
+     "h": 512
+    },
+    {
+     "id": "s-elsbeth-ammann-02",
+     "name": "Elsbeth Ammann (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/elsbeth-ammann-02.webp",
+     "w": 207,
+     "h": 512
+    },
+    {
+     "id": "s-elsbeth-ammann-03",
+     "name": "Elsbeth Ammann (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/elsbeth-ammann-03.webp",
+     "w": 244,
+     "h": 512
+    },
+    {
+     "id": "s-elsbeth-ammann-04",
+     "name": "Elsbeth Ammann (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/elsbeth-ammann-04.webp",
+     "w": 296,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-gian-reto-tscharner",
+   "name": "Gian-Reto Tscharner (Défense)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-gian-reto-tscharner-01",
+     "name": "Gian-Reto Tscharner (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/gian-reto-tscharner-01.webp",
+     "w": 224,
+     "h": 512
+    },
+    {
+     "id": "s-gian-reto-tscharner-02",
+     "name": "Gian-Reto Tscharner (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/gian-reto-tscharner-02.webp",
+     "w": 214,
+     "h": 512
+    },
+    {
+     "id": "s-gian-reto-tscharner-03",
+     "name": "Gian-Reto Tscharner (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/gian-reto-tscharner-03.webp",
+     "w": 255,
+     "h": 512
+    },
+    {
+     "id": "s-gian-reto-tscharner-04",
+     "name": "Gian-Reto Tscharner (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/gian-reto-tscharner-04.webp",
+     "w": 276,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-albert-meylan",
+   "name": "Albert Meylan (Histoire de la magie)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-albert-meylan-01",
+     "name": "Albert Meylan (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/albert-meylan-01.webp",
+     "w": 217,
+     "h": 512
+    },
+    {
+     "id": "s-albert-meylan-02",
+     "name": "Albert Meylan (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/albert-meylan-02.webp",
+     "w": 206,
+     "h": 512
+    },
+    {
+     "id": "s-albert-meylan-03",
+     "name": "Albert Meylan (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/albert-meylan-03.webp",
+     "w": 243,
+     "h": 512
+    },
+    {
+     "id": "s-albert-meylan-04",
+     "name": "Albert Meylan (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/albert-meylan-04.webp",
+     "w": 287,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-ottavio-lurati",
+   "name": "Ottavio Lurati (Cuisine magique)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-ottavio-lurati-01",
+     "name": "Ottavio Lurati (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/ottavio-lurati-01.webp",
+     "w": 227,
+     "h": 512
+    },
+    {
+     "id": "s-ottavio-lurati-02",
+     "name": "Ottavio Lurati (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/ottavio-lurati-02.webp",
+     "w": 229,
+     "h": 512
+    },
+    {
+     "id": "s-ottavio-lurati-03",
+     "name": "Ottavio Lurati (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/ottavio-lurati-03.webp",
+     "w": 250,
+     "h": 512
+    },
+    {
+     "id": "s-ottavio-lurati-04",
+     "name": "Ottavio Lurati (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/ottavio-lurati-04.webp",
+     "w": 288,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-nadia-imboden",
+   "name": "Nadia Imboden (Vol sur balai)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-nadia-imboden-01",
+     "name": "Nadia Imboden (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/nadia-imboden-01.webp",
+     "w": 219,
+     "h": 512
+    },
+    {
+     "id": "s-nadia-imboden-02",
+     "name": "Nadia Imboden (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/nadia-imboden-02.webp",
+     "w": 217,
+     "h": 512
+    },
+    {
+     "id": "s-nadia-imboden-03",
+     "name": "Nadia Imboden (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/nadia-imboden-03.webp",
+     "w": 243,
+     "h": 512
+    },
+    {
+     "id": "s-nadia-imboden-04",
+     "name": "Nadia Imboden (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/nadia-imboden-04.webp",
+     "w": 279,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-helene-dufaux",
+   "name": "Hélène Dufaux (Potions)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-helene-dufaux-01",
+     "name": "Hélène Dufaux (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/helene-dufaux-01.webp",
+     "w": 206,
+     "h": 512
+    },
+    {
+     "id": "s-helene-dufaux-02",
+     "name": "Hélène Dufaux (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/helene-dufaux-02.webp",
+     "w": 212,
+     "h": 512
+    },
+    {
+     "id": "s-helene-dufaux-03",
+     "name": "Hélène Dufaux (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/helene-dufaux-03.webp",
+     "w": 233,
+     "h": 512
+    },
+    {
+     "id": "s-helene-dufaux-04",
+     "name": "Hélène Dufaux (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/helene-dufaux-04.webp",
+     "w": 292,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-ruedi-gisler",
+   "name": "Ruedi Gisler (Soins aux créatures)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-ruedi-gisler-01",
+     "name": "Ruedi Gisler (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/ruedi-gisler-01.webp",
+     "w": 215,
+     "h": 512
+    },
+    {
+     "id": "s-ruedi-gisler-02",
+     "name": "Ruedi Gisler (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/ruedi-gisler-02.webp",
+     "w": 202,
+     "h": 512
+    },
+    {
+     "id": "s-ruedi-gisler-03",
+     "name": "Ruedi Gisler (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/ruedi-gisler-03.webp",
+     "w": 246,
+     "h": 512
+    },
+    {
+     "id": "s-ruedi-gisler-04",
+     "name": "Ruedi Gisler (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/ruedi-gisler-04.webp",
+     "w": 286,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-annemarie-bartschi",
+   "name": "Annemarie Bärtschi (Botanique)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-annemarie-bartschi-01",
+     "name": "Annemarie Bärtschi (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/annemarie-bartschi-01.webp",
+     "w": 303,
+     "h": 512
+    },
+    {
+     "id": "s-annemarie-bartschi-02",
+     "name": "Annemarie Bärtschi (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/annemarie-bartschi-02.webp",
+     "w": 321,
+     "h": 512
+    },
+    {
+     "id": "s-annemarie-bartschi-03",
+     "name": "Annemarie Bärtschi (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/annemarie-bartschi-03.webp",
+     "w": 331,
+     "h": 512
+    },
+    {
+     "id": "s-annemarie-bartschi-04",
+     "name": "Annemarie Bärtschi (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/annemarie-bartschi-04.webp",
+     "w": 377,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-konstantin-weibel",
+   "name": "Konstantin Weibel (Métamorphose)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-konstantin-weibel-01",
+     "name": "Konstantin Weibel (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/konstantin-weibel-01.webp",
+     "w": 239,
+     "h": 512
+    },
+    {
+     "id": "s-konstantin-weibel-02",
+     "name": "Konstantin Weibel (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/konstantin-weibel-02.webp",
+     "w": 210,
+     "h": 512
+    },
+    {
+     "id": "s-konstantin-weibel-03",
+     "name": "Konstantin Weibel (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/konstantin-weibel-03.webp",
+     "w": 243,
+     "h": 512
+    },
+    {
+     "id": "s-konstantin-weibel-04",
+     "name": "Konstantin Weibel (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/konstantin-weibel-04.webp",
+     "w": 292,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-frederic-ducommun",
+   "name": "Frédéric Ducommun (Droit magique)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-frederic-ducommun-01",
+     "name": "Frédéric Ducommun (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/frederic-ducommun-01.webp",
+     "w": 218,
+     "h": 512
+    },
+    {
+     "id": "s-frederic-ducommun-02",
+     "name": "Frédéric Ducommun (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/frederic-ducommun-02.webp",
+     "w": 211,
+     "h": 512
+    },
+    {
+     "id": "s-frederic-ducommun-03",
+     "name": "Frédéric Ducommun (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/frederic-ducommun-03.webp",
+     "w": 253,
+     "h": 512
+    },
+    {
+     "id": "s-frederic-ducommun-04",
+     "name": "Frédéric Ducommun (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/frederic-ducommun-04.webp",
+     "w": 287,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-selma-ochsner",
+   "name": "Selma Ochsner (Astronomie)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-selma-ochsner-01",
+     "name": "Selma Ochsner (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/selma-ochsner-01.webp",
+     "w": 214,
+     "h": 512
+    },
+    {
+     "id": "s-selma-ochsner-02",
+     "name": "Selma Ochsner (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/selma-ochsner-02.webp",
+     "w": 210,
+     "h": 512
+    },
+    {
+     "id": "s-selma-ochsner-03",
+     "name": "Selma Ochsner (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/selma-ochsner-03.webp",
+     "w": 234,
+     "h": 512
+    },
+    {
+     "id": "s-selma-ochsner-04",
+     "name": "Selma Ochsner (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/selma-ochsner-04.webp",
+     "w": 296,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-hortense-grison",
+   "name": "Hortense Grison (Directrice)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-hortense-grison-01",
+     "name": "Hortense Grison (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/hortense-grison-01.webp",
+     "w": 216,
+     "h": 512
+    },
+    {
+     "id": "s-hortense-grison-02",
+     "name": "Hortense Grison (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/hortense-grison-02.webp",
+     "w": 217,
+     "h": 512
+    },
+    {
+     "id": "s-hortense-grison-03",
+     "name": "Hortense Grison (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/hortense-grison-03.webp",
+     "w": 253,
+     "h": 512
+    },
+    {
+     "id": "s-hortense-grison-04",
+     "name": "Hortense Grison (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/hortense-grison-04.webp",
+     "w": 310,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-margrit-hauser",
+   "name": "Margrit Hauser (Infirmière)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-margrit-hauser-01",
+     "name": "Margrit Hauser (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/margrit-hauser-01.webp",
+     "w": 220,
+     "h": 512
+    },
+    {
+     "id": "s-margrit-hauser-02",
+     "name": "Margrit Hauser (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/margrit-hauser-02.webp",
+     "w": 210,
+     "h": 512
+    },
+    {
+     "id": "s-margrit-hauser-03",
+     "name": "Margrit Hauser (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/margrit-hauser-03.webp",
+     "w": 237,
+     "h": 512
+    },
+    {
+     "id": "s-margrit-hauser-04",
+     "name": "Margrit Hauser (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/margrit-hauser-04.webp",
+     "w": 298,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-pius-zgraggen",
+   "name": "Pius Zgraggen (Bibliothécaire)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-pius-zgraggen-01",
+     "name": "Pius Zgraggen (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/pius-zgraggen-01.webp",
+     "w": 257,
+     "h": 512
+    },
+    {
+     "id": "s-pius-zgraggen-02",
+     "name": "Pius Zgraggen (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/pius-zgraggen-02.webp",
+     "w": 250,
+     "h": 512
+    },
+    {
+     "id": "s-pius-zgraggen-03",
+     "name": "Pius Zgraggen (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/pius-zgraggen-03.webp",
+     "w": 260,
+     "h": 512
+    },
+    {
+     "id": "s-pius-zgraggen-04",
+     "name": "Pius Zgraggen (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/pius-zgraggen-04.webp",
+     "w": 310,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-beat-furrer",
+   "name": "Beat Furrer (Concierge)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-beat-furrer-01",
+     "name": "Beat Furrer (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/beat-furrer-01.webp",
+     "w": 275,
+     "h": 512
+    },
+    {
+     "id": "s-beat-furrer-02",
+     "name": "Beat Furrer (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/beat-furrer-02.webp",
+     "w": 258,
+     "h": 512
+    },
+    {
+     "id": "s-beat-furrer-03",
+     "name": "Beat Furrer (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/beat-furrer-03.webp",
+     "w": 257,
+     "h": 512
+    },
+    {
+     "id": "s-beat-furrer-04",
+     "name": "Beat Furrer (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/beat-furrer-04.webp",
+     "w": 316,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-fantomes-des-paliers",
+   "name": "Fantômes des paliers",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-fantomes-des-paliers-01",
+     "name": "Ulrich von Tobel (fantôme)",
+     "src": "assets/sprites/staff-de-l-ecole/fantomes-des-paliers-01.webp",
+     "w": 331,
+     "h": 512
+    },
+    {
+     "id": "s-fantomes-des-paliers-02",
+     "name": "Frau Adelheid Wyss (fantôme)",
+     "src": "assets/sprites/staff-de-l-ecole/fantomes-des-paliers-02.webp",
+     "w": 222,
+     "h": 512
+    },
+    {
+     "id": "s-fantomes-des-paliers-03",
+     "name": "Fridolin Blatter (fantôme)",
+     "src": "assets/sprites/staff-de-l-ecole/fantomes-des-paliers-03.webp",
+     "w": 363,
+     "h": 512
+    },
+    {
+     "id": "s-fantomes-des-paliers-04",
+     "name": "Dame Ailis Mac Ruairí (fantôme)",
+     "src": "assets/sprites/staff-de-l-ecole/fantomes-des-paliers-04.webp",
+     "w": 326,
+     "h": 512
+    },
+    {
+     "id": "s-fantomes-des-paliers-05",
+     "name": "Gottlieb Zurbriggen (fantôme)",
+     "src": "assets/sprites/staff-de-l-ecole/fantomes-des-paliers-05.webp",
+     "w": 321,
+     "h": 512
+    },
+    {
+     "id": "s-fantomes-des-paliers-06",
+     "name": "Seppi (fantôme)",
+     "src": "assets/sprites/staff-de-l-ecole/fantomes-des-paliers-06.webp",
+     "w": 340,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-ulrich-von-tobel",
+   "name": "Ulrich von Tobel (combat)",
+   "group": "Staff de l'école",
+   "items": [
+    {
+     "id": "s-ulrich-von-tobel-01",
+     "name": "Ulrich von Tobel (de face)",
+     "src": "assets/sprites/staff-de-l-ecole/ulrich-von-tobel-01.webp",
+     "w": 339,
+     "h": 512
+    },
+    {
+     "id": "s-ulrich-von-tobel-02",
+     "name": "Ulrich von Tobel (de dos)",
+     "src": "assets/sprites/staff-de-l-ecole/ulrich-von-tobel-02.webp",
+     "w": 380,
+     "h": 512
+    },
+    {
+     "id": "s-ulrich-von-tobel-03",
+     "name": "Ulrich von Tobel (sort)",
+     "src": "assets/sprites/staff-de-l-ecole/ulrich-von-tobel-03.webp",
+     "w": 241,
+     "h": 512
+    },
+    {
+     "id": "s-ulrich-von-tobel-04",
+     "name": "Ulrich von Tobel (combat)",
+     "src": "assets/sprites/staff-de-l-ecole/ulrich-von-tobel-04.webp",
+     "w": 512,
+     "h": 413
+    }
+   ]
+  },
+  {
+   "id": "s-samuel-kagi",
+   "name": "Samuel Kägi",
+   "group": "Élèves et rivaux",
+   "items": [
+    {
+     "id": "s-samuel-kagi-01",
+     "name": "Samuel Kägi (de face)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-01.webp",
+     "w": 187,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-02",
+     "name": "Samuel Kägi (de dos)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-02.webp",
+     "w": 196,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-03",
+     "name": "Samuel Kägi (sort)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-03.webp",
+     "w": 231,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-04",
+     "name": "Samuel Kägi (combat)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-04.webp",
+     "w": 276,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-samuel-kagi-assistant",
+   "name": "Samuel Kägi, assistant de Potions",
+   "group": "Élèves et rivaux",
+   "items": [
+    {
+     "id": "s-samuel-kagi-assistant-01",
+     "name": "Samuel assistant (de face)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-assistant-01.webp",
+     "w": 181,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-assistant-02",
+     "name": "Samuel assistant (de dos)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-assistant-02.webp",
+     "w": 167,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-assistant-03",
+     "name": "Samuel assistant (sort)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-assistant-03.webp",
+     "w": 231,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-assistant-04",
+     "name": "Samuel assistant (combat)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-assistant-04.webp",
+     "w": 270,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-samuel-kagi-fugitif",
+   "name": "Samuel Kägi, fugitif",
+   "group": "Élèves et rivaux",
+   "items": [
+    {
+     "id": "s-samuel-kagi-fugitif-01",
+     "name": "Samuel fugitif (de face)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-fugitif-01.webp",
+     "w": 197,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-fugitif-02",
+     "name": "Samuel fugitif (de dos)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-fugitif-02.webp",
+     "w": 194,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-fugitif-03",
+     "name": "Samuel fugitif (sort)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-fugitif-03.webp",
+     "w": 222,
+     "h": 512
+    },
+    {
+     "id": "s-samuel-kagi-fugitif-04",
+     "name": "Samuel fugitif (combat)",
+     "src": "assets/sprites/eleves-et-rivaux/samuel-kagi-fugitif-04.webp",
+     "w": 279,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-gloria",
+   "name": "Gloria, plante carnivore",
+   "group": "PNJ divers",
+   "items": [
+    {
+     "id": "s-gloria-01",
+     "name": "Gloria (calme)",
+     "src": "assets/sprites/pnj-divers/gloria-01.webp",
+     "w": 348,
+     "h": 512
+    },
+    {
+     "id": "s-gloria-02",
+     "name": "Gloria (attaque)",
+     "src": "assets/sprites/pnj-divers/gloria-02.webp",
+     "w": 415,
+     "h": 512
+    },
+    {
+     "id": "s-gloria-03",
+     "name": "Gloria (fanée)",
+     "src": "assets/sprites/pnj-divers/gloria-03.webp",
+     "w": 405,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-fee-morwen",
+   "name": "Fée Morwen",
+   "group": "PNJ divers",
+   "items": [
+    {
+     "id": "s-fee-morwen-01",
+     "name": "Fée Morwen (porte un sac)",
+     "src": "assets/sprites/pnj-divers/fee-morwen-01.webp",
+     "w": 421,
+     "h": 512
+    },
+    {
+     "id": "s-fee-morwen-02",
+     "name": "Fée Morwen (évalue)",
+     "src": "assets/sprites/pnj-divers/fee-morwen-02.webp",
+     "w": 309,
+     "h": 512
+    },
+    {
+     "id": "s-fee-morwen-03",
+     "name": "Fée Morwen (contente)",
+     "src": "assets/sprites/pnj-divers/fee-morwen-03.webp",
+     "w": 392,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-gobelins-par-specialite",
+   "name": "Gobelins par spécialité",
+   "group": "PNJ divers",
+   "items": [
+    {
+     "id": "s-gobelins-par-specialite-01",
+     "name": "Gobelin comptable",
+     "src": "assets/sprites/pnj-divers/gobelins-par-specialite-01.webp",
+     "w": 307,
+     "h": 512
+    },
+    {
+     "id": "s-gobelins-par-specialite-02",
+     "name": "Gobelin expert",
+     "src": "assets/sprites/pnj-divers/gobelins-par-specialite-02.webp",
+     "w": 326,
+     "h": 512
+    },
+    {
+     "id": "s-gobelins-par-specialite-03",
+     "name": "Gobelin gardien des clés",
+     "src": "assets/sprites/pnj-divers/gobelins-par-specialite-03.webp",
+     "w": 318,
+     "h": 512
+    },
+    {
+     "id": "s-gobelins-par-specialite-04",
+     "name": "Gobelin forgeron",
+     "src": "assets/sprites/pnj-divers/gobelins-par-specialite-04.webp",
+     "w": 340,
+     "h": 512
+    },
+    {
+     "id": "s-gobelins-par-specialite-05",
+     "name": "Gobelin changeur",
+     "src": "assets/sprites/pnj-divers/gobelins-par-specialite-05.webp",
+     "w": 342,
+     "h": 512
+    },
+    {
+     "id": "s-gobelins-par-specialite-06",
+     "name": "Gobelin coursier",
+     "src": "assets/sprites/pnj-divers/gobelins-par-specialite-06.webp",
+     "w": 333,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-ent-pur-socle",
+   "name": "Ent pur (4 poses)",
+   "group": "Créatures de la forêt",
+   "items": [
+    {
+     "id": "s-ent-pur-socle-01",
+     "name": "Ent pur (de face)",
+     "src": "assets/sprites/creatures-de-la-foret/ent-pur-socle-01.webp",
+     "w": 219,
+     "h": 512
+    },
+    {
+     "id": "s-ent-pur-socle-02",
+     "name": "Ent pur (de dos)",
+     "src": "assets/sprites/creatures-de-la-foret/ent-pur-socle-02.webp",
+     "w": 217,
+     "h": 512
+    },
+    {
+     "id": "s-ent-pur-socle-03",
+     "name": "Ent pur (sort)",
+     "src": "assets/sprites/creatures-de-la-foret/ent-pur-socle-03.webp",
+     "w": 243,
+     "h": 512
+    },
+    {
+     "id": "s-ent-pur-socle-04",
+     "name": "Ent pur (combat)",
+     "src": "assets/sprites/creatures-de-la-foret/ent-pur-socle-04.webp",
+     "w": 348,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-ent-corrompu-socle",
+   "name": "Ent corrompu (4 poses)",
+   "group": "Créatures de la forêt",
+   "items": [
+    {
+     "id": "s-ent-corrompu-socle-01",
+     "name": "Ent corrompu (de face)",
+     "src": "assets/sprites/creatures-de-la-foret/ent-corrompu-socle-01.webp",
+     "w": 208,
+     "h": 512
+    },
+    {
+     "id": "s-ent-corrompu-socle-02",
+     "name": "Ent corrompu (de dos)",
+     "src": "assets/sprites/creatures-de-la-foret/ent-corrompu-socle-02.webp",
+     "w": 204,
+     "h": 512
+    },
+    {
+     "id": "s-ent-corrompu-socle-03",
+     "name": "Ent corrompu (sort)",
+     "src": "assets/sprites/creatures-de-la-foret/ent-corrompu-socle-03.webp",
+     "w": 242,
+     "h": 512
+    },
+    {
+     "id": "s-ent-corrompu-socle-04",
+     "name": "Ent corrompu (combat)",
+     "src": "assets/sprites/creatures-de-la-foret/ent-corrompu-socle-04.webp",
+     "w": 370,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-vieil-ent-sage-de-la-foret-socle",
+   "name": "Vieil Ent, sage de la forêt (4 poses)",
+   "group": "Créatures de la forêt",
+   "items": [
+    {
+     "id": "s-vieil-ent-sage-de-la-foret-socle-01",
+     "name": "Vieil Ent (de face)",
+     "src": "assets/sprites/creatures-de-la-foret/vieil-ent-sage-de-la-foret-socle-01.webp",
+     "w": 230,
+     "h": 512
+    },
+    {
+     "id": "s-vieil-ent-sage-de-la-foret-socle-02",
+     "name": "Vieil Ent (de dos)",
+     "src": "assets/sprites/creatures-de-la-foret/vieil-ent-sage-de-la-foret-socle-02.webp",
+     "w": 235,
+     "h": 512
+    },
+    {
+     "id": "s-vieil-ent-sage-de-la-foret-socle-03",
+     "name": "Vieil Ent (sort)",
+     "src": "assets/sprites/creatures-de-la-foret/vieil-ent-sage-de-la-foret-socle-03.webp",
+     "w": 236,
+     "h": 512
+    },
+    {
+     "id": "s-vieil-ent-sage-de-la-foret-socle-04",
+     "name": "Vieil Ent (combat)",
+     "src": "assets/sprites/creatures-de-la-foret/vieil-ent-sage-de-la-foret-socle-04.webp",
+     "w": 334,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-chef-grand-duc",
+   "name": "Chef grand-duc",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-chef-grand-duc-01",
+     "name": "Chef grand-duc (de face)",
+     "src": "assets/sprites/peuple-oiseau/chef-grand-duc-01.webp",
+     "w": 222,
+     "h": 512
+    },
+    {
+     "id": "s-chef-grand-duc-02",
+     "name": "Chef grand-duc (de dos)",
+     "src": "assets/sprites/peuple-oiseau/chef-grand-duc-02.webp",
+     "w": 221,
+     "h": 512
+    },
+    {
+     "id": "s-chef-grand-duc-03",
+     "name": "Chef grand-duc (métier)",
+     "src": "assets/sprites/peuple-oiseau/chef-grand-duc-03.webp",
+     "w": 266,
+     "h": 512
+    },
+    {
+     "id": "s-chef-grand-duc-04",
+     "name": "Chef grand-duc (action)",
+     "src": "assets/sprites/peuple-oiseau/chef-grand-duc-04.webp",
+     "w": 290,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-messagere-hirondelle",
+   "name": "Messagère hirondelle",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-messagere-hirondelle-01",
+     "name": "Messagère hirondelle (de face)",
+     "src": "assets/sprites/peuple-oiseau/messagere-hirondelle-01.webp",
+     "w": 208,
+     "h": 512
+    },
+    {
+     "id": "s-messagere-hirondelle-02",
+     "name": "Messagère hirondelle (de dos)",
+     "src": "assets/sprites/peuple-oiseau/messagere-hirondelle-02.webp",
+     "w": 198,
+     "h": 512
+    },
+    {
+     "id": "s-messagere-hirondelle-03",
+     "name": "Messagère hirondelle (métier)",
+     "src": "assets/sprites/peuple-oiseau/messagere-hirondelle-03.webp",
+     "w": 255,
+     "h": 512
+    },
+    {
+     "id": "s-messagere-hirondelle-04",
+     "name": "Messagère hirondelle (action)",
+     "src": "assets/sprites/peuple-oiseau/messagere-hirondelle-04.webp",
+     "w": 320,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-gardien-des-ponts",
+   "name": "Gardien des ponts (aigle royal)",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-gardien-des-ponts-01",
+     "name": "Gardien des ponts (de face)",
+     "src": "assets/sprites/peuple-oiseau/gardien-des-ponts-01.webp",
+     "w": 192,
+     "h": 512
+    },
+    {
+     "id": "s-gardien-des-ponts-02",
+     "name": "Gardien des ponts (de dos)",
+     "src": "assets/sprites/peuple-oiseau/gardien-des-ponts-02.webp",
+     "w": 210,
+     "h": 512
+    },
+    {
+     "id": "s-gardien-des-ponts-03",
+     "name": "Gardien des ponts (métier)",
+     "src": "assets/sprites/peuple-oiseau/gardien-des-ponts-03.webp",
+     "w": 216,
+     "h": 512
+    },
+    {
+     "id": "s-gardien-des-ponts-04",
+     "name": "Gardien des ponts (action)",
+     "src": "assets/sprites/peuple-oiseau/gardien-des-ponts-04.webp",
+     "w": 278,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-eclaireur-faucon-pelerin",
+   "name": "Éclaireur faucon pèlerin",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-eclaireur-faucon-pelerin-01",
+     "name": "Éclaireur faucon pèlerin (de face)",
+     "src": "assets/sprites/peuple-oiseau/eclaireur-faucon-pelerin-01.webp",
+     "w": 204,
+     "h": 512
+    },
+    {
+     "id": "s-eclaireur-faucon-pelerin-02",
+     "name": "Éclaireur faucon pèlerin (de dos)",
+     "src": "assets/sprites/peuple-oiseau/eclaireur-faucon-pelerin-02.webp",
+     "w": 199,
+     "h": 512
+    },
+    {
+     "id": "s-eclaireur-faucon-pelerin-03",
+     "name": "Éclaireur faucon pèlerin (métier)",
+     "src": "assets/sprites/peuple-oiseau/eclaireur-faucon-pelerin-03.webp",
+     "w": 232,
+     "h": 512
+    },
+    {
+     "id": "s-eclaireur-faucon-pelerin-04",
+     "name": "Éclaireur faucon pèlerin (action)",
+     "src": "assets/sprites/peuple-oiseau/eclaireur-faucon-pelerin-04.webp",
+     "w": 405,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-marchande-geai",
+   "name": "Marchande geai",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-marchande-geai-01",
+     "name": "Marchande geai (de face)",
+     "src": "assets/sprites/peuple-oiseau/marchande-geai-01.webp",
+     "w": 199,
+     "h": 512
+    },
+    {
+     "id": "s-marchande-geai-02",
+     "name": "Marchande geai (de dos)",
+     "src": "assets/sprites/peuple-oiseau/marchande-geai-02.webp",
+     "w": 197,
+     "h": 512
+    },
+    {
+     "id": "s-marchande-geai-03",
+     "name": "Marchande geai (métier)",
+     "src": "assets/sprites/peuple-oiseau/marchande-geai-03.webp",
+     "w": 233,
+     "h": 512
+    },
+    {
+     "id": "s-marchande-geai-04",
+     "name": "Marchande geai (action)",
+     "src": "assets/sprites/peuple-oiseau/marchande-geai-04.webp",
+     "w": 300,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-vanniere-mesange",
+   "name": "Vannière mésange",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-vanniere-mesange-01",
+     "name": "Vannière mésange (de face)",
+     "src": "assets/sprites/peuple-oiseau/vanniere-mesange-01.webp",
+     "w": 197,
+     "h": 512
+    },
+    {
+     "id": "s-vanniere-mesange-02",
+     "name": "Vannière mésange (de dos)",
+     "src": "assets/sprites/peuple-oiseau/vanniere-mesange-02.webp",
+     "w": 195,
+     "h": 512
+    },
+    {
+     "id": "s-vanniere-mesange-03",
+     "name": "Vannière mésange (métier)",
+     "src": "assets/sprites/peuple-oiseau/vanniere-mesange-03.webp",
+     "w": 214,
+     "h": 512
+    },
+    {
+     "id": "s-vanniere-mesange-04",
+     "name": "Vannière mésange (action)",
+     "src": "assets/sprites/peuple-oiseau/vanniere-mesange-04.webp",
+     "w": 265,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-cultivatrice-pic-epeiche",
+   "name": "Cultivatrice pic épeiche",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-cultivatrice-pic-epeiche-01",
+     "name": "Cultivatrice pic épeiche (de face)",
+     "src": "assets/sprites/peuple-oiseau/cultivatrice-pic-epeiche-01.webp",
+     "w": 193,
+     "h": 512
+    },
+    {
+     "id": "s-cultivatrice-pic-epeiche-02",
+     "name": "Cultivatrice pic épeiche (de dos)",
+     "src": "assets/sprites/peuple-oiseau/cultivatrice-pic-epeiche-02.webp",
+     "w": 195,
+     "h": 512
+    },
+    {
+     "id": "s-cultivatrice-pic-epeiche-03",
+     "name": "Cultivatrice pic épeiche (métier)",
+     "src": "assets/sprites/peuple-oiseau/cultivatrice-pic-epeiche-03.webp",
+     "w": 196,
+     "h": 512
+    },
+    {
+     "id": "s-cultivatrice-pic-epeiche-04",
+     "name": "Cultivatrice pic épeiche (action)",
+     "src": "assets/sprites/peuple-oiseau/cultivatrice-pic-epeiche-04.webp",
+     "w": 257,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-mage-du-vent-harfang",
+   "name": "Mage du vent harfang",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-mage-du-vent-harfang-01",
+     "name": "Mage du vent harfang (de face)",
+     "src": "assets/sprites/peuple-oiseau/mage-du-vent-harfang-01.webp",
+     "w": 202,
+     "h": 512
+    },
+    {
+     "id": "s-mage-du-vent-harfang-02",
+     "name": "Mage du vent harfang (de dos)",
+     "src": "assets/sprites/peuple-oiseau/mage-du-vent-harfang-02.webp",
+     "w": 196,
+     "h": 512
+    },
+    {
+     "id": "s-mage-du-vent-harfang-03",
+     "name": "Mage du vent harfang (métier)",
+     "src": "assets/sprites/peuple-oiseau/mage-du-vent-harfang-03.webp",
+     "w": 247,
+     "h": 512
+    },
+    {
+     "id": "s-mage-du-vent-harfang-04",
+     "name": "Mage du vent harfang (action)",
+     "src": "assets/sprites/peuple-oiseau/mage-du-vent-harfang-04.webp",
+     "w": 297,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-soigneur-rougegorge",
+   "name": "Soigneur rougegorge",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-soigneur-rougegorge-01",
+     "name": "Soigneur rougegorge (de face)",
+     "src": "assets/sprites/peuple-oiseau/soigneur-rougegorge-01.webp",
+     "w": 196,
+     "h": 512
+    },
+    {
+     "id": "s-soigneur-rougegorge-02",
+     "name": "Soigneur rougegorge (de dos)",
+     "src": "assets/sprites/peuple-oiseau/soigneur-rougegorge-02.webp",
+     "w": 195,
+     "h": 512
+    },
+    {
+     "id": "s-soigneur-rougegorge-03",
+     "name": "Soigneur rougegorge (métier)",
+     "src": "assets/sprites/peuple-oiseau/soigneur-rougegorge-03.webp",
+     "w": 216,
+     "h": 512
+    },
+    {
+     "id": "s-soigneur-rougegorge-04",
+     "name": "Soigneur rougegorge (action)",
+     "src": "assets/sprites/peuple-oiseau/soigneur-rougegorge-04.webp",
+     "w": 252,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-gardien-des-recits-corbeau",
+   "name": "Gardien des récits corbeau",
+   "group": "Peuple-oiseau",
+   "items": [
+    {
+     "id": "s-gardien-des-recits-corbeau-01",
+     "name": "Gardien des récits corbeau (de face)",
+     "src": "assets/sprites/peuple-oiseau/gardien-des-recits-corbeau-01.webp",
+     "w": 196,
+     "h": 512
+    },
+    {
+     "id": "s-gardien-des-recits-corbeau-02",
+     "name": "Gardien des récits corbeau (de dos)",
+     "src": "assets/sprites/peuple-oiseau/gardien-des-recits-corbeau-02.webp",
+     "w": 194,
+     "h": 512
+    },
+    {
+     "id": "s-gardien-des-recits-corbeau-03",
+     "name": "Gardien des récits corbeau (métier)",
+     "src": "assets/sprites/peuple-oiseau/gardien-des-recits-corbeau-03.webp",
+     "w": 234,
+     "h": 512
+    },
+    {
+     "id": "s-gardien-des-recits-corbeau-04",
+     "name": "Gardien des récits corbeau (action)",
+     "src": "assets/sprites/peuple-oiseau/gardien-des-recits-corbeau-04.webp",
+     "w": 280,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-alpha-centauri",
+   "name": "Balai GP Alpha Centauri",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-alpha-centauri-01",
+     "name": "Alpha Centauri (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-alpha-centauri-01.webp",
+     "w": 468,
+     "h": 498
+    },
+    {
+     "id": "s-balai-gp-alpha-centauri-02",
+     "name": "Alpha Centauri (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-alpha-centauri-02.webp",
+     "w": 474,
+     "h": 502
+    },
+    {
+     "id": "s-balai-gp-alpha-centauri-03",
+     "name": "Alpha Centauri (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-alpha-centauri-03.webp",
+     "w": 512,
+     "h": 502
+    },
+    {
+     "id": "s-balai-gp-alpha-centauri-04",
+     "name": "Alpha Centauri (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-alpha-centauri-04.webp",
+     "w": 480,
+     "h": 512
+    },
+    {
+     "id": "s-balai-gp-alpha-centauri-05",
+     "name": "Alpha Centauri (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-alpha-centauri-05.webp",
+     "w": 509,
+     "h": 512
+    },
+    {
+     "id": "s-balai-gp-alpha-centauri-06",
+     "name": "Alpha Centauri (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-alpha-centauri-06.webp",
+     "w": 503,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-alpinos",
+   "name": "Balai GP Alpinos",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-alpinos-01",
+     "name": "Alpinos (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-alpinos-01.webp",
+     "w": 505,
+     "h": 493
+    },
+    {
+     "id": "s-balai-gp-alpinos-02",
+     "name": "Alpinos (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-alpinos-02.webp",
+     "w": 504,
+     "h": 489
+    },
+    {
+     "id": "s-balai-gp-alpinos-03",
+     "name": "Alpinos (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-alpinos-03.webp",
+     "w": 512,
+     "h": 488
+    },
+    {
+     "id": "s-balai-gp-alpinos-04",
+     "name": "Alpinos (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-alpinos-04.webp",
+     "w": 488,
+     "h": 484
+    },
+    {
+     "id": "s-balai-gp-alpinos-05",
+     "name": "Alpinos (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-alpinos-05.webp",
+     "w": 484,
+     "h": 481
+    },
+    {
+     "id": "s-balai-gp-alpinos-06",
+     "name": "Alpinos (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-alpinos-06.webp",
+     "w": 342,
+     "h": 448
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-coxi-53",
+   "name": "Balai GP Coxi 53",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-coxi-53-01",
+     "name": "Coxi 53 (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-coxi-53-01.webp",
+     "w": 472,
+     "h": 487
+    },
+    {
+     "id": "s-balai-gp-coxi-53-02",
+     "name": "Coxi 53 (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-coxi-53-02.webp",
+     "w": 506,
+     "h": 484
+    },
+    {
+     "id": "s-balai-gp-coxi-53-03",
+     "name": "Coxi 53 (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-coxi-53-03.webp",
+     "w": 497,
+     "h": 497
+    },
+    {
+     "id": "s-balai-gp-coxi-53-04",
+     "name": "Coxi 53 (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-coxi-53-04.webp",
+     "w": 468,
+     "h": 501
+    },
+    {
+     "id": "s-balai-gp-coxi-53-05",
+     "name": "Coxi 53 (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-coxi-53-05.webp",
+     "w": 512,
+     "h": 469
+    },
+    {
+     "id": "s-balai-gp-coxi-53-06",
+     "name": "Coxi 53 (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-coxi-53-06.webp",
+     "w": 445,
+     "h": 452
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-cyberbroom-teslum",
+   "name": "Balai GP CyberBroom Teslum",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-cyberbroom-teslum-01",
+     "name": "CyberBroom Teslum (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-cyberbroom-teslum-01.webp",
+     "w": 510,
+     "h": 490
+    },
+    {
+     "id": "s-balai-gp-cyberbroom-teslum-02",
+     "name": "CyberBroom Teslum (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-cyberbroom-teslum-02.webp",
+     "w": 504,
+     "h": 492
+    },
+    {
+     "id": "s-balai-gp-cyberbroom-teslum-03",
+     "name": "CyberBroom Teslum (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-cyberbroom-teslum-03.webp",
+     "w": 512,
+     "h": 512
+    },
+    {
+     "id": "s-balai-gp-cyberbroom-teslum-04",
+     "name": "CyberBroom Teslum (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-cyberbroom-teslum-04.webp",
+     "w": 508,
+     "h": 488
+    },
+    {
+     "id": "s-balai-gp-cyberbroom-teslum-05",
+     "name": "CyberBroom Teslum (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-cyberbroom-teslum-05.webp",
+     "w": 463,
+     "h": 512
+    },
+    {
+     "id": "s-balai-gp-cyberbroom-teslum-06",
+     "name": "CyberBroom Teslum (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-cyberbroom-teslum-06.webp",
+     "w": 477,
+     "h": 502
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-jaguarus",
+   "name": "Balai GP Jaguarus",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-jaguarus-01",
+     "name": "Jaguarus (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-jaguarus-01.webp",
+     "w": 456,
+     "h": 500
+    },
+    {
+     "id": "s-balai-gp-jaguarus-02",
+     "name": "Jaguarus (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-jaguarus-02.webp",
+     "w": 512,
+     "h": 496
+    },
+    {
+     "id": "s-balai-gp-jaguarus-03",
+     "name": "Jaguarus (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-jaguarus-03.webp",
+     "w": 512,
+     "h": 500
+    },
+    {
+     "id": "s-balai-gp-jaguarus-04",
+     "name": "Jaguarus (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-jaguarus-04.webp",
+     "w": 460,
+     "h": 503
+    },
+    {
+     "id": "s-balai-gp-jaguarus-05",
+     "name": "Jaguarus (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-jaguarus-05.webp",
+     "w": 492,
+     "h": 510
+    },
+    {
+     "id": "s-balai-gp-jaguarus-06",
+     "name": "Jaguarus (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-jaguarus-06.webp",
+     "w": 328,
+     "h": 478
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-mckomet",
+   "name": "Balai GP McKomet",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-mckomet-01",
+     "name": "McKomet (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-mckomet-01.webp",
+     "w": 445,
+     "h": 469
+    },
+    {
+     "id": "s-balai-gp-mckomet-02",
+     "name": "McKomet (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-mckomet-02.webp",
+     "w": 499,
+     "h": 484
+    },
+    {
+     "id": "s-balai-gp-mckomet-03",
+     "name": "McKomet (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-mckomet-03.webp",
+     "w": 498,
+     "h": 477
+    },
+    {
+     "id": "s-balai-gp-mckomet-04",
+     "name": "McKomet (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-mckomet-04.webp",
+     "w": 444,
+     "h": 472
+    },
+    {
+     "id": "s-balai-gp-mckomet-05",
+     "name": "McKomet (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-mckomet-05.webp",
+     "w": 504,
+     "h": 438
+    },
+    {
+     "id": "s-balai-gp-mckomet-06",
+     "name": "McKomet (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-mckomet-06.webp",
+     "w": 392,
+     "h": 454
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-porschum",
+   "name": "Balai GP Porschum",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-porschum-01",
+     "name": "Porschum (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-porschum-01.webp",
+     "w": 477,
+     "h": 477
+    },
+    {
+     "id": "s-balai-gp-porschum-02",
+     "name": "Porschum (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-porschum-02.webp",
+     "w": 491,
+     "h": 477
+    },
+    {
+     "id": "s-balai-gp-porschum-03",
+     "name": "Porschum (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-porschum-03.webp",
+     "w": 498,
+     "h": 482
+    },
+    {
+     "id": "s-balai-gp-porschum-04",
+     "name": "Porschum (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-porschum-04.webp",
+     "w": 494,
+     "h": 503
+    },
+    {
+     "id": "s-balai-gp-porschum-05",
+     "name": "Porschum (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-porschum-05.webp",
+     "w": 510,
+     "h": 403
+    },
+    {
+     "id": "s-balai-gp-porschum-06",
+     "name": "Porschum (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-porschum-06.webp",
+     "w": 360,
+     "h": 461
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-red-phoenix",
+   "name": "Balai GP Red Phoenix",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-red-phoenix-01",
+     "name": "Red Phoenix (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-red-phoenix-01.webp",
+     "w": 476,
+     "h": 487
+    },
+    {
+     "id": "s-balai-gp-red-phoenix-02",
+     "name": "Red Phoenix (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-red-phoenix-02.webp",
+     "w": 501,
+     "h": 464
+    },
+    {
+     "id": "s-balai-gp-red-phoenix-03",
+     "name": "Red Phoenix (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-red-phoenix-03.webp",
+     "w": 512,
+     "h": 446
+    },
+    {
+     "id": "s-balai-gp-red-phoenix-04",
+     "name": "Red Phoenix (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-red-phoenix-04.webp",
+     "w": 461,
+     "h": 481
+    },
+    {
+     "id": "s-balai-gp-red-phoenix-05",
+     "name": "Red Phoenix (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-red-phoenix-05.webp",
+     "w": 512,
+     "h": 401
+    },
+    {
+     "id": "s-balai-gp-red-phoenix-06",
+     "name": "Red Phoenix (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-red-phoenix-06.webp",
+     "w": 323,
+     "h": 467
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-scarabartine",
+   "name": "Balai GP Scarabartine",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-scarabartine-01",
+     "name": "Scarabartine (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-scarabartine-01.webp",
+     "w": 443,
+     "h": 483
+    },
+    {
+     "id": "s-balai-gp-scarabartine-02",
+     "name": "Scarabartine (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-scarabartine-02.webp",
+     "w": 464,
+     "h": 482
+    },
+    {
+     "id": "s-balai-gp-scarabartine-03",
+     "name": "Scarabartine (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-scarabartine-03.webp",
+     "w": 486,
+     "h": 480
+    },
+    {
+     "id": "s-balai-gp-scarabartine-04",
+     "name": "Scarabartine (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-scarabartine-04.webp",
+     "w": 443,
+     "h": 475
+    },
+    {
+     "id": "s-balai-gp-scarabartine-05",
+     "name": "Scarabartine (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-scarabartine-05.webp",
+     "w": 493,
+     "h": 450
+    },
+    {
+     "id": "s-balai-gp-scarabartine-06",
+     "name": "Scarabartine (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-scarabartine-06.webp",
+     "w": 479,
+     "h": 453
+    }
+   ]
+  },
+  {
+   "id": "s-balai-gp-scopa-ferraria",
+   "name": "Balai GP Scopa Ferraria",
+   "group": "Balais",
+   "items": [
+    {
+     "id": "s-balai-gp-scopa-ferraria-01",
+     "name": "Scopa Ferraria (en diagonale)",
+     "src": "assets/sprites/balais/balai-gp-scopa-ferraria-01.webp",
+     "w": 439,
+     "h": 478
+    },
+    {
+     "id": "s-balai-gp-scopa-ferraria-02",
+     "name": "Scopa Ferraria (vol rapide)",
+     "src": "assets/sprites/balais/balai-gp-scopa-ferraria-02.webp",
+     "w": 473,
+     "h": 485
+    },
+    {
+     "id": "s-balai-gp-scopa-ferraria-03",
+     "name": "Scopa Ferraria (accélération magique)",
+     "src": "assets/sprites/balais/balai-gp-scopa-ferraria-03.webp",
+     "w": 485,
+     "h": 489
+    },
+    {
+     "id": "s-balai-gp-scopa-ferraria-04",
+     "name": "Scopa Ferraria (endommagé)",
+     "src": "assets/sprites/balais/balai-gp-scopa-ferraria-04.webp",
+     "w": 454,
+     "h": 499
+    },
+    {
+     "id": "s-balai-gp-scopa-ferraria-05",
+     "name": "Scopa Ferraria (sur présentoir)",
+     "src": "assets/sprites/balais/balai-gp-scopa-ferraria-05.webp",
+     "w": 440,
+     "h": 511
+    },
+    {
+     "id": "s-balai-gp-scopa-ferraria-06",
+     "name": "Scopa Ferraria (pommeau)",
+     "src": "assets/sprites/balais/balai-gp-scopa-ferraria-06.webp",
+     "w": 331,
+     "h": 441
+    }
+   ]
+  },
+  {
+   "id": "s-coffres-et-sacoches-ums",
+   "name": "Coffres et sacoches UMS",
+   "group": "Objets magiques",
+   "items": [
+    {
+     "id": "s-coffres-et-sacoches-ums-01",
+     "name": "Sacoche UMS",
+     "src": "assets/sprites/objets-magiques/coffres-et-sacoches-ums-01.webp",
+     "w": 478,
+     "h": 442
+    },
+    {
+     "id": "s-coffres-et-sacoches-ums-02",
+     "name": "Coffre UMS ouvert",
+     "src": "assets/sprites/objets-magiques/coffres-et-sacoches-ums-02.webp",
+     "w": 476,
+     "h": 483
+    },
+    {
+     "id": "s-coffres-et-sacoches-ums-03",
+     "name": "Coffre UMS fermé",
+     "src": "assets/sprites/objets-magiques/coffres-et-sacoches-ums-03.webp",
+     "w": 472,
+     "h": 413
+    },
+    {
+     "id": "s-coffres-et-sacoches-ums-04",
+     "name": "Coffre 3 ouvert",
+     "src": "assets/sprites/objets-magiques/coffres-et-sacoches-ums-04.webp",
+     "w": 476,
+     "h": 471
+    }
+   ]
+  },
+  {
+   "id": "s-chocolats-mix-2",
+   "name": "Chocolats mix 2",
+   "group": "Objets magiques",
+   "items": [
+    {
+     "id": "s-chocolats-mix-2-01",
+     "name": "Cervinette (2)",
+     "src": "assets/sprites/objets-magiques/chocolats-mix-2-01.webp",
+     "w": 399,
+     "h": 271
+    },
+    {
+     "id": "s-chocolats-mix-2-02",
+     "name": "Boule d'or (2)",
+     "src": "assets/sprites/objets-magiques/chocolats-mix-2-02.webp",
+     "w": 330,
+     "h": 299
+    },
+    {
+     "id": "s-chocolats-mix-2-03",
+     "name": "Frimousse (2)",
+     "src": "assets/sprites/objets-magiques/chocolats-mix-2-03.webp",
+     "w": 404,
+     "h": 239
+    },
+    {
+     "id": "s-chocolats-mix-2-04",
+     "name": "Raguzette (2)",
+     "src": "assets/sprites/objets-magiques/chocolats-mix-2-04.webp",
+     "w": 392,
+     "h": 251
+    },
+    {
+     "id": "s-chocolats-mix-2-05",
+     "name": "Ovomagic croquant (2)",
+     "src": "assets/sprites/objets-magiques/chocolats-mix-2-05.webp",
+     "w": 381,
+     "h": 252
+    },
+    {
+     "id": "s-chocolats-mix-2-06",
+     "name": "Tablette des Alpes (2)",
+     "src": "assets/sprites/objets-magiques/chocolats-mix-2-06.webp",
+     "w": 413,
+     "h": 276
+    },
+    {
+     "id": "s-chocolats-mix-2-07",
+     "name": "Carré Mystik (2)",
+     "src": "assets/sprites/objets-magiques/chocolats-mix-2-07.webp",
+     "w": 300,
+     "h": 279
+    },
+    {
+     "id": "s-chocolats-mix-2-08",
+     "name": "Chicorette (2)",
+     "src": "assets/sprites/objets-magiques/chocolats-mix-2-08.webp",
+     "w": 416,
+     "h": 216
+    }
+   ]
+  },
+  {
+   "id": "s-stand-place-de-l-ecole",
+   "name": "Stand de la place de l'école",
+   "group": "Décor",
+   "items": [
+    {
+     "id": "s-stand-place-de-l-ecole-01",
+     "name": "Stand de la place de l'école",
+     "src": "assets/sprites/decor/stand-place-de-l-ecole-01.webp",
+     "w": 512,
+     "h": 492
+    }
+   ]
+  },
+  {
+   "id": "s-petit-dejeuner-suisse",
+   "name": "Petit-déjeuner suisse",
+   "group": "Cuisine et ingrédients",
+   "items": [
+    {
+     "id": "s-petit-dejeuner-suisse-01",
+     "name": "Chocolat malté",
+     "src": "assets/sprites/cuisine-et-ingredients/petit-dejeuner-suisse-01.webp",
+     "w": 342,
+     "h": 417
+    },
+    {
+     "id": "s-petit-dejeuner-suisse-02",
+     "name": "Bol de chocolat chaud",
+     "src": "assets/sprites/cuisine-et-ingredients/petit-dejeuner-suisse-02.webp",
+     "w": 387,
+     "h": 443
+    },
+    {
+     "id": "s-petit-dejeuner-suisse-03",
+     "name": "Condiment aux herbes",
+     "src": "assets/sprites/cuisine-et-ingredients/petit-dejeuner-suisse-03.webp",
+     "w": 331,
+     "h": 387
+    },
+    {
+     "id": "s-petit-dejeuner-suisse-04",
+     "name": "Café latte froid",
+     "src": "assets/sprites/cuisine-et-ingredients/petit-dejeuner-suisse-04.webp",
+     "w": 325,
+     "h": 499
+    },
+    {
+     "id": "s-petit-dejeuner-suisse-05",
+     "name": "Crèmes à café",
+     "src": "assets/sprites/cuisine-et-ingredients/petit-dejeuner-suisse-05.webp",
+     "w": 427,
+     "h": 395
+    },
+    {
+     "id": "s-petit-dejeuner-suisse-06",
+     "name": "Confiture de baies",
+     "src": "assets/sprites/cuisine-et-ingredients/petit-dejeuner-suisse-06.webp",
+     "w": 407,
+     "h": 426
+    }
+   ]
+  },
+  {
+   "id": "s-fromages-magiques",
+   "name": "Fromages magiques",
+   "group": "Cuisine et ingrédients",
+   "items": [
+    {
+     "id": "s-fromages-magiques-01",
+     "name": "Meule entamée",
+     "src": "assets/sprites/cuisine-et-ingredients/fromages-magiques-01.webp",
+     "w": 447,
+     "h": 388
+    },
+    {
+     "id": "s-fromages-magiques-02",
+     "name": "Fromage troué",
+     "src": "assets/sprites/cuisine-et-ingredients/fromages-magiques-02.webp",
+     "w": 388,
+     "h": 388
+    },
+    {
+     "id": "s-fromages-magiques-03",
+     "name": "Fromage à croûte aux herbes",
+     "src": "assets/sprites/cuisine-et-ingredients/fromages-magiques-03.webp",
+     "w": 427,
+     "h": 466
+    },
+    {
+     "id": "s-fromages-magiques-04",
+     "name": "Fromage en rosettes",
+     "src": "assets/sprites/cuisine-et-ingredients/fromages-magiques-04.webp",
+     "w": 362,
+     "h": 498
+    },
+    {
+     "id": "s-fromages-magiques-05",
+     "name": "Fromage coulant en boîte",
+     "src": "assets/sprites/cuisine-et-ingredients/fromages-magiques-05.webp",
+     "w": 444,
+     "h": 452
+    },
+    {
+     "id": "s-fromages-magiques-06",
+     "name": "Pâte dure cristallisée",
+     "src": "assets/sprites/cuisine-et-ingredients/fromages-magiques-06.webp",
+     "w": 453,
+     "h": 434
+    }
+   ]
+  },
+  {
+   "id": "s-ingredients-de-base",
+   "name": "Ingrédients de base",
+   "group": "Cuisine et ingrédients",
+   "items": [
+    {
+     "id": "s-ingredients-de-base-01",
+     "name": "Lait d'alpage",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-de-base-01.webp",
+     "w": 217,
+     "h": 348
+    },
+    {
+     "id": "s-ingredients-de-base-02",
+     "name": "Fromage d'alpage",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-de-base-02.webp",
+     "w": 336,
+     "h": 293
+    },
+    {
+     "id": "s-ingredients-de-base-03",
+     "name": "Pomme de terre",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-de-base-03.webp",
+     "w": 298,
+     "h": 269
+    },
+    {
+     "id": "s-ingredients-de-base-04",
+     "name": "Farine",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-de-base-04.webp",
+     "w": 336,
+     "h": 328
+    },
+    {
+     "id": "s-ingredients-de-base-05",
+     "name": "Miel de montagne",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-de-base-05.webp",
+     "w": 272,
+     "h": 301
+    },
+    {
+     "id": "s-ingredients-de-base-06",
+     "name": "Eau de source glaciaire",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-de-base-06.webp",
+     "w": 196,
+     "h": 363
+    }
+   ]
+  },
+  {
+   "id": "s-ingredients-cueillette",
+   "name": "Ingrédients de cueillette",
+   "group": "Cuisine et ingrédients",
+   "items": [
+    {
+     "id": "s-ingredients-cueillette-01",
+     "name": "Chocolat",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-cueillette-01.webp",
+     "w": 390,
+     "h": 278
+    },
+    {
+     "id": "s-ingredients-cueillette-02",
+     "name": "Herbes des alpages",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-cueillette-02.webp",
+     "w": 278,
+     "h": 387
+    },
+    {
+     "id": "s-ingredients-cueillette-03",
+     "name": "Edelweiss",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-cueillette-03.webp",
+     "w": 372,
+     "h": 360
+    },
+    {
+     "id": "s-ingredients-cueillette-04",
+     "name": "Myrtille",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-cueillette-04.webp",
+     "w": 306,
+     "h": 297
+    },
+    {
+     "id": "s-ingredients-cueillette-05",
+     "name": "Goutte de résine dorée",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-cueillette-05.webp",
+     "w": 253,
+     "h": 357
+    },
+    {
+     "id": "s-ingredients-cueillette-06",
+     "name": "Plume",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-cueillette-06.webp",
+     "w": 356,
+     "h": 384
+    }
+   ]
+  },
+  {
+   "id": "s-ingredients-rares",
+   "name": "Ingrédients de créatures et rares",
+   "group": "Cuisine et ingrédients",
+   "items": [
+    {
+     "id": "s-ingredients-rares-01",
+     "name": "Touffe de poils",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-rares-01.webp",
+     "w": 332,
+     "h": 297
+    },
+    {
+     "id": "s-ingredients-rares-02",
+     "name": "Braise de foehn",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-rares-02.webp",
+     "w": 310,
+     "h": 283
+    },
+    {
+     "id": "s-ingredients-rares-03",
+     "name": "Champignon fantôme",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-rares-03.webp",
+     "w": 343,
+     "h": 321
+    },
+    {
+     "id": "s-ingredients-rares-04",
+     "name": "Brouillard du Léman en fiole",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-rares-04.webp",
+     "w": 272,
+     "h": 356
+    },
+    {
+     "id": "s-ingredients-rares-05",
+     "name": "Poussière d'étoile",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-rares-05.webp",
+     "w": 243,
+     "h": 338
+    },
+    {
+     "id": "s-ingredients-rares-06",
+     "name": "Cristal de roche",
+     "src": "assets/sprites/cuisine-et-ingredients/ingredients-rares-06.webp",
+     "w": 264,
+     "h": 355
+    }
+   ]
+  },
+  {
+   "id": "s-recettes-1",
+   "name": "Recettes 1",
+   "group": "Cuisine et ingrédients",
+   "items": [
+    {
+     "id": "s-recettes-1-01",
+     "name": "Läckerli de Bâle",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-1-01.webp",
+     "w": 433,
+     "h": 422
+    },
+    {
+     "id": "s-recettes-1-02",
+     "name": "Bouillon d'edelweiss",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-1-02.webp",
+     "w": 430,
+     "h": 478
+    },
+    {
+     "id": "s-recettes-1-03",
+     "name": "Chocolat chaud du foehn",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-1-03.webp",
+     "w": 392,
+     "h": 478
+    },
+    {
+     "id": "s-recettes-1-04",
+     "name": "Bouillon de chaleur",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-1-04.webp",
+     "w": 438,
+     "h": 486
+    },
+    {
+     "id": "s-recettes-1-05",
+     "name": "Tisane de tilleul",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-1-05.webp",
+     "w": 459,
+     "h": 486
+    },
+    {
+     "id": "s-recettes-1-06",
+     "name": "Rösti doré",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-1-06.webp",
+     "w": 490,
+     "h": 360
+    }
+   ]
+  },
+  {
+   "id": "s-recettes-2",
+   "name": "Recettes 2",
+   "group": "Cuisine et ingrédients",
+   "items": [
+    {
+     "id": "s-recettes-2-01",
+     "name": "Tisane de gentiane au lait de chèvre",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-2-01.webp",
+     "w": 446,
+     "h": 473
+    },
+    {
+     "id": "s-recettes-2-02",
+     "name": "Crème double aux myrtilles",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-2-02.webp",
+     "w": 436,
+     "h": 400
+    },
+    {
+     "id": "s-recettes-2-03",
+     "name": "Älplermagronen",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-2-03.webp",
+     "w": 462,
+     "h": 486
+    },
+    {
+     "id": "s-recettes-2-04",
+     "name": "Fondue moitié-moitié",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-2-04.webp",
+     "w": 505,
+     "h": 464
+    },
+    {
+     "id": "s-recettes-2-05",
+     "name": "Raclette d'alpage",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-2-05.webp",
+     "w": 495,
+     "h": 451
+    },
+    {
+     "id": "s-recettes-2-06",
+     "name": "Assiette valaisanne d'Ida",
+     "src": "assets/sprites/cuisine-et-ingredients/recettes-2-06.webp",
+     "w": 492,
+     "h": 409
+    }
+   ]
+  },
+  {
+   "id": "s-rivellum-vert",
+   "name": "Rivellum vert",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-rivellum-vert-01",
+     "name": "Rivellum vert (fermée)",
+     "src": "assets/sprites/potions/rivellum-vert-01.webp",
+     "w": 144,
+     "h": 286
+    },
+    {
+     "id": "s-rivellum-vert-02",
+     "name": "Rivellum vert (ouverte)",
+     "src": "assets/sprites/potions/rivellum-vert-02.webp",
+     "w": 143,
+     "h": 294
+    },
+    {
+     "id": "s-rivellum-vert-03",
+     "name": "Rivellum vert (activée)",
+     "src": "assets/sprites/potions/rivellum-vert-03.webp",
+     "w": 224,
+     "h": 300
+    }
+   ]
+  },
+  {
+   "id": "s-elan-du-chamois",
+   "name": "Élan du chamois",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-elan-du-chamois-01",
+     "name": "Élan du chamois (fermée)",
+     "src": "assets/sprites/potions/elan-du-chamois-01.webp",
+     "w": 186,
+     "h": 285
+    },
+    {
+     "id": "s-elan-du-chamois-02",
+     "name": "Élan du chamois (ouverte)",
+     "src": "assets/sprites/potions/elan-du-chamois-02.webp",
+     "w": 188,
+     "h": 292
+    },
+    {
+     "id": "s-elan-du-chamois-03",
+     "name": "Élan du chamois (activée)",
+     "src": "assets/sprites/potions/elan-du-chamois-03.webp",
+     "w": 258,
+     "h": 300
+    }
+   ]
+  },
+  {
+   "id": "s-glu-de-marmotte",
+   "name": "Glu de marmotte",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-glu-de-marmotte-01",
+     "name": "Glu de marmotte (fermée)",
+     "src": "assets/sprites/potions/glu-de-marmotte-01.webp",
+     "w": 200,
+     "h": 229
+    },
+    {
+     "id": "s-glu-de-marmotte-02",
+     "name": "Glu de marmotte (ouverte)",
+     "src": "assets/sprites/potions/glu-de-marmotte-02.webp",
+     "w": 200,
+     "h": 248
+    },
+    {
+     "id": "s-glu-de-marmotte-03",
+     "name": "Glu de marmotte (activée)",
+     "src": "assets/sprites/potions/glu-de-marmotte-03.webp",
+     "w": 249,
+     "h": 280
+    }
+   ]
+  },
+  {
+   "id": "s-fumee-de-cheminee",
+   "name": "Fumée de cheminée",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-fumee-de-cheminee-01",
+     "name": "Fumée de cheminée (fermée)",
+     "src": "assets/sprites/potions/fumee-de-cheminee-01.webp",
+     "w": 195,
+     "h": 247
+    },
+    {
+     "id": "s-fumee-de-cheminee-02",
+     "name": "Fumée de cheminée (ouverte)",
+     "src": "assets/sprites/potions/fumee-de-cheminee-02.webp",
+     "w": 196,
+     "h": 270
+    },
+    {
+     "id": "s-fumee-de-cheminee-03",
+     "name": "Fumée de cheminée (activée)",
+     "src": "assets/sprites/potions/fumee-de-cheminee-03.webp",
+     "w": 277,
+     "h": 301
+    }
+   ]
+  },
+  {
+   "id": "s-fiole-de-fou-rire",
+   "name": "Fiole de fou rire",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-fiole-de-fou-rire-01",
+     "name": "Fiole de fou rire (fermée)",
+     "src": "assets/sprites/potions/fiole-de-fou-rire-01.webp",
+     "w": 214,
+     "h": 268
+    },
+    {
+     "id": "s-fiole-de-fou-rire-02",
+     "name": "Fiole de fou rire (ouverte)",
+     "src": "assets/sprites/potions/fiole-de-fou-rire-02.webp",
+     "w": 211,
+     "h": 258
+    },
+    {
+     "id": "s-fiole-de-fou-rire-03",
+     "name": "Fiole de fou rire (activée)",
+     "src": "assets/sprites/potions/fiole-de-fou-rire-03.webp",
+     "w": 292,
+     "h": 274
+    }
+   ]
+  },
+  {
+   "id": "s-tisane-de-sommeil",
+   "name": "Tisane de sommeil",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-tisane-de-sommeil-01",
+     "name": "Tisane de sommeil (fermée)",
+     "src": "assets/sprites/potions/tisane-de-sommeil-01.webp",
+     "w": 187,
+     "h": 274
+    },
+    {
+     "id": "s-tisane-de-sommeil-02",
+     "name": "Tisane de sommeil (ouverte)",
+     "src": "assets/sprites/potions/tisane-de-sommeil-02.webp",
+     "w": 187,
+     "h": 261
+    },
+    {
+     "id": "s-tisane-de-sommeil-03",
+     "name": "Tisane de sommeil (activée)",
+     "src": "assets/sprites/potions/tisane-de-sommeil-03.webp",
+     "w": 274,
+     "h": 303
+    }
+   ]
+  },
+  {
+   "id": "s-philtre-de-voix",
+   "name": "Philtre de voix",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-philtre-de-voix-01",
+     "name": "Philtre de voix (fermée)",
+     "src": "assets/sprites/potions/philtre-de-voix-01.webp",
+     "w": 143,
+     "h": 291
+    },
+    {
+     "id": "s-philtre-de-voix-02",
+     "name": "Philtre de voix (ouverte)",
+     "src": "assets/sprites/potions/philtre-de-voix-02.webp",
+     "w": 145,
+     "h": 289
+    },
+    {
+     "id": "s-philtre-de-voix-03",
+     "name": "Philtre de voix (activée)",
+     "src": "assets/sprites/potions/philtre-de-voix-03.webp",
+     "w": 286,
+     "h": 291
+    }
+   ]
+  },
+  {
+   "id": "s-souffle-de-fera",
+   "name": "Souffle de féra",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-souffle-de-fera-01",
+     "name": "Souffle de féra (fermée)",
+     "src": "assets/sprites/potions/souffle-de-fera-01.webp",
+     "w": 185,
+     "h": 266
+    },
+    {
+     "id": "s-souffle-de-fera-02",
+     "name": "Souffle de féra (ouverte)",
+     "src": "assets/sprites/potions/souffle-de-fera-02.webp",
+     "w": 188,
+     "h": 282
+    },
+    {
+     "id": "s-souffle-de-fera-03",
+     "name": "Souffle de féra (activée)",
+     "src": "assets/sprites/potions/souffle-de-fera-03.webp",
+     "w": 316,
+     "h": 277
+    }
+   ]
+  },
+  {
+   "id": "s-brume-d-invisibilite",
+   "name": "Brume d'invisibilité",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-brume-d-invisibilite-01",
+     "name": "Brume d'invisibilité (fermée)",
+     "src": "assets/sprites/potions/brume-d-invisibilite-01.webp",
+     "w": 189,
+     "h": 277
+    },
+    {
+     "id": "s-brume-d-invisibilite-02",
+     "name": "Brume d'invisibilité (ouverte)",
+     "src": "assets/sprites/potions/brume-d-invisibilite-02.webp",
+     "w": 188,
+     "h": 329
+    },
+    {
+     "id": "s-brume-d-invisibilite-03",
+     "name": "Brume d'invisibilité (activée)",
+     "src": "assets/sprites/potions/brume-d-invisibilite-03.webp",
+     "w": 297,
+     "h": 276
+    }
+   ]
+  },
+  {
+   "id": "s-potion-d-eclat",
+   "name": "Potion d'éclat",
+   "group": "Potions",
+   "items": [
+    {
+     "id": "s-potion-d-eclat-01",
+     "name": "Potion d'éclat (fermée)",
+     "src": "assets/sprites/potions/potion-d-eclat-01.webp",
+     "w": 330,
+     "h": 481
+    },
+    {
+     "id": "s-potion-d-eclat-02",
+     "name": "Potion d'éclat (ouverte)",
+     "src": "assets/sprites/potions/potion-d-eclat-02.webp",
+     "w": 329,
+     "h": 488
+    },
+    {
+     "id": "s-potion-d-eclat-03",
+     "name": "Potion d'éclat (activée)",
+     "src": "assets/sprites/potions/potion-d-eclat-03.webp",
+     "w": 434,
+     "h": 512
+    }
+   ]
+  },
+  {
+   "id": "s-edelweiss-a-7-petales",
+   "name": "Edelweiss à 7 pétales",
+   "group": "Objets magiques",
+   "items": [
+    {
+     "id": "s-edelweiss-a-7-petales-01",
+     "name": "Edelweiss à 7 pétales (symbole du cercle)",
+     "src": "assets/sprites/objets-magiques/edelweiss-a-7-petales-01.webp",
+     "w": 472,
+     "h": 512
     }
    ]
   }

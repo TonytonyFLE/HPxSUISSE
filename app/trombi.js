@@ -21,28 +21,30 @@ const KINDS = { eleve: 'Élèves', prof: 'Profs et staff', fantome: 'Fantômes' 
 
 /* Staff de départ (une image par personne, prise dans la bibliothèque). */
 const STAFF = [
-  { id: 'directrice', name: 'La directrice', role: 'Directrice de l’école', img: 's-directrice-01' },
-  { id: 'bibliothecaire', name: 'La bibliothécaire', role: 'Bibliothèque', img: 's-bibliothecaire-01' },
-  { id: 'concierge', name: 'Le concierge', role: 'Concierge', img: 's-concierge-01' },
-  { id: 'infirmiere', name: 'L’infirmière', role: 'Infirmerie', img: 's-infirmiere-01' },
-  { id: 'cuisinier', name: 'Le cuisinier', role: 'Cuisine de l’école', img: 's-cuisinier-09' },
-  { id: 'prof-sortileges', name: 'Prof de sortilèges', role: 'Sortilèges', img: 's-prof-sortilege-01' },
-  { id: 'prof-metamorphose', name: 'Prof de métamorphose', role: 'Métamorphose', img: 's-metamorphose-prof-04' },
-  { id: 'prof-potions', name: 'Prof de potions', role: 'Potions', img: 's-prof-potions-01' },
-  { id: 'prof-defense', name: 'Prof de défense', role: 'Défense contre les forces du mal', img: 's-prof-defense-01' },
-  { id: 'prof-histoire', name: 'Prof d’histoire de la magie', role: 'Histoire de la magie', img: 's-historien-magique-01' },
-  { id: 'prof-droit', name: 'Prof de droit magique', role: 'Droit magique', img: 's-prof-droit-magique-04' },
-  { id: 'prof-soins', name: 'Prof de soins aux créatures', role: 'Soins aux créatures magiques', img: 's-prof-soins-aux-creatures-magique-01' },
+  { id: 'directrice', name: 'Professeure Hortense Grison', role: 'Directrice de l’école', img: 's-hortense-grison-01' },
+  { id: 'prof-sortileges', name: 'Professeure Elsbeth Ammann', role: 'Sortilèges', img: 's-elsbeth-ammann-01' },
+  { id: 'prof-defense', name: 'Professeur Gian-Reto Tscharner', role: 'Défense contre les forces du mal', img: 's-gian-reto-tscharner-01' },
+  { id: 'prof-histoire', name: 'Professeur Albert Meylan', role: 'Histoire de la magie', img: 's-albert-meylan-01' },
+  { id: 'prof-potions', name: 'Professeure Hélène Dufaux', role: 'Potions', img: 's-helene-dufaux-01' },
+  { id: 'prof-metamorphose', name: 'Professeur Konstantin Weibel', role: 'Métamorphose', img: 's-konstantin-weibel-01' },
+  { id: 'prof-soins', name: 'Professeur Ruedi Gisler', role: 'Soins aux créatures magiques', img: 's-ruedi-gisler-01' },
+  { id: 'prof-botanique', name: 'Professeure Annemarie Bärtschi', role: 'Botanique', img: 's-annemarie-bartschi-01' },
+  { id: 'prof-droit', name: 'Maître Frédéric Ducommun', role: 'Droit magique', img: 's-frederic-ducommun-01' },
+  { id: 'prof-astronomie', name: 'Professeure Selma Ochsner', role: 'Astronomie', img: 's-selma-ochsner-01' },
+  { id: 'prof-vol', name: 'Coach Nadia Imboden', role: 'Vol sur balai', img: 's-nadia-imboden-01' },
+  { id: 'cuisinier', name: 'Chef Ottavio Lurati', role: 'Cuisine magique', img: 's-ottavio-lurati-01' },
+  { id: 'infirmiere', name: 'Schwester Margrit Hauser', role: 'Infirmerie', img: 's-margrit-hauser-01' },
+  { id: 'bibliothecaire', name: 'Monsieur Pius Zgraggen', role: 'Bibliothèque', img: 's-pius-zgraggen-01' },
+  { id: 'concierge', name: 'Herr Beat Furrer', role: 'Concierge et intendance', img: 's-beat-furrer-01' },
 ];
-/* Fantômes informateurs des paliers (deux par palier). Images provisoires : planche « Profs fantômes »,
-   à remplacer par la planche « Fantomes des paliers » quand elle sera générée. */
+/* Fantômes informateurs des paliers (deux par palier), planche « Fantômes des paliers ». */
 const GHOSTS = [
-  { id: 'ulrich', name: 'Ulrich von Tobel', role: 'Palier de l’étage 1', desc: 'Mercenaire bernois mort en 1515. Vantard : il triple tous les chiffres. Se fait appeler « Capitaine ».', img: 's-profs-fantomes-03' },
-  { id: 'adelheid', name: 'Frau Adelheid Wyss', role: 'Palier de l’étage 1', desc: 'Intendante de l’école en 1890. Commère scandalisée de tout : un ragot contre un ragot.', img: 's-profs-fantomes-10' },
-  { id: 'fridolin', name: 'Fridolin Blatter', role: 'Palier de l’étage 2', desc: 'Moniteur de ski mort en 1924. Hyperactif, toujours essoufflé, il parle trop vite.', img: 's-profs-fantomes-06' },
-  { id: 'ailis', name: 'Dame Ailis Mac Ruairí', role: 'Palier de l’étage 2', desc: 'Harpiste écossaise de passage en 1760. Tragique : elle pleure et répond en vers.', img: 's-profs-fantomes-07' },
-  { id: 'gottlieb', name: 'Gottlieb Zurbriggen', role: 'Palier des caves', desc: 'Affineur de fromage mort en 1953. Paranoïaque : il chuchote des complots.', img: 's-profs-fantomes-12' },
-  { id: 'seppi', name: 'Seppi', role: 'Palier des caves', desc: 'Petit ramoneur mort en 1871, à 10 ans. Farceur : il ment une fois sur deux.', img: 's-profs-fantomes-05' },
+  { id: 'ulrich', name: 'Ulrich von Tobel', role: 'Palier de l’étage 1', desc: 'Mercenaire bernois mort en 1515. Vantard : il triple tous les chiffres. Se fait appeler « Capitaine ».', img: 's-fantomes-des-paliers-01' },
+  { id: 'adelheid', name: 'Frau Adelheid Wyss', role: 'Palier de l’étage 1', desc: 'Intendante de l’école en 1890. Commère scandalisée de tout : un ragot contre un ragot.', img: 's-fantomes-des-paliers-02' },
+  { id: 'fridolin', name: 'Fridolin Blatter', role: 'Palier de l’étage 2', desc: 'Moniteur de ski mort en 1924. Hyperactif, toujours essoufflé, il parle trop vite.', img: 's-fantomes-des-paliers-03' },
+  { id: 'ailis', name: 'Dame Ailis Mac Ruairí', role: 'Palier de l’étage 2', desc: 'Harpiste écossaise de passage en 1760. Tragique : elle pleure et répond en vers.', img: 's-fantomes-des-paliers-04' },
+  { id: 'gottlieb', name: 'Gottlieb Zurbriggen', role: 'Palier des caves', desc: 'Affineur de fromage mort en 1953. Paranoïaque : il chuchote des complots.', img: 's-fantomes-des-paliers-05' },
+  { id: 'seppi', name: 'Seppi', role: 'Palier des caves', desc: 'Petit ramoneur mort en 1871, à 10 ans. Farceur : il ment une fois sur deux.', img: 's-fantomes-des-paliers-06' },
 ];
 /* Noms des figurants (dans l'ordre des planches, de gauche à droite). Modifiables par le MJ. */
 const FIG_NAMES = {
@@ -67,8 +69,8 @@ function defaults() {
     out.push({ id: 'w-' + k, kind: 'eleve', name, house: p.house || '', year, role: '', desc, img });
   }
   // Samuel Kägi, l'accompagnant de la rentrée : élève de 4e année au début de la campagne.
-  // Tant que sa planche n'est pas dans la garde-robe, il apparaît sans image (le MJ peut en glisser une).
-  if (!(W.pjs || {}).samuel) out.push({ id: 'x-samuel', kind: 'eleve', name: 'Samuel Kägi', house: '', year: '4e année', role: '', desc: 'Accompagnant de la rentrée, préfet', img: '' });
+  // Tant qu'il n'est pas dans la garde-robe, il prend sa planche de la bibliothèque (Élèves et rivaux).
+  if (!(W.pjs || {}).samuel) out.push({ id: 'x-samuel', kind: 'eleve', name: 'Samuel Kägi', house: '', year: '4e année', role: '', desc: 'Accompagnant de la rentrée, préfet', img: 's-samuel-kagi-01' });
   for (const s of STAFF) out.push({ id: 's-' + s.id, kind: 'prof', name: s.name, house: '', year: '', role: s.role, desc: '', img: s.img });
   for (const g of GHOSTS) out.push({ id: 'g-' + g.id, kind: 'fantome', name: g.name, house: '', year: '', role: g.role, desc: g.desc, img: g.img });
   return out;
