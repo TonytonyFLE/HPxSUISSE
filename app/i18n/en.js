@@ -878,6 +878,7 @@ HSM_i18n.add('en', {
  "🏞 Décor": "🏞 Backdrop",
  "🏞 {0} sur {1}.": "🏞 {0} on {1}.",
  "👝 Mes poches": "👝 My pockets",
+ "🪙 Ma bourse": "🪙 My purse",
  "👝 Poche": "👝 Pocket",
  "👝 Poches": "👝 Pockets",
  "👝 Poches de {0} ({1}/{2})": "👝 {0}'s pockets ({1}/{2})",

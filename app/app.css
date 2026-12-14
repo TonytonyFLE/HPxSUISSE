@@ -898,3 +898,43 @@ body.players:not(.viewer) .lp-phone{display:none}
 #players-dialog .pl-civil-all{display:flex;gap:8px;align-items:center;margin:6px 0 4px;font-size:13px;color:var(--muted)}
 .pl-civil{white-space:nowrap;padding:4px 8px}
 .pl-civil.on{outline:2px solid var(--accent)}
+
+/* ---------- Pièces en pixel art (app/coins.js) : piles de Batzen, médaillier, médaille qui tourne ---------- */
+.bz-stacks{--w:40px;display:inline-flex;align-items:flex-end;gap:6px;flex-wrap:wrap;vertical-align:bottom}
+.bz-pile{display:inline-flex;flex-direction:column;align-items:center;gap:1px}
+.bz-col{position:relative;display:block;width:var(--w);height:calc(var(--w) * .59 + (var(--k) - 1) * var(--w) * .12)}
+.bz-col img{position:absolute;left:0;bottom:calc(var(--i, 0) * var(--w) * .12);width:var(--w);height:auto;image-rendering:auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35));pointer-events:none}
+.bz-col img:nth-child(odd){left:1px}
+.bz-col img.ghost{filter:grayscale(1) brightness(1.4);opacity:.18}
+.bz-pile small,.bz-empty small{font-size:10px;line-height:1;opacity:.75;white-space:nowrap}
+.bz-empty img{filter:grayscale(1);opacity:.3}
+.bz-big{--w:54px;gap:10px}
+.bz-big .bz-pile small{font-size:12px}
+.iv-purse .bz-stacks{--w:30px;margin-left:10px}
+.iv-purse{flex-wrap:wrap}
+.ms-purse{background:rgba(255,255,255,.35);border-radius:12px;padding:8px 14px;margin:8px 0;color:#444}
+.ms-purse h4{margin:0 0 6px}
+.ms-purse .bz-stacks{display:flex;justify-content:center}
+.md-stack{--w:34px}
+.ms-medals .md-row{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin:4px 0}
+.ms-medals .md-stack{--w:52px}
+/* Médaille en 3D : pile (clé UMS) devant, face (visage) derrière, une tranche dorée entre les deux. */
+.md3{--s:56px;display:inline-block;width:var(--s);height:var(--s);perspective:calc(var(--s) * 6);vertical-align:middle}
+.md-turn{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d}
+.md-side{position:absolute;inset:0;border-radius:50%;background:center/contain no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.md-pile{transform:translateZ(calc(var(--s) * .036))}
+.md-face{transform:rotateY(180deg) translateZ(calc(var(--s) * .036))}
+.md-edge{position:absolute;top:6%;bottom:6%;left:50%;width:calc(var(--s) * .07);margin-left:calc(var(--s) * -.035);border-radius:3px;background:repeating-linear-gradient(#7a4a08 0 2px,#e8b52c 2px 5px,#b7790f 5px 7px);transform:rotateY(90deg)}
+.md3.off{filter:grayscale(1);opacity:.3}
+.md3.spin .md-turn{animation:mdspin 4s linear infinite}
+@keyframes mdspin{to{transform:rotateY(360deg)}}
+/* Lancer : 5 tours en l'air, puis la médaille retombe sur pile (0°) ou face (180°). */
+#dice-result.coin-mode{right:auto;left:50%;top:50%;translate:-50% -50%}
+#dice-result .md-flip{--s:14cqw;display:block;margin:0 auto .1em}
+.md-flip .md-turn{animation:mdflip 1.8s cubic-bezier(.2,.7,.3,1) both}
+.md-flip.to-face .md-turn{animation-name:mdflipface}
+@keyframes mdflip{0%{transform:translateY(0) rotateY(0)}45%{transform:translateY(-35%) rotateY(1260deg)}75%{transform:translateY(0) rotateY(1710deg)}88%{transform:translateY(-6%) rotateY(1785deg)}100%{transform:translateY(0) rotateY(1800deg)}}
+@keyframes mdflipface{0%{transform:translateY(0) rotateY(0)}45%{transform:translateY(-35%) rotateY(1440deg)}75%{transform:translateY(0) rotateY(1890deg)}88%{transform:translateY(-6%) rotateY(1965deg)}100%{transform:translateY(0) rotateY(1980deg)}}
+#dice-result .md-verdict{display:block;text-align:center;animation:mdverdict 1.9s both}
+@keyframes mdverdict{0%,85%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.md3.spin .md-turn,.md-flip .md-turn,#dice-result .md-verdict{animation:none}.md-flip.to-face .md-turn{transform:rotateY(180deg)}}
