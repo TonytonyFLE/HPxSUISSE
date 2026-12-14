@@ -107,7 +107,7 @@ function loadState() {
 }
 let saveTimer = null;
 const undoStack = [], redoStack = [];
-function histJSON() { const { edit: _e, live: _l, current: _c, scenes: _s, cahiers: _k, ...rest } = state; return JSON.stringify(rest); }
+function histJSON() { const { edit: _e, live: _l, current: _c, scenes: _s, cahiers: _k, ecole: _ec, ...rest } = state; return JSON.stringify(rest); }
 syncTable();
 let committed = histJSON(), lastPush = 0;
 function save() {
@@ -133,6 +133,7 @@ function scene() {
 function restore(json) {
   const r = JSON.parse(json); r.edit = state.edit; r.live = state.live;
   r.cahiers = state.cahiers; // les cahiers des joueurs ne sont pas annulables (⌘Z n'efface jamais leurs notes)
+  r.ecole = state.ecole; // ni les copies, notes et points de comportement (app/ecole.js)
   state = withTables(r); committed = json; lastPush = 0;
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   if (selected && !tokenById(selected)) selected = null;
@@ -753,7 +754,8 @@ window.HSM = {
       plan: window.HSM_plan ? window.HSM_plan.public() : null,
       clock: window.HSM_clock ? window.HSM_clock.public() : null,
       players: window.HSM_players ? window.HSM_players.public() : null,
-      cahier: window.HSM_cahier && pj ? window.HSM_cahier.public(pj) : null };
+      cahier: window.HSM_cahier && pj ? window.HSM_cahier.public(pj) : null,
+      ecole: window.HSM_ecole && window.HSM_ecole.public ? window.HSM_ecole.public(pj) : null };
   },
   apply(snap) {
     if (!snap || typeof snap !== 'object') return;
@@ -768,6 +770,7 @@ window.HSM = {
     if (window.HSM_clock) window.HSM_clock.update(snap.clock && typeof snap.clock === 'object' ? snap.clock : null, snap.plan && typeof snap.plan === 'object' ? snap.plan : null, Array.isArray(snap.sheets) ? snap.sheets : []);
     if (window.HSM_cahier) window.HSM_cahier.update(snap.cahier && typeof snap.cahier === 'object' ? snap.cahier : null, Array.isArray(snap.sheets) ? snap.sheets : []);
     if (window.HSM_players) window.HSM_players.update(snap.players);
+    if (window.HSM_ecole && window.HSM_ecole.update) window.HSM_ecole.update(snap.ecole && typeof snap.ecole === 'object' ? snap.ecole : null, Array.isArray(snap.sheets) ? snap.sheets : []);
     if (snap.title) { $('#tc-title').textContent = String(snap.title.t || ''); $('#tc-sub').textContent = String(snap.title.s || ''); card.hidden = false; } else card.hidden = true;
   },
   dice: (n, v) => showDice(+n, +v),
