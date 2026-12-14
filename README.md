@@ -260,6 +260,34 @@ Dans **📓 Cahiers**, onglet **🃏 Stickers** : l'album du groupe, avec 23 cas
 
 Les cahiers sont enregistrés avec la partie (navigateur et fichier de sauvegarde). Ils ne sont pas concernés par **↶ Annuler**, pour qu'une annulation n'efface jamais les notes des joueurs.
 
+### Manuels de cours, examens, bulletin et répartition
+
+Trois onglets de plus dans **📓 Cahiers** (code : `app/ecole.js`).
+
+**📘 Manuels** : l'école prête ses manuels, chapitre par chapitre. Choisis un cours, puis **Partager** un chapitre : il apparaît dans la section de ce cours, dans le cahier de chaque joueur (une fois le cahier donné), en lecture seule, avec un « nouveau ! » sur le bouton du cahier. Le joueur passe du manuel (« Ch. 1 · … ») à ses propres notes (« 🖋️ Mes notes »). **Reprendre** le retire. Tu modifies le titre, le numéro, le texte (ligne vide = paragraphe, `**gras**`) et tu glisses des images (bibliothèque ou ordinateur). **+ Chapitre** en ajoute un, **Partager tout le cours** partage d'un coup. Un chapitre de départ par cours (deux en Sortilèges et en Histoire), à retoucher : `MANUELS` dans `app/ecole.js`.
+
+**📝 Examens** : des QCM et des associations, écrits dans un petit format texte :
+
+```
+? Que dit-on pour appeler son balai ?
++ Bäse, chumm !        ← bonne réponse (plusieurs « + » = plusieurs bonnes réponses)
+- Lyfta !              ← mauvaise réponse
+
+& Associe chaque formule à son sort
+Lioht ! = Lumière      ← paires « gauche = droite », mélangées sur le téléphone
+Lyfta ! = Lévitation
+```
+
+Les questions mal écrites sont signalées en rouge sous la zone de saisie ; **👁 Aperçu téléphone** montre la copie telle que la verront les joueurs. Coche les joueurs, puis **▶ Lancer l'examen** : un bouton **📝 Examen · à faire !** clignote sur leur téléphone. Le joueur répond et **rend sa copie** ; la table corrige (les bonnes réponses ne partent jamais vers les téléphones) et range la note dans ses Résultats d'examens. Notes à la suisse : 1 à 6 au demi-point, 4 = suffisant (QCM : 1 point par question ; association : 1 point par paire). Tu vois les notes arriver en direct ; **⏹ Ramasser les copies** ferme l'examen. Décoche « Montrer la note… » pour que le joueur ne voie sa note qu'après coup, dans son cahier. Examens de départ : formules de 1re année, le Cor et les sept flux, théorie du vol (`TESTS`).
+
+**QCM de répartition** (« Le Cor des Hörnli t'écoute ») : un examen spécial où chaque réponse penche pour une maison (`- [Barryland] Je reste avec lui`). Le téléphone ne montre ni les maisons ni le résultat (« Le Cor a écouté… »). De ton côté, un décompte par maison pour chaque PJ, la ou les maisons en tête surlignées. Un clic sur une maison **souffle dans le Cor** : un éclat de la couleur de la maison (rouge Barryland, vert Schmitelingrrr, bleu nuit Pescolupi, jaune Zurichatt) jaillit sur la scène et sur les téléphones avec le nom de la maison, et la maison est écrite dans la fiche du PJ. Le QCM n'est qu'une tendance : tu peux souffler n'importe quelle maison, avec ou sans QCM.
+
+**🎓 Bulletin** : un onglet par PJ, avec ⌀ et total de points.
+- **⭐ Comportement** : chaque point gagné ou perdu avec sa raison (+10, −5… ou un nombre libre), daté par l'horloge de jeu. **Ajouter** au joueur ou **À tout le groupe**. Total du joueur, et total par maison (en haut).
+- **🎓 Résultats d'examens** : les notes des examens arrivent seules ; **Ajouter la note** pour un oral, un TP ou une note de cours. ✕ retire une ligne.
+
+Côté joueur, le sommaire du cahier a une partie **Scolarité** : Résultats d'examens (moyenne et notes) et Comportement (total et raisons). Tout est enregistré avec la partie, hors de **↶ Annuler**. La remise à zéro efface partages, copies, notes, points et répartition, mais garde les chapitres et examens que tu as écrits ou modifiés.
+
 ## Suivre la scène sur téléphone
 
 Bouton **📱 Téléphones** : un QR code s'affiche. Les joueurs le scannent avec l'appareil photo et leur téléphone montre la scène en direct (sans l'interface ni les éléments « cachés aux joueurs »). Les lancers de dés et le carton titre apparaissent aussi chez eux. Mieux vaut tenir le téléphone à l'horizontale.

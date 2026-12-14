@@ -34,8 +34,9 @@ if (H.viewer) {
       if (msg.type === 'state') H.apply(msg.data);
       else if (msg.type === 'dice') H.dice(msg.n, msg.v);
       else if (msg.type === 'coin') H.coin(msg.pile, msg.name);
+      else if (msg.type === 'horn' && window.HSM_ecole) window.HSM_ecole.horn(msg.house, msg.name); // éclat du Cor des Hörnli
       else if (msg.type === 'reset') { // remise à zéro de la partie : le téléphone redemande son personnage
-        try { localStorage.removeItem('hsm-my-pj'); localStorage.removeItem('hsm-album-seen'); } catch (e) {}
+        try { localStorage.removeItem('hsm-my-pj'); localStorage.removeItem('hsm-album-seen'); localStorage.removeItem('hsm-exam-draft'); } catch (e) {}
         H.hello();
       }
     });
@@ -90,6 +91,7 @@ function open() {
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'hello') { c.pj = typeof msg.pj === 'string' ? msg.pj.slice(0, 40) : null; try { c.send(stateFor(c)); } catch (e) {} }
       else if (msg.type === 'cahier' && c.pj && window.HSM_cahier) window.HSM_cahier.fromPlayer(c.pj, msg);
+      else if (msg.type === 'ecole' && c.pj && window.HSM_ecole) window.HSM_ecole.fromPlayer(c.pj, msg); // copie d'examen
       else if (msg.type === 'coin' && c.pj && window.HSM_nb) window.HSM_nb.coinFor(c.pj); // médaille de Delia, depuis son téléphone
       else if (msg.type === 'perso' && window.HSM_players) window.HSM_players.fromPlayer(msg);
     });
@@ -125,6 +127,7 @@ window.HSM_live = {
   changed() { if (!conns.size || timer) return; timer = setTimeout(() => { timer = null; sendState(); }, 80); },
   dice(n, v) { send({ type: 'dice', n, v }); },
   coin(pile, name) { send({ type: 'coin', pile, name }); },
+  horn(house, name) { send({ type: 'horn', house, name }); },
   // Remise à zéro : chaque téléphone oublie son personnage (il le rechoisit, la connexion reste ouverte).
   reset() { for (const c of conns) c.pj = null; send({ type: 'reset' }); },
 };
