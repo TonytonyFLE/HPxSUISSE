@@ -56,6 +56,7 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
       ${COURSES.map(c => tocLine(m, c, nav)).join('')}
       <div class="ck-toc-h">Notes</div>
       ${EXTRA.map(c => tocLine(m, c, nav)).join('')}
+      ${window.HSM_ecole ? window.HSM_ecole.tocLines(m, nav) : ''}
       ${m.trombi || m.codex || m.potions || m.cuisine || m.album ? '<div class="ck-toc-h">Références</div>' : ''}
       ${m.codex ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'codex' ? ' on' : ''}" data-go="sec" data-sec="codex"><span>📖</span><b>Codex des sorts</b><small>${m.codex.spells.filter(s => s.known).length}</small></button>` : ''}
       ${m.potions ? `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === 'registre' ? ' on' : ''}" data-go="sec" data-sec="registre"><span>🧪</span><b>Registre des potions</b><small>${m.potions.recipes.filter(r => r.known).length}</small></button>` : ''}
@@ -74,6 +75,8 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
     </div>`;
   } else if (nav.view === 'toc') {
     main = '';
+  } else if (window.HSM_ecole && window.HSM_ecole.SEC_TITLES[nav.sec] && window.HSM_ecole.drawSec(m, nav) != null) {
+    main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">${window.HSM_ecole.SEC_TITLES[nav.sec]}</span>${gm ? '<small>ce que voit ce joueur (à modifier dans 🎓 Bulletin)</small>' : ''}</div>` + window.HSM_ecole.drawSec(m, nav);
   } else if (nav.sec === 'codex' && m.codex && window.HSM_codex) {
     if (!nav.cf) nav.cf = 'all';
     main = `<div class="ck-sec-head">${gm ? '' : '<button data-go="toc" class="ck-back">‹ Sommaire</button>'}<span class="ck-sec-title">📖 Codex des sorts</span>${gm ? '<small>ce que voit ce joueur (✨ = dans sa fiche)</small>' : ''}</div>` + window.HSM_codex.draw(m.codex, nav, { gm: false });
@@ -88,6 +91,10 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
   } else {
     const s = secById.get(nav.sec) || SECS[0];
     const list = pagesIn(m, s.id);
+    // Manuel prêté par l'école : les chapitres partagés par le MJ, au-dessus des pages du joueur.
+    const E = window.HSM_ecole, strip = E && !simple ? E.manStrip(m, s.id, nav) : '';
+    const chap = strip && nav.man ? (m.manuels[s.id] || []).find(c => c.id === nav.man) : null;
+    if (nav.man && !chap) nav.man = null;
     if (nav.expect && list.length >= nav.expect) { nav.i = list.length - 1; nav.expect = 0; }
     nav.i = Math.max(0, Math.min(nav.i || 0, list.length - 1));
     const p = list[nav.i];
@@ -97,7 +104,8 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
         <span class="ck-sec-title">${simple ? '📝' : s.ic} ${esc(s.n)}</span>
         ${s.sub ? `<small>${esc(s.sub)}</small>` : ''}
       </div>
-      ${p ? `<div class="ck-page${p.lock ? ' locked' : ''}" data-pg="${esc(p.id)}">
+      ${strip}
+      ${chap ? `<div class="ck-page ec-chap-page">${E.drawChapter(chap)}</div>` : p ? `<div class="ck-page${p.lock ? ' locked' : ''}" data-pg="${esc(p.id)}">
         <div class="ck-page-top">
           <input class="ck-title" data-f="title" maxlength="${MAX_TITLE}" placeholder="Titre de la page" ${ro ? 'readonly' : ''}>
           <span class="ck-num">p. ${nav.i + 1} / ${list.length}</span>
@@ -111,7 +119,7 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
         </div>
         ${gm ? '<div class="ck-drop-hint">Dépose ici une image de la bibliothèque ou de ton ordinateur</div>' : ''}
       </div>` : ''}
-      <div class="ck-pager">
+      ${chap ? '' : `<div class="ck-pager">
         <button data-a="prev" ${nav.i > 0 ? '' : 'disabled'}>‹</button>
         <span class="ck-dots">${list.map((_, k) => `<i class="${k === nav.i ? 'on' : ''}" data-a="page" data-k="${k}"></i>`).join('')}</span>
         <button data-a="next" ${nav.i < list.length - 1 ? '' : 'disabled'}>›</button>
@@ -119,13 +127,14 @@ function drawBook(m, nav, { gm = false, offline = false, simple = false } = {}) 
         ${p && (gm || !p.lock) ? `<button data-a="del" class="ck-del" ${offline ? 'disabled' : ''} title="Supprimer cette page">🗑</button>` : ''}
         ${gm && p ? `<label class="btn-like" title="Ajouter une image de ton ordinateur">🖼 Image<input type="file" accept="image/*" multiple hidden data-a="img-file"></label>
           <button data-a="lock" class="${p.lock ? 'on' : ''}" title="Lecture seule pour le joueur">${p.lock ? '🔒 Verrouillée' : '🔓 Verrouiller'}</button>` : ''}
-      </div>`;
+      </div>`}`;
   }
   return `<div class="ck-book${gm ? ' gm' : ''}${simple ? ' simple' : ''} v-${nav.view}">${offline ? '<div class="ck-offline">Hors connexion : reconnexion à la table… (tes notes ne peuvent pas être enregistrées pour l’instant)</div>' : ''}${toc}<main class="ck-main">${main}</main></div>`;
 }
 function tocLine(m, c, nav) {
   const n = pagesIn(m, c.id).filter(p => p.text || p.title || p.imgs.length).length;
-  return `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === c.id ? ' on' : ''}" data-go="sec" data-sec="${c.id}"><span>${c.ic}</span><b>${esc(c.n)}</b>${n ? `<small>${n} p.</small>` : ''}</button>`;
+  const k = window.HSM_ecole ? window.HSM_ecole.manCount(m, c.id) : 0;
+  return `<button class="ck-toc-line${nav.view === 'sec' && nav.sec === c.id ? ' on' : ''}" data-go="sec" data-sec="${c.id}"><span>${c.ic}</span><b>${esc(c.n)}</b>${k ? `<small title="Chapitres du manuel">📘 ${k}</small>` : ''}${n ? `<small>${n} p.</small>` : ''}</button>`;
 }
 
 /* Pose les valeurs des champs sans écraser ce qu'on est en train de taper. */
@@ -157,7 +166,8 @@ function paint(root, html, m) {
 /* Clics communs (navigation). Renvoie true si traité. */
 function navClick(e, nav, m) {
   const g = e.target.closest('[data-go]');
-  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; nav.person = null; nav.spell = null; nav.recipe = null; nav.sticker = null; } return true; }
+  if (g) { nav.view = g.dataset.go; if (g.dataset.sec) { nav.sec = g.dataset.sec; nav.i = 0; nav.person = null; nav.spell = null; nav.recipe = null; nav.sticker = null; nav.man = null; } return true; }
+  const mn = e.target.closest('[data-man]'); if (mn) { nav.man = mn.dataset.man || null; return true; }
   const cf = e.target.closest('[data-cf]'); if (cf) { nav.cf = cf.dataset.cf; nav.spell = null; return true; }
   const sp = e.target.closest('[data-spell]'); if (sp) { nav.spell = sp.dataset.spell; return true; }
   if (e.target.closest('[data-cx="back"]')) { nav.spell = null; return true; }
@@ -318,7 +328,9 @@ function model(pj, srcOf) {
     codex: !window.HSM_codex || !given ? null : window.HSM_codex.public(pj),
     potions: !window.HSM_potions || !given ? null : window.HSM_potions.public(pj, b.ptick),
     cuisine: !window.HSM_cuisine || !given ? null : window.HSM_cuisine.public(pj, b.ctick),
-    album: !window.HSM_album || !given ? null : window.HSM_album.public(pj, srcOf) };
+    album: !window.HSM_album || !given ? null : window.HSM_album.public(pj, srcOf),
+    // Manuels partagés, résultats d'examens et comportement (app/ecole.js).
+    ...(window.HSM_ecole && given ? window.HSM_ecole.forCahier(pj, srcOf) : {}) };
 }
 function findPage(pj, id) {
   const b = book(pj), r = root();
@@ -377,20 +389,31 @@ const PT = '__potions'; // onglet du registre des potions
 const CU = '__cuisine'; // onglet du livre de cuisine
 const AL = '__album'; // onglet de l'album de stickers
 const REF = [TB, CX, PT, CU, AL];
+// Onglets de l'école (app/ecole.js) : 📘 Manuels, 📝 Examens, 🎓 Bulletin.
+const extTab = id => window.HSM_ecole && window.HSM_ecole.tabs ? window.HSM_ecole.tabs.find(t => t.id === id) : null;
 const ui = { pj: null, navs: {}, tbnav: { tf: 'eleve', person: null }, cxnav: { cf: 'all', spell: null }, ptnav: { pf: 'all', recipe: null }, cunav: { pf: 'all', recipe: null }, alnav: { sticker: null } };
 const navOf = pj => ui.navs[pj] || (ui.navs[pj] = { view: 'cover', sec: 'sortileges', i: 0, expect: 0 });
 
 function render() {
   if (!dlg.open) return;
   const list = pjs();
-  if (!REF.includes(ui.pj) && !list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
+  if (!REF.includes(ui.pj) && !extTab(ui.pj) && !list.some(c => c.id === ui.pj)) ui.pj = list.length ? list[0].id : null;
   const tabs = list.map(c => `<button class="ck-tab${c.id === ui.pj ? ' on' : ''}" data-pj="${esc(c.id)}">${esc(c.name || 'Sans nom')}</button>`).join('') +
     (window.HSM_codex ? `<button class="ck-tab tb-tab${ui.pj === CX ? ' on' : ''}" data-pj="${CX}">📖 Codex</button>` : '') +
     (window.HSM_potions ? `<button class="ck-tab tb-tab${ui.pj === PT ? ' on' : ''}" data-pj="${PT}">🧪 Potions</button>` : '') +
     (window.HSM_cuisine ? `<button class="ck-tab tb-tab${ui.pj === CU ? ' on' : ''}" data-pj="${CU}">🍲 Cuisine</button>` : '') +
     (window.HSM_album ? `<button class="ck-tab tb-tab${ui.pj === AL ? ' on' : ''}" data-pj="${AL}">🃏 Stickers</button>` : '') +
-    (window.HSM_trombi ? `<button class="ck-tab tb-tab${ui.pj === TB ? ' on' : ''}" data-pj="${TB}">👥 Trombinoscope</button>` : '');
+    (window.HSM_trombi ? `<button class="ck-tab tb-tab${ui.pj === TB ? ' on' : ''}" data-pj="${TB}">👥 Trombinoscope</button>` : '') +
+    (window.HSM_ecole ? window.HSM_ecole.tabs.map(t => `<button class="ck-tab tb-tab${ui.pj === t.id ? ' on' : ''}" data-pj="${t.id}">${t.label}</button>`).join('') : '');
   const head = `<div class="ck-head"><strong>📓 Cahiers magiques</strong><span class="ck-tabs">${tabs}</span><button data-close class="primary">Fermer</button></div>`;
+  const ext = extTab(ui.pj);
+  if (ext) { // garde le focus et le curseur des champs marqués data-keep
+    const a = document.activeElement, keep = a && dlg.contains(a) && a.dataset.keep ? { k: a.dataset.keep, s: a.selectionStart, e: a.selectionEnd, top: a.scrollTop } : null;
+    const html = head + ext.draw();
+    if (dlg._html !== html) { const sc = [...dlg.querySelectorAll('.ec-list, .ec-edit, .tb-gm')].map(x => x.scrollTop); dlg.innerHTML = html; dlg._html = html; [...dlg.querySelectorAll('.ec-list, .ec-edit, .tb-gm')].forEach((x, i) => { x.scrollTop = sc[i] || 0; }); }
+    if (keep) { const el = dlg.querySelector(`[data-keep="${keep.k}"]`); if (el) { el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch (x) {} el.scrollTop = keep.top; } }
+    return;
+  }
   if (ui.pj === TB) {
     const T = window.HSM_trombi, open = T.isOpen();
     const bar = `<div class="ck-give${open ? ' on' : ''}">
@@ -454,6 +477,7 @@ dlg.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) { dlg.close(); return; }
   const t = e.target.closest('[data-pj]'); if (t) { ui.pj = t.dataset.pj; render(); return; }
   const z = e.target.closest('[data-zoom]'); if (z) { zoom(z.src); return; }
+  const ext = extTab(ui.pj); if (ext) { ext.click(e, render); return; }
   if (ui.pj === TB) { window.HSM_trombi.gmClick(e, ui.tbnav, render); return; }
   if (ui.pj === CX) { window.HSM_codex.gmClick(e, ui.cxnav, render); return; }
   if (ui.pj === PT) { window.HSM_potions.gmClick(e, ui.ptnav, render); return; }
@@ -477,6 +501,7 @@ dlg.addEventListener('click', e => {
   }
 });
 dlg.addEventListener('change', async e => {
+  { const ext = extTab(ui.pj); if (ext) { if (ext.input(e) === 'redraw') render(); return; } }
   if (ui.pj === CX) { if (window.HSM_codex.gmInput(e, ui.cxnav) === 'redraw') render(); return; }
   if (ui.pj === PT) { if (window.HSM_potions.gmInput(e, ui.ptnav) === 'redraw') render(); return; }
   if (ui.pj === CU) { if (window.HSM_cuisine.gmInput(e, ui.cunav) === 'redraw') render(); return; }
@@ -487,6 +512,7 @@ dlg.addEventListener('change', async e => {
 });
 const typing = new Map();
 dlg.addEventListener('input', e => {
+  { const ext = extTab(ui.pj); if (ext) { ext.input(e); return; } }
   if (ui.pj === TB) { if (window.HSM_trombi.gmInput(e, ui.tbnav) === 'redraw') render(); return; }
   if (ui.pj === CX) { if (window.HSM_codex.gmInput(e, ui.cxnav) === 'redraw') render(); return; }
   if (ui.pj === PT) { if (window.HSM_potions.gmInput(e, ui.ptnav) === 'redraw') render(); return; }
@@ -511,6 +537,7 @@ async function addImages(p, files) {
 }
 const dropTypes = e => [...e.dataTransfer.types];
 dlg.addEventListener('dragover', e => {
+  { const ext = extTab(ui.pj); if (ext) { if (ext.canDrop(e)) e.preventDefault(); return; } }
   if (ui.pj === TB) { if (window.HSM_trombi.canDrop(e)) e.preventDefault(); return; }
   if (ui.pj === AL) { if (window.HSM_album.canDrop(e)) e.preventDefault(); return; }
   if (ui.pj === CX || ui.pj === PT) return;
@@ -520,6 +547,7 @@ dlg.addEventListener('dragover', e => {
 });
 dlg.addEventListener('dragleave', e => { const pg = e.target.closest('[data-pg]'); if (pg && !pg.contains(e.relatedTarget)) pg.classList.remove('drop'); });
 dlg.addEventListener('drop', async e => {
+  { const ext = extTab(ui.pj); if (ext) { await ext.drop(e, render); return; } }
   if (ui.pj === TB) { await window.HSM_trombi.gmDrop(e, ui.tbnav, render); return; }
   if (ui.pj === AL) { await window.HSM_album.gmDrop(e, ui.alnav, render); return; }
   if (ui.pj === CX || ui.pj === PT) return;
@@ -548,5 +576,7 @@ window.HSM_cahier = {
   render,
   fromPlayer,
   public: pj => model(pj, H.publicSrc),
+  // Quelque chose de nouveau pour ce joueur (manuel partagé, note, points) : son bouton 📓 clignote.
+  touch(pj) { const b = book(pj); b.rev = (b.rev || 0) + 1; },
 };
 })();

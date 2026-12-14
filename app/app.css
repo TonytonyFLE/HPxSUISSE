@@ -633,8 +633,8 @@ body.viewer #clock-stage.skin .ck-watch{height:14cqh}
 .tb-gm .tb-card.unknown .tb-ph{background:linear-gradient(#e8ddc2,#f6eedb)}
 .tb-gm .tb-card.unknown .tb-ph img{filter:grayscale(1)}
 .tb-h-schmitelingrrr{border-top:4px solid #3f7a4c}
-.tb-h-zurichatt{border-top:4px solid #2f5aa0}
-.tb-h-pescolupi{border-top:4px solid #c9a42a}
+.tb-h-zurichatt{border-top:4px solid #d9a514}
+.tb-h-pescolupi{border-top:4px solid #1d2a6b}
 .tb-h-barryland{border-top:4px solid #a83232}
 .tb-back{align-self:flex-start}
 .tb-sheet{display:flex;gap:16px;flex-wrap:wrap;background:#fbf4e2;color:#2c1f0c;border-radius:6px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
@@ -898,3 +898,136 @@ body.players:not(.viewer) .lp-phone{display:none}
 #players-dialog .pl-civil-all{display:flex;gap:8px;align-items:center;margin:6px 0 4px;font-size:13px;color:var(--muted)}
 .pl-civil{white-space:nowrap;padding:4px 8px}
 .pl-civil.on{outline:2px solid var(--accent)}
+
+/* ==================== École : manuels, examens, bulletin, Cor des Hörnli (app/ecole.js) ==================== */
+.ec-gm{display:flex;flex-direction:column}
+.ec-two{flex:1;min-height:0;display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:14px;align-items:start}
+.ec-two.ec-bul{grid-template-columns:1fr 1fr}
+.ec-list{display:flex;flex-direction:column;gap:5px;position:sticky;top:0;max-height:100%;overflow:auto}
+.ec-row{display:flex;gap:6px;align-items:stretch;background:#2b2216;border:1px solid #5a4528;border-radius:6px;padding:3px}
+.ec-row.on{border-color:var(--accent);background:#3a2c14}
+.ec-row.shared .ec-row-main small{color:#8fd19e}
+.ec-row-main{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:transparent;border-color:transparent;color:#f3e6c8;padding:4px 6px}
+.ec-row-main b{font-weight:normal;font-size:14px}
+.ec-row-main small{font-size:11px;color:#b9a57d}
+.ec-edit{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ec-form{background:#fbf4e2;color:#2c1f0c;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.ec-form .cx-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.ec-form .ec-grow{flex:1;min-width:160px}
+.ec-form .ec-no input{width:64px}
+.ec-form button{color:#2c1f0c;background:#efe3c4;border-color:#d9c9a3}
+.ec-form button.primary{background:var(--accent);border-color:var(--accent)}
+.ec-form button.on{background:#3b2a14;color:#f3e6c8}
+.ec-src{font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:13px!important;line-height:1.45;min-height:220px;resize:vertical}
+.ec-syntax{color:#7a6440;margin:0}
+.ec-parse{display:flex;flex-wrap:wrap;gap:4px}
+.ec-parse span{font-size:11px;background:#e6f2e3;color:#24512d;border-radius:10px;padding:2px 8px}
+.ec-parse span.bad{background:#f7dcd8;color:#8a2a20}
+.ec-tabs2{align-items:center!important}
+.ec-drop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:60px;border:2px dashed #d9c9a3;border-radius:6px;padding:8px}
+.ec-drop figure{position:relative;margin:0}
+.ec-drop img{max-height:80px;max-width:140px;display:block}
+.ec-drop span{font-size:12px;color:#8a7250;flex:1;min-width:160px}
+.ec-chap{background:#f7f0dc;color:#2c1f0c;border-radius:4px;padding:14px 18px;box-shadow:0 4px 14px rgba(0,0,0,.4);font-family:Georgia,serif;border-left:6px solid #2f5aa0}
+.ec-chap header small{color:#2f5aa0;font-family:"Trebuchet MS",sans-serif;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.ec-chap h3{margin:2px 0 8px;font-size:22px;border-bottom:1px solid #d9c9a3;padding-bottom:4px}
+.ec-chap-text p{margin:0 0 9px;line-height:1.5;font-size:15px}
+.ec-chap .ck-imgs{margin-bottom:8px}
+.ck-page.ec-chap-page{background:transparent;padding:0;overflow:auto;box-shadow:none}
+.ec-strip{display:flex;gap:5px;flex-wrap:wrap;align-items:center;background:#1c2742;border:1px solid #2f5aa0;border-radius:8px;padding:5px 8px}
+.ec-strip>span{color:#aac4f5;font-size:13px;font-weight:bold;margin-right:4px}
+.ec-strip button{font-size:12px;padding:3px 8px;background:#26365c;border-color:#3d5a94;color:#dfe8fb}
+.ec-strip button.on{background:#dfe8fb;color:#1c2742;font-weight:bold}
+.ec-strip .ec-mine{margin-left:auto;background:#f3e6c8;color:#3b2a14;border-color:#f3e6c8}
+.ec-sheet{background:#fbf4e2;color:#2c1f0c;border-radius:6px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.4);overflow:auto}
+.ec-avg{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #d9c9a3;padding-bottom:6px;margin-bottom:4px}
+.ec-avg span{font-family:Georgia,serif;font-size:16px}
+.ec-avg b{font-size:28px;font-family:Georgia,serif}
+.ec-avg small{color:#7a6440}
+.ec-table{width:100%;border-collapse:collapse}
+.ec-table td{padding:6px 4px;border-bottom:1px solid #eadfc4;vertical-align:middle}
+.ec-table td b{display:block;font-weight:normal}
+.ec-table td small{display:block;font-size:11px;color:#8a7250}
+.ec-run .ec-table td,.ec-run .ec-table td b{display:table-cell;color:inherit}
+.ec-ic{width:26px;text-align:center;font-size:18px}
+.ec-g{font-family:Georgia,serif;font-weight:bold;font-size:20px;text-align:right;white-space:nowrap}
+.ec-g.ec-top{color:#2c7a3f}.ec-g.ec-ok{color:#8a6520}.ec-g.ec-ko{color:#b0352a}
+.ec-pts{font-family:Georgia,serif;font-weight:bold;font-size:18px;white-space:nowrap;width:52px;text-align:right}
+.ec-pts.pos{color:#2c7a3f}.ec-pts.neg{color:#b0352a}
+.ec-avg .ec-pts{width:auto;font-size:28px}
+.ec-x{padding:0 6px;font-size:12px;background:transparent;border-color:#d9c9a3;color:#8a7250}
+.ec-house{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--h);color:#fff;font-weight:bold;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+.ec-hsum{display:flex;gap:6px;flex-wrap:wrap;flex:0!important}
+.ec-h{margin:0 0 6px;font-family:Georgia,serif;color:var(--accent);font-size:16px}
+.ec-add{margin-bottom:8px}
+.ec-quick input{width:70px}
+.ec-quick button{min-width:40px}
+.ec-empty{padding:12px;text-align:center}
+.ec-run{background:#241d31;border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.ec-run.on{border-color:#3f7a4c;background:#1f3324}
+.ec-run .ec-table td{border-bottom-color:rgba(255,255,255,.08);color:var(--text)}
+.ec-run .ec-table small{color:var(--muted)}
+.ec-run-h{font-family:Georgia,serif;color:var(--accent);font-size:15px}
+.ec-who{display:flex;gap:12px;flex-wrap:wrap}
+.ec-chk{font-size:13px;color:var(--muted)}
+.ec-sort{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.ec-sort-pj{display:flex;flex-direction:column;gap:4px}
+.ec-sort-pj>small{color:var(--muted);font-size:12px}
+.ec-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ec-bar{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:6px 8px;border-color:var(--h);background:#16131f}
+.ec-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--h);opacity:.55;z-index:0}
+.ec-bar span,.ec-bar small{position:relative;z-index:1;font-size:12px}
+.ec-bar.best{box-shadow:0 0 0 2px var(--g),0 0 14px var(--g)}
+.ec-bar:hover{background:var(--h)}
+.ec-phone{max-width:420px;background:#120f1a;border-radius:18px;border:6px solid #333;padding:10px;max-height:520px;overflow:auto}
+
+/* Copie d'examen (téléphone et aperçu) */
+.ex{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;padding-bottom:20px}
+.ex-head{background:#fbf4e2;color:#2c1f0c;border-radius:6px;padding:12px 14px;border-top:6px solid #2f5aa0}
+.ex-head small{color:#2f5aa0;text-transform:uppercase;font-size:11px;letter-spacing:.5px}
+.ex-head h2{margin:2px 0 4px;font-family:Georgia,serif;font-size:20px}
+.ex-head p{margin:0;font-size:14px;color:#5b4524}
+.ex-rep .ex-head{border-top-color:#8a6526;text-align:center}
+.ex-horn{font-size:34px;display:block}
+.ex-q{background:#fbf4e2;color:#2c1f0c;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.ex-q h4{margin:0 0 2px;font-size:15px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.ex-q h4 small{font-weight:normal;color:#8a7250}
+.ex-opt{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid #d9c9a3;border-radius:8px;background:#fff;font-size:15px;cursor:pointer}
+.ex-opt.on{border-color:#2f5aa0;background:#e5edfb}
+.ex-opt input{width:20px;height:20px;margin:0;flex:none}
+.ex-pair{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;align-items:center;font-size:15px}
+.ex-pair span{font-weight:bold}
+.ex-pair select{background:#fff;color:#2c1f0c;border:1px solid #d9c9a3;padding:7px;font-size:15px;min-width:0}
+.ex-mark{font-size:13px;font-weight:bold;padding:1px 8px;border-radius:10px;color:#fff}
+.ex-mark.ok{background:#2c7a3f}.ex-mark.mid{background:#b8862a}.ex-mark.ko{background:#b0352a}
+.ex-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--muted)}
+.ex-foot button{font-size:16px;padding:10px 16px;border-radius:10px}
+.ex-done{background:#1f3324;border:1px solid #3f7a4c;color:#d8f0dc;border-radius:8px;padding:12px;text-align:center;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ex-done .ec-g{font-size:40px}
+#my-exam-btn{position:fixed;left:12px;bottom:66px;z-index:70;font-size:16px;padding:10px 14px;border-radius:24px;background:rgba(20,18,30,.88);border:1px solid var(--accent);color:var(--accent);box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#my-exam-btn[hidden]{display:none}
+#my-exam-btn.new{animation:plan-btn 1s ease-in-out infinite}
+#my-exam-btn.new::after{content:" · à faire !"}
+#my-exam{position:fixed;inset:0;z-index:80;background:#120f1a;padding:52px 10px 10px;box-sizing:border-box;overflow:auto}
+#my-exam[hidden]{display:none}
+#my-exam .ms-pick{margin:0 auto}
+
+/* Éclat du Cor des Hörnli sur la scène */
+#horn-flash{position:absolute;inset:0;z-index:30;pointer-events:auto;cursor:pointer;overflow:hidden;animation:hf-out 7s ease-in forwards}
+#horn-flash[hidden]{display:none}
+#horn-flash .hf-burst{position:absolute;left:50%;top:55%;width:10cqw;height:10cqw;margin:-5cqw;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--g) 25%,var(--h) 55%,transparent 72%);animation:hf-burst 1.6s cubic-bezier(.2,.8,.2,1) forwards;mix-blend-mode:screen}
+#horn-flash .hf-rays{position:absolute;left:50%;top:55%;width:240cqw;height:240cqw;margin:-120cqw;background:repeating-conic-gradient(from 0deg,var(--g) 0 4deg,transparent 4deg 14deg);mask:radial-gradient(circle,transparent 3%,#000 12%,transparent 45%);-webkit-mask:radial-gradient(circle,transparent 3%,#000 12%,transparent 45%);opacity:0;animation:hf-rays 5s ease-out .2s forwards;mix-blend-mode:screen}
+#horn-flash .hf-txt{position:absolute;left:0;right:0;top:12%;text-align:center;font-family:Georgia,serif;color:#fff;opacity:0;animation:hf-txt 1s ease-out .9s forwards}
+#horn-flash .hf-txt b{display:block;font-size:8cqw;letter-spacing:.4cqw;text-shadow:0 0 2cqw var(--g),0 0 .6cqw var(--h),0 .3cqw .6cqw #000}
+#horn-flash .hf-txt small{display:block;font-size:2.4cqw;color:#fff;text-shadow:0 0 1cqw #000}
+@keyframes hf-burst{0%{transform:scale(.1);opacity:1}60%{opacity:1}100%{transform:scale(14);opacity:.35}}
+@keyframes hf-rays{0%{opacity:0;transform:rotate(0)}20%{opacity:.85}100%{opacity:.25;transform:rotate(25deg)}}
+@keyframes hf-txt{0%{opacity:0;transform:translateY(2cqw) scale(.8)}100%{opacity:1;transform:none}}
+@keyframes hf-out{0%,80%{opacity:1}100%{opacity:0}}
+@media (max-width:700px){.ec-two,.ec-two.ec-bul{grid-template-columns:1fr}.ec-bars{grid-template-columns:1fr 1fr}}
+#my-cahier .ec-chap{padding:12px}
+#my-cahier .ec-strip{font-size:13px}
+.ck-head .ck-tabs{flex-wrap:wrap}
+.ck-tab{white-space:nowrap}
+.tb-form .ex-pair{display:grid;flex-direction:initial;font-size:15px;color:#2c1f0c}
+.tb-form .ex-opt{flex-direction:row;font-size:15px;color:#2c1f0c}

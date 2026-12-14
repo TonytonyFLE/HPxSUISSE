@@ -2,7 +2,7 @@
    Pour tester une partie avec n'importe qui, puis revenir à l'état de départ.
    - Remis à zéro : tables et scènes posées, carton titre, fiches des PJ (PV, niveau, médailles,
      caractéristiques, maison, équipement, poches, nom et tête choisis), PV des PNJ (remis au max),
-     sac magique, bureau d'évaluation (expertises en cours, médailles achetées, fée), cahiers des joueurs, ce qui a été révélé (trombinoscope, codex, potions, stickers,
+     sac magique, bureau d'évaluation (expertises en cours, médailles achetées, fée), cahiers des joueurs (manuels partagés, examens en cours, résultats d'examens, comportement), ce qui a été révélé (trombinoscope, codex, potions, stickers,
      plan), cases cochées et parties jouées de la Séance, événements cochés, horloge (lundi 07:45),
      propositions des téléphones. Les téléphones connectés redemandent leur personnage.
    - Gardé : scènes prêtes, textes de la Séance modifiés et séances ajoutées, intrigue et notes du
@@ -67,6 +67,8 @@ function fresh(old) {
   st.cuisine = keepEdits(st.cuisine, ['edits', 'removed', 'added']);
   st.album = keepEdits(st.album, ['edits', 'removed', 'added', 'order']);
   delete st.plan;
+  // École : on garde les manuels et examens modifiés, on oublie les partages, copies, notes, points et la répartition.
+  if (st.ecole && typeof st.ecole === 'object') st.ecole = keepEdits({ man: st.ecole.man, tests: st.ecole.tests }, ['man', 'tests']);
   // Cahiers des joueurs et propositions des téléphones.
   delete st.cahiers;
   st.players = { open: false, pending: {} };
@@ -91,6 +93,7 @@ dlg.innerHTML = `<form method="dialog">
       <li>PV, niveaux, médailles et fiches des PJ (nom, tête, maison, équipement)</li>
       <li>Poches et sac magique</li>
       <li>Cahiers des joueurs, trombinoscope, codex, potions, stickers et plan révélés</li>
+      <li>Manuels partagés, examens, résultats d’examens et comportement</li>
       <li>Cases cochées de la Séance et des événements</li>
       <li>Horloge (lundi 07:45), scènes posées sur les tables</li>
       <li>Téléphones : chaque joueur rechoisit son personnage</li>
@@ -100,6 +103,7 @@ dlg.innerHTML = `<form method="dialog">
       <li>Textes de la Séance modifiés, intrigue et notes du Carnet, PNJ</li>
       <li>Bibliothèque, images ajoutées, catalogue d’objets</li>
       <li>Sorts, recettes, stickers et personnes modifiés ou ajoutés</li>
+      <li>Chapitres de manuels et examens écrits ou modifiés</li>
       <li>Emploi du temps, langue</li>
     </ul></div>
   </div>
