@@ -45,6 +45,8 @@ const SPELLS = [
   ['croissance', 'botanique', 'Croissance', 'Wahs !', 'vol', 13, 2.5, 'Une plante pousse en quelques secondes : une échelle, un pont de lianes, ou une haie qui bloque un couloir pendant 1 tour.'],
   ['mutatio', 'metamorphose', 'Petite métamorphose', 'Wandal !', 'int', 13, 2, 'Change un petit objet en un autre de même taille, jusqu’à la fin de la scène.'],
   ['caprinus', 'metamorphose', 'Cornes de chamois', 'Gamshorn !', 'cha', 13, 2.5, 'Fait pousser des cornes de chamois à la cible pendant la scène : elle rate tout jet pour mentir ou passer inaperçue.'],
+  ['vogelruef', 'soins', 'Appel des nicheurs', 'Vogelruef !', 'cha', 13, 2, 'Appris des Veilleurs du village suspendu. Un oiseau de la forêt se pose sur l’épaule du lanceur : il le guide vers un lieu de la forêt qu’il nomme, ou le prévient d’un danger proche pendant la scène.'],
+  ['federchleid', 'metamorphose', 'Plumage', 'Federchleid !', 'agi', 16, 2.5, 'Appris du mage du vent des Veilleurs. Des plumes couvrent les bras du lanceur pendant 1 tour : il plane depuis une hauteur sans dégâts, ou franchit d’un bond un vide de 5 mètres. Une plume reste accrochée à sa peau jusqu’au lendemain.'],
   // 3e année
   ['glacier', 'defense', 'Souffle du glacier', 'Gefrir !', 'int', 13, 3, 'Gèle la cible pendant 1 tour (état Gelé) et inflige 1d6 dégâts. Gelé 2 tours à partir du niveau 4.'],
   ['tilg', 'defense', 'Dissipation', 'Tilg !', 'vol', 13, 3.5, 'Met fin à un sort en cours : bouclier, lévitation, sceau, métamorphose.'],

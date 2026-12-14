@@ -43,12 +43,13 @@ window.HSM_SESSION_DATA = [
 ## L'arc en un coup d'œil
 - **1re année, l'École** : détendue, découverte. Adversaire : Mara et son trio. On apprend que le cercle de l'edelweiss existe et que A. R. est vivant.
 - **2e année, la Forêt** : détendue, aventure. Adversaire : Ozrik et les gobelins manipulés. Le cercle vole les symboles des flux, un par un. On découvre la tour du cercle à l'orée de la forêt, et le peuple oiseau du village suspendu.
-- **3e année, le Sceau** : la peur monte. Adversaire : la Chimère, et quelqu'un qui la guide. Le Sceau du Cervin lâche, les 7 flux se dérèglent. La salle du sous-sol de la tour s'ouvre enfin.
+- **3e année, le Sceau** : la peur monte. Adversaire : la Chimère, et quelqu'un qui la guide. Le Sceau du Cervin lâche, les 7 flux se dérèglent. La trappe de la tour s'ouvre enfin sur le sous-sol du cercle.
 - **4e année, le Cervin** : danger, quête. Adversaire : le cercle de l'edelweiss, puis son vrai chef, Samuel Kägi. Il faut faire sonner le [[objet:Cor des Alpes|Cor des alpes]] avant eux.
 
 ## Le grand fil
 Il y a 777 ans, le Cor des Alpes a sonné depuis le Cervin et a posé un Sceau qui tient les 7 flux en équilibre. Le Sceau s'use et doit être renouvelé en faisant sonner le Cor à nouveau. Il tient grâce à **sept symboles des flux**, un par flux, cachés aux quatre coins de la Suisse.
-Le **cercle de l'edelweiss** (pin à sept pétales) veut réunir les sept symboles et faire sonner le Cor à sa façon, pour prendre le contrôle des flux. Chaque symbole arraché fragilise le Sceau ; au quatrième, il se brise.
+Le **cercle de l'edelweiss** (pin à sept pétales, [[objet:le symbole du cercle|s-edelweiss-a-7-petales-01]]) veut réunir les sept symboles et faire sonner le Cor à sa façon, pour prendre le contrôle des flux. Chaque symbole arraché fragilise le Sceau ; au quatrième, il se brise.
+! L'edelweiss brodé sur les tenues du trio rival n'est pas celui du cercle, et c'est voulu : il ne doit pas mener directement au cercle.
 
 ## Les 7 symboles : qui les a, et quand
 - [ ] **Argent** : coffre n°13, [[lieu:UMS Bâle|Coffre 13 UMS]]. Volé l'été avant la 2e année ; Delia trouve le coffre vide à la rentrée.
@@ -61,48 +62,47 @@ Le **cercle de l'edelweiss** (pin à sept pétales) veut réunir les sept symbol
 ! Coche un symbole quand il quitte sa place. Au final, les PJ ont Fromage, Air et le Temps reforgé ; Samuel a les 4 volés. Aucun camp ne peut faire sonner le Cor seul.
 
 ## Samuel Kägi et le cercle de l'edelweiss
-- **[[pnj:Samuel Kägi|s-planche-0-11]]**, le vrai chef. Le gentil accompagnant de Bâle. Il ne se voit pas comme un méchant, mais comme « le seul adulte de la pièce ». 1re : élève de dernière année, bénévole à la rentrée, il repère les flux les plus forts. 2e : il a quitté l'école et paie Ozrik. 3e : assistant de Potions. 4e : il dirige le cercle dans l'ombre.
+- **[[pnj:Samuel Kägi|s-samuel-kagi-01]]**, le vrai chef. Le gentil accompagnant de Bâle. Il ne se voit pas comme un méchant, mais comme « le seul adulte de la pièce ». 1re : élève de dernière année, bénévole à la rentrée, il repère les flux les plus forts. 2e : il a quitté l'école et paie Ozrik. 3e : assistant de Potions. 4e : il dirige le cercle dans l'ombre.
 - **Sa phrase** : « Ce n'est rien, suivez le panneau. » Elle revient dans la bouche de l'élève libéré de la Chimère, à la fin de la 3e année : c'est là qu'il est démasqué.
 - **Sa façade** : un membre du Conseil Fédéral Magique (à nommer), qu'il tient par un secret.
-- **L'Avocat**, prof de [[pnj:Droit magique|s-prof-droit-magique-01]] : a rédigé le dossier qui a fait tomber le père de Mara. Démasqué en 4e, à l'audience de Berne.
-- **L'[[pnj:Infirmière|s-infirmiere-01]]** : efface les souvenirs des élèves disparus. Tombe avec la Chimère, fin de 3e.
+- **L'Avocat**, prof de [[pnj:Droit magique|s-frederic-ducommun-01]] : a rédigé le dossier qui a fait tomber le père de Mara. Démasqué en 4e, à l'audience de Berne.
+- **L'[[pnj:Infirmière|s-margrit-hauser-01]]** : efface les souvenirs des élèves disparus. Tombe avec la Chimère, fin de 3e.
 - **À décider** : d'autres membres du Conseil, Frau Vogel de l'UMS, d'anciens élèves recrutés par Samuel, quelqu'un dans l'entourage des PJ.
 
 ## Le village alpin et la gare HMS
-- **Où** : sur la rive du lac, en face de l'école. On y va de trois façons : par les [[lieu:caves d'affinage|Caves d'affinage]] (un couloir part du [[lieu:palier des caves|Palier des caves]] et ressort au fond des caves du village), en barque par le [[lieu:lac|Lac suisse]], ou depuis la [[lieu:gare HMS|Gare HMS]] par le chemin qui longe la [[lieu:forêt|Forêt entrée]].
-- **La gare HMS** : la nouvelle gare de l'école, où arrive le Zug. Les élèves traversent le village, puis prennent les barques.
-- **Les boutiques** : l'[[lieu:épicerie|Épicerie magique]] (tous les ingrédients de base et quelques peu communs, aux prix de la grille), [[lieu:Bonbons magiques|Bonbons magiques]], la [[lieu:fromagerie|Fromagerie magique]], le [[lieu:tailleur|Tailleur magique alpin]], l'[[lieu:auberge|Auberge alpine 2]], l'[[lieu:église|Église alpine]].
-- **La ruelle de gauche** : elle sort du village vers la lisière. Au bout, la tour du cercle, invisible. Les villageois n'y vont pas : « Il n'y a rien là-bas, juste le soldat. »
+- **Où** : sur la rive du lac, en face de l'école. On y arrive de trois façons : par les caves (du [[lieu:palier des caves|Palier des caves]] de l'école, un couloir passe sous le lac jusqu'à la [[lieu:cave d'affinage du village|Cave d'affinage du village alpin]], puis une trappe remonte au fond de la [[lieu:fromagerie|Fromagerie du village alpin]]), par le lac, ou depuis la [[lieu:gare HMS|Gare HMS du village]] en longeant la forêt.
+- **Le plan** : la [[lieu:place|Place du village alpin]] au centre. À gauche, l'[[lieu:auberge|Auberge du village alpin]] et la fromagerie. À droite, l'[[lieu:épicerie|Épicerie du village alpin]] (les ingrédients) et l'[[lieu:atelier de balais|Atelier de balais du village alpin]]. Tout droit, la [[lieu:rue gourmande|Rue gourmande du village alpin]] (la [[lieu:boulangerie|Boulangerie du village alpin]] et le [[lieu:restaurant|Restaurant du village alpin]]), qui monte au [[lieu:belvédère|Belvédère du village alpin]] et à son [[lieu:café|Café du belvédère]].
+- **La ruelle de droite** ([[lieu:ruelle de droite|Ruelle de droite du village alpin]]) descend à la gare HMS, d'où un escalier mène à l'[[lieu:embarcadère souterrain|Embarcadère souterrain]] et aux barques du lac. C'est le chemin de la rentrée.
+- **La ruelle de gauche** ([[lieu:ruelle de gauche|Ruelle de gauche du village alpin]]) sort vers la lisière de la forêt. Au bout, la tombe d'Ulrich, et la tour du cercle, invisible. Les villageois n'y vont pas : « Il n'y a rien là-bas, juste le soldat. »
 - **Quand** : les samedis de sortie (après-midi), le marché de Noël, et les courses du chef Lurati.
-
 ## La tour du Cercle et la tombe d'Ulrich
-! Les noms des décors de la tour sont provisoires, en attendant leur arrivée sur la table : [[lieu:tour cachée|Tour du Cercle cachée]], [[lieu:tour apparente|Tour du Cercle apparente]], [[lieu:rez-de-chaussée|Tour rez-de-chaussée]], [[lieu:étage vert|Tour étage 1]], [[lieu:étage bleu|Tour étage 2]], [[lieu:étage rouge|Tour étage 3]], [[lieu:sous-sol|Tour sous-sol]]. Les couleurs des ascenseurs aussi : recale-les sur les images.
 - **Où** : à l'orée de la forêt. On y arrive par la ruelle de gauche du village, ou depuis l'[[lieu:entrée de la forêt|Forêt entrée]] en longeant la lisière vers la droite.
-- **Deux décors** : la tour **cachée** (on ne voit qu'une clairière, des ronces et une tombe) et la tour **apparente**. Le cercle l'a recouverte d'un sort d'oubli : le regard glisse dessus. Elle apparaît à qui connaît son histoire, ou une seconde, les nuits où les flux s'agitent (Halloween).
-- **La tombe d'Ulrich**, devant la porte. Une pierre usée, sans croix. En vieux bernois : « Hie lit Ulrich von Tobel. Er hielt die Tür. » (Ici repose Ulrich von Tobel. Il a tenu la porte.) La neige n'y tient jamais.
-- **L'histoire d'Ulrich** : en 1515, au retour de Marignan, le mercenaire bernois s'engage chez les Gardiens du Cor, qui gardaient la tour depuis l'année du Sceau. Une nuit de novembre, douze hommes du premier cercle de l'edelweiss viennent prendre la tour. Ulrich tient la porte seul jusqu'à l'aube, pendant que le dernier Gardien cache les trois pierres des ascenseurs dans trois épreuves et scelle le sous-sol. Ulrich meurt sur le seuil. Son fantôme hante le palier de l'étage 1 de l'école (EV-COUL-06). Il triple tous ses exploits, sauf celui-là : « Douze contre moi seul ! Enfin, trois. » Personne ne l'a jamais cru, alors il a fini par baisser le chiffre. C'est la seule fois où il ment vers le bas.
-- **Le cercle aujourd'hui** : il a retrouvé la tour il y a quelques années et en a fait son lieu de réunion. Mais il reste coincé au rez-de-chaussée : sans les pierres, les ascenseurs ne montent pas. Chaque pierre que les PJ posent ouvre aussi l'étage au cercle.
-- **Les étages** : un ascenseur par couleur, chacun avec un socle vide.
-  - **Vert, étage 1** : la salle d'armes d'Ulrich (sa hallebarde, son casque, son journal de mercenaire, illisible sauf en sténo de garde).
-  - **Bleu, étage 2** : les archives des Gardiens. Une carte de la Suisse à demi brûlée, avec des cachettes des symboles. C'est elle que veut le cercle.
-  - **Rouge, étage 3** : le sommet, une salle ronde ouverte sur le Cervin. Au sol, gravé, le plan de la tour : il y a un niveau **sous** le rez-de-chaussée, et aucun ascenseur n'y descend.
-  - **Le sous-sol** : la Chambre de l'écho. Un bassin de pierre où l'on entend battre les sept flux. Celui qui le lit sait où le Sceau fuit.
+- **Deux décors** : [[lieu:la tour cachée|Forêt, tombe d'Ulrich (tour cachée)]] (on ne voit que la tombe, un panneau et une clairière trop grande) et [[lieu:la tour apparente|Forêt, tombe d'Ulrich et tour]]. Le cercle a recouvert la tour d'un sort d'oubli : le regard glisse dessus. Elle apparaît à qui connaît son histoire, ou une seconde, les nuits où les flux s'agitent (Halloween).
+- **La tombe d'Ulrich**, devant la porte : une pierre moussue, avec son épée rouillée plantée dedans. Sur la pierre, en vieux bernois : « Hie lit Ulrich von Tobel. Er hielt die Tür. » (Ici repose Ulrich von Tobel. Il a tenu la porte.) La neige n'y tient jamais.
+- **L'histoire d'Ulrich** : en 1515, au retour de Marignan, le mercenaire bernois s'engage chez les Gardiens du Cor, qui gardaient la tour depuis l'année du Sceau. Une nuit de novembre, douze hommes du premier cercle de l'edelweiss viennent la prendre. Ulrich tient la porte seul jusqu'à l'aube, pendant que le dernier Gardien cache les cinq pierres des ascenseurs dans cinq épreuves. Ulrich meurt sur le seuil. Son fantôme hante le palier de l'étage 1 de l'école (EV-COUL-06). Il triple tous ses exploits, sauf celui-là : « Douze contre moi seul ! Enfin, trois. » Personne ne l'a jamais cru, alors il a fini par baisser le chiffre. C'est la seule fois où il ment vers le bas.
+- **Les étages** : pas d'escalier, seulement l'ascenseur. Chaque ascenseur a un socle de sa couleur et ne monte que si l'on y pose la bonne pierre, dans l'ordre violet, bleu, vert, orange, rouge.
+  - [[lieu:rez-de-chaussée|Tour, rez-de-chaussée]] : ascenseur violet. Une salle vide, un grand tapis, la poussière de cinq siècles.
+  - [[lieu:1er étage|Tour, 1er étage (pièce de vie)]] : ascenseur bleu. La pièce de vie des Gardiens, la paillasse d'Ulrich, son journal de mercenaire.
+  - [[lieu:2e étage|Tour, 2e étage (bibliothèque)]] : ascenseur vert. Les archives des Gardiens, et une carte de la Suisse à demi brûlée qui montre des cachettes des symboles. C'est elle que veut le cercle.
+  - [[lieu:3e étage|Tour, 3e étage (atelier)]] : ascenseur orange. L'atelier où les Gardiens taillaient les pierres des ascenseurs (et les moules pour en refaire une).
+  - [[lieu:4e étage|Tour, 4e étage (observatoire)]] : ascenseur rouge. L'observatoire, face au Cervin. Le socle rouge, quand on y pose la pierre, fait trembler toute la tour : en bas, le tapis se roule tout seul et une trappe s'ouvre.
+  - [[lieu:rez-de-chaussée, trappe ouverte|Tour, rez-de-chaussée (trappe ouverte)]] puis [[lieu:le sous-sol|Tour, sous-sol du cercle de l'edelweiss]] : la surprise finale. Le sous-sol est le vrai repaire du cercle, sous les pieds des PJ depuis le début.
+- **Le cercle et la tour** : le cercle n'a jamais su monter (il n'a pas les pierres). Il a creusé un tunnel depuis le fond de la cave d'affinage du village jusque sous la tour, et il s'est installé au sous-sol. La trappe est fermée d'en dessous. Le sort d'oubli éloigne les curieux. Le cercle ignore que les PJ montent au-dessus de lui, jusqu'au jour où la pierre rouge ouvre la trappe.
 - **Le calendrier** :
   - **1re année** : des indices seulement. La lumière à l'orée de la forêt le soir de l'arrivée (Ch. 2), la tour qui apparaît une seconde le soir d'Halloween (Ch. 5), la tombe sans neige au marché de Noël (Ch. 6).
-  - **2e année** : la découverte de la tour, puis les trois épreuves des pierres, une par trimestre (voir la page 2e année).
-  - **3e année** : le sous-sol. Le cercle creuse depuis les caves d'affinage ; les PJ y descendent enfin (voir la page 3e année).
+  - **2e année** : la découverte de la tour, et trois pierres : violette, bleue, verte (page 2e année).
+  - **3e année** : les pierres orange et rouge, puis la trappe et le sous-sol (page 3e année).
   - **4e année** : le repaire vide de Samuel, et la tombe d'Ulrich profanée.
-
 ## La forêt et le peuple oiseau
-- **Les Veilleurs** : des humains, une quarantaine en tout, qui vivent dans le [[lieu:village suspendu|Village suspendu]], dans les arbres vivants au cœur de la forêt. Ils veillent sur ces arbres (et sur l'[[pnj:Ent|s-ent-corrompu-01]], le plus vieux). En retour, les oiseaux qui nichent dans les branches les bénissent : chaque Veilleur est lié à une espèce (chocard, grand-duc, pic noir, gypaète) et se transforme peu à peu, des plumes, des yeux, une voix. La métamorphose est presque permanente : les anciens ne parlent plus guère que par chants.
+- **Les Veilleurs** : des humains, une quarantaine en tout, qui vivent au [[lieu:village suspendu|Village suspendu]], dans les arbres vivants au cœur de la forêt. Ils veillent sur ces arbres, et sur les Ents. En retour, les oiseaux qui nichent dans les branches les bénissent : chaque Veilleur est lié à une espèce (grand-duc, corbeau, faucon, mésange, harfang…) et se transforme peu à peu, des plumes, des yeux, une voix. La métamorphose est presque permanente : les anciens ne parlent plus guère que par chants. À la base, ce sont des humains.
 - **Pourquoi ils sont peu nombreux** : la bénédiction ne se transmet pas. Les enfants naissent humains et choisissent, vers seize ans, de recevoir leur première plume, ou de partir.
-- **Ce qu'ils savent** : tout ce qui se passe sous les arbres. Ils ont vu les gens en gris entrer dans la tour la nuit, et les gobelins d'Ozrik creuser les ruines. Leurs plus vieux oiseaux se souviennent de la nuit d'Ulrich.
+- **Ce qu'ils savent** : tout ce qui se passe sous les arbres. Ils ont vu les gens en gris entrer à la lisière la nuit (sans voir la tour), et les gobelins d'Ozrik creuser les ruines. Le gardien des récits garde la mémoire de la nuit d'Ulrich, racontée par les corbeaux de génération en génération.
 - **Ce qu'ils craignent** : qu'on blesse les arbres vivants. Quand un arbre souffre, les oiseaux s'en vont et la bénédiction se défait : les plumes tombent, la métamorphose se bloque à mi-chemin.
 - **Leur rôle dans l'intrigue** :
-  - **2e année** : la corruption de l'Ent les frappe en premier. Ils soupçonnent d'abord l'école. Les PJ gagnent leur confiance, et la doyenne leur confie la pierre verte de la tour.
+  - **1re année** : ils observent l'école sans se montrer (une plume grise, un chant qui imite une voix).
+  - **2e année** : la corruption de l'Ent les frappe en premier. Ils soupçonnent d'abord l'école. Les PJ gagnent leur confiance, et ils confient la pierre verte de la tour.
   - **3e année** : quand le Sceau se brise, les flux déréglés accélèrent les métamorphoses. Un jeune Veilleur se transforme trop vite.
-  - **4e année** : les gypaètes des Veilleurs portent les PJ jusqu'au départ du circuit alpin, et plus tard vers le Cervin.
-
+  - **4e année** : le gardien des ponts et ses aigles portent les PJ jusqu'au départ du circuit alpin, et plus tard vers le Cervin.
 ## Les secrets à révéler
 - [ ] Le coffre n°13 contient le symbole de l'Argent (révélé en 2e, quand il est vide).
 - [ ] A. R. est vivant (fin de 1re). Ancien associé du père de Mara, lié à Delia (4e).
@@ -112,7 +112,7 @@ Le **cercle de l'edelweiss** (pin à sept pétales) veut réunir les sept symbol
 - [ ] Samuel est le chef du cercle (fin de 3e).
 - [ ] La tour à l'orée de la forêt est le repaire du cercle (2e).
 - [ ] Ulrich von Tobel a vraiment tenu la porte de la tour, seul contre douze (2e).
-- [ ] La Chambre de l'écho, sous la tour, et ce que le cercle y fait (3e).
+- [ ] Le sous-sol de la tour est le repaire du cercle, et ce qu'il y fait (3e).
 - [ ] La Swotch Cosmique dort dans la [[lieu:salle au trésor|Salle du trésor]] du donjon, déjà visitée en 1re (4e).
 
 ## Les cours joués
@@ -136,7 +136,7 @@ Le **cercle de l'edelweiss** (pin à sept pétales) veut réunir les sept symbol
 
 ## Où acheter quoi
 - **Le Schräggässli (Lörrach)**, à la rentrée et pendant les vacances : robes et par-dessus (boutiques de vêtements, friperie), balais (Broom Broom Garage), cahiers, livres et papeterie (Orell Füsslium), montres et réparations (Horlogerie Grünwald), baguettes (Brot & Zauber, une seule par élève, remplacement 80 Batzen), potions (l'apothicaire).
-- **Le village alpin**, les jours de sortie (samedi après-midi) : l'[[lieu:épicerie|Épicerie magique]] pour les ingrédients de cuisine et de potions (prix de la grille ; le brouillard du Léman et la poussière d'étoile seulement dans l'arrière-boutique, à partir de la 2e année), des friandises et boissons, des stickers communs en paquets, du petit matériel (gants, lanterne, corde, bougies). On y va par les caves d'affinage, par le lac ou depuis la gare HMS.
+- **Le village alpin**, les jours de sortie (samedi après-midi) : l'[[lieu:épicerie|Épicerie du village alpin]] (à droite de la place) pour les ingrédients de cuisine et de potions (prix de la grille ; le brouillard du Léman et la poussière d'étoile seulement dans l'arrière-boutique, à partir de la 2e année), des friandises et boissons, des stickers communs en paquets, du petit matériel (gants, lanterne, corde, bougies). On y va par les caves d'affinage, par le lac ou depuis la gare HMS.
 - **L'école** : l'intendance de Herr Furrer (location de balai 40 Batzen l'année, robe de rechange 50 Batzen, fournitures), la buvette de la cour (friandises et boissons), l'infirmerie (soins gratuits mais lents : une nuit sur place, et un mot aux parents), le stand de la place devant l'école (produits en promotion, et des missions).
 - **Le Bureau d'évaluation**, au fond du Sac magique (onglet Inventaire, 🏦) : expertise des objets précieux, vente de médailles. Tenu par la fée **Morwen**, esclave de **Maître Zwick**, gobelin estimateur.
 - **La boutique de contrebande** (3e année et plus, à faire trouver) : au fond des caves d'affinage du village, tenue par un gobelin noir charbon. Prix de 1re année, sans inflation, mais rien n'est garanti (voir plus bas).
@@ -215,9 +215,9 @@ Un chapitre = une séance de jeu, avec environ deux cours quand il se passe à l
 - [ ] **7. Fin d'année** : le Concours de Fondue, la course de balais, le donjon et la [[lieu:salle au trésor|Salle du trésor]], victoire sur le trio ; Delia apprend que A. R. est vivant.
 
 ## Les cours et les profs de l'année
-- **Sortilèges** ([[lieu:salle|Salle de sortilège]]) avec [[pnj:le prof de sortilèges|s-prof-sortilege-01]].
-- **Défense contre les forces du mal** ([[lieu:salle|Sal de défense contre les forces du mal]]) avec [[pnj:le prof de défense|s-prof-defense-01]].
-- **Histoire de la magie** ([[lieu:salle|Salle histoire de la magie]]) avec [[pnj:l'historien|s-historien-magique-01]] : l'énigme Lait → Fromage → Temps → Argent → Vin → Roc → Air.
+- **Sortilèges** ([[lieu:salle|Salle de sortilège]]) avec [[pnj:le prof de sortilèges|s-elsbeth-ammann-01]].
+- **Défense contre les forces du mal** ([[lieu:salle|Sal de défense contre les forces du mal]]) avec [[pnj:le prof de défense|s-gian-reto-tscharner-01]].
+- **Histoire de la magie** ([[lieu:salle|Salle histoire de la magie]]) avec [[pnj:l'historien|s-albert-meylan-01]] : l'énigme Lait → Fromage → Temps → Argent → Vin → Roc → Air.
 - **Cuisine magique** ([[lieu:salle|Salle cuisine magique]]) : le cours de Björn.
 - **Vol sur balai** ([[lieu:terrain|Salle cours de vol]]) : prépare la première course.
 ! Samuel est en 4e année : il n'est pas réparti, il est déjà préfet. L'Avocat et l'Infirmière le connaissent depuis trois ans et lui parlent devant tout le monde, avec une familiarité qu'ils n'ont avec aucun autre élève. L'Infirmière demande aux nouveaux « quelle baguette vous a choisi » et le note.
@@ -237,7 +237,7 @@ Les élèves ne lâchent jamais d'argent. Après un duel gagné contre d'autres 
 2. [[objet:un bouton de robe d'une autre maison|]] : la preuve du duel. Un trophée, mais −5 points si un prof le trouve sur toi.
 3. [[objet:un croûton de baguette de pain|]] : arraché à une baguette fendue pendant le duel. Émietté par terre, une fois : la case devient glissante ([[jet:AGI 10]] ou Déséquilibré).
 4. [[objet:un sticker froissé « Vengeance du Rival »|s-sticker-communs-01]] : un sticker commun, au dessin froissé ; l'effet est celui de la carte de l'album.
-5. [[objet:une carte CFZ périmée|s-carte-cff-02]] : au dos, une adresse à Berne griffonnée. Une piste pour plus tard, ou rien du tout.
+5. [[objet:une carte CFZ périmée|s-carte-cff-01]] : au dos, une adresse à Berne griffonnée. Une piste pour plus tard, ou rien du tout.
 
 ## Ingrédients de l'année
 ! Les ingrédients vont dans le compartiment de la Tuppermagie (onglet 🍲 Cuisine, compteurs + et −). Chaque lundi, le bouton « Panier de la semaine » ajoute 3 ingrédients de base.
@@ -252,7 +252,7 @@ Les élèves ne lâchent jamais d'argent. Après un duel gagné contre d'autres 
 - **Le village** : traversé de nuit à l'arrivée (Ch. 2), visité un samedi pour l'épicerie (Ch. 4), et au marché de Noël (Ch. 6).
 - **La tour** : une lumière accrochée à rien le soir de l'arrivée (Ch. 2), une tour qui apparaît une seconde le soir d'Halloween (Ch. 5), la tombe sans neige (Ch. 6).
 - **Ulrich** : son fantôme vantard (EV-COUL-06) se tait d'un coup si on lui parle de sa tombe. Il ne dira rien de plus avant la 2e année.
-- **La forêt** : interdite aux 1re année. Une plume grise sur un rebord de fenêtre, un chant qui imite la voix d'un PJ à la lisière : le peuple oiseau observe, sans se montrer.
+- **La forêt** : interdite aux 1re année. Une plume grise sur un rebord de fenêtre (la messagère hirondelle), un chant qui imite la voix d'un PJ à la lisière : le peuple oiseau observe, sans se montrer.
 
 ## Événements à cocher
 Coche ce qui s'est passé. Ce qui n'est pas coché reste disponible : les joueurs pourront y revenir, et tu peux leur glisser l'indice noté dessous.
@@ -323,7 +323,7 @@ Coche ce qui s'est passé. Ce qui n'est pas coché reste disponible : les joueur
 - **Le Sac magique** : Frau Vogel le remet avec une phrase de règlement : « Relié au Bureau d'évaluation de la BCG. Capacité : vingt emplacements. » Rien à vendre aujourd'hui, mais Delia sait désormais qu'un objet précieux trouvé plus tard pourra être expertisé par le sac (onglet Inventaire, 🏦).
 
 ## Scène 1a — Delia, Zurich : la lettre recommandée
-Décor : [[lieu:la cuisine de Delia|Maison Delia]] · [[ambiance:petit matin|normal]] · [[heure:8 h|samedi 08:00]]
+Décor : [[lieu:la cuisine de Delia|Appartement Delia]] · [[ambiance:petit matin|normal]] · [[heure:8 h|samedi 08:00]]
 **Présents** : [[pnj:Delia|delia]]
 > Le facteur sonne deux fois : un recommandé, il faut signer. Ta mère dort encore après sa nuit au supermarché. Tu signes pour elle, comme d'habitude. Deux enveloppes. L'une est grise, avec une croix blanche et un cachet de cire qui te chauffe les doigts. L'autre porte le logo de l'UMS, et ton nom complet, que personne n'écrit jamais en entier.
 **Ce qui se passe** : la lettre de l'UMS dit qu'un **coffre n°3** est ouvert à son nom depuis sa naissance, accessible « à la date de son Éveil ». Le titulaire ne signe que de ses initiales : **A. R.**
@@ -353,9 +353,9 @@ Décor : [[lieu:le salon de Laura|Maison Laura]] · [[ambiance:après-midi|norma
 
 ## Scène 2 — Le rendez-vous de Bâle
 Décor : [[lieu:Schützenmattpark|Meeting point park]] · [[ambiance:jour|normal]] · [[heure:samedi 9 h|samedi 09:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel Kägi|s-planche-0-11]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:un élève dans une robe trop grande|fig1b]], [[pnj:un élève aux cheveux ras|fig2c]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel Kägi|s-samuel-kagi-01]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:un élève dans une robe trop grande|fig1b]], [[pnj:un élève aux cheveux ras|fig2c]]
 > Le parc est presque vide à cette heure. Une quinzaine d'adolescents attendent près de l'entrée nord, chacun avec un parent, ou seul. Personne ne parle vraiment. Tout le monde tient la même enveloppe grise. Près d'un kiosque fermé, un jeune homme en veste sombre consulte une liste sur un porte-bloc et coche des noms.
-**Ce qui se passe** : Samuel vérifie les convocations, remet un [[objet:billet pour la voie 35,5|s-carte-cff-03]] (départ 17 h 12) et un [[objet:billet de zone Bâle ↔ Lörrach|s-carte-cff-05]] à chacun, et explique la tournée : les trois banques, Lörrach, puis la gare. Pour Laura, il prend deux minutes de plus.
+**Ce qui se passe** : Samuel vérifie les convocations, remet un [[objet:billet pour la voie 35,5|s-carte-cff-03]] (départ 17 h 12) et un [[objet:billet de zone Bâle ↔ Lörrach|s-carte-cff-02]] à chacun, et explique la tournée : les trois banques, Lörrach, puis la gare. Pour Laura, il prend deux minutes de plus.
 **La confrontation** : Mara s'approche de Laura sans se presser : « Ils t'ont envoyé la dame en tailleur, hein ? Elle t'a dit que c'était une bonne nouvelle. Elle dit ça à tout le monde. » Pendant ce temps, Jonas ramasse une feuille de stickers tombée de Laura.
 **Jets** : répondre à Mara [[jet:CHA 13]] · remarquer Jonas [[jet:INT 11]] · récupérer la feuille sans esclandre [[jet:AGI 10]].
 ! Samuel est le vrai antagoniste. Glisse un détail, pas plus : il appelle Laura par son prénom avant de regarder sa liste ; les noms des PJ ont un petit point sur son porte-bloc (« Les dossiers complets ») ; il dit « Ce n'est rien, suivez le panneau » ; il regarde Mara un instant de trop.
@@ -363,10 +363,10 @@ Décor : [[lieu:Schützenmattpark|Meeting point park]] · [[ambiance:jour|normal
 
 ## Scène 3 — La rue des banques
 Décor : [[lieu:la rue cachée des banques|Quartiers des banques]] · [[heure:9 h 40|samedi 09:40]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-samuel-kagi-01]]
 > Une ruelle derrière l'Aeschenplatz, entre deux immeubles de bureaux. Une porte sans plaque. Derrière, la même rue, mais plus ancienne : façades de grès, enseignes en laiton, et trois bâtiments qui se font face comme s'ils ne se parlaient plus depuis longtemps. Au fond, un vieux composteur orange boulonné au mur.
 **Ordre libre**, 10 à 20 minutes en tout. Total de la journée : **200 Batzen par élève**, assez pour la liste à condition de choisir (voir « L'argent de la journée »).
-**À fouiller** : le vieux composteur orange : [[objet:un billet composté en 1985|s-carte-cff-07]] (l'année où Ida a fermé son compte) · la gouttière entre les deux banques [[jet:AGI 12]] : [[objet:un sticker maudit qui grimace|s-stickers-maudits-02]].
+**À fouiller** : le vieux composteur orange : [[objet:un billet composté en 1985|s-carte-cff-02]] (l'année où Ida a fermé son compte) · la gouttière entre les deux banques [[jet:AGI 12]] : [[objet:un sticker maudit qui grimace|s-stickers-maudits-02]].
 
 ### UMS : le coffre de Delia
 Décor : [[lieu:le guichet de l'UMS|UMS Guichet]] puis [[lieu:le coffre n°3|Coffre 3 UMS]] · Présente : [[pnj:Frau Vogel|s-employes-de-gare-02]]
@@ -391,7 +391,7 @@ Bornes, file numérotée, un fonctionnaire derrière une vitre. Bourse : [[or:60
 
 ## Scène 4 — Lörrach et le Schräggässli
 Décor : [[lieu:le Schräggässli|Schräggässli]] · [[heure:10 h 30|samedi 10:30]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-samuel-kagi-01]]
 **Le composteur** : il ne marche que de 10 h 30 à 10 h 45 (aller) et de 16 h 00 à 16 h 15 (retour). Le billet se tient à main nue. Arriver debout et sans nausée : [[jet:VOL 11]].
 > Peu après 10 h 30, le voyant du composteur passe au vert. Samuel vous fait signe : « C'est ouvert. Tenez le billet bien serré. » Le composteur claque, et la rue des banques se plie comme une feuille de papier. Une seconde de froid, un grincement métallique, puis des pavés sous vos chaussures. Une rue étroite, pleine de familles avec des listes à la main, et un panneau jaune : Lörrach. Ça sent le pain chaud et le cuir neuf.
 
@@ -424,7 +424,7 @@ Deux objets à retirer : le cahier se paie, la montre est réglée par le bon d'
 
 ## Scène 5 — Voie 35,5
 Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · [[ambiance:fin d'après-midi|crepuscule]] · [[heure:17 h|samedi 17:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:la femme en gris|s-civils-03]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:la femme en gris|s-elsbeth-ammann-01]]
 > La partie française de la gare est presque déserte à cette heure. Samuel vous fait signe de le suivre jusqu'au bout du quai 35, là où le béton s'arrête contre un mur couvert d'affiches anciennes. Il pose la main sur le mur. Le mur cède comme un rideau. Derrière, un quai que vous n'avez jamais vu, éclairé par des lampes à la lumière bleue, et un train à vapeur vert sombre qui attend.
 **Ce qui se passe** : Samuel est reparti chercher un autre groupe. Le trio est déjà là. Mara exige la photo de A. R. (« Tu ne sais même pas qui c'est. Moi, si. ») ou le classeur de Laura. Mattia se place entre les PJ et le mur. Jonas reste un pas en arrière.
 **Éviter le combat** : faire reculer Mara [[jet:CHA 16]], ou tenir 3 tours jusqu'au retour de Samuel.
@@ -439,7 +439,7 @@ Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · 
 **À fouiller** : le distributeur de la gare : [[objet:une barre de chocolat|s-chocolats-mix-02]] ([[or:6 Batzen|-6]]) · sous le banc de la femme en gris, après son départ [[jet:INT 13]] : [[objet:un ticket de première classe au nom de « E. A. »|]] · entre les rails, après le duel [[jet:AGI 12]] : [[objet:une vieille chevalière ternie|]] (une babiole à faire expertiser : 💎 dans l'Inventaire, valeur de base 10 Batzen ; le premier virement gobelin arrive pendant le voyage).
 
 ## PNJ
-- **[[pnj:Samuel Kägi|s-planche-0-11]]**, 19 ans, accompagnant bénévole. *Veut* repérer les élèves au flux le plus fort, sans se faire remarquer. *Parle* calmement, poli, un peu fatigué : « Ce n'est rien, suivez le panneau. »
+- **[[pnj:Samuel Kägi|s-samuel-kagi-01]]**, 19 ans, accompagnant bénévole. *Veut* repérer les élèves au flux le plus fort, sans se faire remarquer. *Parle* calmement, poli, un peu fatigué : « Ce n'est rien, suivez le panneau. »
 - **[[pnj:Mara Zwahlen|mara]]**, 15 ans, Bernoise. *Veut* la vérité sur l'exclusion de son père, et elle croit que l'edelweiss la lui donnera. *Parle* peu, lentement, sans jamais élever la voix.
 - **[[pnj:Mattia Rezzonico|mattia]]**, Tessinois, 1,90 m. *Veut* l'approbation de Mara. *Parle* vite, frappe avant de réfléchir.
 - **[[pnj:Jonas Brändli|jonas]]**, Grison. *Veut* protéger Mara, pas sa cause. *Parle* à peine, regard fixe ; un « Désolé » murmuré peut tout changer.
@@ -449,7 +449,7 @@ Décor : [[lieu:la gare de Bâle|Gare]] puis [[lieu:le quai 35,5|Quai 35,5]] · 
 - **[[pnj:Maître Kragg|s-gobelins-banquiers-01]]**, banquier gobelin. *Veut* la preuve qu'on est bien l'héritier. *Parle* lentement, chaque mot pesé.
 - **[[pnj:Herr Kessler|s-sprite-jobs-5-05]]**, boulanger. *Veut* qu'on respecte la farine. *Parle* avec passion de levain, se méfie des pressés.
 - **[[pnj:Herr Grünwald|s-sprite-jobs-1-06]]**, horloger. *Veut* que chaque montre trouve son élève. *Parle* sans lever les yeux de son établi.
-- **[[pnj:La femme en gris|s-civils-03]]**. *Veut* savoir ce que trame Samuel. *Ne parle pas* : elle observe.
+- **[[pnj:La femme en gris|s-elsbeth-ammann-01]]**. *Veut* savoir ce que trame Samuel. *Ne parle pas* : elle observe.
 
 ## Déclencheurs
 - Si un joueur photographie la lettre, alors l'écran du téléphone montre une feuille blanche.
@@ -507,22 +507,22 @@ Décor : [[lieu:le couloir du Zug|Train couloir]] · [[ambiance:nuit tombante|nu
 - Le contrôleur qui demande les billets : [[jet:CHA 11]], ou on perd un tour.
 - Le fourgon, entre les malles qui glissent : [[jet:VOL 12]].
 **Jonas** : si un PJ a été gentil avec lui sur le quai, il laisse la porte du fourgon ouverte derrière lui.
-**À fouiller** : le fourgon à bagages, une malle sans nom [[jet:INT 13]] : [[objet:une Tuppermagie de soupe encore chaude|s-soupe-01]] · le cendrier condamné du couloir : [[objet:un billet de zone plié en sept|s-carte-cff-04]].
+**À fouiller** : le fourgon à bagages, une malle sans nom [[jet:INT 13]] : [[objet:une Tuppermagie de soupe encore chaude|s-soupe-01]] · le cendrier condamné du couloir : [[objet:un billet de zone plié en sept|s-carte-cff-02]].
 
-## Scène 3 — La gare HMS, le village et le lac
-Décor : [[lieu:la gare HMS|Gare HMS]] puis [[lieu:le village endormi|Village alpin]] puis [[lieu:le lac de nuit|Lac nuit]] · [[ambiance:nuit|nuit]] · [[heure:samedi 21 h|samedi 21:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer, le concierge|s-concierge-01]], [[pnj:Samuel|s-planche-0-11]]
-> Le Zug ralentit, siffle deux fois, et s'arrête sous une marquise de fer toute neuve. Sur le panneau, en lettres dorées : HMS. Sur le quai, un homme grand, en casquette, compte les élèves à voix basse, et un vieux chien vous renifle un par un.
-**Ce qui se passe** : Herr Furrer mène les élèves en file, une lanterne en tête et une en queue. Le chemin longe la lisière de la forêt, puis entre dans le village endormi. Une seule vitrine est encore éclairée : l'épicerie, où une femme en tablier range des bocaux qui brillent. On arrive au ponton : Furrer répartit les élèves par quatre dans les barques, qui avancent seules. L'école apparaît, avec la coupole éclairée au-dessus de l'eau. Samuel, dans la barque de tête, se retourne pour vérifier que tout le monde suit.
-**La lisière** : au bout de la ruelle de gauche, là où le village finit et où la forêt commence, une lumière brille, haut, à la hauteur d'un troisième étage. Il n'y a rien autour, ni mur ni arbre assez grand. Bäri s'arrête, grogne vers elle, et Furrer le tire : « Allez. Il n'y a rien là-bas. »
+## Scène 3 — La gare HMS et le lac
+Décor : [[lieu:la gare HMS|Gare HMS du village]] puis [[lieu:l'embarcadère souterrain|Embarcadère souterrain]] puis [[lieu:le lac de nuit|Lac nuit]] · [[ambiance:nuit|nuit]] · [[heure:samedi 21 h|samedi 21:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer, le concierge|s-beat-furrer-01]], [[pnj:Samuel|s-samuel-kagi-01]]
+> Le Zug ralentit, siffle deux fois, et s'arrête sous une marquise de fer toute neuve. Sur le panneau, en lettres dorées : HMS. Au-dessus de la gare, un village dort sur la colline, toits pointus et une seule fenêtre allumée. Sur le quai, un homme grand, en casquette, compte les élèves à voix basse, et un vieux chien vous renifle un par un.
+**Ce qui se passe** : Herr Furrer mène les élèves en file, une lanterne en tête et une en queue, vers un escalier qui descend sous la gare. En bas, une grotte, une eau noire et immobile, des barques le long d'un quai de pierre. Furrer répartit les élèves par quatre ; les barques avancent seules. La grotte s'ouvre sur le lac, et l'école apparaît, avec la coupole éclairée au-dessus de l'eau. Samuel, dans la barque de tête, se retourne pour vérifier que tout le monde suit.
+**Le village** : la fenêtre allumée, c'est l'épicerie (une femme en tablier range des bocaux qui brillent). Une ruelle à droite descend du village à la gare ; une autre, à gauche, file vers la forêt.
+**La lisière** : depuis le quai, au bout de la ruelle de gauche, là où le village finit et où la forêt commence, une lumière brille, haut, à la hauteur d'un quatrième étage. Il n'y a rien autour, ni mur ni arbre assez grand. Bäri s'arrête, grogne vers elle, et Furrer le tire : « Allez. Il n'y a rien là-bas. »
 **Jets** : voir la lumière accrochée à rien [[jet:INT 14]] · rester sec quand la barque touche le quai [[jet:AGI 10]] · remarquer que l'eau du lac reflète sept lumières alors qu'il n'y a que six fenêtres allumées [[jet:INT 14]].
-! C'est la tour du cercle, cachée par un sort d'oubli. Ce soir, quelqu'un y a laissé une bougie. Ne donne aucune explication : si un PJ demande, Samuel répond « Ce n'est rien, un reflet. »
+! C'est l'observatoire de la tour du cercle, cachée par un sort d'oubli. Ne donne aucune explication : si un PJ demande, Samuel répond « Ce n'est rien, un reflet. »
 > Les barques accostent au pied d'un grand escalier. En haut, les portes s'ouvrent sur un hall rond, sous une coupole de verre. Quatre portes, quatre couleurs. Un silence de bibliothèque.
-**À fouiller** : le banc du quai de la gare : [[objet:un horaire du Zug avec un arrêt « Tour » rayé à la main|]] · la vitrine de l'épicerie, en passant (Björn) [[jet:INT 12]] : il reconnaît dans les bocaux de la braise de foehn, introuvable à Bâle · le fond de la barque [[jet:AGI 11]] : [[objet:une pierre lisse qui brille sous l'eau|s-pierre-des-flux-01]] · la niche du ponton, derrière la lanterne de Furrer : [[objet:un os à mâcher pour Bäri|]] (Bäri devient un ami).
-
+**À fouiller** : le banc du quai de la gare : [[objet:un horaire du Zug avec un arrêt « Tour » rayé à la main|]] · le fond de la barque [[jet:AGI 11]] : [[objet:une pierre lisse qui brille sous l'eau|s-pierre-des-flux-01]] · la niche de l'embarcadère, derrière la lanterne de Furrer : [[objet:un os à mâcher pour Bäri|]] (Bäri devient un ami).
 ## Scène 4 — La répartition
 Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soirée aux chandelles|normal]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice Grison|s-directrice-01]], [[pnj:Samuel|s-planche-0-11]], [[pnj:l'Avocat|s-prof-droit-magique-04]], [[pnj:l'Infirmière|s-infirmiere-01]], [[pnj:la femme en gris|s-civils-03]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice Grison|s-hortense-grison-01]], [[pnj:Samuel|s-samuel-kagi-01]], [[pnj:l'Avocat|s-frederic-ducommun-01]], [[pnj:l'Infirmière|s-margrit-hauser-01]], [[pnj:la femme en gris|s-elsbeth-ammann-01]], [[pnj:le chef Lurati|s-ottavio-lurati-01]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]]
 > La Grande salle est plus longue qu'un quai de gare. Quatre tables, une par maison, et au fond la table des professeurs. Une vieille dame en violet se lève, et la salle se tait d'un coup. Dans sa main, il y a un petit cor des alpes en bois clair, pas plus long qu'un avant-bras.
 **Le discours** : « Je suis la professeure Grison. Ici, on ne vous demandera pas d'où vous venez, ni combien vous avez sur votre compte. On vous demandera ce que vous faites de ce que vous êtes. » Puis elle appelle les noms, un par un, par ordre alphabétique.
 **Le Cor des Hörnli** : chaque élève souffle. L'écho revient, et le cor laisse échapper un éclat coloré qui monte sous la voûte : la couleur de la maison. La table de la maison applaudit.
@@ -542,7 +542,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soirée aux chandel
 
 ## Scène 5 — La salle commune et le dortoir
 Décor : [[lieu:le hub des salles communes|Hub salles communes nocturne]] puis la salle commune de la maison du PJ ([[lieu:Barryland|Salle commune saint bernard cozy]], [[lieu:Schmitelingrrr|Salle commune papillon cozy]], [[lieu:Pescolupi|Salle commune loup cozy]] ou [[lieu:Zurichatt|Salle commune suricate]]) · [[heure:samedi 22 h 30|samedi 22:30]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]], [[pnj:la préfète de Barryland|fig7b]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-samuel-kagi-01]], [[pnj:la préfète de Barryland|fig7b]]
 > Samuel guide les premières années à travers un couloir rond où quatre portes de couleur se font face. Devant chacune, il chuchote un mot, et la porte s'ouvre. « Ne le notez pas, retenez-le. Ce n'est rien, il change chaque mois. »
 **Ce qui se passe** : si les PJ sont dans des maisons différentes, c'est la première séparation. Laisse-leur un moment pour se donner rendez-vous. Samuel donne à chacun écharpe de sa maison ([[objet:Écharpe Barryland]], [[objet:Écharpe Schmitelingrrr]], [[objet:Écharpe Pescolupi]] ou [[objet:Écharpe Zurichatt]]) et ajoute 5 points à la maison de chaque PJ « pour être arrivés à l'heure ».
 **La première nuit** : sur la table de nuit, la montre des PJ brille doucement. Les sept traits du cadran s'allument un à un, puis s'éteignent. Le cachet-papillon de Laura se décolle du classeur et se pose contre un mur de la salle commune, toujours le même pan de mur.
@@ -550,12 +550,12 @@ Décor : [[lieu:le hub des salles communes|Hub salles communes nocturne]] puis l
 **À fouiller** : la cheminée de la salle commune [[jet:INT 11]] : [[objet:un mot d'un ancien élève : « Le mur ment »|]] · le coffre au pied du lit : [[objet:un chocolat de bienvenue|s-chocolats-mix-03]] · derrière la tapisserie, là où se pose le papillon [[jet:INT 14]] : [[objet:un sticker holo collé dans une fente|s-stickers-holo-03]].
 
 ## PNJ
-- **[[pnj:Professeure Hortense Grison|s-directrice-01]]**, la directrice. *Veut* que l'école reste neutre, et elle surveille les PJ sans le dire. *Parle* peu, d'une voix qui porte, avec des phrases qui ont l'air d'être des règles.
-- **[[pnj:Herr Beat Furrer|s-concierge-01]]**, le concierge. *Veut* que tout le monde soit compté. *Parle* en grognant des chiffres. Son chien s'appelle Bäri.
-- **[[pnj:Chef Ottavio Lurati|s-cuisinier-09]]**, cuisinier de l'école et prof de Cuisine magique. *Veut* trouver des élèves pour le Concours de Fondue Étudiante. *Parle* fort, en tessinois quand il est ému.
+- **[[pnj:Professeure Hortense Grison|s-hortense-grison-01]]**, la directrice. *Veut* que l'école reste neutre, et elle surveille les PJ sans le dire. *Parle* peu, d'une voix qui porte, avec des phrases qui ont l'air d'être des règles.
+- **[[pnj:Herr Beat Furrer|s-beat-furrer-01]]**, le concierge. *Veut* que tout le monde soit compté. *Parle* en grognant des chiffres. Son chien s'appelle Bäri.
+- **[[pnj:Chef Ottavio Lurati|s-ottavio-lurati-01]]**, cuisinier de l'école et prof de Cuisine magique. *Veut* trouver des élèves pour le Concours de Fondue Étudiante. *Parle* fort, en tessinois quand il est ému.
 - **[[pnj:Kofi Mensah-Huber|kofi]]**, 1re année, Zurichatt. *Veut* avoir raison. *Parle* vite, cite les manuels par numéro de page.
 - **[[pnj:Noémie Favre|noemie]]**, 1re année, Schmitelingrrr. *Veut* retrouver son crapaud, Gaston. *Parle* doucement, s'excuse tout le temps.
-- **[[pnj:Samuel Kägi|s-planche-0-11]]**, préfet. *Veut* que les PJ se sentent redevables. *Parle* comme un grand frère, donne des points facilement.
+- **[[pnj:Samuel Kägi|s-samuel-kagi-01]]**, préfet. *Veut* que les PJ se sentent redevables. *Parle* comme un grand frère, donne des points facilement.
 
 ## Déclencheurs
 - Si les PJ achètent pour tout le compartiment, alors Kofi et Noémie deviennent des amis de la maison (+5 points à la maison du PJ qui a payé).
@@ -563,7 +563,7 @@ Décor : [[lieu:le hub des salles communes|Hub salles communes nocturne]] puis l
 - Si la poursuite réussit, alors l'objet revient et Mattia écope d'une remarque du contrôleur ; si elle échoue, Mara garde l'objet jusqu'au Chapitre 4.
 - Si un PJ salue la femme en gris à la table des profs, alors elle incline la tête, une seule fois, sans sourire.
 - Si un PJ refuse de souffler dans le Cor, alors la directrice attend sans rien dire. Le Cor finit par sonner seul, et toute la salle l'entend.
-- Si un PJ quitte la file vers la lumière de la lisière, alors Furrer le rattrape en trois pas (−5 points) ; Samuel le regarde longtemps, puis sourit.
+- Si un PJ quitte la file vers la ruelle de gauche, alors Furrer le rattrape en trois pas (−5 points) ; Samuel le regarde longtemps, puis sourit.
 - Si les PJ suivent le papillon de Laura cette nuit, alors ils tombent sur Herr Furrer et son chien (−10 points par élève, voir EV-NUIT-01 du catalogue).
 
 ## À la fin
@@ -590,7 +590,7 @@ Décor : [[lieu:le hub des salles communes|Hub salles communes nocturne]] puis l
 
 ## Scène 1 — Le petit-déjeuner et le courrier
 Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:matin|normal]] · [[heure:lundi 7 h 30|lundi 07:30]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-samuel-kagi-01]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]]
 > Le courrier arrive par le plafond. Des tubes de laiton descendent au-dessus des tables, s'ouvrent avec un bruit de bouchon, et laissent tomber des enveloppes dans les assiettes. Personne ne semble trouver ça étrange.
 **Ce qui se passe** : Björn reçoit un mot d'Ida, écrit dans la même sténo que le carnet : il ne peut en lire que la signature. Delia reçoit un relevé de l'UMS qui indique que son coffre n°3 « a été consulté » le samedi, à une heure où elle était déjà à Lörrach. Laura reçoit un sticker de ses parents, un vrai sticker de supermarché, qui ne bouge pas.
 **Jets** : sur le relevé de Delia, l'heure de la consultation est 10 h 30 pile, l'heure d'ouverture du composteur [[jet:INT 13]].
@@ -600,7 +600,7 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:matin|normal]] · [
 
 ## Scène 2 — Sortilèges
 Décor : [[lieu:la salle de sortilèges|Salle de sortilège]] · [[heure:lundi 9 h|lundi 09:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la femme en gris|s-civils-03]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Kofi|kofi]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la femme en gris|s-elsbeth-ammann-01]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Kofi|kofi]]
 > Sur la porte, une plaque de laiton : Prof. E. Ammann, Sortilèges. À l'intérieur, de hautes fenêtres, des pupitres alignés, et sur chacun une plume blanche. Au bureau, une femme en tailleur gris remonte ses lunettes. Vous l'avez vue sur un banc, samedi, à la gare. Elle vous a vus aussi.
 **Ce qui se passe** : la professeure Ammann fait léviter des plumes. « Un sort juste vaut dix sorts forts. » Elle bat la mesure avec sa baguette, comme un chef d'orchestre. Le trio partage le cours : Mara s'est assise à la place que voulait un PJ (EV-COURS-02 du catalogue).
 **L'exercice** : faire monter la plume jusqu'à hauteur des yeux et la tenir trois secondes.
@@ -624,7 +624,7 @@ Décor : [[lieu:la cour en automne|Académie cour automne]] · [[heure:lundi 12 
 
 ## Scène 4 — Histoire de la magie
 Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · [[ambiance:après-midi poussiéreux|souvenir]] · [[heure:lundi 14 h|lundi 14:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Meylan|s-historien-magique-01]], [[pnj:Kofi|kofi]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Meylan|s-albert-meylan-01]], [[pnj:Kofi|kofi]]
 > La salle ressemble à un petit musée. Des vitrines, un cor des alpes en bois accroché au mur, et une immense tapisserie du Cervin où sept symboles brillent faiblement. Le professeur est très vieux. Il parle doucement, et la moitié de la classe dort déjà.
 **Le cours** : Meylan raconte le Cor des Alpes et le Sceau posé il y a 777 ans. Il fait réciter l'énigme : « Lait, Fromage, Temps, Argent, Vin, Roc, Air : sept flux, et un seul souffle pour les tenir. »
 **Jets** :
@@ -636,7 +636,7 @@ Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · 
 
 ## Scène 5 — La bibliothèque, le soir
 Décor : [[lieu:la bibliothèque|Bibliothèque]] · [[ambiance:soir|crepuscule]] · [[heure:lundi 19 h 30|lundi 19:30]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Monsieur Zgraggen|s-bibliothecaire-01]], [[pnj:Jonas|jonas]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Monsieur Zgraggen|s-pius-zgraggen-01]], [[pnj:Jonas|jonas]]
 > La bibliothèque est la seule pièce de l'école où les escaliers ne bougent pas. Des rangées de livres jusqu'au plafond, des lampes vertes, et un petit homme rond qui tamponne des fiches sans lever la tête. Tout au fond, à la dernière table près de la fenêtre, quelqu'un lit seul.
 **Ce qui se passe** : c'est Jonas, sans Mara ni Mattia. Il relit dans son cahier magique la leçon d'Ammann, et prend des notes très soigneusement. Si les PJ s'approchent sans agressivité, il ne part pas. Il ne parle pas beaucoup, mais il répond.
 **Ce que Jonas peut dire** (une chose par jet réussi de [[jet:CHA 12]]) : Mara a « une liste » de gens à qui parler cette année ; quelqu'un l'aide, un grand qui lui écrit, et elle ne dit pas qui ; il n'aime pas Mattia.
@@ -646,9 +646,9 @@ Décor : [[lieu:la bibliothèque|Bibliothèque]] · [[ambiance:soir|crepuscule]]
 **À fouiller** : la table de Jonas, quand il s'en va : [[objet:un sticker qu'il a dessiné à la main|s-sticker-communs-08]] (il le laisse exprès pour Laura) · le chariot des retours [[jet:INT 12]] : [[objet:un livre en retard au nom de S. Kägi|]] · le tiroir de Zgraggen [[jet:AGI 15]] : [[objet:la clé de la réserve|]].
 
 ## PNJ
-- **[[pnj:Professeure Elsbeth Ammann|s-civils-03]]**, Sortilèges, la femme en gris. *Veut* que les sorts soient propres, et savoir ce que prépare Samuel. *Parle* bas et net, bat la mesure avec sa baguette.
-- **[[pnj:Professeur Albert Meylan|s-historien-magique-01]]**, Histoire de la magie. *Veut* retrouver son chapitre et finir son livre. *Parle* lentement, s'interrompt au milieu des phrases pour se souvenir.
-- **[[pnj:Monsieur Pius Zgraggen|s-bibliothecaire-01]]**, bibliothécaire. *Veut* que les livres reviennent. *Parle* en chuchotant, même quand la salle est vide.
+- **[[pnj:Professeure Elsbeth Ammann|s-elsbeth-ammann-01]]**, Sortilèges, la femme en gris. *Veut* que les sorts soient propres, et savoir ce que prépare Samuel. *Parle* bas et net, bat la mesure avec sa baguette.
+- **[[pnj:Professeur Albert Meylan|s-albert-meylan-01]]**, Histoire de la magie. *Veut* retrouver son chapitre et finir son livre. *Parle* lentement, s'interrompt au milieu des phrases pour se souvenir.
+- **[[pnj:Monsieur Pius Zgraggen|s-pius-zgraggen-01]]**, bibliothécaire. *Veut* que les livres reviennent. *Parle* en chuchotant, même quand la salle est vide.
 - **[[pnj:Timo Gasser|timo]]**, 1re année, Pescolupi. *Veut* appartenir à quelque chose. *Parle* fort pour qu'on le remarque.
 - **[[pnj:Chiara Rossi|chiara]]**, 1re année, Barryland. *Veut* une amie. *Parle* en italien quand elle a peur.
 - **[[pnj:Jonas Brändli|jonas]]**, seul. *Veut* qu'on le laisse lire. *Parle* peu, mais ne ment pas.
@@ -683,7 +683,7 @@ Décor : [[lieu:la bibliothèque|Bibliothèque]] · [[ambiance:soir|crepuscule]]
 
 ## Scène 1 — Défense contre les forces du mal
 Décor : [[lieu:la salle de défense|Sal de défense contre les forces du mal]] · [[heure:mardi 9 h|mardi 09:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Tscharner|s-prof-defense-01]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Fabian Meier|fabian]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Tscharner|s-gian-reto-tscharner-01]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Fabian Meier|fabian]]
 > Les pupitres sont poussés contre les murs. Au milieu, des mannequins de paille portent de vieilles cloches de vache. Au fond, une vitrine contient une ombre, une vraie, qui bouge contre la vitre comme un insecte contre une lampe. Le professeur a une corde enroulée à la ceinture et une cicatrice sur la main. « Personne ne touche à la vitrine. »
 **Le cours** : Tscharner apprend à se protéger avant d'attaquer. Exercice par deux : parer un sort de bousculade lancé par un mannequin. [[jet:AGI 11]] pour parer ; +10 points pour qui protège un camarade.
 **Les sorts appris** : Bouclier d'edelweiss « Edelschild ! » ([[jet:VOL 13]]) puis Étincelle « Funko ! » ([[jet:INT 10]], 1d6). Révèle-les dans 📖 Codex. Tscharner insiste : le bouclier d'abord.
@@ -700,7 +700,7 @@ Initiative [[jet:AGI]]. Tscharner protège les élèves les plus jeunes et laiss
 
 ## Scène 2 — Cuisine magique
 Décor : [[lieu:la cuisine magique|Salle cuisine magique]] · [[heure:mardi 14 h|mardi 14:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le chef Lurati|s-ottavio-lurati-01]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]]
 > Des postes de cuisine en cuivre, un chaudron à fondue grand comme une baignoire au milieu de la salle, et des louches qui tournent toutes seules dans des casseroles vides. Le chef Lurati frappe dans ses mains. « Aujourd'hui, la base. Un fromage qui ne file pas est un fromage triste. »
 **Le cours** : réussir une fondue qui file sans brûler. Chaque PJ choisit un ingrédient secret à ajouter.
 **Le sort appris** : Réchauffe « Glüeh ! » ([[jet:INT 10]]) : retire Gelé, et un plat de Björn réchauffé rend 1 PV de plus. **La recette du jour** : Bouillon d'edelweiss (onglet 🍲 Cuisine), avec les ingrédients du panier. Björn ajoute à son livre de cuisine ce qu'il réussit.
@@ -714,7 +714,7 @@ Décor : [[lieu:la cuisine magique|Salle cuisine magique]] · [[heure:mardi 14 h
 
 ## Scène 3 — Les plumes de démonstration
 Décor : [[lieu:le couloir aux trois portes|Couloir aux trois portes]] · [[heure:mardi 17 h|mardi 17:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la professeure Ammann|s-civils-03]], [[pnj:Samuel|s-planche-0-11]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la professeure Ammann|s-elsbeth-ammann-01]], [[pnj:Samuel|s-samuel-kagi-01]]
 > En sortant de la cuisine, vous trouvez la professeure Ammann devant sa salle. Elle n'a pas l'air fâchée, elle a l'air fatiguée. « Il me manque une plume. Je n'aime pas demander ça à des élèves. Mais vous êtes les seuls à ne pas faire semblant de ne pas savoir. »
 **La quête** : retrouver la plume argentée. C'est Mattia qui l'a prise, sur ordre de Mara, qui l'a donnée à « quelqu'un qui voulait voir si elle était vraiment magique ».
 **Les pistes** :
@@ -726,7 +726,7 @@ Décor : [[lieu:le couloir aux trois portes|Couloir aux trois portes]] · [[heur
 
 ## Scène 4 — Le colis pour l'infirmerie
 Décor : [[lieu:l'infirmerie|Salle infirmerie]] · [[ambiance:soir|crepuscule]] · [[heure:mercredi 18 h|mercredi 18:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:l'Infirmière|s-infirmiere-01]], [[pnj:Samuel|s-planche-0-11]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:l'Infirmière|s-margrit-hauser-01]], [[pnj:Samuel|s-samuel-kagi-01]]
 > Samuel vous arrête dans l'escalier, une boîte en carton sous le bras. « Vous allez à l'aile ouest ? Vous pourriez déposer ça à l'infirmerie ? Je suis en retard pour ma ronde. » La boîte est légère. Elle sent la camomille et quelque chose d'autre, de plus amer.
 **Ce qui se passe** : Schwester Hauser reçoit le colis avec un grand sourire et offre un bonbon à chaque PJ. Elle demande, comme à la répartition : « Et votre baguette, elle vous obéit bien ? » Elle note la réponse. Au fond de l'infirmerie, une porte fermée à clé.
 **Jets** : identifier l'odeur amère, une herbe à mémoire [[jet:INT 15]] · voir le carnet de l'Infirmière, une liste de noms avec une colonne « flux » [[jet:AGI 14]] pour s'approcher sans être vu.
@@ -734,25 +734,25 @@ Décor : [[lieu:l'infirmerie|Salle infirmerie]] · [[ambiance:soir|crepuscule]] 
 **À fouiller** : le bocal à bonbons de l'Infirmière : [[objet:un bonbon à la camomille|]] · le chariot de soins [[jet:AGI 13]] : [[objet:une potion de soin|]] · sous la porte fermée du fond [[jet:INT 15]] : [[objet:un pétale d'edelweiss séché|]].
 
 ## Scène 5 — Samedi au village (facultative)
-Décor : [[lieu:le palier des caves|Palier des caves]] puis [[lieu:les caves d'affinage|Caves d'affinage]] puis [[lieu:le village|Village alpin]] puis [[lieu:l'épicerie|Épicerie magique]] · [[heure:samedi 14 h|samedi 14:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:le chef Lurati|s-cuisinier-09]] (au départ), [[pnj:Frau Rosmarie Inäbnit, l'épicière|]], [[pnj:Seppi|s-profs-fantomes-05]] (dans les caves)
+Décor : [[lieu:le palier des caves|Palier des caves]] puis [[lieu:la cave d'affinage du village|Cave d'affinage du village alpin]] puis [[lieu:la fromagerie|Fromagerie du village alpin]] puis [[lieu:la place|Place du village alpin]] puis [[lieu:l'épicerie|Épicerie du village alpin]] · [[heure:samedi 14 h|samedi 14:00]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le chef Lurati|s-ottavio-lurati-01]] (au départ), [[pnj:Frau Rosmarie Inäbnit, l'épicière|]], [[pnj:Seppi|s-fantomes-des-paliers-06]] (dans les caves)
 > Le chef Lurati vous tend une liste pliée en quatre et un bon de sortie signé. « Le passage des caves. Tout droit, pas à gauche. Et si l'épicière vous offre un bonbon, vous dites merci deux fois. »
-**Ce qui se passe** : Lurati envoie l'équipe du Concours chercher ce qui manque à sa cuisine, avec son budget : [[or:budget du chef, 20 Batzen|+20 Björn]]. Le couloir part du palier des caves, passe sous le lac (il goutte) et ressort au fond des caves d'affinage du village, entre les meules. Seppi le fantôme les suit et ment sur le chemin une fois sur deux.
+**Ce qui se passe** : Lurati envoie l'équipe du Concours chercher ce qui manque à sa cuisine, avec son budget : [[or:budget du chef, 20 Batzen|+20 Björn]]. Le couloir part du palier des caves, passe sous le lac (il goutte) et ressort dans la cave d'affinage du village, entre les meules. Une échelle remonte à une trappe, au fond de la fromagerie ; le fromager ne lève même pas les yeux. L'épicerie est de l'autre côté de la place, à droite. Seppi le fantôme les suit dans les caves et ment sur le chemin une fois sur deux.
 **L'épicerie** : des bocaux du sol au plafond, certains qui brillent, d'autres qui chuchotent. Frau Inäbnit pèse tout sur une balance de cuivre qui dit le prix à voix haute. Elle vend les ingrédients aux prix de la grille :
 - Lait d'alpage, farine, pommes de terre : [[or:2 Batzen|-2]] chacun · fromage d'alpage, miel de montagne, chocolat : [[or:3 Batzen|-3]] chacun.
 - Herbes des alpages, résine d'arole : [[or:4 Batzen|-4]] · baies sauvages (en saison) : [[or:3 Batzen|-3]].
 - Braise de foehn, dans un pot de grès : [[or:8 Batzen|-8]]. L'arrière-boutique (brouillard du Léman, poussière d'étoile) reste fermée aux 1re année.
 - Bougies de cire d'abeille, le paquet : [[or:5 Batzen|-5]].
 ! Ajoute les ingrédients achetés dans la Tuppermagie (onglet 🍲 Cuisine, compteurs +).
-**La commère** : Frau Inäbnit parle tout le temps. Elle se plaint qu'« un jeune homme très poli » lui achète trente bougies chaque mois, toujours en liquide, et ne dit jamais pour quoi faire. Si un PJ demande ce qu'il y a au bout de la ruelle de gauche : « Rien. Une vieille tombe. Le soldat. On n'y va pas, ça porte malheur. »
+**La commère** : Frau Inäbnit parle tout le temps. Elle se plaint qu'« un jeune homme très poli » lui achète trente bougies chaque mois, toujours en liquide, et ne dit jamais pour quoi faire. Si un PJ demande ce qu'il y a au bout de la ruelle de gauche, de l'autre côté de la place : « Rien. Une vieille tombe. Le soldat. On n'y va pas, ça porte malheur. »
 **Jets** : négocier un rabais (Delia) [[jet:CHA 13]] : −1 Batzen par article · faire décrire le jeune homme aux bougies [[jet:CHA 14]] : grand, blond, un pin de préfet · ne pas se perdre dans les caves malgré Seppi [[jet:INT 12]].
 **À fouiller** : le bocal à bonbons du comptoir (elle en offre un) : [[objet:un Ricolum|s-ricola-03]] · le carton des invendus [[jet:INT 11]] : [[objet:un paquet de 3 stickers communs abîmés|s-sticker-communs-02]] · entre deux meules, dans les caves [[jet:AGI 12]] : [[objet:un fromage oublié qui sent le Cervin|]] (fromage d'alpage pour la Tuppermagie).
 
 ## PNJ
-- **[[pnj:Professeur Gian-Reto Tscharner|s-prof-defense-01]]**, Défense. *Veut* que les élèves sachent se défendre avant d'en avoir besoin. *Parle* court, comme à la montagne. Ment mal.
-- **[[pnj:Chef Ottavio Lurati|s-cuisinier-09]]**, Cuisine magique. *Veut* gagner le Concours. *Parle* avec les mains.
-- **[[pnj:Professeure Ammann|s-civils-03]]**. *Veut* sa plume, et savoir si Mara est manipulée. *Parle* comme on rend un verdict.
-- **[[pnj:Schwester Margrit Hauser|s-infirmiere-01]]**, l'Infirmière. *Veut* (en secret) repérer les élèves au flux fort. *Parle* comme une tante gentille.
+- **[[pnj:Professeur Gian-Reto Tscharner|s-gian-reto-tscharner-01]]**, Défense. *Veut* que les élèves sachent se défendre avant d'en avoir besoin. *Parle* court, comme à la montagne. Ment mal.
+- **[[pnj:Chef Ottavio Lurati|s-ottavio-lurati-01]]**, Cuisine magique. *Veut* gagner le Concours. *Parle* avec les mains.
+- **[[pnj:Professeure Ammann|s-elsbeth-ammann-01]]**. *Veut* sa plume, et savoir si Mara est manipulée. *Parle* comme on rend un verdict.
+- **[[pnj:Schwester Margrit Hauser|s-margrit-hauser-01]]**, l'Infirmière. *Veut* (en secret) repérer les élèves au flux fort. *Parle* comme une tante gentille.
 - **[[pnj:Fabian Meier|fabian]]**, 1re année, Zurichatt. *Veut* être le premier en tout. *Parle* en défiant tout le monde.
 - **[[pnj:Mattia Rezzonico|mattia]]**. *Veut* impressionner Mara. *Parle* avant de réfléchir, et se vante ensuite.
 - **[[pnj:Frau Rosmarie Inäbnit|]]**, l'épicière du village (pas d'image pour l'instant). *Veut* tout savoir de tout le monde. *Parle* sans s'arrêter, et finit ses phrases par « mais je ne dis rien ».
@@ -783,7 +783,7 @@ Décor : [[lieu:le palier des caves|Palier des caves]] puis [[lieu:les caves d'a
 { id: 'ch1-5', kind: 'chapitre', year: 1, num: 5, text: `# Chapitre 5 — Halloween
 
 ## En bref
-- **Objectif** : le soir d'Halloween. Un banquet, une farce du trio dans la serre de nuit qui tourne mal, une plante échappée, et au matin l'edelweiss à sept pétales apparaît dans l'école.
+- **Objectif** : le soir d'Halloween. Un banquet, une farce du trio dans la serre de nuit qui tourne mal, une plante échappée, et au matin [[objet:l'edelweiss à sept pétales|s-edelweiss-a-7-petales-01]] apparaît dans l'école.
 - **Ce que les PJ doivent obtenir** : la preuve que le trio volait des edelweiss, la plante rattrapée (ou au moins repoussée), et la première vue du symbole du cercle.
 - **Durée** : une séance moyenne (3 h). Coupe après le combat si besoin : la Scène 5 peut ouvrir la séance suivante.
 - **Carton d'ouverture** : [[titre:Chapitre 5 — Halloween|Jeudi 31 octobre]]
@@ -792,7 +792,7 @@ Décor : [[lieu:le palier des caves|Palier des caves]] puis [[lieu:les caves d'a
 
 ## Scène 1 — Le banquet d'Halloween
 Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:soir de fête|crepuscule]] · [[heure:jeudi 19 h|jeudi 19:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice|s-directrice-01]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:Samuel|s-planche-0-11]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Timo|timo]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice|s-hortense-grison-01]], [[pnj:le chef Lurati|s-ottavio-lurati-01]], [[pnj:Samuel|s-samuel-kagi-01]], [[pnj:Mara|mara]], [[pnj:Mattia|mattia]], [[pnj:Jonas|jonas]], [[pnj:Timo|timo]]
 > Des bougies flottent sous le plafond, et des chauves-souris en papier battent des ailes entre elles. Il y a de la soupe de courge, des marrons chauds, et une tarte aux pommes que le chef Lurati sert lui-même. Le bruit est énorme. À la table de Pescolupi, Mara ne mange pas : elle regarde l'horloge.
 **Ce qui se passe** : une ambiance de fête. Laisse les PJ profiter. Pendant le dessert, un billet glissé sous l'assiette d'un PJ : « La professeure Bärtschi cherche des volontaires pour nourrir les plantes de nuit. Serre, 21 h. Venez à trois. » L'écriture imite celle d'un prof.
 **Jets** : voir que le billet est un faux, l'encre est encore fraîche [[jet:INT 13]] · voir Timo glisser le billet [[jet:INT 15]].
@@ -806,7 +806,7 @@ Décor : [[lieu:la serre de nuit|Serre nuit]] · [[ambiance:nuit|nuit]] · [[heu
 **Ce qui se passe** : c'est la farce. Mattia a verrouillé la porte de l'extérieur. Le plan de Mara : enfermer les PJ, qu'ils se fassent prendre par Herr Furrer après le couvre-feu, et perdre des points. Pendant ce temps, Mara et Jonas sont dans l'aile des edelweiss, au fond de la serre, avec un sac.
 **Ce qui tourne mal** : Mattia a aussi ouvert le grand pot pour faire peur. Dedans, une [[pnj:plante carnivore|]] de la professeure Bärtschi, qu'on appelle « Gloria ». Elle a faim.
 **Jets** : ouvrir la porte sans clé [[jet:INT 13]] ou [[jet:AGI 14]] · voir Mara et Jonas au fond, avec les edelweiss [[jet:INT 12]].
-**Par la vitre** : la serre donne sur le lac et, au loin, sur la lisière de la forêt. À 21 h 07, un PJ qui regarde dehors voit une tour de pierre se dessiner à l'orée de la forêt, avec une fenêtre éclairée au sommet. Une seconde, puis plus rien [[jet:INT 13]]. Ce soir d'Halloween, les flux s'agitent et le sort d'oubli vacille. Montre le décor [[lieu:la tour apparente|Tour du Cercle apparente]] le temps d'une phrase, puis reviens à la serre.
+**Par la vitre** : la serre donne sur le lac et, au loin, sur la lisière de la forêt. À 21 h 07, un PJ qui regarde dehors voit une tour de pierre se dessiner à l'orée de la forêt, avec une fenêtre éclairée au sommet. Une seconde, puis plus rien [[jet:INT 13]]. Ce soir d'Halloween, les flux s'agitent et le sort d'oubli vacille. Montre le décor [[lieu:la tour apparente|Forêt, tombe d'Ulrich et tour]] le temps d'une phrase, puis reviens à la serre.
 **À fouiller** : les champignons bleus [[jet:INT 12]] : [[objet:un champignon lumineux|]] (éclaire comme une lampe pendant une heure) · l'établi de Bärtschi : [[objet:un sécateur enchanté|]] · l'aiguille de la serre où dort une chenille [[jet:AGI 13]] : [[objet:un sticker-papillon de nuit|s-stickers-holo-04]] (Laura).
 
 ## Scène 3 — Gloria
@@ -825,7 +825,7 @@ Initiative [[jet:AGI]]. Gloria est lente, mais elle a de l'allonge.
 
 ## Scène 4 — Pris après le couvre-feu
 Décor : [[lieu:la cour de nuit|Académie cour nuit]] · [[heure:jeudi 21 h 45|jeudi 21:45]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer|s-concierge-01]], [[pnj:la professeure Bärtschi|]], [[pnj:le professeur Tscharner|s-prof-defense-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer|s-beat-furrer-01]], [[pnj:la professeure Bärtschi|s-annemarie-bartschi-01]], [[pnj:le professeur Tscharner|s-gian-reto-tscharner-01]]
 > Une lanterne, un chien qui aboie, et la voix de Herr Furrer : « Premières années. Dehors. À dix heures moins le quart. » Derrière lui, une femme ronde en robe verte court vers la serre en criant un prénom : « Gloria ! Gloria, ma belle ! »
 **Ce qui se passe** : Furrer retire 10 points par élève, sans exception. La professeure Bärtschi constate le désastre, et surtout qu'il manque une quarantaine d'edelweiss. Tscharner arrive en dernier, regarde les traces de lianes, puis les PJ.
 **Se défendre** : expliquer la farce sans dénoncer Jonas [[jet:CHA 14]]. Tscharner rend la moitié des points si les PJ ont protégé quelqu'un.
@@ -834,7 +834,7 @@ Décor : [[lieu:la cour de nuit|Académie cour nuit]] · [[heure:jeudi 21 h 45|j
 
 ## Scène 5 — Le matin de l'edelweiss
 Décor : [[lieu:le hall de la coupole|Hall de la coupole]] · [[ambiance:matin froid|hiver]] · [[heure:vendredi 7 h|vendredi 07:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice|s-directrice-01]], [[pnj:Mara|mara]], [[pnj:Samuel|s-planche-0-11]], [[pnj:la professeure Ammann|s-civils-03]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice|s-hortense-grison-01]], [[pnj:Mara|mara]], [[pnj:Samuel|s-samuel-kagi-01]], [[pnj:la professeure Ammann|s-elsbeth-ammann-01]]
 > Le lendemain, tout le monde descend plus tôt que d'habitude. Une foule s'est formée dans le hall. Sur le verre de la coupole, dessinée dans le givre, il y a une fleur. Une étoile blanche à sept pétales, grande comme une table, parfaite. Le soleil se lève derrière, et elle ne fond pas.
 **Ce qui se passe** : la directrice fait dégager le hall. Les profs se regardent. Ammann et Tscharner échangent quelques mots à voix basse. Samuel organise la circulation des élèves : « Ce n'est rien, suivez le panneau. »
 **Mara** : elle est blanche. Elle n'avait pas prévu ça. Un PJ qui l'observe voit qu'elle a peur [[jet:INT 12]]. Si un PJ lui parle seul à seule [[jet:CHA 15]], elle lâche : « On m'a dit que c'était pour une collection. »
@@ -843,9 +843,9 @@ Décor : [[lieu:le hall de la coupole|Hall de la coupole]] · [[ambiance:matin f
 **À fouiller** : le sol du hall, sous la coupole [[jet:INT 13]] : [[objet:des cristaux de givre qui ne fondent pas|]] · le panneau d'affichage : [[objet:une affiche « Sortie interdite après le couvre-feu »|]].
 
 ## PNJ
-- **[[pnj:Professeure Annemarie Bärtschi|]]**, Botanique (pas d'image pour l'instant). *Veut* sauver ses edelweiss. *Parle* avec un accent de l'Emmental, appelle ses plantes « ma belle ».
-- **[[pnj:Gloria|]]**, plante carnivore. *Veut* manger. *Parle* par claquements.
-- **[[pnj:Herr Furrer|s-concierge-01]]**. *Veut* faire respecter le couvre-feu. *Parle* en comptant.
+- **[[pnj:Professeure Annemarie Bärtschi|s-annemarie-bartschi-01]]**, Botanique (pas d'image pour l'instant). *Veut* sauver ses edelweiss. *Parle* avec un accent de l'Emmental, appelle ses plantes « ma belle ».
+- **[[pnj:Gloria|s-gloria-01]]**, plante carnivore. *Veut* manger. *Parle* par claquements.
+- **[[pnj:Herr Furrer|s-beat-furrer-01]]**. *Veut* faire respecter le couvre-feu. *Parle* en comptant.
 - **[[pnj:Mara|mara]]**. *Veut* servir celui qui lui promet la vérité. *Parle* moins que jamais après le matin de l'edelweiss.
 - **[[pnj:Jonas|jonas]]**. *Veut* que Mara arrête. Après la serre, il commence à douter d'elle.
 - **[[pnj:Timo|timo]]**. *Veut* faire partie du groupe de Mara. C'est lui qui a écrit le faux billet.
@@ -883,7 +883,7 @@ Décor : [[lieu:le hall de la coupole|Hall de la coupole]] · [[ambiance:matin f
 
 ## Scène 1 — Le Vol sous la neige
 Décor : [[lieu:le terrain de vol|Salle cours de vol]] · [[ambiance:hiver|hiver]] · [[meteo:neige|neige]] · [[heure:mercredi 9 h|mercredi 09:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la coach Imboden|s-profs-balai-01]], [[pnj:Mattia|mattia]], [[pnj:Fabian|fabian]], [[pnj:Ladina Caflisch|ladina]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la coach Imboden|s-nadia-imboden-01]], [[pnj:Mattia|mattia]], [[pnj:Fabian|fabian]], [[pnj:Ladina Caflisch|ladina]]
 > Le terrain est blanc. Les cerceaux au-dessus du lac portent des chapeaux de neige. La coach Imboden a ses lunettes sur le front et un sifflet entre les dents. « Ceux qui ont acheté un CyberBroom, levez la main. Bien. Vous allez apprendre ce que veut dire capricieux par temps froid. »
 **Le cours** : un parcours de trois cerceaux au-dessus du lac gelé. Imboden cherche des élèves pour la course de fin d'année.
 **Le sort** : Appel du balai « Bäse, chumm ! » ([[jet:AGI 10]]), utile quand un balai cale au-dessus de la glace. S'il n'est pas encore dans 📖 Codex, révèle-le maintenant.
@@ -897,7 +897,7 @@ Décor : [[lieu:le terrain de vol|Salle cours de vol]] · [[ambiance:hiver|hiver
 
 ## Scène 2 — Le courrier de décembre
 Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:hiver|hiver]] · [[heure:jeudi 7 h 30|jeudi 07:30]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-samuel-kagi-01]]
 > Les tubes de laiton crachent plus de lettres que d'habitude : les vacances approchent, les familles écrivent. Une enveloppe épaisse, crème, atterrit devant Delia, avec le logo de l'UMS.
 **Ce qui se passe** : si Delia a écrit à l'UMS au sujet de A. R., Frau Vogel répond. La lettre est polie, longue, et ne dit rien. Mais à la lumière, le papier porte un filigrane : un edelweiss à sept pétales. Si Delia n'a pas écrit, la lettre arrive quand même : une « mise à jour des conditions » du coffre n°3, avec le même filigrane.
 **Les autres lettres** : Ida écrit à Björn, en sténo. Avec les leçons de Lurati, il déchiffre : « Ne laisse personne goûter ce qu'il y a dans la Tuppermagie. Personne. » Les parents de Laura envoient une photo de son chat.
@@ -906,19 +906,18 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:hiver|hiver]] · [[
 **À fouiller** : les tubes de laiton, une lettre retombée [[jet:AGI 12]] : [[objet:une carte de Noël sans signature avec sept traits dorés|]] · la table de Björn : [[objet:une Tuppermagie de rösti envoyée par Ida|s-rosti-01]].
 
 ## Scène 2 bis — Le marché de Noël du village (facultative)
-Décor : [[lieu:le village sous la neige|Village alpin]] · [[ambiance:hiver|hiver]] · [[meteo:neige|neige]] · [[heure:samedi 15 h|samedi 15:00]], puis [[lieu:la lisière|Tour du Cercle cachée]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Frau Inäbnit|]], [[pnj:Herr Furrer|s-concierge-01]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]]
+Décor : [[lieu:la place sous la neige|Place du village alpin]] · [[ambiance:hiver|hiver]] · [[meteo:neige|neige]] · [[heure:samedi 15 h|samedi 15:00]], puis [[lieu:la ruelle de gauche|Ruelle de gauche du village alpin]] et [[lieu:la lisière|Forêt, tombe d'Ulrich (tour cachée)]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Frau Inäbnit, l'épicière|]], [[pnj:Herr Furrer|s-beat-furrer-01]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]]
 > Le samedi avant les vacances, toute l'école traverse le lac gelé à pied, derrière Herr Furrer. Le village sent le vin chaud et la cannelle. Des chalets de bois sur la place, des bougies dans toutes les fenêtres, et une crèche dont les moutons bêlent pour de vrai.
-**Ce qui se passe** : une après-midi libre au marché. L'épicière tient un stand de miel et de biscuits. Björn trouve le miel de montagne pour sa cuisine ([[or:3 Batzen|-3]]). Les PJ peuvent faire leurs cadeaux de Noël : chocolats ([[or:6 Batzen|-6]]), un paquet de stickers ([[or:10 Batzen|-10]]), une écharpe tricotée ([[or:40 Batzen|-40]]).
-**La tombe sans neige** : au bout de la ruelle de gauche, là où la lumière brillait le soir de l'arrivée, il n'y a qu'une clairière de ronces sous la neige. Et une pierre, seule, debout, où la neige ne tient pas. L'inscription, en vieux bernois : « Hie lit Ulrich von Tobel. Er hielt die Tür. »
-**Jets** : traduire l'inscription (Ici repose Ulrich von Tobel. Il a tenu la porte.) [[jet:INT 13]] · sentir que la clairière est trop grande, que le regard glisse sur quelque chose [[jet:VOL 15]] · voir des traces de pas qui s'arrêtent net au milieu de la clairière [[jet:INT 14]].
+**Ce qui se passe** : une après-midi libre au marché. L'épicière tient un stand de miel et de biscuits devant sa boutique. Björn trouve le miel de montagne pour sa cuisine ([[or:3 Batzen|-3]]). Les PJ peuvent faire leurs cadeaux de Noël : chocolats ([[or:6 Batzen|-6]]), un paquet de stickers ([[or:10 Batzen|-10]]), une écharpe tricotée ([[or:40 Batzen|-40]]). La boulangerie de la rue gourmande vend des biscômes ([[or:4 Batzen|-4]]).
+**La tombe sans neige** : au bout de la ruelle de gauche, là où la lumière brillait le soir de l'arrivée, il n'y a qu'une clairière de ronces sous la neige, un panneau de bois illisible, et une pierre moussue où la neige ne tient pas. Une épée rouillée y est plantée jusqu'à la garde. L'inscription, en vieux bernois : « Hie lit Ulrich von Tobel. Er hielt die Tür. »
+**Jets** : traduire l'inscription (Ici repose Ulrich von Tobel. Il a tenu la porte.) [[jet:INT 13]] · sentir que la clairière est trop grande, que le regard glisse sur quelque chose [[jet:VOL 15]] · voir des traces de pas qui s'arrêtent net au milieu de la clairière [[jet:INT 14]] · arracher l'épée : impossible, elle ne bouge pas d'un cheveu.
 ! La tour est là, cachée. Ne la montre pas. Le Déverrouillage et l'Écho du passé ne marchent pas encore ici : il faut connaître l'histoire de la tour (2e année). Un Écho du passé tenté sur la tombe montre seulement une porte, et une main qui la tient.
 **Ulrich** : si les PJ parlent de la tombe au fantôme d'Ulrich, sur le palier de l'étage 1, il se tait pour la première fois. Puis : « On ne parle pas des morts devant eux. Revenez quand vous saurez compter. » Il disparaît jusqu'au chapitre suivant.
 **À fouiller** : sous le stand de l'épicière : [[objet:un biscuit de Noël en forme d'edelweiss à sept pétales|]] (elle en vend « à la demande d'un client ») · au pied de la tombe [[jet:INT 12]] : [[objet:une bougie à moitié brûlée, encore tiède|]] · une branche basse à la lisière [[jet:AGI 13]] : [[objet:une plume grise, longue comme un avant-bras|]] (une plume de Veilleur : le peuple oiseau observe).
-
 ## Scène 3 — La bibliothèque, la nuit
 Décor : [[lieu:la bibliothèque de nuit|Bibliothèque]] · [[ambiance:obscurité|sombre]] · [[heure:jeudi 22 h|jeudi 22:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Monsieur Zgraggen|s-bibliothecaire-01]], [[pnj:Herr Furrer|s-concierge-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Monsieur Zgraggen|s-pius-zgraggen-01]], [[pnj:Herr Furrer|s-beat-furrer-01]]
 > La nuit, la bibliothèque n'est plus la même pièce. Les lampes vertes sont éteintes, il ne reste que la lune à travers les hautes fenêtres. Les livres chuchotent entre eux quand on passe. Tout au fond, la porte de la réserve, que vous avez vue le premier lundi.
 **Pourquoi y aller** : le chapitre arraché de Meylan. Si les PJ hésitent, Meylan lui-même leur glisse, à la fin d'un cours : « Si j'avais votre âge et vos jambes, j'irais voir dans la réserve. La nuit, Zgraggen dort. »
 **La réserve** : trois étagères, des livres enchaînés. Il faut trouver le bon.
@@ -936,11 +935,11 @@ Décor : [[lieu:le passage secret|Passage secret]] puis [[lieu:le carrefour sout
 **Jonas** (seulement s'il est devenu un allié) : il est déjà là, une lampe à la main. Il a suivi Mara la semaine dernière jusqu'à ce carrefour. « Elle cherchait la même chose que vous. Elle ne l'a pas trouvée. »
 **Jets** : trouver la niche [[jet:INT 13]] · comprendre que la porte aux sept rainures mène au donjon [[jet:INT 15]].
 Coche l'événement « Les PJ trouvent un premier passage secret sur le plan ».
-**À fouiller** : les marches de l'escalier, une marche creuse [[jet:INT 13]] : [[objet:une carte CFZ d'un ancien élève, 1985|s-carte-cff-08]] · le carrefour : [[objet:la lampe de Jonas|]] (s'il est là) · la porte aux sept rainures, la poussière au pied [[jet:INT 14]] : des traces de pas récentes, en pointure de grand.
+**À fouiller** : les marches de l'escalier, une marche creuse [[jet:INT 13]] : [[objet:une carte CFZ d'un ancien élève, 1985|s-carte-cff-01]] · le carrefour : [[objet:la lampe de Jonas|]] (s'il est là) · la porte aux sept rainures, la poussière au pied [[jet:INT 14]] : des traces de pas récentes, en pointure de grand.
 
 ## Scène 5 — Le chapitre
 Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · [[heure:lundi 14 h|lundi 14:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Meylan|s-historien-magique-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le professeur Meylan|s-albert-meylan-01]]
 > Meylan prend les pages avec des mains qui tremblent. Il les pose sur la tapisserie du Cervin, et les sept symboles brillent un peu plus fort. Il lit longtemps sans rien dire.
 **Ce que dit le chapitre** (à lire aux joueurs) :
 > « Le Sceau ne tient pas tout seul. Il tient par sept symboles, un par flux, que les gardiens d'alors ont cachés aux quatre coins du pays, pour que personne ne puisse les réunir. Qui les réunit tient le Cor ; qui tient le Cor tient les flux. Ceux qui portaient la fleur à sept pétales le savaient. Ils ont essayé une fois. Ils essaieront encore. »
@@ -951,7 +950,7 @@ Décor : [[lieu:la salle d'histoire de la magie|Salle histoire de la magie]] · 
 
 ## Scène 6 — La certification de Noël
 Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:hiver|hiver]] · [[heure:vendredi 9 h|vendredi 09:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la professeure Ammann|s-civils-03]], [[pnj:le professeur Tscharner|s-prof-defense-01]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:la coach Imboden|s-profs-balai-01]], [[pnj:le professeur Meylan|s-historien-magique-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la professeure Ammann|s-elsbeth-ammann-01]], [[pnj:le professeur Tscharner|s-gian-reto-tscharner-01]], [[pnj:le chef Lurati|s-ottavio-lurati-01]], [[pnj:la coach Imboden|s-nadia-imboden-01]], [[pnj:le professeur Meylan|s-albert-meylan-01]]
 > Le dernier vendredi avant les vacances, les tables de la Grande salle ont été poussées. À la place, cinq pupitres, un par matière, et derrière chacun un prof qui a l'air de s'ennuyer, ou de s'amuser. Un sablier par élève.
 **L'épreuve** : chaque PJ choisit une matière de l'année et passe une épreuve courte devant son prof. Jet de [[jet:13]] : d20 + la stat indiquée + ses étoiles (3 au plus).
 - **Sortilèges** (Ammann) : faire léviter une plume dans un courant d'air [[jet:INT 13]].
@@ -965,10 +964,10 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:hiver|hiver]] · [[
 **À fouiller** : le pupitre de Meylan, sous les copies : [[objet:un sujet d'examen de 1985, corrigé à l'encre rouge|]] · la table des boissons : [[objet:un chocolat chaud du foehn|]].
 
 ## PNJ
-- **[[pnj:Coach Nadia Imboden|s-profs-balai-01]]**, Vol sur balai. *Veut* une équipe qui gagne. *Parle* comme une entraîneuse, avec un sifflet.
+- **[[pnj:Coach Nadia Imboden|s-nadia-imboden-01]]**, Vol sur balai. *Veut* une équipe qui gagne. *Parle* comme une entraîneuse, avec un sifflet.
 - **[[pnj:Ladina Caflisch|ladina]]**, 1re année, Zurichatt. *Veut* voler mieux que son grand frère. *Parle* romanche quand elle jure.
 - **[[pnj:Frau Vogel|s-employes-de-gare-02]]** (par lettre). *Veut* qu'on arrête de demander. *Écrit* sur un papier qui la trahit.
-- **[[pnj:Professeur Meylan|s-historien-magique-01]]**. *Veut* qu'on garde le secret. *Parle* comme s'il avait peur pour la première fois.
+- **[[pnj:Professeur Meylan|s-albert-meylan-01]]**. *Veut* qu'on garde le secret. *Parle* comme s'il avait peur pour la première fois.
 - **[[pnj:Jonas|jonas]]**. *Veut* comprendre ce que fait Mara. *Parle* plus qu'avant, si les PJ l'ont aidé dans la serre.
 
 ## Déclencheurs
@@ -1005,14 +1004,14 @@ Décor : [[lieu:la Grande salle|Grande salle]] · [[ambiance:hiver|hiver]] · [[
 
 ## Scène 0 — Les Examens
 Décor : [[lieu:la Grande salle|Grande salle]] · [[heure:lundi 9 h|lundi 09:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la professeure Ammann|s-civils-03]], [[pnj:le professeur Meylan|s-historien-magique-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la professeure Ammann|s-elsbeth-ammann-01]], [[pnj:le professeur Meylan|s-albert-meylan-01]]
 > La semaine des Examens, l'école se tait. On entend les plumes gratter, les sabliers couler, et parfois un élève qui soupire trop fort.
 **L'épreuve** : comme à Noël. Chaque PJ choisit une matière (une autre, ou celle qu'il a ratée) et passe un jet de [[jet:13]] : d20 + la stat de l'épreuve + ses étoiles (3 au plus). Réussie : +0,5 niveau (niveau 2 si les deux certifications sont passées), notée sur la fiche.
 ! Les Examens peuvent aussi se jouer en accéléré, un jet par PJ, si la séance est longue.
 
 ## Scène 1 — Le Concours de Fondue Étudiante
 Décor : [[lieu:la cuisine magique|Salle cuisine magique]] · [[heure:vendredi 18 h|vendredi 18:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:le chef Lurati|s-cuisinier-09]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]], [[pnj:les juges|s-civils-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le chef Lurati|s-ottavio-lurati-01]], [[pnj:Kofi|kofi]], [[pnj:Noémie|noemie]], [[pnj:les juges|s-civils-01]]
 > Quatre équipes, quatre caquelons, trois juges venus de Fribourg, de Lugano et du Valais. Le chef Lurati ne tient pas en place. « Pas de panique. Personne ne panique. Moi, je panique pour tout le monde. »
 **L'épreuve** : trois manches, en équipe. Les autres PJ peuvent aider en cuisine ou en salle.
 **Les plats** : la Fondue moitié-moitié ([[jet:INT 16]] dans le livre de cuisine) pour la finale ; l'Assiette valaisanne d'Ida si Björn a déchiffré la page et qu'il a le vin du Valais. Les portions gagnantes vont dans la Tuppermagie (bouton « Ranger »).
@@ -1026,7 +1025,7 @@ Deux réussites sur trois : l'équipe gagne. Lurati pleure.
 
 ## Scène 2 — La course de balais
 Décor : [[lieu:le lac|Lac suisse]] · [[ambiance:plein soleil|normal]] · [[heure:samedi 10 h|samedi 10:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la coach Imboden|s-profs-balai-01]], [[pnj:Mattia|mattia]], [[pnj:Fabian|fabian]], [[pnj:Ladina|ladina]], [[pnj:Samuel|s-planche-0-11]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la coach Imboden|s-nadia-imboden-01]], [[pnj:Mattia|mattia]], [[pnj:Fabian|fabian]], [[pnj:Ladina|ladina]], [[pnj:Samuel|s-samuel-kagi-01]]
 > Toute l'école est sur la rive. Des drapeaux de quatre couleurs claquent au vent. Le parcours fait trois fois le tour du lac, avec un passage sous le ponton et une boucle autour de la tour d'astronomie. Samuel, au micro, commente : il connaît le nom de tout le monde.
 **La course** : trois tours. Pour chaque tour, un jet par PJ en course ; le total des réussites donne la place.
 - Tour 1, le départ et le ponton : [[jet:AGI 12]].
@@ -1072,7 +1071,7 @@ Initiative [[jet:AGI]]. Le trio a progressé pendant l'année.
 
 ## Scène 5 — Le bureau de la directrice
 Décor : [[lieu:le bureau de la directrice|Bureau de la directrice]] · [[heure:dimanche 10 h|dimanche 10:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice Grison|s-directrice-01]], [[pnj:la professeure Ammann|s-civils-03]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la directrice Grison|s-hortense-grison-01]], [[pnj:la professeure Ammann|s-elsbeth-ammann-01]]
 > Le bureau est tout en haut d'une tour. Des livres jusqu'au plafond, des portraits d'anciens directeurs qui font semblant de dormir, et un grand cor des alpes accroché au mur. La directrice ne vous fait pas asseoir tout de suite.
 **Ce qui se passe** : la directrice sait que les PJ étaient dans le donjon. Elle ne retire aucun point. Elle demande ce qu'ils ont vu, et elle écoute jusqu'au bout. Samuel a fait son rapport avant eux : il dit avoir « trouvé des élèves égarés ».
 **La mission d'été** : « Cet été, si vos montres s'arrêtent, même une minute, écrivez-moi. Pas à vos parents, pas à la banque. À moi. » Elle ne dit pas pourquoi.
@@ -1082,7 +1081,7 @@ Décor : [[lieu:le bureau de la directrice|Bureau de la directrice]] · [[heure:
 
 ## Scène 6 — Le quai du retour
 Décor : [[lieu:la Grande salle|Grande salle]] puis [[lieu:le quai 35,5|Quai 35,5]] · [[ambiance:fin de journée|crepuscule]] · [[heure:samedi 16 h|samedi 16:00]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-planche-0-11]], [[pnj:Jonas|jonas]], [[pnj:Mara|mara]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel|s-samuel-kagi-01]], [[pnj:Jonas|jonas]], [[pnj:Mara|mara]]
 > Le banquet de fin d'année, la coupe des maisons, les bagages. Samuel reçoit sa Maturité devant toute l'école, avec la mention la plus haute. Il fait un petit discours sur la confiance. Tout le monde applaudit.
 **La coupe des maisons** : fais le total. La maison gagnante reçoit la coupe ; la directrice lit les points cachés avant d'annoncer le résultat.
 **Sur le quai de Bâle** : Mara passe devant les PJ sans un mot. Jonas, lui, s'arrête : « L'année prochaine, je m'assois avec vous en Défense. Si vous voulez. »
@@ -1093,11 +1092,11 @@ Décor : [[lieu:la Grande salle|Grande salle]] puis [[lieu:le quai 35,5|Quai 35,
 **À fouiller** : la Grande salle, sous la table après le banquet : [[objet:une Tuppermagie de cordon bleu|s-cordon-bleu-02]] · le quai, la poubelle près du mur [[jet:INT 12]] : [[objet:la clé à sept lames de Mara, brisée|]].
 
 ## PNJ
-- **[[pnj:Chef Lurati|s-cuisinier-09]]**. *Veut* gagner, enfin. *Parle* en tessinois quand il gagne.
-- **[[pnj:Coach Imboden|s-profs-balai-01]]**. *Veut* savoir qui a saboté le balai. *Parle* peu, regarde la tribune.
+- **[[pnj:Chef Lurati|s-ottavio-lurati-01]]**. *Veut* gagner, enfin. *Parle* en tessinois quand il gagne.
+- **[[pnj:Coach Imboden|s-nadia-imboden-01]]**. *Veut* savoir qui a saboté le balai. *Parle* peu, regarde la tribune.
 - **[[pnj:Mara Zwahlen|mara]]**. *Veut* le dossier de son père. Comprend, ce soir-là, qu'on lui a menti. *Parle* très calmement, même en perdant.
-- **[[pnj:Samuel Kägi|s-planche-0-11]]**. *Veut* la montre, et que personne ne pense à lui. *Parle* comme le meilleur élève de l'école, ce qu'il est.
-- **[[pnj:La directrice Grison|s-directrice-01]]**. *Veut* préparer les PJ sans les mettre en danger. *Parle* en donnant des consignes qui ressemblent à des conseils.
+- **[[pnj:Samuel Kägi|s-samuel-kagi-01]]**. *Veut* la montre, et que personne ne pense à lui. *Parle* comme le meilleur élève de l'école, ce qu'il est.
+- **[[pnj:La directrice Grison|s-hortense-grison-01]]**. *Veut* préparer les PJ sans les mettre en danger. *Parle* en donnant des consignes qui ressemblent à des conseils.
 - **[[pnj:Jonas Brändli|jonas]]**. *Veut* changer de camp, doucement. *Parle* à voix basse, mais il parle.
 
 ## Déclencheurs
@@ -1141,26 +1140,31 @@ Ambiance détendue et aventureuse : on sort de l'école. Adversaire : **Ozrik**,
 - [ ] Final : démasquer Ozrik et soigner l'Ent. Le Roc a disparu.
 
 ## La tour du Cercle : la découverte
-! La tour se trouve cette année, pas plus. Trois pierres, trois épreuves, environ une par trimestre. Le sous-sol reste fermé jusqu'en 3e année.
-- [ ] **Ouvrir la tour** : il faut connaître son histoire. Ulrich, sur son palier, finit par la raconter à qui lui apporte la bougie trouvée sur sa tombe, ou à qui lui dit qu'il croit au chiffre douze. Avec l'histoire, l'Écho du passé « Cuimhne ! » lancé sur la tombe montre la nuit de 1515, et la tour apparaît : passe du décor [[lieu:tour cachée|Tour du Cercle cachée]] au décor [[lieu:tour apparente|Tour du Cercle apparente]].
-- [ ] **Le rez-de-chaussée** ([[lieu:rez-de-chaussée|Tour rez-de-chaussée]]) : des chaises en cercle, trente bougies, des pins à l'edelweiss oubliés, une carte de la forêt où les ruines sont entourées (le lien avec Ozrik). Trois portes d'ascenseur de couleur, chacune avec un socle vide. Le cercle vient ici le jeudi soir : si les PJ restent, ils doivent se cacher ([[jet:AGI 13]]) et entendent une voix qu'ils connaissent dire « suivez le panneau ».
-- [ ] **La pierre verte** (automne) : chez les Veilleurs. La doyenne la garde dans le nid de son grand-duc. Elle ne la donne qu'à ceux qui ont aidé un arbre vivant (voir la forêt, plus bas). Ouvre l'étage 1 ([[lieu:étage vert|Tour étage 1]]) : la salle d'armes d'Ulrich, sa hallebarde ([[objet:la hallebarde d'Ulrich|]], +1 aux jets pour tenir une porte ou un passage), son journal.
-- [ ] **La pierre bleue** (hiver) : au fond du lac, sous la septième lumière vue le soir de l'arrivée. Plonger de nuit dans l'eau glacée ([[jet:VOL 14]]), avec Réchauffe « Glüeh ! » pour ne pas geler, ou du brouillard du Léman pour respirer. Ouvre l'étage 2 ([[lieu:étage bleu|Tour étage 2]]) : les archives des Gardiens et la carte à demi brûlée des cachettes.
-- [ ] **La pierre rouge** (printemps) : l'épreuve de la vérité. Elle se forme sur la tombe quand Ulrich dit enfin, devant témoins, le vrai chiffre : « Ils étaient douze. Et j'ai tenu. » Il faut l'aider à finir ce qu'il a laissé en plan : faire graver le chiffre sur sa tombe ([[jet:CHA 14]] avec le tailleur de pierre du village), ou le faire applaudir par toute la Grande salle. Ouvre l'étage 3 ([[lieu:étage rouge|Tour étage 3]]) : le sommet face au Cervin, et le plan gravé au sol qui montre un niveau sous la tour.
-- [ ] **Le prix** : chaque pierre posée ouvre aussi l'étage au cercle. Si les PJ laissent la pierre bleue dans son socle, le cercle copie la carte des archives, et c'est ainsi qu'Ozrik trouve les ruines du Roc. Si les PJ emportent la pierre à chaque fois, le cercle cherche plus longtemps (le Roc tombe quand même, mais au dernier chapitre).
-
+! La tour se trouve cette année, avec trois pierres sur cinq. Les pierres orange et rouge, et le sous-sol, attendent la 3e année.
+- [ ] **Ouvrir la tour** (rentrée) : il faut connaître son histoire. Ulrich, sur son palier, finit par la raconter à qui lui apporte la bougie trouvée sur sa tombe, ou à qui lui dit qu'il croit au chiffre douze. Avec l'histoire, l'Écho du passé « Cuimhne ! » lancé sur la tombe montre la nuit de 1515, et la tour apparaît : passe du décor [[lieu:tour cachée|Forêt, tombe d'Ulrich (tour cachée)]] au décor [[lieu:tour apparente|Forêt, tombe d'Ulrich et tour]]. La porte n'est pas fermée : Ulrich l'a tenue, personne ne l'a jamais reprise.
+- [ ] **Le rez-de-chaussée** ([[lieu:rez-de-chaussée|Tour, rez-de-chaussée]]) : une salle ronde, un grand tapis, l'ascenseur violet avec son socle vide. Des bougies neuves, comme celles de l'épicerie, posées au bord du tapis. Parfois, la nuit, on entend des voix sous le plancher [[jet:INT 14]]. Ne dis pas d'où.
+- [ ] **La pierre violette** (automne) : dans la tombe. L'épée d'Ulrich se laisse arracher par qui a entendu son histoire et la répète devant la pierre [[jet:VOL 13]]. Dans le creux, sous la garde : la pierre violette. Ouvre le [[lieu:1er étage|Tour, 1er étage (pièce de vie)]] : la paillasse d'Ulrich, son journal, [[objet:l'épée d'Ulrich|]] (+1 aux jets pour tenir une porte ou un passage).
+- [ ] **La pierre bleue** (hiver) : au fond du lac, sous la septième lumière vue le soir de l'arrivée. Plonger de nuit dans l'eau glacée ([[jet:VOL 14]]), avec Réchauffe « Glüeh ! » pour ne pas geler. Ouvre le [[lieu:2e étage|Tour, 2e étage (bibliothèque)]] : les archives des Gardiens et la carte à demi brûlée des cachettes.
+- [ ] **La pierre verte** (printemps) : chez les Veilleurs du village suspendu. Le chef grand-duc la garde dans le nid de son oiseau, et ne la donne qu'à ceux qui ont aidé un arbre vivant (voir la forêt, plus bas). Ouvre le [[lieu:3e étage|Tour, 3e étage (atelier)]], où l'on comprend où chercher les deux dernières pierres.
+- [ ] **Le prix** : la carte de la bibliothèque. Si les PJ la recopient et la laissent traîner (dans le cahier, à l'école), le cercle la vole, et c'est ainsi qu'Ozrik trouve les ruines du Roc. S'ils la cachent bien, le cercle cherche plus longtemps : le Roc tombe quand même, mais au dernier chapitre.
 ## La forêt et le village suspendu
-! Décor provisoire : [[lieu:village suspendu|Village suspendu]]. Les autres décors de forêt sont déjà sur la table.
-- **Le chemin** : [[lieu:entrée|Forêt entrée]] (à gauche, la forêt ; à droite, la lisière jusqu'à la tour) → [[lieu:chemin droit|Forêt chemin droit]] → [[lieu:croisée|Forêt chemin en croix]]. À la croisée : à gauche les [[lieu:ruines|Forêt ruine]] (les gobelins d'Ozrik, le Roc), tout droit le [[lieu:carrefour|Forêt hub 2]], à droite le [[lieu:plan d'eau|Forêt plan d'eau]] puis la [[lieu:tombe oubliée|Forêt tombe oubliée]]. Du carrefour : le [[lieu:totem|Forêt totem]] (la frontière des Veilleurs, marquée de plumes), puis le [[lieu:grand arbre|Forêt grand arbre]]. Le village suspendu est dans ses branches : on y monte par une échelle de cordes que les Veilleurs descendent, ou pas. Plus loin, l'[[lieu:autel|Forêt autel magique]] et les clairières des gardiens ([[lieu:boss|Forêt boss gardien]]), où vit l'Ent.
-- **Les Veilleurs**, le peuple oiseau : des humains liés aux oiseaux qui nichent dans les arbres vivants (page Campagne). Ils sont une quarantaine.
-  - **[[pnj:Hulda, la doyenne|]]**, liée au grand-duc. Presque chouette : des yeux ronds et dorés, un manteau de plumes qui ne s'enlève plus. *Veut* sauver l'Ent. *Parle* peu, en ululant entre les mots, et se souvient de la nuit d'Ulrich par les yeux de son oiseau, vieux de cent ans et fils d'oiseaux qui l'ont vue.
-  - **[[pnj:Elia Holderegger|]]**, 12 ans, élève de 2e année à l'école, le premier Veilleur à y venir. Une plume grise derrière l'oreille, qu'il cache sous un bonnet. *Veut* rester humain, et ne sait pas comment le dire à sa grand-mère, Hulda. *Parle* comme un élève normal, sauf qu'il imite les oiseaux sans s'en rendre compte. Il peut devenir un ami des PJ dès la rentrée.
-  - **[[pnj:Gion, le guetteur|]]**, lié aux chocards. *Veut* chasser les gobelins de la forêt. *Parle* en criant, toujours pressé, et jette des cailloux depuis les branches.
-- **Les épreuves de confiance** (pour la pierre verte) : soigner un arbre que les gobelins ont entaillé (Croissance « Wahs ! » ou de la résine d'arole), rendre à un chocard son nid volé par les gobelins, ou protéger Elia quand sa métamorphose se déclenche devant toute l'école.
-- **Ce qu'ils apprennent aux PJ** : deux sorts, à révéler dans 📖 Codex. Appel des nicheurs « Vogelruef ! » (Soins aux créatures, niveau 2) et Plumage « Federchleid ! » (Métamorphose, niveau 2,5).
-- **Ce qu'ils donnent** : des plumes (ingrédient), de la résine d'arole, et surtout des yeux partout dans la forêt. Un Veilleur ami prévient d'une embuscade gobeline (le MJ annule un effet de surprise par chapitre).
-- **Le lien avec l'intrigue** : les gobelins d'Ozrik creusent les ruines et entaillent les arbres vivants ; l'Ent se corrompt ; les oiseaux s'en vont ; les métamorphoses des Veilleurs se bloquent à mi-chemin. Les Veilleurs ont vu les gens en gris entrer dans la tour, et Samuel payer Ozrik au pied du totem.
-
+- **Le chemin, de la lisière au village suspendu** :
+  - [[lieu:l'entrée de la forêt|Forêt entrée]] : à droite, la lisière mène à la tour ; tout droit, le [[lieu:chemin droit|Forêt chemin droit]] jusqu'à la [[lieu:croisée|Forêt chemin en croix]].
+  - À la croisée, à gauche : le [[lieu:chemin en L|Forêt L]] puis les [[lieu:ruines|Forêt ruine]] (les gobelins d'Ozrik, le Roc). À droite : le [[lieu:plan d'eau|Forêt plan d'eau]], puis la [[lieu:tombe oubliée|Forêt tombe oubliée]] et l'[[lieu:impasse|Forêt impasse]]. Tout droit : le [[lieu:carrefour|Forêt hub 2]].
+  - Du carrefour : le [[lieu:totem|Forêt totem]], couvert de plumes. C'est la frontière des Veilleurs ; on ne la passe pas sans être vu. Puis le [[lieu:chemin en T|Forêt T]] : à gauche le [[lieu:grand arbre|Forêt grand arbre]] et la [[lieu:clairière du village suspendu|Clairière du village suspendu]], à droite l'[[lieu:autel|Forêt autel magique]] et les clairières des gardiens ([[lieu:gardien|Forêt boss gardien]]), où vivent les Ents.
+  - Le village : de la clairière, une échelle de cordes (que les Veilleurs descendent, ou pas) monte à la [[lieu:place|Village suspendu, place]]. On traverse le grand arbre pour arriver au [[lieu:marché|Village suspendu, marché]]. Du marché, le pont de gauche mène au [[lieu:quartier des cocons|Village suspendu, quartier des cocons]] et à ses maisons ([[lieu:maison 1|Village suspendu, maison 1]], [[lieu:la vannière|Village suspendu, maison 2 (vannière)]], [[lieu:le mage du vent|Village suspendu, maison 3 (mage du vent)]]). Le pont de droite mène à la pépinière d'arbres vivants (décor à venir). Pas de pont au nord.
+- **Les Veilleurs**, le peuple oiseau (page Campagne). Une quarantaine en tout, dont :
+  - **[[pnj:le chef grand-duc|s-chef-grand-duc-01]]**, le doyen. Presque hibou : des yeux ronds et dorés, un manteau de plumes qui ne s'enlève plus. *Veut* sauver les Ents. *Parle* peu, en ululant entre les mots. Il garde la pierre verte.
+  - **[[pnj:le gardien des récits|s-gardien-des-recits-corbeau-01]]**, lié aux corbeaux. *Veut* qu'on écoute jusqu'au bout. *Sait* la nuit d'Ulrich, racontée par les corbeaux depuis 1515 : il confirme qu'ils étaient douze.
+  - **[[pnj:le gardien des ponts|s-gardien-des-ponts-01]]**, lié à l'aigle royal. *Veut* qu'aucun étranger ne passe. Il décide qui monte. *Parle* en ordres brefs.
+  - **[[pnj:l'éclaireur|s-eclaireur-faucon-pelerin-01]]**, lié au faucon pèlerin. *Veut* chasser les gobelins de la forêt. *Parle* vite, toujours pressé. C'est lui qu'on croise en premier, et lui qui prévient des embuscades.
+  - **[[pnj:la messagère|s-messagere-hirondelle-01]]**, liée à l'hirondelle. Elle fait l'aller-retour avec le village alpin, et c'est elle qui laisse des plumes grises aux fenêtres de l'école.
+  - **[[pnj:la marchande|s-marchande-geai-01]]**, liée au geai : troc au marché (plumes, résine d'arole, baies) contre du chocolat et des nouvelles. **[[pnj:la vannière|s-vanniere-mesange-01]]** (mésange) : paniers et nids. **[[pnj:la cultivatrice|s-cultivatrice-pic-epeiche-01]]** (pic épeiche) : elle soigne l'écorce des arbres vivants. **[[pnj:le mage du vent|s-mage-du-vent-harfang-01]]** (harfang) : il enseigne le Plumage. **[[pnj:le soigneur|s-soigneur-rougegorge-01]]** (rougegorge) : il soigne aussi les élèves, contre un service.
+  - **[[pnj:Elia Holderegger|]]**, 12 ans, élève de 2e année à l'école, le premier Veilleur à y venir (pas d'image pour l'instant). Le petit-fils du chef grand-duc. Une plume grise derrière l'oreille, qu'il cache sous un bonnet. *Veut* rester humain, et ne sait pas comment le dire à son grand-père. *Parle* comme un élève normal, sauf qu'il imite les oiseaux sans s'en rendre compte. Il peut devenir un ami des PJ dès la rentrée, et c'est lui qui les guide jusqu'au totem.
+- **Les épreuves de confiance** (pour la pierre verte) : soigner un arbre que les gobelins ont entaillé (avec la cultivatrice, Croissance « Wahs ! » ou de la résine d'arole), rendre à la vannière un nid volé par les gobelins, ou protéger Elia quand sa métamorphose se déclenche devant toute l'école.
+- **Ce qu'ils apprennent aux PJ** : deux sorts, à révéler dans 📖 Codex. Appel des nicheurs « Vogelruef ! » (Soins aux créatures, niveau 2, la messagère) et Plumage « Federchleid ! » (Métamorphose, niveau 2,5, le mage du vent).
+- **Ce qu'ils donnent** : des plumes (ingrédient), de la résine d'arole, des baies, et surtout des yeux partout dans la forêt. Un Veilleur ami prévient d'une embuscade gobeline (le MJ annule un effet de surprise par chapitre).
+- **Le lien avec l'intrigue** : les gobelins d'Ozrik creusent les ruines et entaillent les arbres vivants ; l'Ent se corrompt ; les oiseaux s'en vont ; les métamorphoses des Veilleurs se bloquent à mi-chemin. L'éclaireur a vu Samuel payer Ozrik au pied du totem.
 ## Les cours de l'année
 Sortilèges, Potions, Soins aux créatures magiques, Botanique, Métamorphose.
 ` },
@@ -1177,16 +1181,16 @@ La peur monte, en filigrane. Adversaire : la **Chimère**, née du flux qui s'é
 - [ ] Des élèves disparaissent une nuit et reviennent sans souvenir (tous passés par l'infirmerie).
 - [ ] L'affaire du père de Mara refait surface ; Mara découvre que le cercle l'a utilisée.
 - [ ] Vin : volé dans les vignes du Valais, Ida est blessée. Le Sceau se brise.
-- [ ] Le sous-sol de la tour du cercle s'ouvre (voir plus bas).
-- [ ] Final : la Chimère dans la Chambre de l'écho, sous la tour, ou [[lieu:au fond du lac|Lac nuit]]. L'élève libéré répète « suivez le panneau » : Samuel est démasqué. L'Infirmière tombe.
+- [ ] La trappe de la tour du cercle s'ouvre sur son sous-sol (voir plus bas).
+- [ ] Final : la Chimère dans le sous-sol de la tour, ou [[lieu:au fond du lac|Lac nuit]]. L'élève libéré répète « suivez le panneau » : Samuel est démasqué. L'Infirmière tombe.
 
-## La tour : la salle du sous-sol
-! Le sous-sol ne s'ouvre que cette année. C'est là que le cercle guide la Chimère.
-- [ ] **Le tunnel** : Gottlieb, le fantôme des caves, jure que « ils creusent sous les meules ». Le cercle, bloqué par le sceau du dernier Gardien, a creusé un tunnel depuis le fond des [[lieu:caves d'affinage|Caves d'affinage]] du village jusque sous la tour. L'entrée est derrière la boutique de contrebande.
-- [ ] **La vraie entrée** : les trois pierres posées ensemble dans le socle du rez-de-chaussée. Le sol s'enfonce en escalier. C'est ce que dit le plan gravé au sommet.
-- [ ] **La Chambre de l'écho** ([[lieu:sous-sol|Tour sous-sol]]) : un bassin de pierre où l'on entend battre les sept flux, et des fioles de souvenirs, étiquetées de l'écriture de l'Infirmière : ce sont les nuits des élèves disparus. Celui qui lit le bassin (Lecture des flux « Sruth ! ») voit où le Sceau fuit, et comprend que quelqu'un y envoie la Chimère.
-- [ ] **Les Veilleurs** : les flux déréglés accélèrent les métamorphoses. Elia se transforme trop vite ; seule l'eau du bassin peut la ralentir.
-
+## La tour : les dernières pierres et le sous-sol
+! Le sous-sol ne s'ouvre que cette année. C'est le repaire du cercle, et c'est là que Samuel guide la Chimère.
+- [ ] **La pierre orange** (automne) : dans l'atelier du 3e étage, le moule d'une pierre et une recette des Gardiens. Il faut la refaire : braise de foehn, cristal de roche et une goutte du flux qui fuit, cuits dans le four de l'atelier ([[jet:INT 14]], Björn a l'avantage). Ouvre le [[lieu:4e étage|Tour, 4e étage (observatoire)]], face au Cervin.
+- [ ] **La pierre rouge** (hiver) : l'épreuve de la vérité. Elle se forme sur la tombe quand Ulrich dit enfin, devant témoins, le vrai chiffre : « Ils étaient douze. Et j'ai tenu. » Il faut l'aider à finir ce qu'il a laissé en plan : faire graver « XII » sur sa tombe ([[jet:CHA 14]] avec le tailleur de pierre du village), faire venir le gardien des récits du village suspendu pour témoigner, ou le faire applaudir par toute la Grande salle. Posée dans le socle de l'observatoire, elle fait trembler la tour.
+- [ ] **La trappe** : en bas, le tapis s'est roulé tout seul ([[lieu:la trappe ouverte|Tour, rez-de-chaussée (trappe ouverte)]]). Une échelle descend.
+- [ ] **Le sous-sol** ([[lieu:le sous-sol|Tour, sous-sol du cercle de l'edelweiss]]) : le repaire du cercle, juste sous les pieds des PJ depuis un an. Des pins à l'edelweiss, trente bougies, et au fond le tunnel qui ramène à la cave d'affinage du village (Gottlieb, le fantôme des caves, jurait que « ils creusent sous les meules »). Des fioles de souvenirs, étiquetées de l'écriture de l'Infirmière : les nuits des élèves disparus. Un bassin de pierre où l'on entend battre les sept flux : celui qui le lit (Lecture des flux « Sruth ! ») voit où le Sceau fuit, et comprend que quelqu'un y envoie la Chimère.
+- [ ] **Les Veilleurs** : les flux déréglés accélèrent les métamorphoses. Elia se transforme trop vite ; le soigneur rougegorge dit que seule l'eau du bassin du sous-sol peut la ralentir.
 ## L'argent
 ! **Inflation** : prix ×1,25, expertises ×1,1 (automatique dès que l'horloge passe à l'emploi du temps de 3e année). Les commerçants s'excusent, les élèves comptent leurs pièces.
 - [ ] Les PJ entendent parler de la boutique de contrebande, au fond des caves d'affinage du village (gobelin noir charbon). Facultative.
@@ -1205,8 +1209,8 @@ Danger dès la rentrée, et la Maturité approche. Une traque ouverte contre Sam
 - [ ] Air : course à balai jusqu'au sommet du [[lieu:circuit|Circuit alpin balais]].
 - [ ] Temps : le symbole vole en éclats dans l'atelier de Grünwald ; il faut le reforger avec les montres des PJ.
 - [ ] La quête de la [[objet:Swotch Cosmique|s-swatch-magique-03]], dans la [[lieu:salle au trésor|Salle du trésor]].
-- [ ] Le repaire de Samuel, trouvé vide à mi-année : la tour du cercle, rez-de-chaussée et Chambre de l'écho vidés. La tombe d'Ulrich est renversée ; son fantôme demande aux PJ de la relever.
-- [ ] Les gypaètes des Veilleurs portent les PJ jusqu'au départ du circuit alpin.
+- [ ] Le repaire de Samuel, trouvé vide à mi-année : le sous-sol de la tour du cercle, vidé. La tombe d'Ulrich est renversée et son épée a disparu ; son fantôme demande aux PJ de la relever.
+- [ ] Le gardien des ponts et ses aigles portent les PJ jusqu'au départ du circuit alpin.
 - [ ] L'audience au Conseil à Berne, l'ouverture du coffre n°13, l'Avocat démasqué.
 - [ ] Final : l'ascension du Cervin, faire sonner le [[objet:Cor|Cor des alpes]] avant Samuel, puis la Maturité.
 
@@ -1245,14 +1249,14 @@ Décor : [[lieu:salle de sortilèges|Salle de sortilège]] · [[ambiance:jour|no
 
 ## EV-COURS-03 · Le devoir oublié
 Décor : [[lieu:salle d'histoire|Salle histoire de la magie]] · [[ambiance:jour|normal]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:le prof|s-historien-magique-01]], [[pnj:un voisin|fig3d]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le prof|s-albert-meylan-01]], [[pnj:un voisin|fig3d]]
 > Le prof ramasse les copies rang par rang, et tu te rends compte que tu as oublié le devoir. Ton voisin te tend discrètement la sienne.
 **Jets** : [[jet:INT 13]] pour improviser en 30 secondes · [[jet:AGI 13]] pour recopier sans être vu · [[jet:CHA 13]] pour avouer avec élégance.
 **Issues** : aveu réussi, rien de perdu ; improvisation réussie, +5 ; surpris à recopier, −10 pour les deux, et le voisin en veut au PJ.
 
 ## EV-COURS-04 · Le cours d'avant a mal fini
 Décor : [[lieu:salle de potions|Salle de potion 1]] · [[ambiance:danger|danger]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:la prof de potions|s-prof-potions-01]], [[pnj:un élève de 2e paniqué|fig4b]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:la prof de potions|s-helene-dufaux-01]], [[pnj:un élève de 2e paniqué|fig4b]]
 **Quand** : en entrant en Potions, Métamorphose ou Soins.
 > Une potion déborde et ronge le carrelage, une souris à moitié théière court sous les tables, ou une petite créature s'est cachée dans un sac. La prof s'occupe d'un élève blessé.
 **Jets** : [[jet:AGI 13]] pour attraper · [[jet:INT 13]] pour neutraliser ou annuler · [[jet:VOL 13]] pour calmer la créature.
@@ -1278,7 +1282,7 @@ Décor : [[lieu:grand escalier|Hall de la coupole]] · [[ambiance:jour|normal]]
 
 ## EV-COUL-02 · Le préfet zélé
 Décor : [[lieu:couloir|Couloir aux trois portes]] · [[ambiance:jour|normal]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel Kägi|s-planche-0-11]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Samuel Kägi|s-samuel-kagi-01]]
 **Quand** : 1re année, Samuel est préfet.
 > Un préfet vous arrête : avez-vous le droit d'être ici ? Samuel finit par vous laisser passer avec un sourire, et donne 5 points « pour la politesse ».
 **Jets** : [[jet:CHA 10]] pour s'expliquer · [[jet:VOL 16]] pour voir Samuel noter quelque chose sur son porte-bloc après votre départ.
@@ -1293,7 +1297,7 @@ Décor : [[lieu:toilettes hantées|Toilettes hantés]] · [[ambiance:sombre|somb
 
 ## EV-COUL-04 · Le livre qui vole
 Décor : [[lieu:bibliothèque|Bibliothèque]] · [[ambiance:jour|normal]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:le bibliothécaire|s-bibliothecaire-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:le bibliothécaire|s-pius-zgraggen-01]]
 > Un livre échappé de la réserve vole dans le couloir en battant des pages. Le bibliothécaire court derrière, essoufflé.
 **Jets** : [[jet:AGI 13]] pour l'attraper · [[jet:INT 13]] pour le calmer · [[jet:VOL 10]] pour lire le titre au passage.
 **Issues** : réussite, +10 et le droit d'emprunter un livre de la réserve plus tard ; échec, le livre se cache et réapparaît au mauvais moment.
@@ -1311,12 +1315,12 @@ Décor : [[lieu:palier de l'étage 1|Palier de l'étage 1]], [[lieu:palier de l'
 **Quand** : toute l'année, dès que les PJ cherchent une info. Deux fantômes par palier ; on les trouve presque toujours là.
 > Un courant d'air froid traverse le palier. Une silhouette pâle s'arrête, vous regarde, et décide que vous valez la peine qu'on vous parle.
 **Les six informateurs** (caractère poussé au maximum, joue-le sans retenue) :
-- **[[pnj:Ulrich von Tobel|s-profs-fantomes-03]]** (étage 1), mercenaire bernois mort en 1515. *Vantard* : chaque histoire finit par « et je les ai tous vaincus », il triple tous les chiffres. *Sait* : les duels, les bagarres, les forces et faiblesses du trio de Mara. *Veut* : qu'on l'appelle « Capitaine » et qu'on applaudisse. *Dit* : « Douze contre moi seul ! Enfin, trois. Mais très grands. » *Secret* : sa tombe est devant la tour du cercle, et ce chiffre-là est vrai (page Campagne). Parle-lui de sa tombe : il se tait.
-- **[[pnj:Frau Adelheid Wyss|s-profs-fantomes-10]]** (étage 1), intendante de l'école en 1890. *Commère scandalisée* de tout, elle note dans un carnet invisible. *Sait* : les amitiés, les disputes, les amours, qui sort la nuit et avec qui. *Veut* : un ragot en échange d'un ragot. *Dit* : « Je ne dis rien, je constate. »
-- **[[pnj:Fridolin Blatter|s-profs-fantomes-06]]** (étage 2), moniteur de ski mort en 1924. *Hyperactif*, toujours essoufflé, il coupe la parole. *Sait* : les raccourcis, les escaliers qui bougent, les passages secrets, les horaires des profs. *Veut* : faire la course jusqu'au bout du couloir ([[jet:AGI 13]] pour le suivre). *Dit* : « Vite, vite, vite, on y va ! »
-- **[[pnj:Dame Ailis Mac Ruairí|s-profs-fantomes-07]]** (étage 2), harpiste écossaise de passage en 1760. *Tragique* : elle pleure à chaque phrase et répond en vers. *Sait* : tout ce qui se passe après le couvre-feu, qui rôde, quelles portes s'ouvrent. *Veut* : qu'on l'écoute chanter jusqu'au bout sans rire ([[jet:VOL 13]]). *Dit* : « Hélas, hélas, encore hélas… »
-- **[[pnj:Gottlieb Zurbriggen|s-profs-fantomes-12]]** (caves), affineur de fromage mort en 1953. *Paranoïaque* : il soupçonne tout le monde et chuchote des complots, dont la moitié sont vrais. *Sait* : qui descend aux sous-sols, l'edelweiss à sept pétales, les allers-retours de l'Infirmière. *Veut* : qu'on lui jure le secret et qu'on vérifie qu'on n'a pas été suivi. *Dit* : « Ils écoutent. Les meules écoutent. »
-- **[[pnj:Seppi|s-profs-fantomes-05]]** (caves), petit ramoneur mort en 1871, à 10 ans. *Farceur et menteur* : il ment une fois sur deux, et le dit après, ravi. *Sait* : les cachettes, les conduits, les objets perdus. *Veut* : des bonbons (un [[objet:Ricolum|s-ricola-01]] suffit) ou une bonne farce faite à un prof. *Dit* : « C'est vrai ! … Ou pas. »
+- **[[pnj:Ulrich von Tobel|s-fantomes-des-paliers-01]]** (étage 1), mercenaire bernois mort en 1515. *Vantard* : chaque histoire finit par « et je les ai tous vaincus », il triple tous les chiffres. *Sait* : les duels, les bagarres, les forces et faiblesses du trio de Mara. *Veut* : qu'on l'appelle « Capitaine » et qu'on applaudisse. *Dit* : « Douze contre moi seul ! Enfin, trois. Mais très grands. » *Secret* : sa tombe est devant la tour du cercle, et ce chiffre-là est vrai (page Campagne). Parle-lui de sa tombe : il se tait.
+- **[[pnj:Frau Adelheid Wyss|s-fantomes-des-paliers-02]]** (étage 1), intendante de l'école en 1890. *Commère scandalisée* de tout, elle note dans un carnet invisible. *Sait* : les amitiés, les disputes, les amours, qui sort la nuit et avec qui. *Veut* : un ragot en échange d'un ragot. *Dit* : « Je ne dis rien, je constate. »
+- **[[pnj:Fridolin Blatter|s-fantomes-des-paliers-03]]** (étage 2), moniteur de ski mort en 1924. *Hyperactif*, toujours essoufflé, il coupe la parole. *Sait* : les raccourcis, les escaliers qui bougent, les passages secrets, les horaires des profs. *Veut* : faire la course jusqu'au bout du couloir ([[jet:AGI 13]] pour le suivre). *Dit* : « Vite, vite, vite, on y va ! »
+- **[[pnj:Dame Ailis Mac Ruairí|s-fantomes-des-paliers-04]]** (étage 2), harpiste écossaise de passage en 1760. *Tragique* : elle pleure à chaque phrase et répond en vers. *Sait* : tout ce qui se passe après le couvre-feu, qui rôde, quelles portes s'ouvrent. *Veut* : qu'on l'écoute chanter jusqu'au bout sans rire ([[jet:VOL 13]]). *Dit* : « Hélas, hélas, encore hélas… »
+- **[[pnj:Gottlieb Zurbriggen|s-fantomes-des-paliers-05]]** (caves), affineur de fromage mort en 1953. *Paranoïaque* : il soupçonne tout le monde et chuchote des complots, dont la moitié sont vrais. *Sait* : qui descend aux sous-sols, l'edelweiss à sept pétales, les allers-retours de l'Infirmière. *Veut* : qu'on lui jure le secret et qu'on vérifie qu'on n'a pas été suivi. *Dit* : « Ils écoutent. Les meules écoutent. »
+- **[[pnj:Seppi|s-fantomes-des-paliers-06]]** (caves), petit ramoneur mort en 1871, à 10 ans. *Farceur et menteur* : il ment une fois sur deux, et le dit après, ravi. *Sait* : les cachettes, les conduits, les objets perdus. *Veut* : des bonbons (un [[objet:Ricolum|s-ricola-01]] suffit) ou une bonne farce faite à un prof. *Dit* : « C'est vrai ! … Ou pas. »
 **Jets** : donner au fantôme ce qu'il veut = une vraie info, sans jet · sinon [[jet:CHA 13]] pour le faire parler, mais il exagère : ajoute un détail faux · [[jet:INT 13]] pour démêler le vrai du faux ensuite.
 **Issues** : un fantôme bien traité devient une source fidèle (coche-le dans l'année) ; vexé, il se tait jusqu'au chapitre suivant. Les fantômes ne mentent jamais à un PJ qui les a aidés à « finir » quelque chose qu'ils ont laissé en plan de leur vivant.
 ! Ils sont dans le trombinoscope (onglet Fantômes) : révèle chacun à la première rencontre.
@@ -1326,7 +1330,7 @@ Décor : [[lieu:palier de l'étage 1|Palier de l'étage 1]], [[lieu:palier de l'
 
 ## EV-REPAS-01 · La fondue qui déborde
 Décor : [[lieu:Grande Salle|Grande salle]] · [[ambiance:soir|crepuscule]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Chef Lurati|s-cuisinier-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Chef Lurati|s-ottavio-lurati-01]]
 **Ce qu'on y trouve** : [[objet:caquelon de fondue|s-fondue-01]]
 > Le caquelon voisin bouillonne trop fort, et le Grimoyère coule vers votre table en serpentant comme un ruisseau.
 **Jets** : [[jet:AGI 13]] pour sauver les assiettes · [[jet:INT 13]] pour refroidir le caquelon · [[jet:CHA 10]] pour Björn, qui sait remuer une fondue.
@@ -1392,7 +1396,7 @@ Décor : [[lieu:dortoir|Salle commune papillon cozy]] · [[ambiance:nuit|nuit]]
 
 ## EV-NUIT-01 · La ronde du concierge
 Décor : [[lieu:couloir de nuit|Couloir aux trois portes]] · [[ambiance:nuit|nuit]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer|s-concierge-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Herr Furrer|s-beat-furrer-01]]
 **Quand** : dehors après 21 h 30.
 > Une lumière de lanterne au bout du couloir, un cliquetis de clés, et le reniflement d'un chien.
 **Jets** : [[jet:AGI 13]] pour se cacher (16 si le chien est là) · [[jet:CHA 16]] pour une excuse · [[jet:VOL 13]] pour voir que le concierge, lui aussi, a peur de quelque chose.
@@ -1427,8 +1431,8 @@ Décor : [[lieu:tour d'astronomie|Tour d'astronomie]] · [[ambiance:nuit|nuit]]
 
 ## EV-DEH-01 · Le balai fou
 Décor : [[lieu:terrain de vol|Salle cours de vol]] · [[ambiance:jour|normal]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:un élève de 1re|fig1a]], [[pnj:Coach Imboden|s-profs-balai-01]]
-**Ce qu'on y trouve** : [[objet:un balai d'entraînement|s-balai-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:un élève de 1re|fig1a]], [[pnj:Coach Imboden|s-nadia-imboden-01]]
+**Ce qu'on y trouve** : [[objet:un balai d'entraînement|s-balais-mix-04]]
 > Un balai d'entraînement s'emballe avec un petit élève accroché dessous, et file vers le lac.
 **Jets** : [[jet:AGI 16]] pour le rattraper en vol · [[jet:INT 13]] pour arrêter le balai · [[jet:VOL 16]] pour voir que le balai a été trafiqué.
 **Issues** : sauvetage, +10 et le respect de la Coach ; échec, l'élève tombe dans le lac, mouillé mais sain et sauf.
@@ -1442,7 +1446,7 @@ Décor : [[lieu:village|Village alpin]] · [[ambiance:jour|normal]]
 
 ## EV-DEH-03 · La créature échappée
 Décor : [[lieu:lisière de la forêt|Forêt chemin droit]] · [[ambiance:jour|normal]]
-**Présents** : [[pnj:les PJ|PJ]], [[pnj:Professeur Gisler|s-prof-soins-aux-creatures-magique-01]]
+**Présents** : [[pnj:les PJ|PJ]], [[pnj:Professeur Gisler|s-ruedi-gisler-01]]
 **Quand** : à partir de la 2e année.
 > Une créature de l'enclos tremble sous un buisson. Elle a peur de quelque chose qui vient de l'école.
 **Jets** : [[jet:VOL 13]] pour l'approcher · [[jet:INT 13]] pour savoir ce qu'elle est · [[jet:VOL 16]] pour sentir l'odeur de flux qui l'effraie.
