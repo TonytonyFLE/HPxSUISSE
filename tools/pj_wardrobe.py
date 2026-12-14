@@ -29,7 +29,8 @@ POSE_NAMES = {'face': 'de face', 'dos': 'de dos', 'sort': 'sort', 'combat': 'com
 PJS = {'laura': 'Laura', 'delia': 'Delia', 'bjorn': 'Björn', 'mara': 'Mara', 'mattia': 'Mattia', 'jonas': 'Jonas',
        'noemie': 'Noémie Favre', 'luca': 'Luca Bernasconi', 'elif': 'Elif Yilmaz', 'fabian': 'Fabian Meier',
        'ladina': 'Ladina Caflisch', 'kofi': 'Kofi Mensah-Huber', 'anouk': 'Anouk Rochat', 'timo': 'Timo Gasser',
-       'sophie': 'Sophie Lehmann', 'jan': 'Jan Hofstetter', 'chiara': 'Chiara Rossi', 'yannick': 'Yannick Dubois'}
+       'sophie': 'Sophie Lehmann', 'jan': 'Jan Hofstetter', 'chiara': 'Chiara Rossi', 'yannick': 'Yannick Dubois',
+       'samuel': 'Samuel Kägi'}
 # PNJ avec poses : rangés ailleurs que les PJ, taille par défaut et étincelles propres (pas de fiche du Carnet)
 EXTRA = {
     'mara': {'group': 'Élèves et rivaux', 'scale': 1.04, 'wand': 'fumee'},
@@ -42,6 +43,7 @@ for _k, (_s, _w, _h) in {
     'fabian': (1.0, 'or', 'Zurichatt'), 'ladina': (0.92, 'or', 'Zurichatt'), 'kofi': (1.1, 'or', 'Zurichatt'),
     'anouk': (0.98, 'nacre', 'Pescolupi'), 'timo': (0.9, 'eau', 'Pescolupi'), 'sophie': (1.06, 'nacre', 'Pescolupi'),
     'jan': (1.16, 'eau', 'Barryland'), 'chiara': (1.0, 'braise', 'Barryland'), 'yannick': (0.96, 'braise', 'Barryland'),
+    'samuel': (1.14, 'eau', ''),  # Samuel Kägi, 4e année : taille d'un grand élève
 }.items():
     EXTRA[_k] = {'group': 'Élèves et rivaux', 'scale': _s, 'wand': _w, 'house': _h}
 
@@ -70,6 +72,7 @@ LAYERS = [
     ('barryland', 'echarpe-barryland', 'Écharpe Barryland', 's-echarpe-barryland-01'),
     ('alpin', 'echarpe-alpes', 'Écharpe des Alpes', 's-echarpe-de-laine-des-alpes-01'),
 ]
+HEADROOM = 1.06  # PJ avec têtes au choix : 6 % de marge en haut (compensée par « scale »)
 TARGET_H = 560   # hauteur des jetons (px), pieds en bas
 MASK_H = 180     # hauteur des calques robe (data URL)
 
@@ -228,6 +231,8 @@ def write_pj(data, who, split_all, poses, with_fx=True, heads=None):
         scale[k] = [s if abs(s - 1) > 0.03 else 1.0 for s in scale[k]]
     # étendue commune autour du point d'appui (pieds) pour chaque pose
     H = max((v[i]['bot'] - v[i]['top']) * scale[k][i] for k, v in split_all.items() for i in range(NP)) + 6
+    if heads:  # place en haut pour les chapeaux et coiffures plus hautes que la tête d'origine
+        H *= HEADROOM
     ext = []
     for i in range(NP):
         l = max((v[i]['foot'] - v[i]['x0']) * scale[k][i] for k, v in split_all.items()) + 4
@@ -235,6 +240,8 @@ def write_pj(data, who, split_all, poses, with_fx=True, heads=None):
         ext.append((l, r))
     f = TARGET_H / H
     data['pjs'][who] = dict({'name': PJS[who], 'layers': sorted(split_all)}, **EXTRA.get(who, {}))
+    if heads:
+        data['pjs'][who]['scale'] = round(HEADROOM * data['pjs'][who].get('scale', 1), 3)
     for k, v in split_all.items():
         lname = next(L[2] for L in LAYERS if L[1] == k)
         sheet = {'id': f's-pj-{who}-{k}', 'name': f'{PJS[who]} · {lname}' if who not in EXTRA else PJS[who], 'group': EXTRA.get(who, {}).get('group', 'Personnages joueurs'),
@@ -286,19 +293,32 @@ def write_pj(data, who, split_all, poses, with_fx=True, heads=None):
             hs = {'id': f's-pj-{who}-tete-{slug}', 'name': f'{PJS[who]} · tête {label}', 'group': 'Personnages joueurs', 'hidden': True, 'items': []}
             for i, pose in enumerate(poses):
                 base = canv[('socle', i)]
-                head_rgba, erase, neck = head_layer(base, new[i], f)
+                fn, ft, _ = neck_row(canv[('socle', 0)][:, :, 3] > 0)
+                head_h = (fn - ft) if i else None
+                head_rgba, erase, neck = head_layer(base, new[i], f, head_h)
+                if i == 0:
+                    face_head = head_rgba
                 hr = head_rgba[:, :, :3].astype(np.int16)
                 plain = (hr.max(2) - hr.min(2)) < 18  # col blanc, cravate grise, robe : pas des cheveux
                 for k in split_all:
                     c = canv[(k, i)].copy()
+                    if k == 'civil':  # poses différentes de la robe : la tête suit la tête d'origine de la planche civile
+                        # pour « sort », la tête de face (sur la robe, le bras levé et la baguette touchent la tête)
+                        c = transfer_head(c, canv[('socle', 0)], face_head, fn - ft) if pose == 'sort' else transfer_head(c, base, head_rgba, head_h)
+                        Image.fromarray(c, 'RGBA').save(os.path.join(ROOT, f'assets/sprites/personnages-joueurs/garde-robe/{who}-{k}-{pose}-h-{slug}.webp'), 'WEBP', quality=88, method=6)
+                        hs['items'].append({'id': f's-pj-{who}-{k}-{pose}-h-{slug}', 'name': f'{PJS[who]} tête {label} ({POSE_NAMES[pose]})',
+                                            'src': f'assets/sprites/personnages-joueurs/garde-robe/{who}-{k}-{pose}-h-{slug}.webp', 'w': c.shape[1], 'h': c.shape[0],
+                                            'pj': who, 'layer': k, 'pose': pose, 'head': slug})
+                        continue
                     m = head_rgba[:, :, 3] > 0
+                    filled = ndi.binary_fill_holes(m)  # un trou dans la nouvelle tête garde l'ancien pixel
                     if k != 'socle':  # sous le cou, le par-dessus (écharpe, pull…) passe devant le col redessiné
                         own = (np.abs(c.astype(np.int16) - base.astype(np.int16)).sum(2) > 30)
                         own[:neck] = False
                         m &= ~(own & plain)
-                        c[erase & ~own] = 0
+                        c[erase & ~own & ~filled] = 0
                     else:
-                        c[erase] = 0
+                        c[erase & ~filled] = 0
                     c[m] = head_rgba[m]
                     sid = f's-pj-{who}-{k}-{pose}-h-{slug}'
                     rel = f'assets/sprites/personnages-joueurs/garde-robe/{who}-{k}-{pose}-h-{slug}.webp'
@@ -311,10 +331,60 @@ def write_pj(data, who, split_all, poses, with_fx=True, heads=None):
     return sheets
 
 
-def neck_row(alpha):
-    """Ligne du cou : la rangée la plus étroite entre la tête et les épaules."""
+def head_box(alpha, neck):
+    """Boîte (x0, y0, x1) de la tête : plus grosse tache au-dessus du cou."""
+    up = alpha.copy(); up[neck:] = False
+    lab, n = ndi.label(up)
+    if not n:
+        return None
+    sz = ndi.sum(up, lab, range(1, n + 1)); hd = lab == 1 + int(np.argmax(sz))
+    ys, xs = np.nonzero(hd)
+    return xs.min(), ys.min(), xs.max()
+
+
+def transfer_head(civ, base, head_rgba, head_h=None):
+    """Colle la tête (calée sur le socle) sur une tenue dont les poses diffèrent : on aligne la tête
+    d'origine du socle sur celle de la tenue (haut et centre, même largeur), puis on remplace."""
+    ba, ca = base[:, :, 3] > 0, civ[:, :, 3] > 0
+    nb, tb, bb = neck_row(ba, head_h); nc, tc, bc = neck_row(ca, head_h)
+    sb, sc = head_box(ba, nb), head_box(ca, nc)
+    if not sb or not sc:
+        return civ
+    k = 1.0  # même échelle : les tenues sont calées sur le socle
+    Ht, W = civ.shape[:2]
+    # on ne garde que la tête et les cheveux : ni baguette à côté, ni morceau de robe sous le cou
+    hr = head_rgba.copy(); rgb = hr[:, :, :3].astype(np.int16)
+    pad = int(0.15 * (sb[2] - sb[0]))
+    keep = np.zeros(hr.shape[:2], bool); keep[:, max(0, sb[0] - pad):sb[2] + pad + 1] = True
+    low = np.zeros_like(keep); low[nb:] = True
+    # sous le cou, le col blanc et la cravate grise (au milieu) restent ceux de la tenue ; les cheveux sur les côtés passent
+    mid = np.zeros_like(keep); cx = (sb[0] + sb[2]) // 2; hw = int(0.3 * (sb[2] - sb[0]))
+    mid[:, max(0, cx - hw):cx + hw + 1] = True
+    keep &= ~(low & mid & ((rgb.max(2) - rgb.min(2)) < 18))
+    hr[~keep] = 0
+    im = Image.fromarray(hr, 'RGBA')
+    im = im.resize((max(1, int(round(im.width * k))), max(1, int(round(im.height * k)))), Image.NEAREST)
+    ox = int(round((sc[0] + sc[2]) / 2 - (sb[0] + sb[2]) / 2 * k)); oy = int(round(sc[1] - sb[1] * k))
+    lay = Image.new('RGBA', (W, Ht), (0, 0, 0, 0)); lay.paste(im, (ox, oy), im)
+    lay = np.array(lay); lay[:, :, 3] = np.where(lay[:, :, 3] > 110, 255, 0)
+    m = lay[:, :, 3] > 0
+    old = head_part(civ, nc, tc, bc)
+    out = civ.copy()
+    er = ndi.binary_dilation(old, iterations=2); er[nc:] = old[nc:]
+    c3 = civ[:, :, :3].astype(np.int16)
+    skin = (c3[:, :, 0] > 150) & (c3[:, :, 0] > c3[:, :, 1]) & (c3[:, :, 1] > c3[:, :, 2]) & (c3[:, :, 0] - c3[:, :, 2] > 40)
+    out[er & ~ndi.binary_fill_holes(m) & ~skin] = 0  # le menton et les mains d'origine restent s'ils dépassent
+    out[m] = lay[m]
+    return out
+
+
+def neck_row(alpha, head_h=None):
+    """Ligne du cou : la rangée la plus étroite entre la tête et les épaules.
+    head_h (hauteur de tête de la pose de face) : pour les poses penchées ou accroupies."""
     ys = np.nonzero(alpha.any(1))[0]; top, bot = ys.min(), ys.max(); h = bot - top
     a, b = int(top + 0.15 * h), int(top + 0.42 * h)
+    if head_h:
+        a, b = int(top + 0.85 * head_h), int(top + 1.15 * head_h)
     w = alpha[a:b].sum(1)
     return a + int(np.argmin(w)), top, bot
 
@@ -333,12 +403,14 @@ def head_part(rgba, neck, top, bot, ref=None, old=None):
     rgb = rgba[:, :, :3].astype(np.int16)
     zone = head.copy(); zone[int(hy0 + 0.3 * hh):] = False
     hair = np.median(rgb[zone], axis=0) if zone.any() else np.array([80, 60, 50])
-    near = al & (np.abs(rgb - hair).sum(2) < 90)
+    robe = (rgb.max(2) < 75) & ((rgb.max(2) - rgb.min(2)) < 20)
+    if ref is not None and zone.any() and robe[zone].mean() > 0.25:
+        robe = np.zeros_like(robe)  # cheveux noirs : on se fie seulement à ce qui a changé
+    near = al & (np.abs(rgb - hair).sum(2) < 90) & ~robe
     if ref is not None:
         changed = (np.abs(rgb - ref[:, :, :3].astype(np.int16)).sum(2) > 60) | (ref[:, :, 3] == 0)
         if old is not None:
             changed |= old
-        robe = (rgb.max(2) < 75) & ((rgb.max(2) - rgb.min(2)) < 20)
         near = (near | (al & ~robe)) & changed
     near[:neck] = False; near[int(neck + 0.45 * (bot - top)):] = False
     xs = np.nonzero(head.any(0))[0]; pad = int(0.25 * (xs.max() - xs.min()))
@@ -349,11 +421,11 @@ def head_part(rgba, neck, top, bot, ref=None, old=None):
     return np.isin(lab, keep)
 
 
-def head_layer(base, p, f):
+def head_layer(base, p, f, head_h=None):
     """Cale la pose « tête » sur le socle (corps sous le cou) et rend (calque tête RGBA, zone à effacer)."""
     Ht, W = base.shape[:2]
     ba = base[:, :, 3] > 0
-    neck, top, bot = neck_row(ba)
+    neck, top, bot = neck_row(ba, head_h)
     body = ba.copy(); body[:int(neck + 0.06 * (bot - top))] = False
     by, bx = np.nonzero(ba[int(bot - 0.06 * (bot - top)):bot + 1]); bfoot = bx.mean()
     y0, y1, x0, x1 = p['top'], p['bot'] + 1, p['x0'], p['x1'] + 1
