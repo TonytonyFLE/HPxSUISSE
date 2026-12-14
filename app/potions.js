@@ -29,18 +29,18 @@ const MAX_ING = 8;
    [emoji, nom exact, famille, où le trouver, prix en Batzen] */
 const FAMS = { base: 'Base', cueillette: 'Cueillette', creature: 'Créature', rare: 'Rare', histoire: 'Quête' };
 const INGREDIENTS = [
-  ['🥛', 'Lait d’alpage', 'base', 'Cuisines de l’école, marché', 2],
-  ['🧀', 'Fromage d’alpage', 'base', 'Cuisines, marché, caves d’affinage', 3],
-  ['🥔', 'Pommes de terre', 'base', 'Cuisines, marché', 2],
+  ['🥛', 'Lait d’alpage', 'base', 'Cuisines de l’école, épicerie du village', 2],
+  ['🧀', 'Fromage d’alpage', 'base', 'Cuisines, épicerie et fromagerie du village, caves d’affinage', 3],
+  ['🥔', 'Pommes de terre', 'base', 'Cuisines, épicerie du village', 2],
   ['🌾', 'Farine', 'base', 'Cuisines, boulangerie Kessler', 2],
-  ['🍯', 'Miel de montagne', 'base', 'Marché, ruches du potager', 3],
+  ['🍯', 'Miel de montagne', 'base', 'Épicerie du village, ruches du potager', 3],
   ['💧', 'Eau de source glaciaire', 'base', 'Fontaines de l’école (gratuite)', 0],
   ['🍫', 'Chocolat', 'base', 'Kiosque, chariot du train', 3],
   ['🌿', 'Herbes des alpages', 'cueillette', 'Potager de Botanique, prés, forêt', 4],
   ['🌼', 'Edelweiss', 'cueillette', 'Rochers au-dessus de l’école', 4],
   ['🫐', 'Baies sauvages', 'cueillette', 'Lisière de la forêt', 3],
   ['🌲', 'Résine d’arole', 'cueillette', 'Forêt ; l’Ent soigné', 4],
-  ['🪶', 'Plume', 'creature', 'Canards du lac, chocards', 6],
+  ['🪶', 'Plume', 'creature', 'Canards du lac, chocards, troc au village suspendu', 6],
   ['🐾', 'Touffe de poils', 'creature', 'Marmottes, loutres (une bête apaisée se laisse brosser)', 6],
   ['🔥', 'Braise de foehn', 'creature', 'Four de la salle de Cuisine ; esprits de la forêt, dragon forestier', 8],
   ['🍄', 'Champignon fantôme', 'creature', 'Là où passent les fantômes (toilettes hantées, sous-sols)', 8],
