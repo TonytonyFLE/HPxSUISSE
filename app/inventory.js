@@ -294,7 +294,7 @@ function render() {
     ${P.map(c => { const PK = pockets(c); return `<div class="nb-card iv-pj" data-iv-pj="${esc(c.id)}">
       <div class="iv-head"><strong>${esc(pjName(c))}</strong><span class="iv-count">${PK.filter(Boolean).length}/${PK.length} poches${b.holder === c.id ? ' · porte le sac 🎒' : ''}</span></div>
       <div class="iv-purse" title="Bourse : Batzen de ${esc(pjName(c))}">🪙 <button data-iv-a="g-" data-n="10">−10</button><button data-iv-a="g-" data-n="1">−1</button>
-        <input type="number" min="0" max="99999" data-iv-gold value="${purse(c)}"> Batzen<button data-iv-a="g+" data-n="1">+1</button><button data-iv-a="g+" data-n="10">+10</button></div>
+        <input type="number" min="0" max="99999" data-iv-gold value="${purse(c)}"> Batzen<button data-iv-a="g+" data-n="1">+1</button><button data-iv-a="g+" data-n="10">+10</button>${window.HSM_coins ? window.HSM_coins.stack(purse(c)) : ''}</div>
       <div class="iv-pockets">${PK.map((_, i) => pocketHtml(c, i)).join('')}</div>
       <div class="iv-eq">${EQ_SLOTS.map(([k, ic, n]) => { const it = c[k] && EQ() ? EQ().get(c[k]) : null; return c[k] ? `<span class="iv-eqs" title="${esc(n + ' : ' + ((it && it.name) || c[k + 'Name'] || ''))}">${H.hasSprite(c[k]) ? `<img src="${esc(H.spriteSrc(c[k]))}" alt="">` : ic}<button data-iv-a="unequip" data-k="${k}" title="Retirer et ranger dans le sac">→🎒</button></span>` : ''; }).join('')}
         <small class="nb-help">Équipé (→🎒 le range dans le sac)</small></div>
