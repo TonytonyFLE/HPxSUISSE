@@ -78,10 +78,29 @@ function lookup(fr, l = lang) {
       const m = p.re.exec(k);
       if (m) { res = fill(p.to, p.order, m.slice(1)); break; }
     }
+    if (res == null) res = composite(k, l);
   }
   if (cache.size > 5000) cache.clear();
   cache.set(ck, res);
   return res;
+}
+/* Noms de la bibliothèque : « Centaure 2 », « Ent corrompu (de dos) », « Gloria (calme) 3 ».
+   Le nom de base et la précision entre parenthèses se traduisent chacun de leur côté ;
+   un numéro final reste tel quel. Il suffit donc de traduire « Centaure » et « de dos ». */
+function composite(k, l) {
+  let m = /^((?:\p{Extended_Pictographic}|[\u2190-\u2BFF])[\uFE0F\u200D\p{Extended_Pictographic}]*\s+)(.+)$/u.exec(k); // « 🧀 Fromage d'alpage »
+  if (m) { const b = lookup(m[2], l); return b == null ? null : m[1] + b; }
+  m = /^(.+?) ×(\d+)$/.exec(k); // « Fromage d'alpage ×2 »
+  if (m) { const b = lookup(m[1], l); return b == null ? null : b + ' ×' + m[2]; }
+  m = /^(.+?)(\s*\(?\d+\)?)$/.exec(k);
+  if (m) { const b = lookup(m[1], l); return b == null ? null : b + m[2]; }
+  m = /^(.+?) \(([^()]+)\)$/.exec(k);
+  if (m) {
+    const b = lookup(m[1], l), q = lookup(m[2], l);
+    if (b == null && q == null) return null;
+    return (b == null ? m[1] : b) + ' (' + (q == null ? m[2] : q) + ')';
+  }
+  return null;
 }
 function translate(fr) { const t = lookup(fr); return t == null ? fr : t; }
 /* t('Texte {0}', x) : traduit puis remplit les trous. */
