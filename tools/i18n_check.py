@@ -119,7 +119,22 @@ def found():
             for p in pieces(lit):
                 p = normalize(p)
                 if keep(p): texts.setdefault(p, set()).add(f.name)
+    # Noms de la bibliothèque (décors, personnages, objets) et de la garde-robe des PJ.
+    # app/i18n.js traduit « Centaure 2 » ou « Ent (de dos) » à partir de « Centaure », « Ent » et « de dos ».
+    for f in ('manifest.js', 'wardrobe.js'):
+        src = (ROOT / 'assets' / f)
+        if not src.exists(): continue
+        for m in re.finditer(r'"(?:name|group|poseNames"\s*:\s*\{[^}]*)"\s*:\s*"([^"]+)"', src.read_text(encoding='utf-8')):
+            for p in split_name(m.group(1)):
+                if keep(p) or re.search(r'[A-ZÀ-Ý]', p[:1] or ''): texts.setdefault(p, set()).add(f)
     return texts
+
+
+def split_name(n):
+    n = re.sub(r'\s*\(?\d+\)?$', '', n.strip())
+    m = re.match(r'^(.+?) \(([^()]+)\)$', n)
+    if m: return [re.sub(r'\s*\(?\d+\)?$', '', m.group(1)), m.group(2)]
+    return [n] if n else []
 
 
 def load(lang):
@@ -127,8 +142,56 @@ def load(lang):
     for f in sorted((ROOT / 'app' / 'i18n').glob(f'{lang}*.js')):
         src = f.read_text(encoding='utf-8')
         a, b = src.find('{', src.find('HSM_i18n.add(')), src.rfind('}')
-        out.update(json.loads(src[a:b + 1]))
+        body = re.sub(r'^\s*//.*$', '', src[a:b + 1], flags=re.M)  # commentaires // entre les lignes
+        body = re.sub(r',(\s*)\}\s*$', r'\1}', body)                  # virgule finale tolérée
+        out.update(json.loads(body))
     return out
+
+
+# ---------- Même logique que app/i18n.js : clés à trous {0} et noms composés ----------
+PICTO = re.compile(r'^((?:[\U0001F000-\U0001FAFF\u2190-\u2BFF\u2600-\u27BF])[\uFE0F\u200D]*\s+)(.+)$')
+
+
+def resolver(d):
+    pats = []
+    for k, v in d.items():
+        if re.search(r'\{\d+\}', k):
+            rx = '^' + ''.join('(.*?)' if re.fullmatch(r'\{\d+\}', x) else re.escape(x) for x in re.split(r'(\{\d+\})', k)) + '$'
+            pats.append((len(re.sub(r'\{\d+\}', '', k)), re.compile(rx, re.S)))
+    pats.sort(key=lambda x: -x[0])
+    rev = set(d.values())
+
+    def ok(k, depth=0):
+        if depth > 6 or not k: return False
+        if k in d: return True
+        if k in rev: return True
+        for _, rx in pats:
+            if rx.match(k): return True
+        m = PICTO.match(k)
+        if m: return ok(m.group(2), depth + 1)
+        m = re.match(r'^(.+?) ×(\d+)$', k)
+        if m: return ok(m.group(1), depth + 1)
+        m = re.match(r'^(.+?)(\s*\(?\d+\)?)$', k)
+        if m: return ok(m.group(1), depth + 1)
+        m = re.match(r'^(.+?) \(([^()]+)\)$', k)
+        if m: return ok(m.group(1), depth + 1) or ok(m.group(2), depth + 1)
+        return False
+    return ok
+
+
+def ignored():
+    """Noms propres et termes identiques dans toutes les langues (app/i18n/noms-propres.txt)."""
+    f = ROOT / 'app' / 'i18n' / 'noms-propres.txt'
+    out = set()
+    if f.exists():
+        for line in f.read_text(encoding='utf-8').splitlines():
+            line = line.strip()
+            if line and not line.startswith('#'): out.add(line)
+    return out
+
+
+# Bruit : chemins de fichiers sons, morceaux de code, textes longs à traduire en page entière (voir LISEZMOI).
+NOISE = re.compile(r'\.(?:ogg|oga|wav|mp3)$|^[\])}.,:;]|[({]$|^HSM_|^[A-Z]$|^[A-Z]{3,}$|^[a-z]+:|\{n\}|[\U0001F000-\U0001FAFF].*[\U0001F000-\U0001FAFF].*[\U0001F000-\U0001FAFF]')
 
 
 def main(argv):
@@ -138,7 +201,10 @@ def main(argv):
     langs = [a for a in argv if a in LANGS] or LANGS
     for lang in langs:
         d = load(lang)
-        missing = {k: v for k, v in texts.items() if k not in d}
+        ok, skip = resolver(d), ignored()
+        long_pages = {'session-data.js'}
+        missing = {k: v for k, v in texts.items()
+                   if not ok(k) and k not in skip and not NOISE.search(k) and not set(v) <= long_pages}
         print(f"{lang}: {len(texts) - len(missing)}/{len(texts)} textes traduits, {len(missing)} manquants", file=sys.stderr)
         if len(langs) == 1 and '--stub' in argv:
             print(json.dumps({k: '' for k in sorted(missing)}, ensure_ascii=False, indent=1))

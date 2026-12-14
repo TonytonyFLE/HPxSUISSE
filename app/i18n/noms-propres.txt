@@ -1,0 +1,218 @@
+# Noms qui restent identiques dans toutes les langues (voir LISEZMOI.md).
+# tools/i18n_check.py ne les compte pas comme « manquants ». Un nom par ligne.
+# Maisons, école, lieux
+Barryland
+Pescolupi
+Schmitelingrrr
+Zurichatt
+Hörnli School Magical
+Schräggässli
+Lörrach
+St-Bernard
+Blason Porkribs
+# Marques du jeu
+Appenzauber
+Aromagik
+Coccinelle
+Crémorium
+CyberBroom Teslum
+Emmagie
+Enchantal
+Grimoyère
+Jaguarus
+Kärchum
+Minibrum
+Orell Füsslium
+Ovomagic
+Porschum
+PostFinancium
+Raguzette
+Ricolum
+Rivellum
+Rolax
+Scopa Ferraria
+Swotch
+Tuppermagie
+Tête de Mage
+Batzen
+Alpha Centauri
+Alpinos
+Coxi
+McKomet
+Red Phoenix
+Scarabartine
+# Formules de sorts
+Bäse, chumm !
+Chäsfluss !
+Cuimhne !
+Dýramál !
+Edelschild !
+Erdfast !
+Federchleid !
+Fortwerf !
+Funko !
+Fír !
+Föhnwint !
+Gamshorn !
+Gefrir !
+Glüeh !
+Insigel !
+Lauina !
+Leitstern !
+Lioht !
+Lyfta !
+Mungg !
+Nibul !
+Sloz !
+Snel !
+Sruth !
+Steibock, wach !
+Sternwîs !
+Suan !
+Tilg !
+Twifalt !
+Vogelruef !
+Wahs !
+Wandal !
+# Personnages
+Björn
+Bjorn
+björn
+Delia
+Laura
+Mara
+Mattia
+Jonas
+Gloria
+Seppi
+Samuel Kägi
+Ulrich von Tobel
+Albert Meylan
+Amina Diallo
+Annemarie Bärtschi
+Anouk Rochat
+Beat Furrer
+Herr Beat Furrer
+Chiara Rossi
+Céline Bovet
+Dario Bianchi
+Elias Brunner
+Elif Yilmaz
+Elsbeth Ammann
+Fabian Meier
+Frau Adelheid Wyss
+Fridolin Blatter
+Frédéric Ducommun
+Gian Casutt
+Gian-Reto Tscharner
+Gottlieb Zurbriggen
+Hortense Grison
+Hélène Dufaux
+Inès Chappuis
+Jade Monnier
+Jan Hofstetter
+Kofi Mensah-Huber
+Konstantin Weibel
+Ladina Caflisch
+Lara Widmer
+Lea Imhof
+Lena Baumann
+Leon Schmid
+Luca Bernasconi
+Lukas Frei
+Marco Pedrazzini
+Margrit Hauser
+Schwester Margrit Hauser
+Mia Keller
+Morwen Sutter
+Nadia Imboden
+Coach Nadia Imboden
+Nico Steiner
+Noa Kälin
+Nora Aebi
+Noémie Favre
+Ottavio Lurati
+Chef Ottavio Lurati
+Pius Zgraggen
+Reto Caduff
+Robin Kunz
+Ruedi Gisler
+Sara Gerber
+Selina Huber
+Selma Ochsner
+Simon Roth
+Sophie Lehmann
+Tim Zbinden
+Timo Gasser
+Valentin Rey
+Yanis Mercier
+Yannick Dubois
+Yasmin Haddad
+Zoé Perret
+# Crédits des sons (auteurs, sites, licences)
+Almitory
+Alon-De-Lon
+Amada44
+CC BY 4.0
+CC BY-SA 3.0
+CC BY-SA 4.0
+CC0
+CC0, CC BY 4.0…
+Daniel Musiklexikon
+Ding
+Freddythehat
+Gravity Sound
+Hannu Varkki
+JaggedStone
+Ogrebane
+OpenGameArt
+PDSounds
+Spring Spring
+Starlite
+Swoosh
+TanguyLoïs
+Uncopy
+VishwaJai
+Wikimedia Commons
+Google (Actions on Google Sound Library)
+15 s
+3 s
+6 s
+# Code (pas du texte affiché)
+DOMContentLoaded
+Backspace
+Escape
+Download
+Lock
+Files
+NotAllowedError
+Or/gi,
+au plus).
+button, input, label
+input, textarea, select
+ctx mood-pal
+ctx snd-menu
+image/
+s-pj-{0}-
+s-pj-{0}-socle-face
++ (open ?
+<i title="
+RRR......RRR
+YyY....oyo..
+rrrR....RrrR
+dé
+décor
+météo
+scène
+la table
+les pj
+noir et blanc
+paillettes magiques
+feuilles d'automne
+00Perso principale financière
+00Personnage principale sticker
+00perso principal cuisinier
+00perso principale financière identité
+Planche A
+Planche B
+Rösti?

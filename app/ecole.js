@@ -219,7 +219,9 @@ Dernier flux = Air
 
 /* ---------- Dessin commun (téléphone et aperçu du MJ) ---------- */
 // Petit format de texte des manuels : paragraphes séparés par une ligne vide, **gras**.
-const rich = s => esc(s).split(/\n\s*\n/).map(p => `<p>${p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
+// Chaque paragraphe passe par la traduction de l'appareil (app/i18n.js) avant la mise en forme : la clé garde ses **.
+const trP = p => (window.HSM_i18n ? window.HSM_i18n.tr(p) : p);
+const rich = s => String(s == null ? '' : s).split(/\n\s*\n/).map(p => `<p>${esc(trP(p.trim())).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
 function tocLines(m, nav) {
   if (!m.results && !m.conduct) return '';
   const on = s => nav.view === 'sec' && nav.sec === s ? ' on' : '';
