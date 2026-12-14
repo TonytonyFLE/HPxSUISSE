@@ -11,6 +11,7 @@
      scene     le nom d'une scène prête (🎬 Scènes prêtes)            → elle est posée sur la table
      titre     le titre du carton ; la référence est le sous-titre   → le carton s'affiche
      jet       « CHA 13 », « AGI 10 », « VOL »                       → un d20 pour chaque PJ, avec sa stat
+     son       un son de la table des sons (nom ou id)                → le son joue (2e clic : il s'arrête)
      or        « +20 chacun », « -10 », « +10 Delia »                → la bourse des PJ (sans nom : on choisit qui paie)
                achats (montant négatif) × inflation en 3e/4e année, sauf « -40 contrebande » ou « sans inflation »
    - Le reste du texte n'est que de la description. Mise en forme légère : « # » titre, « ## » partie
@@ -43,8 +44,9 @@ const TYPES = {
   titre: { ic: '🎞', n: 'Carton', help: 'affiche le carton titre' },
   jet: { ic: '🎲', n: 'Jet', help: 'lance un d20 pour chaque PJ, avec sa stat' },
   or: { ic: '🪙', n: 'Argent', help: 'ajoute ou retire des Batzen (bourse de chaque PJ, onglet Inventaire)' },
+  son: { ic: '🔊', n: 'Son', help: 'joue le son (🔊 table des sons) ; 2e clic : l’arrête' },
 };
-const ALIAS = { decor: 'lieu', 'décor': 'lieu', personnage: 'pnj', pj: 'pnj', 'météo': 'meteo', 'scène': 'scene', carton: 'titre', 'dé': 'jet', de: 'jet', argent: 'or', bourse: 'or', prix: 'or' };
+const ALIAS = { decor: 'lieu', 'décor': 'lieu', personnage: 'pnj', pj: 'pnj', 'météo': 'meteo', 'scène': 'scene', carton: 'titre', 'dé': 'jet', de: 'jet', argent: 'or', bourse: 'or', prix: 'or', bruitage: 'son', sound: 'son', sons: 'son' };
 const typeOf = t => { const k = norm(t); return TYPES[k] ? k : ALIAS[k] || ALIAS[t] || null; };
 const WEATHER = { neige: 'snow', snow: 'snow', pluie: 'rain', rain: 'rain', paillettes: 'sparkles', 'paillettes magiques': 'sparkles', sparkles: 'sparkles', feuilles: 'leaves', "feuilles d'automne": 'leaves', leaves: 'leaves', aucune: '', rien: '', 'beau temps': '' };
 const AMB_ALIAS = { jour: 'normal', normale: 'normal', aube: 'crepuscule', soir: 'crepuscule', crepuscule: 'crepuscule', obscurite: 'sombre', torches: 'sombre', 'noir et blanc': 'noirblanc', vision: 'reve', reve: 'reve', brume: 'poison' };
@@ -146,6 +148,7 @@ function resolve(tag) {
     case 'titre': return tag.text;
     case 'jet': return r;
     case 'or': return parseGold(r) ? r : null;
+    case 'son': return window.HSM_sounds ? window.HSM_sounds.find(r) : null;
     default: return null;
   }
 }
@@ -400,6 +403,7 @@ function runTag(tag, shift) {
     case 'titre': showTitle(tag.text, tag.ref); toast('🎞 Carton affiché (clic sur le carton pour le retirer).'); return;
     case 'jet': doJet(tag); return;
     case 'or': doGold(tag); return;
+    case 'son': if (res) { window.HSM_sounds.toggle(res); toast(`${window.HSM_sounds.isPlaying(res) ? '🔊' : '⏹'} ${window.HSM_sounds.name(res)}`); } else toast('Son introuvable dans la table des sons (🔊 Sons).'); return;
   }
 }
 /* ▶ Poser la scène : la première scène prête trouvée, sinon le premier décor, avec l'ambiance, la météo,

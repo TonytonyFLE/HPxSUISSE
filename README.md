@@ -66,6 +66,41 @@ Une petite bulle en pixel art au-dessus d'un personnage, pour montrer ce qu'il r
 - Les bulles se voient en mode joueurs et sur les téléphones. Une bulle temporaire passe devant une bulle fixe le temps de s'afficher.
 - Les bulles fixes sont enregistrées avec la partie, annulables (⌘Z) et gardées dans les scènes préparées ; les bulles temporaires ne laissent aucune trace.
 
+## Table des sons (soundboard)
+
+Bouton **🔊 Sons** (ou touche `B`) : un panneau flottant avec les bruitages et les ambiances, pour toi seul. Il se déplace par son en-tête.
+
+- **▶** joue un son, un 2e clic l'arrête (petit fondu). **⏹ Tout arrêter** coupe tout. Le curseur 🔈 règle le volume général.
+- 89 sons rangés par catégorie : 🎺 **Cor & répartition** (le Cor des Hörnli, l'éclat de maison, l'écho de chaque maison, roulement de tambour, applaudissements), 🚪 **Portes & serrures**, ✨ **Sorts**, 🏰 **École**, 🧪 **Potions & cuisine**, 🐾 **Créatures**, ⚡ **Tension & fracas**, 🌲 **Ambiances** (en boucle : feu de cheminée, pluie, vent, vaches à l'alpage…).
+- **★** met un son dans les **Favoris**, en haut du panneau. La recherche filtre par nom.
+- **✚ Ajouter un son** : colle le lien direct d'un fichier `.mp3`, `.ogg` ou `.wav` d'un autre site (avec la page source, l'auteur et la licence). Il arrive dans 📎 **Mes sons** ; ✎ pour le modifier ou le retirer.
+
+### Déclencheurs sur la scène
+
+**Glisse un son du panneau sur la scène** (ou **📍**) : une pastille dorée 🔊 apparaît à cet endroit. Elle n'est **visible que par toi** : jamais en mode joueurs, jamais sur les téléphones.
+
+- **Clic** : jouer / arrêter (la pastille pulse pendant le son). **Glisser** : déplacer.
+- **Clic droit** : changer de son, nom affiché (pour toi), 🔁 en boucle, volume, dupliquer, retirer.
+- Les pastilles appartiennent à la scène, comme les personnages : enregistrées, annulables (⌘Z), différentes sur chaque table, et gardées dans les **🎬 Scènes prêtes** (fichier `.hsmscene` compris). Changer de scène arrête leurs sons.
+
+### Où on entend le son
+
+- Le son sort de **ton ordinateur**. En visio, partage l'écran **avec le son** (Zoom : « Partager le son » ; Meet / Teams : partager un onglet ou cocher « son de l'ordinateur »).
+- Case **📱 Aussi sur les téléphones** : les téléphones connectés jouent aussi les sons. Si un téléphone bloque le son, un bouton « 🔊 Activer le son » s'affiche : un toucher suffit.
+- Dans la **🎬 Séance**, la balise `[[son:texte|nom du son]]` joue le son d'un clic (exemple au Chapitre 1, scène de la répartition).
+
+### Sources et licences
+
+Aucun fichier audio n'est dans le dépôt : chaque son est lu directement sur le site qui l'héberge (il faut donc internet). Tous sont libres, l'auteur et la licence sont dans le panneau (ⓘ sur chaque son, et **Sources et licences**) et dans `app/sounds.js` :
+
+| Source | Licence |
+|---|---|
+| [Bibliothèque de sons Google](https://developers.google.com/assistant/tools/sound-library) (portes, ambiances, créatures, foule…) | CC BY 4.0, crédit « Google » |
+| [Wikimedia Commons](https://commons.wikimedia.org/) (cor des Alpes, cor, harpe, gong, cloche, chouette, loup, marmotte, vaches…) | domaine public, CC0, CC BY, CC BY-SA (auteur noté sur chaque son) |
+| [OpenGameArt](https://opengameart.org/) (sortilèges, glace, téléportation, ailes…) | CC0 |
+
+Si un site retire un fichier, le son passe en rouge avec ⚠ : remplace-le par un son à toi.
+
 ## Trois tables
 
 Au-dessus de la scène : **Table 1**, **Table 2**, **Table 3**. Chacune a son propre décor et ses propres personnages.
@@ -306,6 +341,7 @@ app/clock.js        horloge de jeu, emploi du temps, montres
 app/inventory.js    inventaire : poches des PJ et Sac magique
 app/session.js      onglet Séance : texte à balises reliées à la table
 app/session-data.js campagne, années et chapitres de départ
+app/sounds.js      table des sons : catalogue (liens et licences), panneau, déclencheurs sur la scène
 app/app.css         style
 assets/maps/        décors (WebP)
 assets/views/       documents plein écran (fresque, album, blasons…)

@@ -289,6 +289,7 @@ function addToken(ref, x, y) {
 function tokenById(id) { const s = scene(); return s && s.tokens.find(t => t.id === id); }
 function renderTokens() {
   const s = scene(); tokensEl.innerHTML = '';
+  if (window.HSM_sounds && window.HSM_sounds.sync) window.HSM_sounds.sync(); // déclencheurs sonores de la scène (MJ seul)
   if (moods()) moods().closePalette();
   if (!s) return;
   for (const t of s.tokens) tokensEl.appendChild(tokenEl(t));
@@ -459,6 +460,8 @@ stage.addEventListener('drop', async e => {
   e.preventDefault(); stage.classList.remove('drop-over');
   const r = stage.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+  const snd = e.dataTransfer.getData('text/hsm-sound');
+  if (snd && window.HSM_sounds) { window.HSM_sounds.drop(snd, x, y); return; }
   const ref = e.dataTransfer.getData('text/hsm-sprite');
   if (ref) { addToken(ref, x, y + 10); return; }
   const prep = [...e.dataTransfer.files].filter(f => /\.(hsmscene|json)$/i.test(f.name));
@@ -741,7 +744,7 @@ window.HSM = {
     const s = tb.current ? (tb.scenes[tb.current] || { filter: 'normal', weather: '', tokens: [] }) : null; const card = $('#title-card');
     let tokens = s ? s.tokens.filter(t => !t.hidden).map(t => { syncHp(t); return t.ref.startsWith('c-') ? { ...t, src: srcOf(t.ref) } : t; }) : [];
     if (moods()) tokens = moods().pub(tokens);
-    const { cue: _cue, prep: _prep, ...pub } = s || {};
+    const { cue: _cue, prep: _prep, sounds: _sounds, ...pub } = s || {}; // les déclencheurs sonores ne partent jamais vers les téléphones
     return { current: tb.current, scene: s ? { ...pub, tokens } : null,
       title: card.hidden ? null : { t: $('#tc-title').textContent, s: $('#tc-sub').textContent },
       sheets: window.HSM_nb ? window.HSM_nb.publicSheets() : [],
