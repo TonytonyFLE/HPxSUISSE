@@ -2,6 +2,7 @@
 const PlateauxUI = (() => {
   const M = Moteur, { esc } = Avatars, MA = M.MAISONS, s = n => n > 1 ? 's' : '';
   const IMG = { chateau: 'v-plateau', village: 'v-village', train: 'v-train', lac: 'v-lac', foret: 'v-foret' };
+  const SILURE = '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M6 40 24 24v32z" fill="#3d4a3c"/><path d="M18 40C30 10 96 8 112 38 98 70 32 70 18 40z" fill="#3d4a3c"/><path d="M50 58c20 8 46 4 60-18-16 6-44 6-60 18z" fill="#c9bf96"/><circle cx="92" cy="30" r="6" fill="#ffe27a"/><circle cx="93" cy="30" r="3"/><path d="M104 46q8 14-4 24M96 50q4 14-10 20" fill="none" stroke="#c9bf96" stroke-width="3"/></svg>';
   const img = n => `<img class="prof" src="img/prof-${n}.webp" alt="">`;
 
   /* ---------- Toucher une case ---------- */
@@ -42,7 +43,7 @@ const PlateauxUI = (() => {
       async peche(e) { x.A[e.p].et++; x.A[e.p].bord++; scores(); T3()?.pose(e.p, 2); T3()?.eclat(e.p); await W()?.courant?.(e.l); await pop(tete(e.p), 'Une étoile à bord !', e.tombe ? `Le courant la pousse droit dans le filet de ${nom(e.p)}.` : `${nom(e.p)} la pêche au vol.`, { son: 'etoile', c: coul(e.p), ms: 2300 }); T3()?.pose(e.p, 0); },
       async banque(e) { x.A[e.p].bord = 0; scores(); Sons.joue('trouve'); dit(e.p, e.n > 1 ? `${e.n} étoiles à l’abri` : 'Une étoile à l’abri'); await attends(1100); },
       async silure(e) { if (e.plonge) Sons.joue('bulle'); await W()?.nage?.(e.c, e.plonge); },
-      async avale(e) { T3()?.suivre(e.p); await pop('<div class="mystere silureI"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M6 40 24 24v32z" fill="#3d4a3c"/><path d="M18 40C30 10 96 8 112 38 98 70 32 70 18 40z" fill="#3d4a3c"/><path d="M50 58c20 8 46 4 60-18-16 6-44 6-60 18z" fill="#c9bf96"/><circle cx="92" cy="30" r="6" fill="#ffe27a"/><circle cx="93" cy="30" r="3"/><path d="M104 46q8 14-4 24M96 50q4 14-10 20" fill="none" stroke="#c9bf96" stroke-width="3"/></svg></div>', 'Le silure !', e.n ? `Il avale la moitié des Batzen de ${nom(e.p)} : ${e.n}.` : `Il goûte la bourse de ${nom(e.p)}. Vide. Il boude.`, { son: 'boum', c: coul(e.p), ms: 2900 }); },
+      async avale(e) { T3()?.suivre(e.p); await pop('<div class="mystere silureI">' + SILURE + '</div>', 'Le silure !', e.n ? `Il avale la moitié des Batzen de ${nom(e.p)} : ${e.n}.` : `Il goûte la bourse de ${nom(e.p)}. Vide. Il boude.`, { son: 'boum', c: coul(e.p), ms: 2900 }); },
       async tourbillon(e) { Sons.joue('vent'); dit(e.p, 'Dans le tourbillon !'); await attends(700); },
       async abordage(e) { bandeau(''); Sons.joue('des'); const c = (p, n) => `<div class="duelliste ${e.g === p ? 'gagne' : ''}" style="--c:${coul(p)}">${tete(p)}<b>${esc(nom(p))}</b><em>${n}</em></div>`; await annonce(`<div class="duel"><h3>À l’abordage !</h3><div>${c(e.p, e.a)}${c(e.q, e.b)}</div><p>${e.et ? `${esc(nom(e.g))} prend une étoile !` : `${esc(nom(e.g))} prend ${M.DUEL} Batzen.`}</p></div>`, 3600); if (e.et) { const g = e.g, v = g === e.p ? e.q : e.p; x.A[g].et++; x.A[g].bord++; x.A[v].et--; x.A[v].bord--; scores(); T3()?.eclat(g); Sons.joue('etoile'); } },
       /* forêt */
@@ -111,7 +112,7 @@ const PlateauxUI = (() => {
         { d: 'lac', qui: 'gisler', a: [g('gisler', 0, 26, 58), g('fridolin', 0, 78, 44)], t: '« Prenez chacun une barque. Et ne tapez pas sur la coque. Il y a quelqu’un, là-dessous. »' },
         { d: 'lac', qui: 'gisler', mode: 1, titre2: '1. Pêcher', son: 'etoile', a: [g('gisler'), ['e1', `<div class="venteR">${et}</div>`, 44, 14, { bas: 40, c: 'flotte' }], ['e2', `<div class="venteR">${et}</div>`, 64, 18, { bas: 34, c: 'flotte' }], ['e3', `<div class="venteR">${et}</div>`, 84, 12, { bas: 44, c: 'flotte' }]], t: '« Le dé dit jusqu’où tu peux ramer. Passe sur une étoile, elle est à toi, gratuitement. Après chaque bateau, le courant la pousse d’une case. Suis sa flèche. »' },
         { d: 'lac', qui: 'gisler', mode: 1, titre2: '2. Aborder', son: 'des', a: [g('gisler', 2), ['m0', sprite(j[0].perso, 3), 50, 44, { c: 'saute' }], ['m1', sprite(j[1].perso, 3), 78, 44, { c: 'saute', d: 200 }]], t: '« Une étoile à bord n’est pas une étoile gardée. Arrête-toi sur un autre bateau, et le dé décide. Pour la mettre à l’abri, touche un ponton. »' },
-        { d: 'lac', qui: 'gisler', mode: 1, titre2: '3. Le silure', son: 'boum', a: [g('gisler')], t: '« Il a quatre-vingts ans et il suit le bateau le plus proche. S’il t’attrape, il avale la moitié de tes Batzen. Il n’est pas méchant. Il collectionne. »' }
+        { d: 'lac', qui: 'gisler', mode: 1, titre2: '3. Le silure', son: 'boum', a: [g('gisler'), ['silure', `<div class="silureH">${SILURE}</div>`, 62, 34, { bas: 38, c: 'flotte' }]], t: '« Lui, c’est le silure du lac, un poisson de quatre-vingts ans. Il suit le bateau le plus proche. S’il t’attrape, il avale la moitié de tes Batzen. Il n’est pas méchant. Il collectionne. »' }
       ],
       foret: [
         { d: 'foret', titre: 'La forêt suspendue', son: 'surprise', t: 'Les dernières étoiles se sont prises dans les branches, au-dessus du village du peuple oiseau.' },

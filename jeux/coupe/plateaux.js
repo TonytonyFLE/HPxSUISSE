@@ -73,7 +73,7 @@ const Plateaux = K => {
       bagages: { nom: 'Fourgon à bagages', col: '#7a5a3a', t: ['or', 'or', 'voleur', 'vent', 'or', 'or', 'surprise'] }, restaurant: { nom: 'Wagon-restaurant', col: '#8c1f30', bout: 'epicerie', t: ['or', 'surprise', 'bout', 'or', 'vent', 'or', 'tunnel'] },
       couchettes: { nom: 'Wagon-couchettes', col: '#1b3a7e', t: ['or', 'vent', 'sort', 'or', 'surprise', 'tunnel', 'or'] }, salon: { nom: 'Wagon-salon', col: '#5a2a7e', bout: 'gobelins', t: ['or', 'or', 'bout', 'surprise', 'vent', 'or', 'tunnel'] }, compartiments: { nom: 'Compartiments', col: '#1f6a45', t: ['or', 'surprise', 'sort', 'halte', 'or', 'vent', 'or'] }
     };
-    const CASES = [], VOISIN = []; for (let s = 0; s < N; s++) { const x = s * LG, b = s * L; for (let i = 0; i < 5; i++) CASES.push({ r: 2.7, c: x + i * 1.12, y: 0, s, i, type: 'or' }); CASES.push({ r: 1.15, c: x + 1.3, y: 1.75, s, i: 5, type: 'or' }, { r: 1.15, c: x + 3.5, y: 1.75, s, i: 6, type: 'or' }); const n = b + L; VOISIN.push([b + 1, b + 5], [b + 2], [b + 3], [b + 4], [n], [b + 6], [n]); }
+    const CASES = [], VOISIN = []; for (let s = 0; s < N; s++) { const x = s * LG, b = s * L; for (let i = 0; i < 5; i++) CASES.push({ r: 2.7, c: x + i * 1.12, y: 0, s, i, type: 'or' }); CASES.push({ r: .8, c: x + 1.3, y: 1.75, s, i: 5, type: 'or' }, { r: .8, c: x + 3.5, y: 1.75, s, i: 6, type: 'or' }); const n = b + L; VOISIN.push([b + 1, b + 5], [b + 2], [b + 3], [b + 4], [n], [b + 6], [n]); }
     CASES.push({ r: 2.7, c: N * LG + .5, y: 0, s: N, i: 0, type: 'loco' }); VOISIN.push([]); const LOCO = N * L;
     const toit = c => c < LOCO && c % L > 4, slot = c => c / L | 0;
     // Le wagon de tête passe en queue, avec tout ce qu'il contient ; les autres avancent d'un cran
