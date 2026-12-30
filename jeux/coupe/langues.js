@@ -1542,6 +1542,228 @@ Regarde tout : le chapeau, le balai, l’animal, et même la signature. | Schau 
 sur 7 | von 7 | out of 7
 Le greffier approuve. Il ne le montrera pas. | Die Kanzlei ist zufrieden. Zeigen wird sie es nicht. | The clerk approves. Not that you’d notice.
 Lis la dernière règle à voix haute, cela aide. | Lies die letzte Regel laut vor, das hilft. | Read the last rule out loud, it helps.
+
+En trois gestes | In drei Handgriffen | Three Moves
+La mensongère | Die Lügenpflanze | The Lying Plant
+Entre deux tiges | Zwischen zwei Stängeln | Between Two Stems
+La séquence d’étoiles | Die Sternenfolge | The Star Sequence
+Botanique | Kräuterkunde | Herbology
+Cours de botanique : l’hiver, les plantes dorment ici, au chaud. Arrête-toi pour le goûter : +5 Batzen. | Kräuterkunde: Im Winter schlafen die Pflanzen hier im Warmen. Bleib zum Zvieri stehen: +5 Batzen. | Herbology class: in winter the plants sleep here, in the warm. Stop for a snack: +5 Batzen.
+Chacun pour soi, en bluffant | Jeder für sich, mit Bluff | Everyone for themselves, bluffing
+Chacun pour soi, en pariant | Jeder für sich, mit Einsatz | Everyone for themselves, betting
+« Une tasse, un sort, une cloche. Trois gestes au plus. Au quatrième, elle vous mord. » | «Eine Tasse, ein Zauber, eine Glocke. Höchstens drei Handgriffe. Beim vierten beißt sie.» | “A cup, a spell, a bell. Three moves at most. On the fourth, it bites.”
+« Cette plante-là, ma belle, elle fait mentir tous ceux qui la tiennent. Même les honnêtes. Surtout les honnêtes. » | «Diese Pflanze hier, meine Schöne, die bringt alle zum Lügen, die sie halten. Auch die Ehrlichen. Vor allem die Ehrlichen.» | “This plant, my beauty, makes everyone who holds it lie. Even the honest ones. Especially the honest ones.”
+« Celle-ci va pousser, je le sens. Jusqu’où ? Ah, ça, elle ne me dit pas tout. » | «Die hier wird wachsen, das spüre ich. Wie hoch? Tja, alles sagt sie mir auch nicht.» | “This one is going to grow, I can feel it. How far? Ah, she doesn’t tell me everything.”
+« Le ciel se répète depuis quatre milliards d’années. Vous, essayez au moins une fois. » | «Der Himmel wiederholt sich seit vier Milliarden Jahren. Versuchen Sie es wenigstens einmal.» | “The sky has been repeating itself for four billion years. Try it at least once.”
+Transforme l’objet de départ pour qu’il ressemble exactement au modèle. | Verwandle den Gegenstand, bis er genau wie die Vorlage aussieht. | Transform the starting object until it looks exactly like the model.
+Chaque bouton montre ce que ton objet va devenir. Trois gestes au plus, et l’ordre compte. | Jede Taste zeigt, was aus deinem Gegenstand wird. Höchstens drei Handgriffe, und die Reihenfolge zählt. | Each button shows what your object will become. Three moves at most, and the order matters.
+Tu peux revenir en arrière quand tu veux. La première maison marque 4 points, puis 3, 2 et 1. | Du kannst jederzeit zurück. Das erste Haus bekommt 4 Punkte, dann 3, 2 und 1. | You can go back whenever you like. The first house scores 4 points, then 3, 2 and 1.
+Quelqu’un tient un pot caché et annonce quelle plante est dedans. C’est peut-être faux. | Jemand hält einen verdeckten Topf und sagt, welche Pflanze darin ist. Vielleicht stimmt es nicht. | Someone holds a hidden pot and announces which plant is inside. It may be false.
+Vote en secret : vérité ou mensonge. Bien deviner rapporte 2 points. | Stimm heimlich ab: Wahrheit oder Lüge. Richtig geraten bringt 2 Punkte. | Vote in secret: truth or lie. A correct guess is worth 2 points.
+Quand tu tiens le pot, tu marques 1 point par maison trompée. Même la vérité peut tromper ! | Wenn du den Topf hältst, bekommst du 1 Punkt pro getäuschtes Haus. Auch die Wahrheit kann täuschen! | When you hold the pot, you score 1 point per house you fool. Even the truth can fool people!
+Deux tiges ont poussé. Une troisième arrive : plus petite, entre les deux ou plus grande ? | Zwei Stängel sind gewachsen. Ein dritter kommt: kleiner, dazwischen oder größer? | Two stems have grown. A third is coming: smaller, in between or taller?
+Mise tes graines sur une zone. Plus elle est étroite, plus elle rapporte. | Setz deine Samen auf eine Zone. Je schmaler sie ist, desto mehr bringt sie. | Bet your seeds on a zone. The narrower it is, the more it pays.
+Tu commences avec 10 graines. À la dernière plante, tu peux tout miser. | Du beginnst mit 10 Samen. Bei der letzten Pflanze darfst du alles setzen. | You start with 10 seeds. On the last plant, you can bet everything.
+À la télé, les étoiles s’allument l’une après l’autre. Retiens leur ordre. | Auf dem Fernseher leuchten die Sterne nacheinander auf. Merk dir die Reihenfolge. | On the TV, the stars light up one after the other. Remember the order.
+Refais-le sur ton téléphone. À la première erreur, tu t’arrêtes. | Mach es auf deinem Handy nach. Beim ersten Fehler ist Schluss. | Repeat it on your phone. You stop at the first mistake.
+1 point par étoile juste, et 2 de plus si tout est juste. À la fin, il faut la refaire à l’envers ! | 1 Punkt pro richtigen Stern, und 2 mehr, wenn alles stimmt. Am Schluss geht es rückwärts! | 1 point per correct star, and 2 more if it is all correct. At the end, you have to do it backwards!
+Gonflette | Aufpumpen | Pump Up
+Rikiki | Winzling | Teeny Tiny
+Givre | Raureif | Frost
+Braise | Glut | Ember
+Haute couture | Haute Couture | Haute Couture
+Goûter | Zvieri | Snack Time
+Spores | Sporen | Spores
+Plumage | Gefieder | Plumage
+Barbier | Barbier | Barber
+Ding dong | Ding Dong | Ding Dong
+Contraire | Gegenteil | Opposite
+grand et vert | groß und grün | big and green
+petit et jaune | klein und gelb | small and yellow
+bleu | blau | blue
+rouge, sans rien dessus | rot, ohne Beiwerk | red, nothing on it
+petit chapeau | kleiner Hut | small hat
+tasse, sans rien dessus | Tasse, ohne Beiwerk | cup, nothing on it
+grand champignon | großer Pilz | big mushroom
+des ailes, et violet | Flügel, und violett | wings, and purple
+une moustache | ein Schnurrbart | a moustache
+cloche jaune | gelbe Glocke | yellow bell
+change la taille | ändert die Größe | changes the size
+ne change rien | ändert nichts | changes nothing
+Ton objet | Dein Gegenstand | Your object
+Modèle | Vorlage | Model
+Au départ | Am Anfang | At the start
+En {1} gestes | In {1} Handgriffen | In {1} moves
+Objet {1} sur {2} | Gegenstand {1} von {2} | Object {1} of {2}
+Exactement pareil. Bravo ! | Genau gleich. Bravo! | Exactly the same. Well done!
+Trois gestes, et ce n’est pas encore ça. Reviens en arrière. | Drei Handgriffe, und es stimmt noch nicht. Geh zurück. | Three moves, and it is not right yet. Go back.
+Retour en arrière | Einen Schritt zurück | One step back
+Tout refaire | Von vorn | Start over
+{1} a trouvé en premier. | {1} hat es zuerst gefunden. | {1} found it first.
+Personne n’a trouvé. Voici la solution. | Niemand hat es gefunden. Hier ist die Lösung. | Nobody found it. Here is the solution.
+trouvé ! | gefunden! | found it!
+1re | 1. | 1st
+La solution | Die Lösung | The solution
+Trouvé ! +{1} | Gefunden! +{1} | Found it! +{1}
+Les autres cherchent encore… | Die anderen suchen noch… | The others are still searching…
+une rhubarbe chauve | ein kahler Rhabarber | a bald rhubarb
+un edelweiss de combat | ein Kampf-Edelweiss | a combat edelweiss
+une ortie chatouilleuse | eine kitzlige Brennnessel | a ticklish nettle
+un géranium espion | eine Spionage-Geranie | a spy geranium
+une mandragore enrhumée | eine verschnupfte Alraune | a mandrake with a cold
+une gentiane insomniaque | ein schlafloser Enzian | an insomniac gentian
+un cactus câlin | ein Kuschelkaktus | a cuddly cactus
+un sapin nain vexé | eine beleidigte Zwergtanne | an offended dwarf fir
+une carotte volante | ein fliegendes Rüebli | a flying carrot
+un poireau diplômé | ein diplomierter Lauch | a graduate leek
+Une rhubarbe chauve | Ein kahler Rhabarber | A bald rhubarb
+Un edelweiss de combat | Ein Kampf-Edelweiss | A combat edelweiss
+Une ortie chatouilleuse | Eine kitzlige Brennnessel | A ticklish nettle
+Un géranium espion | Eine Spionage-Geranie | A spy geranium
+Une mandragore enrhumée | Eine verschnupfte Alraune | A mandrake with a cold
+Une gentiane insomniaque | Ein schlafloser Enzian | An insomniac gentian
+Un cactus câlin | Ein Kuschelkaktus | A cuddly cactus
+Un sapin nain vexé | Eine beleidigte Zwergtanne | An offended dwarf fir
+Une carotte volante | Ein fliegendes Rüebli | A flying carrot
+Un poireau diplômé | Ein diplomierter Lauch | A graduate leek
+Elle perd ses feuilles dès qu’on la regarde. | Er verliert die Blätter, sobald man ihn ansieht. | It loses its leaves as soon as you look at it.
+Il donne des coups de pétale. | Es teilt Blütenhiebe aus. | It throws petal punches.
+Elle rit avant de piquer. | Sie lacht, bevor sie brennt. | It laughs before it stings.
+Il écoute tout depuis le balcon. | Sie hört vom Balkon aus alles mit. | It hears everything from the balcony.
+Elle éternue au lieu de hurler. | Sie niest, statt zu schreien. | It sneezes instead of screaming.
+Elle fleurit à trois heures du matin. | Er blüht um drei Uhr morgens. | It blooms at three in the morning.
+Il réclame un bisou. Méfie-toi. | Er will ein Küsschen. Vorsicht. | It wants a kiss. Beware.
+Il mesure douze centimètres et ne veut pas en parler. | Sie ist zwölf Zentimeter groß und will nicht darüber reden. | It is twelve centimetres tall and does not want to talk about it.
+Elle part vers le sud en octobre. | Es zieht im Oktober nach Süden. | It flies south in October.
+Il a étudié le droit magique à Berne. | Er hat in Bern Zauberrecht studiert. | It studied magical law in Bern.
+Fridolin, le fantôme | Fridolin, das Gespenst | Fridolin, the ghost
+La directrice Grison | Direktorin Grison | Headmistress Grison
+On dit qu’il ne ment presque jamais. | Man sagt, er lügt fast nie. | They say he almost never lies.
+On dit qu’il ment comme il respire. | Man sagt, er lügt wie gedruckt. | They say he lies as he breathes.
+On dit qu’il bafouille souvent quand il ment. | Man sagt, er stottert oft, wenn er lügt. | They say he often stammers when he lies.
+On dit qu’elle parle trop quand elle ment. | Man sagt, sie redet zu viel, wenn sie lügt. | They say she talks too much when she lies.
+On dit qu’il ne ment presque jamais. Ce soir : {1} mensonge(s) sur {2}. | Man sagt, er lügt fast nie. Heute Abend: {1} von {2} gelogen. | They say he almost never lies. Tonight: {1} {1|lie|lies} out of {2}.
+On dit qu’il ment comme il respire. Ce soir : {1} mensonge(s) sur {2}. | Man sagt, er lügt wie gedruckt. Heute Abend: {1} von {2} gelogen. | They say he lies as he breathes. Tonight: {1} {1|lie|lies} out of {2}.
+On dit qu’il bafouille souvent quand il ment. Ce soir : {1} mensonge(s) sur {2}. | Man sagt, er stottert oft, wenn er lügt. Heute Abend: {1} von {2} gelogen. | They say he often stammers when he lies. Tonight: {1} {1|lie|lies} out of {2}.
+On dit qu’elle parle trop quand elle ment. Ce soir : {1} mensonge(s) sur {2}. | Man sagt, sie redet zu viel, wenn sie lügt. Heute Abend: {1} von {2} gelogen. | They say she talks too much when she lies. Tonight: {1} {1|lie|lies} out of {2}.
+« C’est {1}. Point. » | «Das ist {1}. Punkt.» | “It’s {1}. Full stop.”
+« C’est {1}. J’ai vérifié deux fois. » | «Das ist {1}. Ich habe zweimal nachgesehen.» | “It’s {1}. I checked twice.”
+« Parole de gobelin : c’est {1} ! » | «Koboldehrenwort: Das ist {1}!» | “Goblin’s honour: it’s {1}!”
+« C’est {1}, et je ne mens jamais, moi ! » | «Das ist {1}, und ich lüge nie!» | “It’s {1}, and I never lie!”
+« C’est {1}, évidemment. » | «Das ist {1}, natürlich.» | “It’s {1}, of course.”
+« Facile ! C’est {1}. » | «Ganz einfach! Das ist {1}.» | “Easy! It’s {1}.”
+« Euh… attendez… c’est {1} ? » | «Äh… Moment… das ist {1}?» | “Er… wait… it’s {1}?”
+« C’est… comment dire… oui, voilà, c’est {1}. » | «Das ist… wie soll ich sagen… ja, genau, das ist {1}.» | “It’s… how shall I put it… yes, that’s it, it’s {1}.”
+« C’est {1}. » | «Das ist {1}.» | “It’s {1}.”
+« Il me semble que c’est {1}. » | «Mir scheint, das ist {1}.» | “It seems to me that it’s {1}.”
+« C’est {1}. Un cadeau de ma cousine d’Olten, celle qui a deux chats et un vélo. » | «Das ist {1}. Ein Geschenk meiner Cousine aus Olten, der mit den zwei Katzen und dem Velo.» | “It’s {1}. A present from my cousin in Olten, the one with two cats and a bicycle.”
+« C’est {1}. Je l’ai achetée un mardi, il pleuvait, le vendeur avait un très joli gilet. » | «Das ist {1}. Gekauft an einem Dienstag, es regnete, der Verkäufer trug ein sehr hübsches Gilet.» | “It’s {1}. I bought it on a Tuesday, it was raining, the shopkeeper had a very nice waistcoat.”
+« C’est {1} ! » | «Das ist {1}!» | “It’s {1}!”
+Pot {1} sur {2} | Topf {1} von {2} | Pot {1} of {2}
+{1} regarde sous le voile… | {1} schaut unter das Tuch… | {1} is looking under the cloth…
+Vérité ou bluff ? Préparez-vous à regarder ses yeux. | Wahrheit oder Bluff? Schaut gleich genau in die Augen. | Truth or bluff? Get ready to watch their eyes.
+parle pour {1} | spricht für {1} | speaks for {1}
+Vérité | Wahrheit | Truth
+Mensonge | Lüge | Lie
+Vérité ! | Wahrheit! | Truth!
+Mensonge ! | Gelogen! | A lie!
+a trompé {1} | {1} getäuscht | fooled {1}
+prépare sa phrase… | bereitet sich vor… | preparing…
+attend les votes | wartet auf die Stimmen | waiting for votes
+observe | beobachtet | watching
+a voté | hat abgestimmt | has voted
+{1} maison(s) trompée(s) ! | {1} {1|Haus|Häuser} getäuscht! | {1} {1|house|houses} fooled!
+Personne n’est tombé dans le piège | Niemand ist darauf hereingefallen | Nobody fell for it
+Raté… | Daneben… | Missed…
+C’était la vérité. | Es war die Wahrheit. | It was the truth.
+C’était un mensonge. | Es war eine Lüge. | It was a lie.
+Sous le voile, il y a | Unter dem Tuch ist | Under the cloth there is
+Choisis ce que tu annonces, puis dis-le à voix haute. | Wähl, was du ansagst, und sag es dann laut. | Choose what you announce, then say it out loud.
+un mensonge | eine Lüge | a lie
+{1} tient le pot | {1} hält den Topf | {1} is holding the pot
+Observe bien son visage. | Beobachte das Gesicht genau. | Watch their face closely.
+{1} parle pour toi | {1} spricht für dich | {1} speaks for you
+Les autres votent. | Die anderen stimmen ab. | The others are voting.
+Garde ton sérieux | Bleib ernst | Keep a straight face
+Tu y crois ? | Glaubst du das? | Do you believe it?
+Tu y crois | Du glaubst es | You believe it
+Tu n’y crois pas | Du glaubst es nicht | You don’t believe it
+Plus petite | Kleiner | Smaller
+Entre les deux | Dazwischen | In between
+Plus grande | Größer | Taller
+Combien de graines ? | Wie viele Samen? | How many seeds?
+Où s’arrête la troisième tige ? | Wo hört der dritte Stängel auf? | Where does the third stem stop?
+Où s’arrête la troisième tige ? En doré, le gain par graine. | Wo hört der dritte Stängel auf? In Gold: Gewinn pro Samen. | Where does the third stem stop? In gold: winnings per seed.
+Tout | Alles | All
+seulement {1} | nur {1} | only {1}
+de {1} à {2} | {1} bis {2} | {1} to {2}
+Ne rien miser | Nichts setzen | Bet nothing
+Dernière plante : tout est permis | Letzte Pflanze: alles ist erlaubt | Last plant: anything goes
+Plante {1} sur {2} | Pflanze {1} von {2} | Plant {1} of {2}
+Elle pousse… | Er wächst… | It is growing…
+{1} : plus petite ! | {1}: kleiner! | {1}: smaller!
+{1} : entre les deux ! | {1}: dazwischen! | {1}: in between!
+{1} : plus grande ! | {1}: größer! | {1}: taller!
+a misé | hat gesetzt | has bet
+mise {1} | setzt {1} | bets {1}
+ne mise rien | setzt nichts | bets nothing
+graine(s) | Samen | seeds
+Gagné ! | Gewonnen! | You win!
+Perdu… | Verloren… | You lose…
+Rien misé | Nichts gesetzt | No bet
+{1} graine(s) sur | {1} Samen auf | {1} {1|seed|seeds} on
+Tu ne mises rien | Du setzt nichts | You bet nothing
+Regarde la tige pousser… | Schau zu, wie der Stängel wächst… | Watch the stem grow…
+Étoile {1} | Stern {1} | Star {1}
+Dernière séquence : à l’envers ! | Letzte Folge: rückwärts! | Last sequence: backwards!
+Séquence {1} sur {2} | Folge {1} von {2} | Sequence {1} of {2}
+Attention : il faudra la refaire à l’envers ! | Achtung: Ihr müsst sie rückwärts nachmachen! | Careful: you will have to repeat it backwards!
+Regardez bien : {1} étoiles | Schaut gut hin: {1} Sterne | Watch closely: {1} stars
+À l’envers ! Commencez par la dernière. | Rückwärts! Beginnt mit dem letzten Stern. | Backwards! Start with the last one.
+À vous, sur votre téléphone | Ihr seid dran, auf dem Handy | Your turn, on your phones
+Voici le bon ordre. | Das ist die richtige Reihenfolge. | Here is the right order.
+Personne ne l’a eue en entier. La voici. | Niemand hat sie ganz geschafft. Hier ist sie. | Nobody got all of it. Here it is.
+regarde le ciel | schaut in den Himmel | watching the sky
+refait la suite… | macht die Folge nach… | repeating the sequence…
+{1} sur {2} | {1} von {2} | {1} of {2}
+À l’envers, cette fois ! | Diesmal rückwärts! | Backwards this time!
+Regarde le ciel | Schau in den Himmel | Watch the sky
+Retiens l’ordre, puis commence par la dernière étoile. | Merk dir die Reihenfolge und beginn mit dem letzten Stern. | Remember the order, then start with the last star.
+La suite s’allume sur la télé. | Die Folge leuchtet auf dem Fernseher auf. | The sequence lights up on the TV.
+Parfait ! | Perfekt! | Perfect!
+Le bon ordre | Die richtige Reihenfolge | The right order
+Séquence complète ! | Ganze Folge geschafft! | Full sequence!
+{1} étoile(s) juste(s) | {1} {1|Stern|Sterne} richtig | {1} {1|star|stars} correct
+À l’envers ! | Rückwärts! | Backwards!
+Refais la suite | Mach die Folge nach | Repeat the sequence
+À gauche, ton objet. À droite, le modèle. Il faut qu’ils deviennent exactement pareils. | Links dein Gegenstand, rechts die Vorlage. Am Ende müssen beide genau gleich sein. | Your object is on the left, the model on the right. They must become exactly the same.
+Chaque bouton montre l’objet avant et après. Ici, Gonflette agrandit, mais rend vert. | Jede Taste zeigt den Gegenstand vorher und nachher. Aufpumpen macht ihn groß, aber auch grün. | Each button shows the object before and after. Here, Pump Up makes it bigger, but green.
+L’ordre compte. Gonflette puis Givre : une grande tasse bleue, comme le modèle ! | Die Reihenfolge zählt. Aufpumpen, dann Raureif: eine große blaue Tasse, wie die Vorlage! | The order matters. Pump Up then Frost: a big blue cup, like the model!
+Trois gestes au plus, mais tu peux toujours revenir en arrière. Plus tu trouves vite, plus tu marques. | Höchstens drei Handgriffe, aber du kannst immer zurück. Je schneller du es findest, desto mehr Punkte. | Three moves at most, but you can always go back. The faster you find it, the more you score.
+Un pot est caché sous un voile. Quelqu’un annonce ce qu’il contient. C’est peut-être faux. | Ein Topf steht unter einem Tuch. Jemand sagt, was darin ist. Vielleicht stimmt es nicht. | A pot is hidden under a cloth. Someone announces what is in it. It may be false.
+Chaque personnage a son caractère. Écoute bien sa phrase, puis vote sur ton téléphone. | Jede Figur hat ihren Charakter. Achte auf ihren Satz und stimm dann auf dem Handy ab. | Each character has their own personality. Listen to what they say, then vote on your phone.
+On soulève le voile. Bien deviner rapporte 2 points. | Das Tuch wird gelüftet. Richtig geraten bringt 2 Punkte. | The cloth is lifted. A correct guess is worth 2 points.
+Quand c’est ton tour, annonce une plante à voix haute, vraie ou fausse. Chaque maison trompée te donne 1 point. | Wenn du dran bist, sag laut eine Pflanze an, wahr oder falsch. Jedes getäuschte Haus gibt dir 1 Punkt. | On your turn, announce a plant out loud, true or false. Each house you fool gives you 1 point.
+Deux tiges ont poussé, ici 3 et 11. Une troisième graine attend. | Zwei Stängel sind gewachsen, hier 3 und 11. Ein dritter Samen wartet. | Two stems have grown, here 3 and 11. A third seed is waiting.
+Mise 1 à 5 graines sur une zone. Le chiffre doré dit ce que rapporte chaque graine misée. | Setz 1 bis 5 Samen auf eine Zone. Die goldene Zahl zeigt, was jeder gesetzte Samen bringt. | Bet 1 to 5 seeds on a zone. The golden number shows what each seed pays.
+La plante pousse. Personne ne sait où elle va s’arrêter. | Die Pflanze wächst. Niemand weiß, wo sie aufhört. | The plant grows. Nobody knows where it will stop.
+Bonne zone : tu gagnes. Mauvaise zone : tes graines sont perdues. Six plantes, et tout est permis à la dernière. | Richtige Zone: Du gewinnst. Falsche Zone: Deine Samen sind weg. Sechs Pflanzen, und bei der letzten ist alles erlaubt. | Right zone: you win. Wrong zone: your seeds are lost. Six plants, and anything goes on the last one.
+Les étoiles s’allument l’une après l’autre sur la télé. Retiens leur ordre. | Die Sterne leuchten nacheinander auf dem Fernseher auf. Merk dir die Reihenfolge. | The stars light up one after the other on the TV. Remember the order.
+Ton téléphone montre la même constellation. Touche les étoiles dans le même ordre. | Dein Handy zeigt dasselbe Sternbild. Berühr die Sterne in derselben Reihenfolge. | Your phone shows the same constellation. Tap the stars in the same order.
+1 point par étoile juste, et 2 de plus si tout est juste. À la première erreur, tu t’arrêtes. | 1 Punkt pro richtigen Stern, und 2 mehr, wenn alles stimmt. Beim ersten Fehler ist Schluss. | 1 point per correct star, and 2 more if it is all correct. You stop at the first mistake.
+La suite s’allonge à chaque manche. Et la dernière se refait à l’envers ! | Die Folge wird jede Runde länger. Und die letzte geht rückwärts! | The sequence gets longer every round. And the last one is played backwards!
+Oui ! Dans l’autre sens, la tasse finit verte : l’ordre compte. | Ja! Andersherum wird die Tasse grün: Die Reihenfolge zählt. | Yes! The other way round, the cup ends up green: the order matters.
+Fais une grande tasse bleue. Touche un sort pour l’essayer. | Mach eine große blaue Tasse. Berühr einen Zauber, um ihn auszuprobieren. | Make a big blue cup. Tap a spell to try it.
+On dit qu’il bafouille souvent quand il ment. Tu y crois ? | Man sagt, er stottert oft, wenn er lügt. Glaubst du ihm? | They say he often stammers when he lies. Do you believe him?
+Raté : c’était un cactus câlin. Il avait bafouillé ! | Daneben: Es war ein Kuschelkaktus. Er hat gestottert! | Missed: it was a cuddly cactus. He stammered!
+Bien vu ! C’était un cactus câlin. | Gut erkannt! Es war ein Kuschelkaktus. | Well spotted! It was a cuddly cactus.
+Les deux tiges mesurent 3 et 11. | Die beiden Stängel messen 3 und 11. | The two stems measure 3 and 11.
+Elle s’arrête à 7. Prudent : tu gardes tes graines. | Er hört bei 7 auf. Vorsichtig: Du behältst deine Samen. | It stops at 7. Careful: you keep your seeds.
+Elle s’arrête à 7, entre les deux. Tu gagnes {1} graine(s) ! | Er hört bei 7 auf, dazwischen. Du gewinnst {1} Samen! | It stops at 7, in between. You win {1} {1|seed|seeds}!
+Elle s’arrête à 7, entre les deux. Ta mise est perdue. | Er hört bei 7 auf, dazwischen. Dein Einsatz ist weg. | It stops at 7, in between. Your bet is lost.
+Parfait, trois sur trois. En jeu, la suite s’allonge. | Perfekt, drei von drei. Im Spiel wird die Folge länger. | Perfect, three out of three. In the game, the sequence gets longer.
+Pas dans cet ordre. Regarde bien la suite avant de toucher. | Nicht in dieser Reihenfolge. Schau dir die Folge genau an, bevor du tippst. | Not in that order. Watch the sequence carefully before tapping.
+Regarde la suite, puis refais-la. | Schau dir die Folge an und mach sie nach. | Watch the sequence, then repeat it.
 `.trim().split('\n').filter(Boolean).map(l => l.split(' | '));
   // Objets de l'étagère : forme et couleur, combinées
   const FORMES = 'Fiole Flasche Flask|Livre Buch Book|Clé Schlüssel Key|Bougie Kerze Candle|Chapeau Hut Hat|Cloche Glocke Bell|Champignon Pilz Mushroom|Couronne Krone Crown|Lanterne Laterne Lantern|Tasse Tasse Cup|Sablier Sanduhr Hourglass|Boule_de_cristal Kristallkugel Crystal_ball', TEINTES = 'rouge rot red|jaune gelb yellow|vert grün green|bleu blau blue|violet violett purple', lit = t => t.split('|').map(l => l.split(' ').map(x => x.replace(/_/g, ' ')));
