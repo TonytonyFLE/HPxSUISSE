@@ -11,6 +11,7 @@
 
 <section id="accueil">
   <div class="affiche">
+    <div class="choixLangue"></div>
     <p class="ecole">Hörnli Magical School</p>
     <h1>La Coupe du Hörnli</h1>
     <p class="pitch">Les étoiles de la Coupe se sont envolées dans le château. Quatre maisons ont une nuit pour les retrouver.</p>
@@ -27,7 +28,7 @@
 </section>
 
 <section id="salon" hidden>
-  <div id="invitation"><div id="qr"></div><div><h2>Scannez avec votre téléphone</h2><p>Code de la partie</p><p id="code"></p><p id="lien" class="note"></p></div></div>
+  <div id="invitation"><div id="qr"></div><div><div class="choixLangue"></div><h2>Scannez avec votre téléphone</h2><p>Code de la partie</p><p id="code"></p><p id="lien" class="note"></p></div></div>
   <div id="maisons"></div>
   <div class="pied">
     <label for="oTours">Durée <select id="oTours"></select></label>
@@ -57,13 +58,13 @@
       <button data-v="recentre" aria-label="Remettre la vue droite" title="Remettre droit (0)"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
     <button id="cMenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <nav id="outils" hidden><button id="bRegles2">Règles</button><button id="bCode" hidden>Code de la partie</button><button id="bSon">Son</button><button id="bMus">Musique</button><button id="bMorceau">Morceau suivant</button><button id="bPlein">Plein écran</button><button id="bQuitter">Quitter</button></nav>
+    <nav id="outils" hidden><div class="choixLangue"></div><button id="bRegles2">Règles</button><button id="bCode" hidden>Code de la partie</button><button id="bSon">Son</button><button id="bMus">Musique</button><button id="bMorceau">Morceau suivant</button><button id="bPlein">Plein écran</button><button id="bQuitter">Quitter</button></nav>
   </div></div>
   <div id="manette"></div>
 </main>
 
 <section id="rejoindre" hidden>
-  <form id="fCode"><h2>Rejoindre la partie</h2><label for="rCode">Code affiché sur la télé</label><input id="rCode" maxlength="5" autocomplete="off" autocapitalize="characters" required><button class="or">Rejoindre</button><p id="rEtat" class="note" role="status"></p><button type="button" id="bRetour2" class="lien">Retour</button></form>
+  <form id="fCode"><div class="choixLangue"></div><h2>Rejoindre la partie</h2><label for="rCode">Code affiché sur la télé</label><input id="rCode" maxlength="5" autocomplete="off" autocapitalize="characters" required><button class="or">Rejoindre</button><p id="rEtat" class="note" role="status"></p><button type="button" id="bRetour2" class="lien">Retour</button></form>
 </section>
 
 <div id="recit" hidden></div>
@@ -73,6 +74,7 @@
 <script src="lib/three.min.js"></script>
 <script src="lib/peerjs.min.js"></script>
 <script src="lib/qrcode.js"></script>
+<script src="langues.js"></script>
 <script src="moteur.js"></script>
 <script src="reseau.js"></script>
 <script src="sons.js"></script>

@@ -32,28 +32,29 @@ const Recit = (() => {
     { d: 'plateau', qui: 'gobelins', mode: 1, titre2: '3. Les boutiques', son: 'or', a: [['gobelins', P('gobelins'), 13, 48], ['epicerie', P('epicerie'), 88, 40], ['obj', `<div class="objetsR">${['rivella', 'chamois', 'cor', 'gloria', 'fondue', 'brume'].map(k => `<i class="obj o-${k}"></i>`).join('')}</div>`, 51, 30, { bas: 44, c: 'saute' }]], t: '« L’Épicerie vend de quoi courir. Moi, je vends de quoi empêcher les autres de courir. Une plante vorace, une fondue collante… On passe devant, on paie, on ne dit rien au concierge. »' },
     { d: 'plateau', qui: 'furrer', mode: 1, titre2: '4. La cloche', son: 'cloche', a: [F(3), ['ammann', P('ammann', 2), 42, 44], ['dufaux', P('dufaux', 2), 64, 44], ['meylan', P('meylan', 2), 86, 44]], t: `« Quand tout le monde a joué, ça sonne. Un cours, un mini-jeu, et jusqu’à ${M.GAINS[0]} Batzen. Les profs vous expliquent d’abord. À l’aube, on compte les étoiles. Moi, je compte bien. »` }
   ];
-  let actif = false, avance = null, saute = null, minT = 0;
+  let actif = false, avance = null, recule = null, saute = null;
+  let traduit = null; Langue.change(() => traduit?.());
   async function jouer(scenes) {
     const el = $('#recit'), doux = matchMedia('(prefers-reduced-motion:reduce)').matches; let stop = false; actif = true;
-    el.innerHTML = '<div class="fondR"></div><div class="fondR"></div><div class="titreR"></div><div class="acteurs"></div><div class="texteR"><b></b><p aria-live="polite"></p><i class="suiteR" aria-hidden="true"></i></div><div class="pointsR"></div><button class="passeR" type="button">Passer</button>'; el.hidden = false;
+    el.innerHTML = '<div class="fondR"></div><div class="fondR"></div><div class="titreR"></div><div class="acteurs"></div><div class="texteR"><b></b><p aria-live="polite" translate="no"></p><nav class="flechesR"><button type="button" data-f="avant" aria-label="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><span></span><button type="button" data-f="suite" class="or" aria-label="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></nav></div><div class="pointsR"></div><button class="passeR" type="button">Passer</button>'; el.hidden = false;
     const [f1, f2] = el.querySelectorAll('.fondR'), act = el.querySelector('.acteurs'), nom = el.querySelector('.texteR b'), p = el.querySelector('.texteR p'), titre = el.querySelector('.titreR'); let fa = f1, fb = f2, decor = ''; const la = {};
-    el.querySelector('.passeR').onclick = e => { e.stopPropagation(); saute(); }; el.onclick = () => avance?.();
-    for (let n = 0; n < scenes.length && !stop; n++) {
-      const s = scenes[n]; el.querySelector('.pointsR').innerHTML = scenes.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+    el.querySelector('.passeR').onclick = e => { e.stopPropagation(); saute(); }; el.onclick = e => { const f = e.target.closest('[data-f]')?.dataset.f; f === 'avant' ? recule?.() : avance?.(!!f); };
+    for (let n = 0; n < scenes.length && !stop;) {
+      const s = scenes[n], [bA, bS] = el.querySelectorAll('[data-f]'); bA.disabled = !n; el.querySelector('.flechesR span').textContent = `${n + 1} / ${scenes.length}`; el.querySelector('.pointsR').innerHTML = scenes.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
       if (s.d !== decor) { decor = s.d; [fa, fb] = [fb, fa]; fa.style.backgroundImage = `url(img/v-${s.d}.webp)`; fa.className = `fondR la bouge${n % 2} ${['trophees', 'bureau', 'coupole'].includes(s.d) ? 'nuitR' : ''}`; fb.classList.remove('la'); }
       el.classList.toggle('mode', !!s.mode); act.classList.remove('secoue'); fa.classList.toggle('secoue', !!s.secoue);
       titre.innerHTML = s.titre ? `<h1>${esc(s.titre)}</h1>` : s.titre2 ? `<h2>${esc(s.titre2)}</h2>` : '';
       const voulus = Object.fromEntries((s.a || []).map(a => [a[0], a])); Object.keys(la).forEach(k => { if (!voulus[k]) { const x = la[k]; delete la[k]; x.classList.add('part'); setTimeout(() => x.remove(), 450); } });
       (s.a || []).forEach(([k, html, x, h, o = {}]) => { let e = la[k]; const neuf = !e; if (neuf) { e = la[k] = document.createElement('div'); act.append(e); } const c = `acteur ${o.c || (neuf ? 'arrive' : '')} ${o.gris ? 'gris' : ''} ${s.qui === k ? 'parle' : ''}`; if (e.dataset.h !== html) { e.dataset.h = html; e.innerHTML = html; } e.style.cssText = `--h:${h};left:${x}%;bottom:${o.bas ?? 25}%;--d:${o.d || 0}ms`; e.className = c; });
       if (s.son) Sons.joue(s.son); nom.textContent = NOMS[s.qui] || ''; nom.hidden = !s.qui; el.querySelector('.texteR').classList.toggle('narre', !s.qui); el.dispatchEvent(new CustomEvent('scene', { detail: n }));
-      await new Promise(fin => {
-        let i = doux ? s.t.length : 0, t = 0; const ecrit = () => { p.innerHTML = `${esc(s.t.slice(0, i))}<span class="cacheT">${esc(s.t.slice(i))}</span>`; };
-        const pret = () => { clearInterval(t); i = s.t.length; ecrit(); el.classList.add('lu'); minT = setTimeout(suite, 1900 + s.t.length * 24); }, suite = () => { clearInterval(t); clearTimeout(minT); el.classList.remove('lu'); avance = null; fin(); };
-        const debut = performance.now(); avance = () => { if (performance.now() - debut < 250) return; i < s.t.length ? pret() : suite(); }; saute = () => { stop = true; suite(); };
-        ecrit(); if (doux) pret(); else t = setInterval(() => { i += 2; if (i >= s.t.length) pret(); else ecrit(); }, 45);
+      n += await new Promise(fin => {
+        let T = Langue.tr(s.t), i = doux ? T.length : 0, t = 0; const ecrit = () => { p.innerHTML = `${esc(T.slice(0, i))}<span class="cacheT">${esc(T.slice(i))}</span>`; }; traduit = () => { T = Langue.tr(s.t); pret(); };
+        const pret = () => { clearInterval(t); i = T.length; ecrit(); el.classList.add('lu'); }, suite = (d = 1) => { clearInterval(t); el.classList.remove('lu'); avance = recule = traduit = null; fin(d); };
+        const debut = performance.now(); avance = loin => { if (performance.now() - debut < (loin === 'loin' ? 1500 : 250)) return; i < T.length ? pret() : suite(); }; recule = () => { if (n && performance.now() - debut > 250) suite(-1); }; saute = () => { stop = true; suite(); };
+        ecrit(); if (doux) pret(); else t = setInterval(() => { i += 2; if (i >= T.length) pret(); else ecrit(); }, 45);
       });
     }
-    el.classList.add('sort'); await new Promise(r => setTimeout(r, doux ? 0 : 450)); el.hidden = true; el.className = ''; el.innerHTML = ''; actif = false; avance = saute = null;
+    el.classList.add('sort'); await new Promise(r => setTimeout(r, doux ? 0 : 450)); el.hidden = true; el.className = ''; el.innerHTML = ''; actif = false; avance = recule = saute = null;
   }
   // Une phrase par heure de la nuit, pour garder le fil pendant la partie
   const CHRONIQUE = [
@@ -65,5 +66,5 @@ const Recit = (() => {
     ['ammann2', 'Professeure Ammann', '« Vos plumes sont mieux coiffées que vous. »'], ['meylan2', 'Professeur Meylan', '« Un jour, cette nuit sera une question d’examen. »'], ['dufaux2', 'Professeure Dufaux', '« Il me reste du café. Enfin, c’était du café. »']
   ];
   const heure = (n, T) => { const m = 22 * 60 + Math.round((n - 1) / T * 480 / 10) * 10; return `${Math.floor(m / 60) % 24} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`; };
-  return { histoire, regles, jouer, coupe, heure, chronique: n => CHRONIQUE[(n - 2) % CHRONIQUE.length], get actif() { return actif; }, suite: () => avance?.(), passer: () => saute?.() };
+  return { histoire, regles, jouer, coupe, heure, chronique: n => CHRONIQUE[(n - 2) % CHRONIQUE.length], get actif() { return actif; }, suite: tel => avance?.(tel ? 'loin' : ''), avant: () => recule?.(), passer: () => saute?.() };
 })();

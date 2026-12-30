@@ -85,6 +85,6 @@ const Manette = (() => {
   return {
     camera(f) { regard = f; },
     etat(v, p, reste) { V = v; moi = p; attente = false; ech = performance.now() + (reste || 0); peindre(); },
-    brancher(f) { agir = f; }, recit() { V = null; dernier = ''; el().innerHTML = `<div class="corps"><h2>L’histoire commence</h2>${attend('Regarde la télé.')}<button class="or haut" data-a="recit" data-g='"suite"'>Suivant</button><button data-a="recit" data-g='"passer"'>Passer l’histoire</button></div>`; }, vider() { V = null; moi = -1; dernier = ''; el().innerHTML = ''; }, get V() { return V; }
+    brancher(f) { agir = f; }, recit() { V = null; dernier = ''; el().innerHTML = `<div class="corps"><h2>L’histoire commence</h2>${attend('Regarde la télé.')}<p class="note">Chacun lit à son rythme : personne n’avance tout seul.</p><div class="flechesT"><button class="haut" data-a="recit" data-g='"avant"'>Précédent</button><button class="or haut" data-a="recit" data-g='"suite"'>Suivant</button></div><button data-a="recit" data-g='"passer"'>Passer l’histoire</button></div>`; }, vider() { V = null; moi = -1; dernier = ''; el().innerHTML = ''; }, get V() { return V; }
   };
 })();

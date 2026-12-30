@@ -344,7 +344,8 @@ Le dossier `jeux/coupe/` contient un party game indépendant de la table : le ch
 - **La vue** : glisser pour tourner et incliner, molette ou pincement pour zoomer. Au clavier, `F` plein écran, `V` plateau entier, flèches, `+`, `-` et `0`. Le téléphone de la maison qui joue peut aussi bouger la vue de la télé.
 - **Six mini-jeux**, tirés au sort sans remise : Les sept plumes, Le code des plumes, La dose et le poison (un vingt-et-un), Le frein de la dernière chance, Au plus proche, La frise de Meylan.
 - **Avatars** : les 48 socles sont au choix pour toutes les maisons.
-- **L'histoire** (`recit.js`) : le diaporama du début, une ligne par scène (décor, acteurs, place, réplique). Les phrases de chaque heure de la nuit sont dans `CHRONIQUE`.
+- **L'histoire** (`recit.js`) : le diaporama du début, une ligne par scène (décor, acteurs, place, réplique). Il avance seulement avec les flèches, un toucher ou un téléphone. Les phrases de chaque heure de la nuit sont dans `CHRONIQUE`.
+- **Les langues** (`langues.js`) : français, allemand et anglais, une ligne par texte. Chaque appareil choisit la sienne ; un téléphone prend d'abord celle de la télé. Après un changement de phrase en français, corriger la même phrase dans ce fichier.
 - **Les tutoriels** (`tuto.js`) : une démonstration sur la télé et un essai pour rien sur le téléphone, pour chaque mini-jeu.
 - **Les règles** (`moteur.js`) : cases, prix, objets, questions chiffrées, dates de la frise. Après un changement, lancer `node jeux/coupe/tests/simuler.js 300 6`.
 - **La musique** (`son/`) : trois morceaux libres. Auteurs et licences dans [`son/LISEZMOI.md`](jeux/coupe/son/LISEZMOI.md), à garder si le jeu est partagé.
