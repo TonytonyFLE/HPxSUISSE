@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<title>La Coupe du Hörnli</title>
+<meta name="claude:search" content="Party game en français dans une école de magie. Le château est le plateau en 3D : on lance le dé, on cherche l'étoile, puis la cloche sonne et chaque salle de cours lance un mini-jeu. Télé et téléphones, 1 à 4 maisons, 48 avatars.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/i-sorti.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<section id="accueil">
+  <div class="affiche">
+    <p class="ecole">Hörnli Magical School</p>
+    <h1>La Coupe du Hörnli</h1>
+    <p class="pitch">Les étoiles de la Coupe se sont envolées dans le château. Quatre maisons ont une nuit pour les retrouver.</p>
+    <div class="menu">
+      <button id="bReprendre" class="or" hidden>Reprendre la partie</button>
+      <button id="bHeberger" class="or">Jouer sur la télé avec les téléphones</button>
+      <button id="bLocal">Essayer seul sur cet appareil</button>
+      <button id="bRejoindre">Rejoindre avec un code</button>
+      <div class="liens"><button id="bHistoire" class="lien">Voir l’histoire</button><button id="bRegles1" class="lien">Règles du jeu</button></div>
+    </div>
+    <p id="infoReseau" class="note" hidden>Le jeu avec les téléphones fonctionne depuis la version mise en ligne sur GitHub Pages.</p>
+  </div>
+</section>
+
+<section id="salon" hidden>
+  <div id="invitation"><div id="qr"></div><div><h2>Scannez avec votre téléphone</h2><p>Code de la partie</p><p id="code"></p><p id="lien" class="note"></p></div></div>
+  <div id="maisons"></div>
+  <div class="pied">
+    <label for="oTours">Durée <select id="oTours"></select></label>
+    <p id="avisSalon" class="note"></p>
+    <button id="bRetour">Retour</button><button id="bCommencer" class="or">Lancer la partie</button>
+  </div>
+</section>
+
+<main id="jeu" hidden>
+  <div id="tele"><div id="ecran">
+    <div id="table"></div>
+    <div id="hud"><div id="tours"></div><div id="plaques"></div></div>
+    <div id="bandeau" role="status"></div>
+    <div id="flotte" aria-hidden="true"></div>
+    <div id="cours" hidden><header id="cTete"></header><div id="cScene"></div><div id="cMaisons"></div></div>
+    <div id="fin" hidden></div>
+    <div id="annonce" hidden></div>
+    <button id="cMenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <nav id="outils" hidden><button id="bRegles2">Règles</button><button id="bCode" hidden>Code de la partie</button><button id="bSon">Son</button><button id="bPlein">Plein écran</button><button id="bQuitter">Quitter</button></nav>
+  </div></div>
+  <div id="manette"></div>
+</main>
+
+<section id="rejoindre" hidden>
+  <form id="fCode"><h2>Rejoindre la partie</h2><label for="rCode">Code affiché sur la télé</label><input id="rCode" maxlength="5" autocomplete="off" autocapitalize="characters" required><button class="or">Rejoindre</button><p id="rEtat" class="note" role="status"></p><button type="button" id="bRetour2" class="lien">Retour</button></form>
+</section>
+
+<div id="recit" hidden></div>
+<div id="fenetre" hidden role="dialog" aria-modal="true"><div id="boite"></div></div>
+<div id="bulle" role="status"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="moteur.js"></script>
+<script src="reseau.js"></script>
+<script src="sons.js"></script>
+<script src="table3d.js"></script>
+<script src="avatars.js"></script>
+<script src="tele.js"></script>
+<script src="recit.js"></script>
+<script src="tuto.js"></script>
+<script src="manette.js"></script>
+<script src="scene.js"></script>
+</body></html>

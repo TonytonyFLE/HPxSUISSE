@@ -333,6 +333,17 @@ Bouton **📱 Téléphones** : un QR code s'affiche. Les joueurs le scannent ave
 - Bouton **📜 Ma fiche** sur le téléphone : chaque joueur choisit son personnage une fois, puis voit sa carte (PV, niveau, sorts débloqués ou 🔒, objet magique, compétences, stats, inventaire). Elle se met à jour dès que tu modifies la fiche dans le Carnet. Les notes MJ et les PNJ ne sont jamais envoyés.
 - Certains réseaux d'entreprise bloquent les connexions pair à pair : dans ce cas, le partage d'écran reste la solution.
 
+## La Coupe du Hörnli (jeu de soirée)
+
+Le dossier `jeux/coupe/` contient un party game indépendant de la table : le château est le plateau, chaque cours est un mini-jeu. Une fois publié, il s'ouvre à l'adresse du site suivie de `jeux/coupe/`.
+
+- **Sur la télé** : ouvrir la page sur le Mac, partager l'écran, puis chacun scanne le code avec son téléphone. Une à quatre maisons, l'ordinateur joue les autres.
+- **Seul** : « Essayer seul sur cet appareil ».
+- **Avatars** : les 48 socles sont au choix pour toutes les maisons.
+- **L'histoire** (`recit.js`) : le diaporama du début, une ligne par scène (décor, acteurs, place, réplique). Les phrases de chaque heure de la nuit sont dans `CHRONIQUE`.
+- **Les tutoriels** (`tuto.js`) : une démonstration sur la télé et un essai pour rien sur le téléphone, pour chaque mini-jeu.
+- **Les règles** (`moteur.js`) : cases, prix de l'étoile, gains, dates de la frise, contenu du sac. Après un changement, lancer `node jeux/coupe/tests/simuler.js 300 6`.
+
 ## Ajouter des images pour de bon
 
 **Le plus simple :** dépose tes nouvelles images dans le dossier [`nouveautes/`](nouveautes/LISEZMOI.md) (lieux, personnages, objets, documents) depuis GitHub (**Add file → Upload files**). Elles sont ensuite intégrées avec :
