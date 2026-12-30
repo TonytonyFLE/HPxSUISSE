@@ -66,6 +66,7 @@ fieldset{border:0;padding:0;margin:0}#rPerso{display:flex;gap:8px;flex-wrap:wrap
 .eleve .tete{width:38px;height:40px;overflow:hidden;position:relative;flex:none}.tete .sprite{width:92px;position:absolute;left:-27px;top:-5px}
 .eleve b{display:block;line-height:1.1;max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eleve small{font-size:14px;opacity:.9;white-space:nowrap}
 .eleve.pret{background:#1f5a3bee}.eleve.absent{opacity:.6}
+.eleve.signe1{background:#5a4210ee}.eleve.signe2{background:var(--or);color:var(--encre);animation:signe .5s infinite alternate}.eleve.signe2 small{font-weight:800;opacity:1}@keyframes signe{to{transform:translateY(5px)}}
 #cMenu{width:52px;height:52px;padding:0;display:grid;place-items:center;flex:none}#cMenu svg{width:26px;fill:none;stroke:var(--creme);stroke-width:2.4;stroke-linecap:round}
 #outils{position:absolute;z-index:50;right:10px;top:74px;display:grid;gap:8px;padding:12px}#outils button{min-width:220px}
 #pupitre{position:absolute;left:0;right:0;bottom:0;padding:12px;display:flex;gap:12px;justify-content:center;align-items:stretch}

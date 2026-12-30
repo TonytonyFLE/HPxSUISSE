@@ -91,12 +91,16 @@ const Table3D = { make(el, { onImage } = {}) {
   function poserMain(p, i, vite) { p.main.forEach((m, q) => { const b = placeMain(p, i, q, p.main.length), a = m.position.clone(); m.rotation.set(-Math.PI / 2, 0, (q - (p.main.length - 1) / 2) * -.12); if (vite) m.position.copy(b); else anim(260, t => m.position.lerpVectors(a, b, doux(t))); }); }
   function mains(l) { P.forEach((p, i) => { while (p.main.length > l[i]) sc.remove(p.main.pop()); while (p.main.length < l[i]) { const m = plume(p.col); m.scale.setScalar(.62); m.position.set(0, .3, 1); p.main.push(m); } poserMain(p, i); }); }
 
+  // Signes d'un camarade : sa première plume frémit (1), puis monte à côté de lui (2)
+  function signe(i, n) { const p = P[i], m = p?.main[0]; if (!p || (p.sg || 0) === n && !n) return; if ((p.sg || 0) !== n) p.p.pose(n === 2 ? 2 : 0); p.sg = n; if (!m) return; const a = m.position.clone(), ra = m.rotation.x; m.userData.t0 = 0;
+    anim(450, t => { if (p.main[0] !== m) return; const e = doux(t), b = n ? new T.Vector3(X(i) - .68 * k, n === 2 ? 1.45 : .75, -1.2) : placeMain(p, i, 0, p.main.length); m.position.lerpVectors(a, b, e); m.rotation.x = ra + ((n ? 0 : -Math.PI / 2) - ra) * e; }); }
+
   /* ----- Escalier de plumes ----- */
   let leve = [], tombees = [], total = 9;
   const slot = i => { const n = Math.max(total, 5), u = n > 1 ? i / (n - 1) : 0, x = (-2.3 + u * 5.6) * k; return new T.Vector3(x, 2.6 + u * .8, .35 - Math.abs(u - .5) * .3); };
   function vider() { [...leve, ...tombees].forEach(o => sc.remove(o.g, o.b)); leve = []; tombees = []; }
   function lever(p, c) {
-    const q = P[p]; let g = q.main.shift(); if (!g) g = plume(q.col); poserMain(q, p);
+    const q = P[p]; q.sg = 0; let g = q.main.shift(); if (!g) g = plume(q.col); poserMain(q, p);
     const b = new T.Sprite(jeton(c)); b.scale.setScalar(.5); b.renderOrder = 6; sc.add(b); const o = { g, b, c, i: leve.length, base: null, pose: false, ph: c * 1.7, gros: 1 }; o.base = slot(o.i); leve.push(o); leve.forEach(x => { x.gros = x === o ? 1 : 0; });
     const a = g.position.clone(), ra = g.rotation.clone(); q.p.pose(2); setTimeout(() => q.p.pose(0), 900);
     return anim(820, t => { const e = doux(t); g.position.lerpVectors(a, o.base, e); g.position.y += Math.sin(t * Math.PI) * .5; g.position.z += Math.sin(t * Math.PI) * .9; g.rotation.set(ra.x * (1 - e), e * Math.PI * 2, ra.z * (1 - e)); g.scale.setScalar(.62 + .38 * e); }).then(() => { g.rotation.set(0, 0, 0); o.pose = true; });
@@ -146,6 +150,7 @@ const Table3D = { make(el, { onImage } = {}) {
     for (const x of [...tw]) { x.t += ms / x.ms; x.f(Math.min(1, x.t)); if (x.t >= 1) { tw.delete(x); x.r(); } }
     const s = 1 - Math.exp(-dt * 8), fl = calme ? 0 : 1;
     leve.forEach(o => { if (o.pose) { o.g.position.set(o.base.x, o.base.y + Math.sin(t * .0016 + o.ph) * .07 * fl, o.base.z); o.g.rotation.set(vent * .3, Math.sin(t * .0011 + o.ph) * .35 * fl, Math.sin(t * .0013 + o.ph) * .08 * fl + vent * .5 * Math.sin(t * .02 + o.ph)); } const e = (o.gros ? .74 : .5) * (.72 + .28 * k); o.b.scale.setScalar(o.b.scale.x + (e - o.b.scale.x) * s); o.b.position.set(o.g.position.x, o.g.position.y - .78 * o.g.scale.x, o.g.position.z + .12); });
+    P.forEach(p => { if (p.sg && p.main[0]) p.main[0].rotation.z = Math.sin(t * (p.sg === 2 ? .03 : .012)) * (p.sg === 2 ? .16 : .1) * fl; });
     tombees.forEach(o => o.b.position.set(o.g.position.x, o.g.position.y + .28, o.g.position.z + .1));
     bougies.forEach((b, i) => { b.k += ((b.on ? 1 : 0) - b.k) * s; const q = b.k * (.95 + (Math.sin(t * .011 + i * 2) * .07 + Math.sin(t * .023 + i) * .05) * fl); b.f.visible = b.k > .03; b.f.scale.set(q * .75, q * .95, 1); b.f.position.x = -vent * .15; }); feu.intensity = 10 * bougies.reduce((n, b) => n + b.k, 0) / 3;
     tige.rotation.z = bat.a + (bat.b - bat.a) * (.5 - Math.cos(Math.min(1, (performance.now() - bat.t0) / bat.ms) * Math.PI) / 2);
@@ -156,7 +161,7 @@ const Table3D = { make(el, { onImage } = {}) {
   });
   return {
     nouvelle, mains, lever, reveler, vider, vies, souffle, compter, fete, eclat, cadre,
-    total(n) { total = n; }, ammann: n => ammann.pose(n), pose: (p, n) => P[p]?.p.pose(n),
+    signe, total(n) { total = n; }, ammann: n => ammann.pose(n), pose: (p, n) => P[p]?.p.pose(n),
     battre(i, ms) { const a = tige.rotation.z; bat = { a, b: i % 2 ? .42 : -.42, t0: performance.now(), ms }; },
     marges(g, d, h, b) { if ([g, d, h, b].some((x, i) => Math.abs(x - mg[i]) > 1)) { mg = [g, d, h, b]; ranger(); } },
     plumesArgent: () => argent.filter(a => a.visible).length,

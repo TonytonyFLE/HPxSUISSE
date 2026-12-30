@@ -7,10 +7,12 @@ const NOMS = { bjorn: 'Björn', noemie: 'Noémie' }, nomP = p => NOMS[p] || p[0]
 const sprite = (p, pose = 0) => `<div class="sprite" style="background-image:url(img/p-${PERSOS.includes(p) || p === 'mattia' ? p : 'laura'}.webp);--pose:${pose}"></div>`;
 const prof = (pose = 0) => `<div class="ammann" style="--pose:${pose}"></div>`;
 const svgPlume = col => `<svg viewBox="0 0 40 96" aria-hidden="true"><path d="M20 3C7 14 2 34 6 54c2 11 8 19 13 24h2c5-6 9-14 11-24 4-20-1-40-12-51z" fill="#fff" stroke="#24120B" stroke-width="2"/><path d="M20 3c-6 5-10 12-12 20l12 4 11-4C29 15 25 8 20 3z" fill="${col}"/><path d="M20 8v86M20 40 8 32M20 54 8 46M20 46l11-8M20 60l10-8" stroke="#b59a6a" stroke-width="2" fill="none"/></svg>`;
+const RECUL = 1300, HESITE = 5500, VA = 2000; // ms : signes des camarades de l'ordinateur
 const FENETRE = 250, JUSTESSE = 130; // ms : gestes simultanés, tolérance du geste en mesure
 
 let S = null, V = null, mode = 'local', moi = -1; // moi : siège joué ici, ou -1 (écran commun)
 let file = [], enBoucle = false, partie = 0, ouvert = false, pause = false, fini = false, neuve = 0, savoir = null, envoye = 0;
+let signes = []; // camarades de l'ordinateur : 0 calme, 1 hésite, 2 va lever
 let minuteurs = [], tampon = [], minTampon = 0, sieges = [], tic = true;
 const garde = { lit(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, met(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 tic = garde.lit('plumes_tic') !== false;
@@ -45,10 +47,14 @@ function poserTout() { if (T3) { T3.vider(); T3.total(V.n * V.manche); T3.mains(
 
 /* ---------- Peinture ---------- */
 const ici = () => moi >= 0 && V?.j[moi];
+function peindreEleves() {
+  if (!V) return;
+  $('#joueurs').innerHTML = V.j.map((j, q) => { const abs = mode === 'hote' && j.cid && !j.bot && !Reseau.enLigne(j.cid), t = abs ? 'déconnecté' : V.phase === 'pret' ? (V.prets[q] ? 'concentré' : 'se prépare') : V.votes.includes(q) ? 'lève la main' : j.nMain ? `${j.nMain} plume${j.nMain > 1 ? 's' : ''}` : 'a fini'; const g = V.phase === 'jeu' && j.bot && j.nMain ? signes[q] || 0 : -1; return `<div class="eleve ${g > 0 ? 'signe' + g : ''} ${V.phase === 'pret' && V.prets[q] ? 'pret' : ''} ${abs ? 'absent' : ''}" style="--c:${COULEURS[q]}"><div class="tete">${sprite(j.perso)}</div><div><b>${esc(j.nom)}</b><small>${g === 2 ? 'va lever !' : g === 1 ? 'hésite…' : t}</small></div></div>`; }).join('');
+}
 function peindre() {
   if (!V) return; const haut = M.haut(V);
   $('#etat').innerHTML = `<b>Manche ${V.manche} sur ${V.manches}</b><span class="bougies" role="img" aria-label="${V.vies} bougie${V.vies > 1 ? 's' : ''} allumée${V.vies > 1 ? 's' : ''} sur ${V.viesMax}">${Array.from({ length: V.viesMax }, (_, i) => `<i class="bougie ${i < V.vies ? '' : 'off'}"></i>`).join('')}</span>`;
-  $('#joueurs').innerHTML = V.j.map((j, q) => { const abs = mode === 'hote' && j.cid && !j.bot && !Reseau.enLigne(j.cid), t = abs ? 'déconnecté' : V.phase === 'pret' ? (V.prets[q] ? 'concentré' : 'se prépare') : V.votes.includes(q) ? 'lève la main' : j.nMain ? `${j.nMain} plume${j.nMain > 1 ? 's' : ''}` : 'a fini'; return `<div class="eleve ${V.phase === 'pret' && V.prets[q] ? 'pret' : ''} ${abs ? 'absent' : ''}" style="--c:${COULEURS[q]}"><div class="tete">${sprite(j.perso)}</div><div><b>${esc(j.nom)}</b><small>${t}</small></div></div>`; }).join('');
+  peindreEleves();
   $('#niveau').innerHTML = `<span>Dernière plume</span><strong>${haut || '–'}</strong>`;
   if (!T3) $('#plat').innerHTML = V.pile.map(x => `<div class="plume" style="--c:${COULEURS[x.p]}">${svgPlume(COULEURS[x.p])}<span>${x.c}</span></div>`).join('');
   const J = ici(); $('#jeu').classList.toggle('commun', !J); $('#main').hidden = !J || V.phase === 'fin';
@@ -143,14 +149,23 @@ function diffuser(qui) { if (mode === 'hote') S.j.forEach((j, q) => { if (j.cid 
 function programmer() {
   minuteurs.forEach(clearTimeout); minuteurs = []; if (!S || pause || enBoucle || file.length) return;
   if (S.phase === 'pret') { const l = S.j.map((j, q) => q).filter(q => S.j[q].bot && !S.prets[q]); if (l.length) minuteurs.push(setTimeout(() => recevoir(l[0], 'pret'), 420)); return; }
-  if (S.phase === 'jeu') S.j.forEach((j, q) => { const d = j.bot ? M.delai(S, q) : null; if (d != null) minuteurs.push(setTimeout(() => recevoir(q, 'lever', { juste: Math.random() < .12 }), d)); });
+  if (S.phase !== 'jeu') return; const vus = S.expressifs !== false, l = [];
+  S.j.forEach((j, q) => {
+    let d = j.bot ? M.delai(S, q) : null; if (d == null) return; if (vus) d += RECUL; // même retard pour tous : l'ordre ne change pas
+    minuteurs.push(setTimeout(() => recevoir(q, 'lever', { juste: Math.random() < .12 }), d)); if (!vus) return;
+    l[q] = d <= VA ? 2 : d <= HESITE ? 1 : 0; [[1, HESITE], [2, VA]].forEach(([n, x]) => { if (d > x) minuteurs.push(setTimeout(() => signer(q, n), d - x)); });
+  });
+  S.j.forEach((j, q) => signer(q, l[q] || 0));
 }
+// Le langage du corps d'un camarade : ce que verrait un joueur autour d'une vraie table
+function signer(q, n) { if (mode === 'hote' && S) S.j.forEach(j => { if (j.cid && !j.bot) Reseau.a(j.cid, { t: 'signe', q, n }); }); montrerSigne(q, n); }
+function montrerSigne(q, n) { const av = signes[q] || 0; signes[q] = n; T3?.signe(q, n); if (av !== n) { if (n === 2) Sons.joue('clic'); peindreEleves(); } }
 async function boucle() {
   if (enBoucle) return; enBoucle = true; const n = partie;
   while (file.length) { const N = file.shift(); if (N.frais) { V = N; ouvert = N.phase === 'jeu'; poserTout(); peindre(); } else await jouer(N); if (n !== partie) { enBoucle = false; if (file.length) boucle(); return; } }
   enBoucle = false; peindre(); programmer();
 }
-function ouvrirTable(N) { partie++; file = []; fini = ouvert = pause = false; neuve = 0; savoir = null; tampon = []; clearTimeout(minTampon); minTampon = 0; V = N; $('#pupitre').style.visibility = ''; fermer(); $('#outils').hidden = true; sauter?.(true); ecran('jeu'); batir(); peindre(); mesurer(); mI = 0; battre(); }
+function ouvrirTable(N) { partie++; file = []; fini = ouvert = pause = false; neuve = 0; savoir = null; signes = []; tampon = []; clearTimeout(minTampon); minTampon = 0; V = N; $('#pupitre').style.visibility = ''; fermer(); $('#outils').hidden = true; sauter?.(true); ecran('jeu'); batir(); peindre(); mesurer(); mI = 0; battre(); }
 
 /* ---------- Salon ---------- */
 function salon(m) {
@@ -171,7 +186,7 @@ function peindreSalon() {
 }
 function demarrer() {
   const l = sieges.filter(s => s.type !== 'vide' && (s.type !== 'ouvert' || s.cid)); if (l.length < 2) return; minuteurs.forEach(clearTimeout);
-  S = M.creer(l.map(s => ({ nom: s.nom || nomP(s.perso), perso: s.perso, bot: s.type === 'ordi', cid: s.cid, bonus: s.bonus })), { formule: $('#oFormule').value, mattia: $('#oMattia').checked }); S.debut = true;
+  S = M.creer(l.map(s => ({ nom: s.nom || nomP(s.perso), perso: s.perso, bot: s.type === 'ordi', cid: s.cid, bonus: s.bonus })), { formule: $('#oFormule').value, mattia: $('#oMattia').checked }); S.debut = true; S.expressifs = $('#oSignes').checked;
   moi = l.findIndex(s => s.type === 'humain'); ouvrirTable(M.vue(S, moi < 0 ? [] : [moi])); pousser(); delete S.debut;
 }
 function quitter() { partie++; minuteurs.forEach(clearTimeout); clearTimeout(mT); T3?.marche(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); S = V = null; file = []; fini = ouvert = pause = false; Reseau.quitter(); sauter?.(true); if (location.search) history.replaceState(null, '', location.pathname); accueil(); }
@@ -199,6 +214,7 @@ Reseau.recu = (de, m) => {
   if (mode !== 'invite') return;
   if (m.t === 'attente') $('#rEtat').textContent = `Connecté ! ${m.n} élève${m.n > 1 ? 's' : ''} pour l’instant. Le cours va commencer.`;
   if (m.t === 'refus') { $('#rEtat').textContent = m.m || 'Ta place a été libérée.'; Reseau.quitter(); }
+  if (m.t === 'signe' && V && V.j[m.q] && [0, 1, 2].includes(m.n)) montrerSigne(m.q, m.n);
   if (m.t === 'etape' && m.v?.v === 1) { const N = m.v, neuf = !!N.debut; moi = m.moi; if (!V || neuf || fini) { ouvrirTable(N); if (!neuf) N.frais = true; } else if (m.frais) { N.frais = true; file = []; } file.push(N); boucle(); }
 };
 Reseau.etat = e => { if (mode !== 'invite') return; if (V) bulle(e === 'perdu' ? 'Connexion perdue, nouvel essai…' : 'Connecté.'); else $('#rEtat').textContent = e === 'perdu' ? 'Partie introuvable pour l’instant, nouvel essai…' : 'Connecté.'; };
@@ -212,7 +228,7 @@ function formulaire(code = '') {
 $('#fRejoindre').onsubmit = e => { e.preventDefault(); mode = 'invite'; Sons.joue('clic'); const m = { nom: $('#rNom').value.trim() || nomP(rp), perso: rp }; garde.met('plumes_moi', m); $('#rEtat').textContent = 'Connexion…'; Reseau.quitter(); Reseau.rejoindre($('#rCode').value, m); };
 
 /* ---------- Boutons ---------- */
-const regles = () => { fenetre(`<h2>Règles du jeu</h2><div class="regles"><p><b>But :</b> ensemble, levez toutes les plumes de la plus légère (1) à la plus lourde (50), sans parler ni faire de signe.</p><h3>Une manche</h3><ol><li>Chacun reçoit des plumes que lui seul peut voir : une à la première manche, deux à la deuxième, et ainsi de suite.</li><li>Quand tout le monde s’est concentré, le silence commence. Il n’y a pas de tour : lève ta plume quand tu sens que c’est à toi.</li><li>Si quelqu’un tenait une plume plus légère, elle tombe et une bougie s’éteint. À la troisième bougie, l’exercice est raté.</li></ol><h3>Pour s’aider</h3><ul><li><b>Reprendre son souffle :</b> si tous sont d’accord, chacun pose sa plume la plus légère.</li><li><b>Talent :</b> une fois par partie, un jet de ${M.SEUIL} pour sentir si ta plume est la plus légère de toutes.</li><li><b>Geste parfait :</b> lève ta plume pile sur un battement du métronome. ${M.JUSTES} gestes en mesure donnent 5 points de maison.</li></ul><h3>À savoir</h3><ul><li>Ammann change de tempo exprès : compter les battements ne marche pas.</li><li>À la dernière manche, Mattia souffle et deux élèves échangent une plume.</li><li>Au clavier : Espace lève la plume.</li></ul></div><button id="bFermer" class="or">Fermer</button>`); $('#bFermer').onclick = fermer; };
+const regles = () => { fenetre(`<h2>Règles du jeu</h2><div class="regles"><p><b>But :</b> ensemble, levez toutes les plumes de la plus légère (1) à la plus lourde (50), sans parler ni faire de signe.</p><h3>Une manche</h3><ol><li>Chacun reçoit des plumes que lui seul peut voir : une à la première manche, deux à la deuxième, et ainsi de suite.</li><li>Quand tout le monde s’est concentré, le silence commence. Il n’y a pas de tour : lève ta plume quand tu sens que c’est à toi.</li><li>Si quelqu’un tenait une plume plus légère, elle tombe et une bougie s’éteint. À la troisième bougie, l’exercice est raté.</li></ol><h3>Pour s’aider</h3><ul><li><b>Reprendre son souffle :</b> si tous sont d’accord, chacun pose sa plume la plus légère.</li><li><b>Talent :</b> une fois par partie, un jet de ${M.SEUIL} pour sentir si ta plume est la plus légère de toutes.</li><li><b>Geste parfait :</b> lève ta plume pile sur un battement du métronome. ${M.JUSTES} gestes en mesure donnent 5 points de maison.</li></ul><h3>Lire les camarades de l’ordinateur</h3><ul><li>Plus leur plume est proche de la dernière levée, plus vite ils jouent.</li><li><b>Hésite :</b> leur plume frémit. <b>Va lever :</b> elle monte et ils sortent leur baguette. Il te reste environ deux secondes pour passer avant.</li></ul><h3>À savoir</h3><ul><li>Ammann change de tempo exprès : compter les battements ne marche pas.</li><li>À la dernière manche, Mattia souffle et deux élèves échangent une plume.</li><li>Au clavier : Espace lève la plume.</li></ul></div><button id="bFermer" class="or">Fermer</button>`); $('#bFermer').onclick = fermer; };
 $('#bRegles1').onclick = regles; $('#bRegles2').onclick = () => { $('#outils').hidden = true; if ($('#fenetre').hidden) regles(); };
 $('#bLocal').onclick = () => { Sons.joue('clic'); salon('local'); };
 $('#bHeberger').onclick = async () => { $('#bHeberger').disabled = true; bulle('Ouverture de la partie…'); S = null; if (await heberger()) salon('hote'); $('#bHeberger').disabled = false; };
