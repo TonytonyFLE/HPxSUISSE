@@ -28,6 +28,7 @@ const Tele = (() => {
   }
   function marges() { if (!T3) return; const h = $('#hud').getBoundingClientRect(), e = $('#ecran').getBoundingClientRect(), haut = h.width > e.width * .6; const m = $('#manette').getBoundingClientRect(), fl = $('#jeu').classList.contains('plein') && document.body.classList.contains('m-local') && m.width > 0, bas = fl && e.height > e.width; T3.marges(haut ? 4 : Math.max(0, h.right - e.left) + 4, fl && !bas ? e.right - m.left + 6 : 6, haut ? h.bottom - e.top : 8, bas ? e.bottom - m.top + 6 : 8); }
   addEventListener('resize', () => [0, 300].forEach(t => setTimeout(marges, t)));
+  { const o = new ResizeObserver(() => requestAnimationFrame(marges)); ['#ecran', '#manette'].forEach(q => o.observe($(q))); }
   function scores() { $('#hud').hidden = !!V.mini;
     const rg = p => 1 + A.filter(q => q.et > A[p].et || (q.et === A[p].et && q.or > A[p].or)).length;
     $('#tours').innerHTML = `<small>Tour</small> <b>${V.tour}</b><small> sur ${V.tours}</small><span title="Marmite des cuisines"><i class="marm"></i>${pot}</span>`; const nu = $('#nuit'); nu.hidden = !nuit; if (nuit) nu.innerHTML = `<b>${esc(M.NUITS[nuit].nom)}</b> ${esc(M.NUITS[nuit].txt)}`;
