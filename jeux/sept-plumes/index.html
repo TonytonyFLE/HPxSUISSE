@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<title>Les sept plumes</title>
+<meta name="claude:search" content="Jeu de cartes coopératif et silencieux en 3D, en français. Dans une salle de classe de magie, 2 à 4 élèves lèvent leurs plumes numérotées dans l'ordre croissant sans se parler. Métronome, trois bougies comme vies, camarades joués par l'ordinateur.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<section id="accueil">
+  <div class="affiche">
+    <p class="ecole">Hörnli Magical School, cours de Sortilèges</p>
+    <h1>Les sept plumes</h1>
+    <p class="pitch">Levez toutes les plumes, de la plus légère à la plus lourde. Sans un mot, sans un signe.</p>
+    <div class="menu">
+      <button id="bReprendre" class="or" hidden>Reprendre la partie</button>
+      <button id="bLocal" class="or">Jouer seul avec des camarades</button>
+      <button id="bHeberger">Ouvrir une partie pour la table</button>
+      <button id="bRejoindre">Rejoindre avec un code</button>
+      <button id="bRegles1" class="lien">Règles du jeu</button>
+    </div>
+    <p id="infoReseau" class="note" hidden>Le jeu à plusieurs téléphones fonctionne depuis la version mise en ligne sur GitHub Pages.</p>
+  </div>
+  <div class="prof ammann" aria-hidden="true"></div>
+</section>
+
+<section id="salon" hidden>
+  <header><button id="bRetour">Retour</button><h2 id="titreSalon">Qui joue ?</h2></header>
+  <div id="invitation" hidden><div id="qr"></div><div><p>Code de la partie</p><p id="code"></p><p class="note">Chaque joueur scanne le code avec son téléphone, ou ouvre ce lien :</p><p id="lien"></p><button id="bCopier">Copier le lien</button></div></div>
+  <div id="sieges"></div>
+  <div class="options">
+    <label for="oFormule"><span><b>Longueur</b> Une plume de plus par élève à chaque manche.</span> <select id="oFormule"><option value="court">Échauffement, 2 manches</option><option value="cours" selected>Le cours, 3 manches</option><option value="certif">Certification, 4 manches</option></select></label>
+    <label><input type="checkbox" id="oMattia" checked> <span><b>Mattia souffle</b> À la dernière manche, deux élèves échangent une plume.</span></label>
+  </div>
+  <div class="pied"><p id="avisSalon" class="note"></p><button id="bCommencer" class="or">Commencer le cours</button></div>
+</section>
+
+<section id="rejoindre" hidden>
+  <header><button id="bRetour2">Retour</button><h2>Rejoindre le cours</h2></header>
+  <form id="fRejoindre">
+    <label>Code de la partie <input id="rCode" maxlength="5" autocomplete="off" autocapitalize="characters" required></label>
+    <label>Ton prénom <input id="rNom" maxlength="14" autocomplete="off"></label>
+    <fieldset><legend>Ton élève</legend><div id="rPerso"></div></fieldset>
+    <button class="or">Rejoindre</button>
+    <p id="rEtat" class="note" role="status"></p>
+  </form>
+</section>
+
+<main id="jeu" hidden>
+  <div id="table"></div>
+  <div id="plat" aria-hidden="true"></div>
+  <header id="haut">
+    <div id="etat"></div>
+    <div id="joueurs"></div>
+    <button id="cMenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </header>
+  <nav id="outils" hidden><button id="bRegles2">Règles</button><button id="bSon">Son</button><button id="bTic">Métronome</button><button id="bPlein">Plein écran</button><button id="bQuitter">Quitter</button></nav>
+  <footer id="pupitre"><div id="niveau"></div><div id="main"></div><div id="actions"></div></footer>
+</main>
+
+<div id="annonce" hidden></div>
+<div id="fenetre" hidden role="dialog" aria-modal="true"><div id="boite"></div></div>
+<div id="bulle" role="status"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="moteur.js"></script>
+<script src="reseau.js"></script>
+<script src="sons.js"></script>
+<script src="table3d.js"></script>
+<script src="scene.js"></script>
+</body></html>
