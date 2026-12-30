@@ -57,9 +57,9 @@ const Tele = (() => {
       if (e.salle === 'toilettes') return pop('<img class="prof" src="img/prof-fantome0.webp" alt="">', s.nom, `Le fantôme veut bien voler pour ${q}. Des Batzen, ou même une étoile.`);
       if (e.salle === 'cuisine') return pop('<img class="prof" src="img/prof-cuisine0.webp" alt="">', 'La marmite !', `« Allez, sers-toi ! » ${q} vide la marmite : ${e.pot} Batzen.`);
       if (e.salle === 'gare') return pop('<img class="prof" src="img/prof-gare0.webp" alt="">', s.nom, `« En voiture ! » Pour ${M.TRAIN} Batzen, le train dépose ${q} où il faut.`);
-      dit(e.salle === 'trophees' ? 'Prime de la salle des trophées' : e.salle === 'infirmerie' ? `L’infirmière soigne ${q}` : e.salle === 'observatoire' ? 'Le télescope effraie l’étoile !' : e.salle === 'cour' ? `${q} ramasse de la neige` : s.jeux ? `${q} arrive en ${s.nom}` : e.salle === 'salle' ? 'Goûter à la Grande salle' : e.salle === 'biblio' ? `${q} fouille la bibliothèque` : `${q} devant : ${s.nom}`); await attends(550);
+      dit(e.salle === 'trophees' ? 'Prime de la salle des trophées' : e.salle === 'infirmerie' ? `L’infirmière soigne ${q}` : e.salle === 'observatoire' ? 'Le télescope effraie l’étoile !' : e.salle === 'cour' ? `${q} ramasse de la neige` : e.salle === 'salle' ? 'Goûter à la Grande salle' : e.salle === 'biblio' ? `${q} fouille la bibliothèque` : s.jeux ? `${q} arrive en ${s.nom}` : `${q} devant : ${s.nom}`); await attends(550);
     },
-    async inscrit(e) { Sons.joue('essai'); bandeau(`${tete(e.p)}<b>Cours possible : ${esc(M.SALLES[e.salle].nom)}</b>`, coul(e.p)); await attends(450); },
+    async inscrit(e) { Sons.joue('essai'); bandeau(`${tete(e.p)}<b>Cours possible : ${esc(M.matiere(e.salle))}</b>`, coul(e.p)); await attends(450); },
     async boutique(e) { Sons.joue('entre'); bandeau(`${tete(e.p)}<b>${esc(M.SALLES[e.salle].nom)}</b>`, coul(e.p)); await attends(500); },
     async vitrine(e) { bandeau(`${tete(e.p)}<b>${e.plein ? 'Boutique : le sac est déjà plein' : 'Boutique : pas assez de Batzen'}</b>`, coul(e.p)); await attends(900); bandeau(''); },
     async achat(e) { A[e.p].objets.push(e.o); gagne(e.p, -e.prix, 1); etal(); const o = M.OBJETS[e.o]; await pop(`<i class="obj grand o-${e.o}"></i>`, o.nom, `${nom(e.p)} l’achète pour ${e.prix} Batzen.`, { son: 'or', ms: 1900, c: coul(e.p) }); },
@@ -85,7 +85,7 @@ const Tele = (() => {
     async fantome(e) { await pop('<img class="prof" src="img/prof-fantome0.webp" alt="">', e.n ? `${e.n} Batzen volés` : 'Rien à voler', `De ${nom(e.q)} vers ${nom(e.p)}.`, { son: 'fantome' }); },
     async cloche() { acteur = -1; scores(); T3?.actif(-1); T3?.choix(); T3?.des(false); T3?.suivre(-1); etal(); bandeau(''); Sons.joue('cloche'); await annonce('<div class="gros"><small>Tout le monde en cours</small>La cloche sonne</div>', 2000); },
     async programme() {},
-    async cours(e) { const g = M.JEUX[e.cle]; await annonce(`<div class="gros"><small>${V.mini ? 'Mini-jeux seuls' : e.horaire ? 'L’emploi du temps a parlé' : e.par >= 0 ? `Grâce à ${esc(nom(e.par))}` : ''}</small>${esc(M.SALLES[g.cours].nom)}</div>`, 1700, 'cours'); },
+    async cours(e) { const g = M.JEUX[e.cle]; await annonce(`<div class="gros"><small>${V.mini ? 'Mini-jeux seuls' : e.horaire ? 'L’emploi du temps a parlé' : e.par >= 0 ? `Grâce à ${esc(nom(e.par))}` : ''}</small>${esc(M.matiere(g.cours))}</div>`, 1700, 'cours'); },
     async jeu() { await annonce('<div class="gros">C’est parti !</div>', 900, 'silence'); },
     async mention(e) { T3?.suivre(-1); if (!rendu) { rendu = true; await pop(prof('fridolin'), 'Fridolin, très gêné', '« Euh… il m’en restait deux dans le bonnet. Donnez-les à qui le mérite, moi je file ! »', { son: 'fantome' }); } const m = M.MENTIONS[e.k]; e.q.forEach(p => { A[p].et++; T3?.pose(p, 2); T3?.eclat(p); }); scores(); await pop(prof('grison', 2), m.nom, `${m.txt} : ${e.q.map(nom).join(' et ')}. Une étoile de plus !`, { son: 'etoile', ms: 4600 }); },
     async fin(e) { finale(e.podium); }
@@ -113,9 +113,9 @@ const Tele = (() => {
   let ech = 0, tMs = 0;
   function fermerCours() { $('#fiche').hidden = true; Tuto.stop(); $('#cours').hidden = true; delete $('#cScene').dataset.h; $('#cScene').className = ''; T3?.marche(true); }
   function chrono(ms) { tMs = ms; ech = performance.now() + ms; }
-  setInterval(() => { if ($('#cours').hidden || !V) return; const c = $('#chrono'); if (!c) return; const r = Math.max(0, Math.ceil((ech - performance.now()) / 1000)), on = V.phase === 'jeu' && ['vif'].includes(V.jeu.sous) && V.jeu.cle !== 'plumes' && tMs; c.hidden = !on; if (on && c.textContent !== String(r)) { c.textContent = r; c.classList.toggle('vite', r <= 10); if (r <= 5 && r > 0) Sons.joue('tic'); } }, 200);
+  setInterval(() => { if ($('#cours').hidden || !V) return; const c = $('#chrono'); if (!c) return; const r = Math.max(0, Math.ceil((ech - performance.now()) / 1000)), on = V.phase === 'jeu' && ['vif', 'plaide', 'juge'].includes(V.jeu.sous) && !['plumes', 'malefice'].includes(V.jeu.cle) && tMs; c.hidden = !on; if (on && c.textContent !== String(r)) { c.textContent = r; c.classList.toggle('vite', r <= 10); if (r <= 5 && r > 0) Sons.joue('tic'); } }, 200);
   function bruit(e) {
-    const G = V.jeu; if (!G) return; const k = e.k;
+    const G = V.jeu; if (!G) return; const k = e.k; if (Lot2.BRUIT[k]) return Sons.joue(Lot2.BRUIT[k], e.x);
     if (k === 'leve') Sons.joue('leve', e.c); if (k === 'main') Sons.joue('main'); if (k === 'vols') { Sons.joue('vent'); vols(); } if (k === 'faute' || k === 'boum') Sons.joue(k); if (k === 'go') Sons.joue('silence'); if (k === 'reussi') Sons.joue('trouve'); if (k === 'essai') Sons.joue(e.ok ? 'trouve' : 'essai'); if (k === 'ouvre') Sons.joue('cours'); if (k === 'pioche') Sons.joue('carte'); if (k === 'stop' || k === 'rep') Sons.joue('stop'); if (k === 'carte' || k === 'manche') Sons.joue('carte'); if (k === 'montre' || k === 'potions') Sons.joue('juste');
   }
   const points = (n, tot = 4) => `<span class="pts">${'<i class="plein"></i>'.repeat(n[0])}${'<i class="vide"></i>'.repeat(n[1])}${'<i></i>'.repeat(tot - n[0] - n[1])}</span>`;
@@ -156,6 +156,7 @@ const Tele = (() => {
       maison: (G, p) => G.sous === 'vif' ? (G.rep[p] !== null ? 'a répondu' : 'réfléchit…') + ` · ${G.pts[p]}` : `${G.juste?.[p] ? `+${G.gagne[p]}` : 'raté'} · ${G.pts[p]}`
     }
   };
+  Object.assign(C, Lot2.tele({ coul, nom, tete, get V() { return V; } }));
   // Les quatre balais refont leur vol en même temps, puis freinent ou tombent
   function vols() {
     const G = V.jeu, v = M.VOLS[G.manche - 1], t0 = performance.now(), n = vivant, man = G.manche; const pas = () => {
@@ -167,15 +168,15 @@ const Tele = (() => {
   // Mini-jeux seuls : le menu
   function programme(v) {
     const c = $('#cours'); c.hidden = false; T3?.marche(false); c.style.backgroundImage = 'linear-gradient(#0d1538cc,#0d1538aa 40%,#0d1538e6),url(img/v-accueil.webp)'; maj($('#cTete'), '<div><small>Mini-jeux seuls</small><h2>À quoi joue-t-on ?</h2></div><p id="cInfo"></p>'); $('#cInfo').textContent = v.nJeux ? `${v.nJeux} jeu${v.nJeux > 1 ? 'x' : ''} joué${v.nJeux > 1 ? 's' : ''}` : 'Choisissez ici ou sur un téléphone'; $('#cScene').className = 's-programme';
-    maj($('#cScene'), `<div class="menuJ">${Object.entries(M.JEUX).map(([k, g]) => `<button data-jeu="${k}" style="background-image:linear-gradient(#0d153800 25%,#0d1538f5 78%),url(img/v-${g.cours}.webp)">${prof(g.prof)}<b>${esc(g.nom)}</b><small>${g.qui}${v.vus[k] ? ' · déjà joué' : ''}</small></button>`).join('')}</div><div class="rang"><button data-jeu="hasard" class="or">Au hasard, sans répétition</button>${v.nJeux ? '<button data-jeu="finir">Terminer et voir le podium</button>' : ''}</div>`);
+    maj($('#cScene'), `<div class="menuJ">${Object.entries(M.JEUX).map(([k, g]) => `<button data-jeu="${k}" style="background-image:linear-gradient(#0d153800 25%,#0d1538f5 78%),url(img/v-${g.fond || g.cours}.webp)">${prof(g.prof)}<b>${esc(g.nom)}</b><small>${g.qui}${v.vus[k] ? ' · déjà joué' : ''}</small></button>`).join('')}</div><div class="rang"><button data-jeu="hasard" class="or">Au hasard, sans répétition</button>${v.nJeux ? '<button data-jeu="finir">Terminer et voir le podium</button>' : ''}</div>`);
     maj($('#cMaisons'), v.j.map((j, p) => `<div class="eleve" style="--c:${coul(p)}">${tete(p)}<div><b>${esc(j.nom)}</b><span>${j.or} points</span></div></div>`).join(''));
   }
   function cours(v) {
-    const G = v.jeu, g = M.JEUX[G.cle], X = C[G.cle], c = $('#cours'); if (c.hidden) { c.hidden = false; delete $('#cScene').dataset.h; T3?.marche(false); } c.style.backgroundImage = `linear-gradient(#0d1538cc,#0d1538aa 40%,#0d1538e6),url(img/v-${g.cours}.webp)`;
+    const G = v.jeu, g = M.JEUX[G.cle], X = C[G.cle], c = $('#cours'); if (c.hidden) { c.hidden = false; delete $('#cScene').dataset.h; T3?.marche(false); } c.style.backgroundImage = `linear-gradient(#0d1538cc,#0d1538aa 40%,#0d1538e6),url(img/v-${g.fond || g.cours}.webp)`;
     const pret = v.phase === 'regle', bil = v.phase === 'bilan';
-    maj($('#cTete'), `<div><small>${esc(M.SALLES[g.cours].nom)} · ${g.qui}</small><h2>${esc(g.nom)}</h2></div><p id="cInfo"></p><b id="chrono" hidden></b>`); $('#cInfo').textContent = pret ? 'Regardez, puis essayez sur votre écran' : bil ? 'Résultat' : X.titre(G);
+    maj($('#cTete'), `<div><small>${esc(M.matiere(g.cours))} · ${g.qui}</small><h2>${esc(g.nom)}</h2></div><p id="cInfo"></p><b id="chrono" hidden></b>`); $('#cInfo').textContent = pret ? 'Regardez, puis essayez sur votre écran' : bil ? 'Résultat' : X.titre(G);
     $('#cScene').className = pret ? 's-regle' : bil ? 's-bilan' : 's-' + G.cle;
-    maj($('#cScene'), pret ? `<div class="parole"><p class="cite">${esc(g.dit)}</p>${prof(g.prof, 2)}</div><div class="tutoT"></div>` : bil ? bilan(v, G) : X.scene(G)); if (pret) { const d = $('.tutoT'); if (!d.dataset.va) { d.dataset.va = 1; Tuto.tele(d, G.cle, X.scene); } } else Tuto.stop();
+    maj($('#cScene'), pret ? `<div class="parole"><p class="cite">${esc(g.dit)}</p>${prof(g.prof, 2)}</div><div class="tutoT"></div>` : bil ? bilan(v, G) : X.scene(G)); if (pret) { const d = $('.tutoT'); if (!d.dataset.va) { d.dataset.va = 1; Tuto.tele(d, G.cle, X); } } else { Tuto.stop(); if (!bil) X.suite?.(G, $('#cScene')); }
     maj($('#cMaisons'), v.j.map((j, p) => `<div class="eleve ${!pret && !bil && X.signe ? ['', 'hesite', 'vaLever'][X.signe(G, p)] : ''} ${pret && (v.prets[p] || j.bot || j.abs) ? 'pret' : ''}" style="--c:${coul(p)}">${tete(p)}<div><b>${esc(j.nom)}</b><span>${pret ? (v.prets[p] || j.bot || j.abs ? 'prêt' : 's’entraîne') : bil ? v.mini ? `${j.or} points` : `${etoile} ${j.et} ${piece} ${j.or}` : X.maison(G, p)}</span></div></div>`).join(''));
   }
   const bilan = (v, G) => { const l = v.j.map((_, p) => p).sort((a, b) => G.rangs[a] - G.rangs[b]); return `<div class="podium">${l.map(p => `<div class="marche rang${G.rangs[p]}" style="--c:${coul(p)}">${sprite(J(p).perso, G.rangs[p] ? 0 : 2)}<b>${esc(nom(p))}</b><span class="gain">+${G.gains[p]} ${piece}</span></div>`).join('')}</div>${G.ensemble ? `<p class="dit">${G.vies ? `Réussi ensemble, avec ${G.vies} bougie${G.vies > 1 ? 's' : ''}` : 'Les bougies sont éteintes. Ammann vous donne quand même deux points.'}</p>` : G.cle === 'code' && !G.trouve.length ? '<p class="dit">Personne n’a ouvert l’écrin. Les essais les plus proches sont classés.</p>' : ''}`; };

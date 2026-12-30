@@ -711,7 +711,235 @@ Professeure Dufaux | Professorin Dufaux | Professor Dufaux
 « Vos plumes sont mieux coiffées que vous. » | «Eure Federn sind besser frisiert als ihr.» | “Your feathers are better groomed than you are.”
 « Un jour, cette nuit sera une question d’examen. » | «Eines Tages wird diese Nacht eine Prüfungsfrage sein.» | “One day, this night will be an exam question.”
 « Il me reste du café. Enfin, c’était du café. » | «Ich habe noch Kaffee. Na ja, es war einmal Kaffee.» | “I still have some coffee. Well, it used to be coffee.”
+Défense contre les forces du mal | Verteidigung gegen dunkle Kräfte | Defense Against Dark Forces
+Cours de défense. Arrête-toi : tu provoques une maison en duel de boules de neige. | Verteidigungsunterricht. Bleib stehen: Du forderst ein Haus zur Schneeballschlacht heraus. | Defense class. Stop here: you challenge a house to a snowball duel.
+Droit magique | Magisches Recht | Magical Law
+Cours de droit magique. Arrête-toi : 4 Batzen, et 3 de plus par étoile de retard sur la première maison. | Unterricht in magischem Recht. Bleib stehen: 4 Batzen, und 3 mehr pro Stern Rückstand auf das führende Haus. | Magical law class. Stop here: 4 Batzen, plus 3 for each star you are behind the leading house.
+Astronomie | Astronomie | Astronomy
+Cours d’astronomie. Arrête-toi : l’étoile file se cacher ailleurs. | Astronomieunterricht. Bleib stehen: Der Stern versteckt sich woanders. | Astronomy class. Stop here: the star goes and hides elsewhere.
+Métamorphose | Verwandlung | Transfiguration
+Cours de métamorphose. Arrête-toi : un objet gratuit, au hasard. | Verwandlungsunterricht. Bleib stehen: ein zufälliger Gegenstand, gratis. | Transfiguration class. Stop here: one free random item.
+Cuisine magique | Magisches Kochen | Magical Cooking
+Cours de cuisine magique. Les Batzen perdus dans les courants d’air tombent dans la marmite. Arrête-toi : elle est à toi. | Unterricht im magischen Kochen. Batzen, die der Luftzug wegweht, fallen in den Kochtopf. Bleib stehen: Er gehört dir. | Magical cooking class. Batzen lost in draughts fall into the pot. Stop here: it’s yours.
+Étagère {1} sur {2} | Regal {1} von {2} | Shelf {1} of {2}
+Caquelon {1} sur {2} | Caquelon {1} von {2} | Pot {1} of {2}
+Affaire {1} sur {2} | Fall {1} von {2} | Case {1} of {2}
+Ciel {1} sur {2} | Himmel {1} von {2} | Sky {1} of {2}
+Le slalom des cerceaux | Der Ringslalom | The Hoop Slalom
+« Monter, descendre, tourner. Le reste, c’est du paysage. Et le paysage, ça fait mal. » | «Steigen, sinken, wenden. Der Rest ist Landschaft. Und Landschaft tut weh.» | “Climb, dive, turn. The rest is scenery. And scenery hurts.”
+Glisse le doigt pour changer de couloir, monter ou descendre. | Wische, um die Bahn zu wechseln, zu steigen oder zu sinken. | Swipe to change lanes, climb or dive.
+Passe dans les cerceaux : 10 points chacun. Évite les tours et les murs. | Flieg durch die Ringe: je 10 Punkte. Weich den Türmen und Mauern aus. | Fly through the hoops: 10 points each. Avoid the towers and walls.
+Tu as trois cœurs. Le parcours est le même pour tous, et il accélère. | Du hast drei Herzen. Die Strecke ist für alle gleich, und sie wird schneller. | You have three hearts. The course is the same for everyone, and it speeds up.
+L’objet a changé | Etwas ist anders | Something Changed
+« Regardez bien cette étagère. Dans dix secondes, l’un de ces objets vous mentira. » | «Seht euch dieses Regal gut an. In zehn Sekunden wird einer dieser Gegenstände euch anlügen.» | “Take a good look at this shelf. In ten seconds, one of these objects will be lying to you.”
+Mémorise les objets de l’étagère. | Präg dir die Gegenstände im Regal ein. | Memorise the objects on the shelf.
+Le rideau tombe, et un seul objet change de forme ou de couleur. | Der Vorhang fällt, und ein einziger Gegenstand ändert Form oder Farbe. | The curtain falls, and just one object changes shape or colour.
+Touche-le : 2 points, et 1 de plus pour la première bonne réponse. Un seul essai. | Tippe ihn an: 2 Punkte, und 1 mehr für die erste richtige Antwort. Nur ein Versuch. | Tap it: 2 points, plus 1 for the first right answer. One try only.
+Le maléfice brûlant | Der brennende Fluch | The Burning Curse
+« Un maléfice, ça ne se garde pas. Sauf si on est très courageux. Ou très bête. » | «Einen Fluch behält man nicht. Außer man ist sehr mutig. Oder sehr dumm.» | “You don’t hold on to a curse. Unless you are very brave. Or very silly.”
+Garder le maléfice rapporte des points chaque seconde, de plus en plus. | Wer den Fluch behält, bekommt jede Sekunde Punkte, und zwar immer mehr. | Holding the curse earns points every second, more and more of them.
+Il explose sans prévenir : tu perds tes points de la manche. Passe-le avant ! | Er explodiert ohne Vorwarnung: Du verlierst deine Punkte der Runde. Gib ihn vorher weiter! | It explodes without warning: you lose your points for the round. Pass it on first!
+Une seule fois dans le jeu, ton bouclier le renvoie aussitôt à qui te l’a donné. | Ein einziges Mal im Spiel schickt dein Schild ihn sofort dorthin zurück, wo er herkam. | Just once per game, your shield sends it straight back to whoever gave it to you.
+Ça déborde ! | Es läuft über! | Overflow!
+« Un caquelon, c’est comme un ami : on ne le remplit pas à ras bord. » | «Ein Caquelon ist wie ein Freund: Man füllt ihn nicht bis zum Rand.» | “A fondue pot is like a friend: you don’t fill it to the brim.”
+Chacun son tour, choisis un dé et verse le fromage dans le caquelon commun. | Wählt der Reihe nach einen Würfel und gießt den Käse ins gemeinsame Caquelon. | Take turns: choose a die and pour cheese into the shared fondue pot.
+Celui qui le fait déborder est éliminé, puis on recommence. | Wer es zum Überlaufen bringt, scheidet aus, dann geht es von vorne los. | Whoever makes it overflow is out, then we start again.
+Une seule fois, ta louche en retire 4 au lieu de verser. | Ein einziges Mal schöpft deine Kelle 4 heraus, statt dass du gießt. | Just once, your ladle takes 4 out instead of pouring.
+Le tribunal des élèves | Das Schülergericht | The Student Court
+Chacun pour soi, à voix haute | Alle gegen alle, laut gesprochen | Every house for itself, out loud
+« Peu importe qui l’a fait. Ce qui compte, c’est qui le raconte le mieux. » | «Egal, wer es war. Es zählt, wer es am besten erzählt.» | “Never mind who did it. What matters is who tells it best.”
+Une question tombe. Accuse quelqu’un en secret. | Eine Frage erscheint. Klage heimlich jemanden an. | A question comes up. Secretly accuse someone.
+La maison la plus accusée se défend à voix haute, puis les autres jugent. | Das meistbeschuldigte Haus verteidigt sich laut, dann urteilen die anderen. | The most accused house defends itself out loud, then the others judge.
+Innocente, elle gagne 3 points. Coupable, 2 points pour chaque maison qui l’avait accusée. | Unschuldig: Es bekommt 3 Punkte. Schuldig: 2 Punkte für jedes Haus, das es angeklagt hat. | Innocent: it earns 3 points. Guilty: 2 points for each house that accused it.
+La constellation perdue | Das verlorene Sternbild | The Lost Constellation
+« Doucement. Cette lunette pèse deux cents kilos, et le ciel n’est pas pressé. » | «Langsam. Dieses Fernrohr wiegt zweihundert Kilo, und der Himmel hat keine Eile.» | “Gently. This telescope weighs two hundred kilos, and the sky is in no hurry.”
+La télé montre une constellation. Elle se cache quelque part dans le ciel. | Der Fernseher zeigt ein Sternbild. Es versteckt sich irgendwo am Himmel. | The TV shows a constellation. It is hiding somewhere in the sky.
+Glisse le doigt pour déplacer la lunette. Elle est lourde et lente. | Zieh mit dem Finger, um das Fernrohr zu bewegen. Es ist schwer und langsam. | Drag your finger to move the telescope. It is heavy and slow.
+Garde la constellation au centre. La première maison marque 4 points, puis 3, 2 et 1. | Halte das Sternbild in der Mitte. Das erste Haus bekommt 4 Punkte, dann 3, 2 und 1. | Keep the constellation in the centre. The first house scores 4 points, then 3, 2 and 1.
+Qui a échangé le sel et la poudre à éternuer ? | Wer hat das Salz mit dem Niespulver vertauscht? | Who swapped the salt for sneezing powder?
+Qui a mangé la dernière fondue ? | Wer hat das letzte Fondue gegessen? | Who ate the last fondue?
+Qui a prêté son balai à une chèvre ? | Wer hat seinen Besen einer Ziege geliehen? | Who lent their broom to a goat?
+Qui ronfle assez fort pour réveiller les fantômes ? | Wer schnarcht so laut, dass die Gespenster aufwachen? | Who snores loudly enough to wake the ghosts?
+Qui a copié ses devoirs sur un portrait ? | Wer hat die Hausaufgaben von einem Porträt abgeschrieben? | Who copied their homework from a portrait?
+Qui parle à son chaudron quand personne ne regarde ? | Wer spricht mit dem Kessel, wenn niemand hinsieht? | Who talks to their cauldron when nobody is looking?
+Qui a transformé la directrice en marmotte ? | Wer hat die Direktorin in ein Murmeltier verwandelt? | Who turned the headmistress into a marmot?
+Qui a caché un chamois dans le dortoir ? | Wer hat eine Gämse im Schlafsaal versteckt? | Who hid a chamois in the dormitory?
+Qui arriverait en retard à son propre procès ? | Wer käme sogar zum eigenen Prozess zu spät? | Who would be late to their own trial?
+Qui a laissé la cloche sonner à trois heures du matin ? | Wer hat um drei Uhr morgens die Glocke läuten lassen? | Who left the bell ringing at three in the morning?
+Qui a vendu la carte du château aux gobelins ? | Wer hat den Kobolden den Schlossplan verkauft? | Who sold the castle map to the goblins?
+Qui chante sous la douche des toilettes hantées ? | Wer singt unter der Dusche im Spuk-WC? | Who sings in the shower of the haunted toilets?
+Qui a fini le chocolat des professeurs ? | Wer hat die Schokolade der Lehrpersonen aufgegessen? | Who finished the teachers’ chocolate?
+Qui a appris un gros mot au perroquet de l’infirmerie ? | Wer hat dem Papagei der Krankenstation ein Schimpfwort beigebracht? | Who taught the infirmary parrot a rude word?
+Qui a perdu les clés de Herr Furrer ? | Wer hat Herrn Furrers Schlüssel verloren? | Who lost Herr Furrer’s keys?
+Qui triche aux cartes contre les fantômes ? | Wer schummelt beim Kartenspiel gegen die Gespenster? | Who cheats at cards against the ghosts?
+« Je dormais. Demandez à mon oreiller. » | «Ich habe geschlafen. Fragt mein Kissen.» | “I was asleep. Ask my pillow.”
+« C’était mon jumeau. Je n’ai pas de jumeau, mais c’était lui. » | «Das war mein Zwilling. Ich habe keinen Zwilling, aber er war es.» | “It was my twin. I don’t have a twin, but it was them.”
+« Regardez ce visage. Est-ce le visage d’un coupable ? » | «Seht euch dieses Gesicht an. Sieht so Schuld aus?» | “Look at this face. Is this the face of a culprit?”
+« J’accuse le portrait du deuxième étage. Il a l’air trop calme. » | «Ich beschuldige das Porträt im zweiten Stock. Es wirkt zu ruhig.» | “I accuse the portrait on the second floor. It looks far too calm.”
+« J’étais en retenue à ce moment-là. Pour autre chose. » | «Ich hatte da gerade Nachsitzen. Wegen etwas anderem.» | “I was in detention at the time. For something else.”
+« Oui, mais c’était pour la science. » | «Ja, aber es war für die Wissenschaft.» | “Yes, but it was for science.”
+« Mon balai peut témoigner. » | «Mein Besen kann das bezeugen.» | “My broom can testify.”
+« Je ne répondrai qu’en présence de ma chouette. » | «Ich antworte nur in Anwesenheit meiner Eule.» | “I will only answer in the presence of my owl.”
+« Tout le monde le fait. Moi, on m’a vu, c’est tout. » | «Das machen alle. Mich hat man eben gesehen.» | “Everybody does it. I just got seen, that’s all.”
+« J’ai les mains propres. Je les ai lavées exprès. » | «Meine Hände sind sauber. Ich habe sie extra gewaschen.» | “My hands are clean. I washed them specially.”
+Le Balai | Der Besen | The Broom
+La Cloche | Die Glocke | The Bell
+La Couronne | Die Krone | The Crown
+Le Sapin | Die Tanne | The Fir Tree
+La Clé | Der Schlüssel | The Key
+Le Caquelon | Das Caquelon | The Fondue Pot
+Le Cor des Alpes | Das Alphorn | The Alphorn
+L’Edelweiss | Das Edelweiß | The Edelweiss
+Le Chamois | Die Gämse | The Chamois
+{1} cœurs | {1} Herzen | {1} hearts
+50 secondes de vol | 50 Sekunden Flug | 50 seconds of flight
+Atterrissage | Landung | Landing
+arrivé | angekommen | landed
+en l’air | in der Luft | in the air
+Prêt ? | Bereit? | Ready?
+Arrivée ! | Geschafft! | Finished!
+Aïe ! | Autsch! | Ouch!
+Glisse le doigt pour décoller | Wische, um zu starten | Swipe to take off
+Trouvée ! | Gefunden! | Found it!
+Ce n’est pas celle-là | Das ist es nicht | Not that one
+Le bord rougit quand tu approches | Der Rand wird rot, wenn du näher kommst | The rim turns red as you get closer
+Mémorisez tout. | Prägt euch alles ein. | Memorise everything.
+Le rideau tombe… | Der Vorhang fällt… | The curtain falls…
+Un seul objet a changé. Lequel ? | Nur ein Gegenstand ist anders. Welcher? | Just one object has changed. Which one?
+C’était celui-ci ! | Der war es! | It was this one!
+cherche… | sucht… | searching…
+mémorise… | prägt sich alles ein… | memorising…
+Boum ! {1} perd {2} points. | Bumm! {1} verliert {2} Punkte. | Boom! {1} loses {2} points.
+{1} tient le maléfice. | {1} hat den Fluch. | {1} has the curse.
+{1} tient le maléfice | {1} hat den Fluch | {1} has the curse
+Le garder rapporte. Jusqu’à quand ? | Behalten bringt Punkte. Wie lange noch? | Holding it pays. For how long?
+{1} verse {2} : ça déborde ! | {1} gießt {2}: Es läuft über! | {1} pours {2}: it overflows!
+{1} verse {2} | {1} gießt {2} | {1} pours {2}
+{1} retire {2} avec la louche | {1} schöpft {2} mit der Kelle heraus | {1} takes {2} out with the ladle
+{1} retire {2} | {1} schöpft {2} heraus | {1} takes {2} out
+À {1} de verser | {1} ist mit Gießen dran | {1}’s turn to pour
+À {1} de verser. | {1} ist mit Gießen dran. | {1}’s turn to pour.
+éliminé | ausgeschieden | out
+choisit son dé… | wählt den Würfel… | choosing a die…
+en jeu | im Spiel | still in
+Accusez quelqu’un en secret. | Klagt heimlich jemanden an. | Secretly accuse someone.
+Accusé par | Angeklagt von | Accused by
+le hasard | vom Zufall | pure chance
+La parole est à {1} : défends-toi à voix haute ! | {1} hat das Wort: Verteidige dich laut! | {1} has the floor: defend yourself out loud!
+Coupable ou innocent ? Votez. | Schuldig oder unschuldig? Stimmt ab. | Guilty or innocent? Vote.
+Coupable ! Deux points pour les accusateurs. | Schuldig! Zwei Punkte für alle, die angeklagt haben. | Guilty! Two points for the accusers.
+Innocent ! Trois points pour la défense. | Unschuldig! Drei Punkte für die Verteidigung. | Innocent! Three points for the defense.
+a accusé | hat angeklagt | has accused
+accusé | angeklagt | accused
+a voté | hat abgestimmt | has voted
+délibère… | berät… | deliberating…
+innocent | unschuldig | innocent
+coupable | schuldig | guilty
+sans avis | keine Meinung | no opinion
+écoute | hört zu | listening
+Trouvez | Findet | Find
+{1} était là. | {1} war hier. | {1} was here.
+pas trouvée | nicht gefunden | not found
+trouvée en 1re | als Erste gefunden | found 1st
+trouvée en {1}e | als Nr. {1} gefunden | found {1#}
+Mémorise tout | Präg dir alles ein | Memorise everything
+Lequel a changé ? | Welcher ist anders? | Which one changed?
+Boum ! Tu perds tout | Bumm! Du verlierst alles | Boom! You lose everything
+Total : {1} | Total: {1} | Total: {1}
+Ça commence… | Es geht los… | Here we go…
+Reste prêt : il peut arriver chez toi. | Bleib bereit: Er kann bei dir landen. | Stay ready: it may come your way.
+Ton bouclier est prêt. | Dein Schild ist bereit. | Your shield is ready.
+Ton bouclier est déjà utilisé. | Dein Schild ist schon verbraucht. | Your shield is already used.
+C’est toi qui commences ! | Du fängst an! | You go first!
+Le maléfice se réveille… | Der Fluch erwacht… | The curse is waking up…
+Tu as le maléfice ! | Du hast den Fluch! | You have the curse!
+Garde-le pour gagner, ou passe-le avant qu’il explose. | Behalte ihn für Punkte, oder gib ihn weiter, bevor er explodiert. | Hold it to score, or pass it on before it explodes.
+vient de te le donner | hat ihn dir gerade gegeben | just gave it to you
+Bouclier : le renvoyer | Schild: zurückschicken | Shield: send it back
+Dans le caquelon | Im Caquelon | In the pot
+Ça déborde ! Tu es éliminé | Es läuft über! Du bist raus | Overflow! You are out
+Tu es éliminé | Du bist raus | You are out
+{1} a fait déborder ! | Bei {1} ist es übergelaufen! | {1} made it overflow!
+Tu restes en jeu. | Du bleibst im Spiel. | You are still in.
+Tu verses {1} | Du gießt {1} | You pour {1}
+Tu retires {1} | Du schöpfst {1} heraus | You take {1} out
+À toi de verser ! | Du bist mit Gießen dran! | Your turn to pour!
+sans risque | ohne Risiko | no risk
+risque {1} % | Risiko {1} % | {1}% risk
+Louche : retirer 4 | Kelle: 4 herausschöpfen | Ladle: take 4 out
+Ta louche est déjà utilisée. | Deine Kelle ist schon verbraucht. | Your ladle is already used.
+Accuse en secret. Personne ne saura avant le procès. | Klage heimlich an. Niemand erfährt es vor dem Prozess. | Accuse in secret. Nobody will know before the trial.
+Tu accuses {1}. On attend les autres… | Du klagst {1} an. Warten auf die anderen… | You accuse {1}. Waiting for the others…
+On t’accuse ! Défends-toi à voix haute | Du bist angeklagt! Verteidige dich laut | You stand accused! Defend yourself out loud
+Un alibi, une excuse, une contre-attaque… Tout est permis. | Ein Alibi, eine Ausrede, ein Gegenangriff… Alles ist erlaubt. | An alibi, an excuse, a counter-attack… Anything goes.
+J’ai fini de parler | Ich bin fertig | I rest my case
+Écoute la défense de {1}. | Hör dir die Verteidigung von {1} an. | Listen to {1}’s defense.
+Les jurés délibèrent. Fais ton plus beau sourire. | Die Jury berät. Lächle so schön du kannst. | The jury is deliberating. Give them your best smile.
+{1}, c’est… | {1} ist… | {1} is…
+Coupable | Schuldig | Guilty
+Innocent | Unschuldig | Innocent
+Coupable ! | Schuldig! | Guilty!
+Innocent ! | Unschuldig! | Innocent!
+A voté ! On attend les autres jurés… | Abgestimmt! Warten auf den Rest der Jury… | Voted! Waiting for the other jurors…
+Pas trouvée | Nicht gefunden | Not found
+Trouvée en {1}e | Als Nr. {1} gefunden | Found {1#}
+Trouvée en premier ! | Als Erstes gefunden! | Found it first!
+Les autres cherchent encore. Ne dis rien ! | Die anderen suchen noch. Verrate nichts! | The others are still searching. Don’t say a word!
+Ton téléphone devient ton balai. Glisse le doigt à gauche ou à droite pour changer de couloir. | Dein Handy wird zum Besen. Wische nach links oder rechts, um die Bahn zu wechseln. | Your phone becomes your broom. Swipe left or right to change lanes.
+Glisse vers le haut pour monter, vers le bas pour descendre. Chaque cerceau vaut 10 points. | Wische nach oben, um zu steigen, nach unten, um zu sinken. Jeder Ring zählt 10 Punkte. | Swipe up to climb, down to dive. Each hoop is worth 10 points.
+Contourne les tours, plonge sous les murs gris, passe par-dessus les murs bruns. | Weich den Türmen aus, tauch unter den grauen Mauern durch, flieg über die braunen. | Go around the towers, dive under the grey walls, fly over the brown ones.
+Chaque choc coûte un cœur. Au troisième, c’est la chute. Et tout va de plus en plus vite. | Jeder Zusammenstoß kostet ein Herz. Beim dritten stürzt du ab. Und alles wird immer schneller. | Each crash costs a heart. The third one brings you down. And everything keeps getting faster.
+Quelques secondes pour mémoriser l’étagère : les formes et les couleurs. | Ein paar Sekunden, um dir das Regal einzuprägen: Formen und Farben. | A few seconds to memorise the shelf: shapes and colours.
+Le rideau tombe. Derrière, un objet se transforme. | Der Vorhang fällt. Dahinter verwandelt sich ein Gegenstand. | The curtain falls. Behind it, one object transforms.
+Un seul a changé de forme ou de couleur. Touche-le sur ton téléphone. Tu n’as qu’un essai. | Nur einer hat Form oder Farbe geändert. Tippe ihn auf deinem Handy an. Du hast nur einen Versuch. | Just one has changed shape or colour. Tap it on your phone. You only get one try.
+Le chapeau vert est devenu jaune. Deux points, et trois pour la plus rapide. | Der grüne Hut ist gelb geworden. Zwei Punkte, und drei für das schnellste Haus. | The green hat turned yellow. Two points, and three for the fastest house.
+Quelqu’un reçoit le maléfice. Tant qu’il le garde, il gagne des points. | Jemand bekommt den Fluch. Solange man ihn behält, gibt es Punkte. | Someone gets the curse. As long as they hold it, they score points.
+Sur ton téléphone, choisis à qui le passer. Impossible de le rendre à qui te l’a donné. | Wähle auf deinem Handy, wer ihn bekommt. Zurückgeben ist nicht erlaubt. | On your phone, choose who gets it next. You can’t give it back to whoever gave it to you.
+Une seule fois, ton bouclier le renvoie quand même. Garde-le pour le bon moment. | Ein einziges Mal schickt dein Schild ihn trotzdem zurück. Heb ihn für den richtigen Moment auf. | Just once, your shield sends it back anyway. Save it for the right moment.
+Il explose sans prévenir. Celui qui le tient perd ses points de la manche. | Er explodiert ohne Vorwarnung. Wer ihn hat, verliert die Punkte der Runde. | It explodes without warning. Whoever holds it loses their points for the round.
+Un seul caquelon pour tout le monde, et une limite à ne pas dépasser. | Ein einziges Caquelon für alle, und eine Grenze, die niemand überschreiten darf. | One fondue pot for everyone, and a limit you must not go over.
+À ton tour, choisis un dé : 1 à 4, 1 à 6 ou 1 à 8. Il se verse dans le caquelon. | Wenn du dran bist, wähle einen Würfel: 1 bis 4, 1 bis 6 oder 1 bis 8. So viel kommt ins Caquelon. | On your turn, choose a die: 1 to 4, 1 to 6 or 1 to 8. That much goes into the pot.
+Trop risqué ? Ta louche en retire 4. Elle ne sert qu’une fois. | Zu riskant? Deine Kelle schöpft 4 heraus. Das geht nur einmal. | Too risky? Your ladle takes 4 out. It only works once.
+Qui fait déborder est éliminé. On recommence jusqu’à ce qu’il ne reste qu’une maison. | Wer es zum Überlaufen bringt, scheidet aus. Es geht weiter, bis nur ein Haus übrig ist. | Whoever makes it overflow is out. We go again until only one house is left.
+Une question tombe. Sur ton téléphone, accuse quelqu’un en secret. | Eine Frage erscheint. Klage auf deinem Handy heimlich jemanden an. | A question comes up. On your phone, secretly accuse someone.
+La maison la plus accusée a 25 secondes pour se défendre à voix haute. | Das meistbeschuldigte Haus hat 25 Sekunden, um sich laut zu verteidigen. | The most accused house has 25 seconds to defend itself out loud.
+Les autres votent : coupable ou innocent ? | Die anderen stimmen ab: schuldig oder unschuldig? | The others vote: guilty or innocent?
+Innocente, elle marque 3 points. Coupable, ses accusateurs en marquent 2 chacun. | Unschuldig: 3 Punkte für das Haus. Schuldig: je 2 Punkte für alle, die es angeklagt haben. | Innocent: the house scores 3 points. Guilty: its accusers score 2 each.
+La télé montre une constellation. Retiens bien sa forme. | Der Fernseher zeigt ein Sternbild. Merk dir seine Form gut. | The TV shows a constellation. Remember its shape.
+Sur ton téléphone, tu regardes dans une lunette. Glisse le doigt : elle bouge lentement. | Auf deinem Handy schaust du durch ein Fernrohr. Zieh mit dem Finger: Es bewegt sich langsam. | On your phone, you look through a telescope. Drag your finger: it moves slowly.
+Place la constellation au centre et garde-la une seconde. Attention, d’autres lui ressemblent. | Bring das Sternbild in die Mitte und halte es dort eine Sekunde. Achtung, andere sehen ihm ähnlich. | Bring the constellation to the centre and hold it there for a second. Careful, others look like it.
+La première maison marque 4 points. Trois manches, et le ciel change à chaque fois. | Das erste Haus bekommt 4 Punkte. Drei Runden, und der Himmel ändert sich jedes Mal. | The first house scores 4 points. Three rounds, and the sky changes every time.
+Quatre cerceaux sur quatre : le ciel est à toi ! | Vier von vier Ringen: Der Himmel gehört dir! | Four hoops out of four: the sky is yours!
+{1} cerceau(x) sur 4. Glisse un peu avant d’arriver dessus. | {1} von 4 Ringen. Wische kurz bevor du sie erreichst. | {1} of 4 hoops. Swipe a little before you reach them.
+Mémorise ces quatre objets. | Präg dir diese vier Gegenstände ein. | Memorise these four objects.
+Un objet a changé. Touche-le ! | Ein Gegenstand ist anders. Tippe ihn an! | One object has changed. Tap it!
+Oui ! La cloche jaune est devenue violette. | Ja! Die gelbe Glocke ist violett geworden. | Yes! The yellow bell turned purple.
+Non, c’était la cloche : elle était jaune. | Nein, es war die Glocke: Sie war gelb. | No, it was the bell: it used to be yellow.
+C’est mémorisé | Hab ich mir gemerkt | Got it memorised
+Tu gardes {1} point(s). Tu pouvais oser un peu plus. | Du behältst {1} {1|Punkt|Punkte}. Du hättest etwas mehr wagen können. | You keep {1} {1|point|points}. You could have dared a little more.
+Tu gardes {1} point(s). Quel courage ! | Du behältst {1} {1|Punkt|Punkte}. Wie mutig! | You keep {1} {1|point|points}. How brave!
+Boum ! Il a explosé dans tes mains : zéro point. | Bumm! Er ist in deinen Händen explodiert: null Punkte. | Boom! It blew up in your hands: zero points.
+Un point par seconde. Tu le gardes encore ? | Ein Punkt pro Sekunde. Behältst du ihn noch? | One point per second. Still holding on?
+Le passer à quelqu’un | An jemanden weitergeben | Pass it to someone
+Touche le bouton pour recevoir le maléfice. | Tippe auf den Knopf, um den Fluch zu bekommen. | Tap the button to receive the curse.
+Le prendre | Nehmen | Take it
+Il reste 6 avant le bord. Quel dé oses-tu ? | Noch 6 bis zum Rand. Welchen Würfel wagst du? | 6 left before the brim. Which die do you dare?
+Tu verses {1} : ça déborde ! Tu serais éliminé. | Du gießt {1}: Es läuft über! Du wärst raus. | You pour {1}: it overflows! You would be out.
+Tu verses {1}. Aux autres de jouer… puis encore à toi. | Du gießt {1}. Jetzt sind die anderen dran… und dann wieder du. | You pour {1}. The others play… then it’s you again.
+Qui a renversé l’encre dans la bibliothèque ? | Wer hat in der Bibliothek die Tinte verschüttet? | Who spilled the ink in the library?
+Accuse quelqu’un. | Klage jemanden an. | Accuse someone.
+Le fantôme | Das Gespenst | The ghost
+La chouette | Die Eule | The owl
+Coupable : si tu l’avais accusé, tu gagnes 2 points. Innocent : c’est la défense qui en marque 3. | Schuldig: Hast du ihn angeklagt, bekommst du 2 Punkte. Unschuldig: Die Verteidigung bekommt 3. | Guilty: if you had accused them, you score 2 points. Innocent: the defense scores 3.
+« Je traverse les encriers, moi. Je ne les renverse pas. » | «Ich schwebe durch Tintenfässer. Ich werfe sie nicht um.» | “I pass through inkwells. I don’t knock them over.”
+« Hou. » | «Huhu.» | “Hoot.”
+Voilà sa défense. À toi de juger. | Das ist die Verteidigung. Jetzt urteilst du. | That’s the defense. Now you be the judge.
+Trouvée ! En jeu, le ciel est bien plus grand. | Gefunden! Im Spiel ist der Himmel viel größer. | Found it! In the game, the sky is much bigger.
+Trouve la cloche : elle est en bas à droite. | Finde die Glocke: Sie ist unten rechts. | Find the bell: it is at the bottom right.
 `.trim().split('\n').filter(Boolean).map(l => l.split(' | '));
+  // Objets de l'étagère : forme et couleur, combinées
+  const FORMES = 'Fiole Flasche Flask|Livre Buch Book|Clé Schlüssel Key|Bougie Kerze Candle|Chapeau Hut Hat|Cloche Glocke Bell|Champignon Pilz Mushroom|Couronne Krone Crown|Lanterne Laterne Lantern|Tasse Tasse Cup|Sablier Sanduhr Hourglass|Boule_de_cristal Kristallkugel Crystal_ball', TEINTES = 'rouge rot red|jaune gelb yellow|vert grün green|bleu blau blue|violet violett purple', lit = t => t.split('|').map(l => l.split(' ').map(x => x.replace(/_/g, ' ')));
+  lit(FORMES).forEach(f => lit(TEINTES).forEach(t => TEXTES.push(f.map((x, i) => `${x}, ${t[i]}`))));
 
   const IDX = { fr: 0, de: 1, en: 2 }, NOMS = { fr: 'Français', de: 'Deutsch', en: 'English' }, exact = new Map(), motifs = [];
   const echappe = s => s.replace(/[.*+?^${'$'}()|[\]\\]/g, '\\$&');
@@ -734,7 +962,7 @@ Professeure Dufaux | Professorin Dufaux | Professor Dufaux
     if ((m = /^(\d+), (.+)$/.exec(s))) return `${m[1]}, ${tr(m[2], true)}`; if ((m = /^([\d\s]+) (\S+)$/.exec(s))) { const u = exact.get(m[2]); if (u) return `${m[1]} ${u[i]}`; }
     if (s.includes(' · ')) return s.split(' · ').map(x => tr(x, true)).join(' · ');
     if (/^(le )?\d+ \(/.test(s)) return s.replace(/\ble (?=\d+ \()/g, langue === 'de' ? 'die ' : 'the ');
-    if (/^[^,.]+ et [^,.]+$/.test(s)) return s.split(' et ').map(x => tr(x, true)).join(langue === 'de' ? ' und ' : ' and ');
+    if (/^[^,.]+ et [^,.]+$/.test(s)) { const u = s.split(' et ').map(x => [x, tr(x, true)]); return u.some(([x, y]) => x === y && / /.test(x)) ? null : u.map(x => x[1]).join(langue === 'de' ? ' und ' : ' and '); }
     return null;
   }
   // Traduit un texte sans balise. Les espaces du début et de la fin sont gardés.

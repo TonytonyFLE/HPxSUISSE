@@ -43,12 +43,13 @@ const Tuto = (() => {
       ['La date se dévoile, et la carte rejoint la frise. Bonne place : deux points.', fr({ sous: 'montre', ligne: [0, 4, 9], mis: 1, rep: [1, 1, 1, 2], juste: [1, 1, 1, 0], gagne: [3, 2, 2, 0] })],
       ['La première bonne réponse gagne un point de plus. Réfléchis, mais pas trop.', fr({ sous: 'montre', ligne: [0, 4, 9], mis: 1, rep: [1, 1, 1, 2], juste: [1, 1, 1, 0], gagne: [3, 2, 2, 0] })]]
   };
+  Object.assign(S, Lot2.demos);
   /* ---------- Démonstration sur la télé ---------- */
   let min = 0; const stop = () => { clearTimeout(min); min = 0; };
-  function tele(el, cle, scene) {
+  function tele(el, cle, X2) {
     stop(); const L = S[cle](); let i = -1; const pas = () => {
       if (!el.isConnected) return stop(); i = (i + 1) % L.length; const [t, x] = L[i];
-      el.innerHTML = `<div class="demo s-${cle}">${typeof x === 'string' ? x : scene(x)}</div><p class="legende"><b>${i + 1}</b><span>${esc(t)}</span></p><div class="pointsR">${L.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>`; if (x.demo) el.querySelectorAll('.volant').forEach((v, p) => { v.style.transition = 'left 1.6s ease-in'; setTimeout(() => { v.style.setProperty('--x', x.demo[p]); v.style.setProperty('--y', x.demo[p] > 100 ? 1 : 0); }, 60); if (x.x) v.closest('.falaise').classList.add('fini'); }); min = setTimeout(pas, 3000 + t.length * 38);
+      el.innerHTML = `<div class="demo s-${cle}">${typeof x === 'string' ? x : X2.scene(x)}</div><p class="legende"><b>${i + 1}</b><span>${esc(t)}</span></p><div class="pointsR">${L.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>`; Lot2.demo(el); if (typeof x !== 'string') X2.suite?.(x, el.querySelector('.demo')); if (x.demo) el.querySelectorAll('.volant').forEach((v, p) => { v.style.transition = 'left 1.6s ease-in'; setTimeout(() => { v.style.setProperty('--x', x.demo[p]); v.style.setProperty('--y', x.demo[p] > 100 ? 1 : 0); }, 60); if (x.x) v.closest('.falaise').classList.add('fini'); }); min = setTimeout(pas, 3000 + t.length * 38);
     }; pas();
   }
   /* ---------- Essai sur le téléphone ---------- */
@@ -87,6 +88,7 @@ const Tuto = (() => {
       va(e, a) { if (a[0] === 'p') { e.r = +a[1]; Sons.joue(e.r === 2 ? 'juste' : 'faute'); } }
     }
   };
+  Object.assign(X, Lot2.essais({ g, coach, encore, redessine: () => redessine(), get E() { return E; } }));
   // Essai du balai : même vol que la piste claire
   let t0 = 0; const bouge = () => { const v = document.querySelector('#essaiVol'), w = M.VOLS[0]; if (!t0 || !v) return; const x = M.arret(w, (performance.now() - t0) / 1000); v.style.setProperty('--x', Math.min(108, x)); if (x > 106) return lache(); requestAnimationFrame(bouge); };
   const lache = () => { if (!t0) return; const s = (performance.now() - t0) / 1000; t0 = 0; if (E?.cle === 'balai') { E.e.x = Math.min(108, M.arret(M.VOLS[0], s)); Sons.joue(E.e.x > 100 ? 'faute' : 'juste'); redessine(); } };
@@ -94,6 +96,6 @@ const Tuto = (() => {
   function lance(cle, id) { clearTimeout(tT); E = { cle, id, e: X[cle].init() }; X[cle].depart?.(E.e); }
   return {
     tele, stop, essai(cle, id, f) { redessine = f; if (!E || E.id !== id || E.cle !== cle) lance(cle, id); return `<div class="essai"><p class="pourRien">Essai pour rien</p>${X[cle].html(E.e)}</div>`; },
-    geste(a) { if (!E) return; if (a === 'refaire') lance(E.cle, E.id); else X[E.cle].va(E.e, a); }, fini() { clearTimeout(tT); E = null; }
+    geste(a, seul) { if (!E) return; if (a === 'refaire') lance(E.cle, E.id); else X[E.cle].va(E.e, a); if (seul) redessine(); }, fini() { clearTimeout(tT); E = null; }
   };
 })();

@@ -77,7 +77,7 @@ function recevoir(p, a, arg, ordi) {
   if (a === 'lever') { if (S.phase !== 'jeu') return; tampon.push(p); if (!minTampon) { const n = partie; minTampon = setTimeout(() => { minTampon = 0; const l = tampon; tampon = []; if (n === partie && S && M.lever(S, l)) pousser(); else programmer(); }, FENETRE); } return; }
   if (M.agir(S, p, a, arg)) pousser(); else { diffuser(S.j[p].cid); programmer(); }
 }
-Manette.brancher((a, arg) => { if (a === 'rejouer') return mode === 'invite' ? Reseau.envoie({ t: 'rejouer' }) : lancerPartie(1); if (a === 'recit') return Reseau.envoie({ t: 'recit', g: arg }); Sons.joue('clic'); if (mode === 'invite') Reseau.envoie({ t: 'action', a, arg }); else recevoir(moi, a, arg); });
+Manette.brancher((a, arg) => { if (a === 'rejouer') return mode === 'invite' ? Reseau.envoie({ t: 'rejouer' }) : lancerPartie(1); if (a === 'recit') return Reseau.envoie({ t: 'recit', g: arg }); if (a !== 'vol') Sons.joue('clic'); if (mode === 'invite') Reseau.envoie({ t: 'action', a, arg }); else recevoir(moi, a, arg); });
 $('#fin').onclick = e => { if (e.target.id === 'bEncore') lancerPartie(1); if (e.target.id === 'bAcc') quitter(); };
 
 /* ---------- Seul ---------- */
