@@ -28,10 +28,11 @@ function dessinerProfil({ prises = [], change, bouton, note = '', duree }) {
 const monNom = p => p.nom || (Avatars.nommes.includes(p.perso) || p.perso.endsWith('-civil') ? Avatars.nom(p.perso) : MA[p.maison].nom);
 
 /* ---------- Partie : hôte ou seul ---------- */
+let mini = false;
 function lancerPartie(suite) {
   const libres = Avatars.nommes.filter(k => !sieges.some(s => s?.perso === k)).sort(() => Math.random() - .5);
-  S = M.creer(MA.map((_, i) => { const s = sieges[i]; if (s) return { maison: i, nom: monNom({ ...s, maison: i }), perso: s.perso, cid: s.cid }; const k = libres.pop(); return { maison: i, nom: Avatars.nom(k), perso: k, bot: true }; }), { tours });
-  demarrer(!suite);
+  S = M.creer(MA.map((_, i) => { const s = sieges[i]; if (s) return { maison: i, nom: monNom({ ...s, maison: i }), perso: s.perso, cid: s.cid }; const k = libres.pop(); return { maison: i, nom: Avatars.nom(k), perso: k, bot: true }; }), { tours, mini });
+  demarrer(!suite && !mini);
 }
 async function demarrer(histoire) {
   partie++; const n = partie; file = []; enBoucle = true; tid = -1; clearTimeout(minT); oublierCoups(); fermer(); ecran('jeu'); $('#outils').hidden = true; $('#bCode').hidden = mode !== 'hote'; const v0 = M.vue(S), ev = S.ev; S.ev = [];
@@ -79,14 +80,14 @@ Manette.brancher((a, arg) => { if (a === 'rejouer') return mode === 'invite' ? R
 $('#fin').onclick = e => { if (e.target.id === 'bEncore') lancerPartie(1); if (e.target.id === 'bAcc') quitter(); };
 
 /* ---------- Seul ---------- */
-function essayer() { setMode('local'); $('#tele').hidden = true; ecran('jeu'); dessinerProfil({ duree: true, bouton: { txt: 'Entrer dans le château', f() { Sons.joue('entre'); $('#tele').hidden = false; sieges = [null, null, null, null]; sieges[profil.maison] = { ...profil, cid: '' }; moi = profil.maison; lancerPartie(); } }, note: 'L’ordinateur joue les trois autres maisons.' }); }
+function essayer() { setMode('local'); $('#tele').hidden = true; ecran('jeu'); dessinerProfil({ duree: !mini, bouton: { txt: mini ? 'Choisir un mini-jeu' : 'Entrer dans le château', f() { Sons.joue('entre'); $('#tele').hidden = false; sieges = [null, null, null, null]; sieges[profil.maison] = { ...profil, cid: '' }; moi = profil.maison; lancerPartie(); } }, note: 'L’ordinateur joue les trois autres maisons.' }); }
 
 /* ---------- Télé : salon ---------- */
 async function heberger(code) {
   try { await Reseau.heberger(code); } catch { Reseau.quitter(); bulle('Connexion impossible. Vérifie Internet et réessaie.', 4000); return false; }
   const q = qrcode(0, 'M'); q.addData(Reseau.lien()); q.make(); $('#qr').innerHTML = `<img alt="Code QR pour rejoindre" src="${q.createDataURL(8, 0)}">`; $('#code').textContent = Reseau.code; $('#lien').textContent = Reseau.lien(); return true;
 }
-function salon() { S = null; setMode('hote'); $('#tele').hidden = false; ecran('salon'); peindreSalon(); }
+function salon() { S = null; $('#oTours').closest('label').hidden = mini; setMode('hote'); $('#tele').hidden = false; ecran('salon'); peindreSalon(); }
 const prises = sauf => S ? S.j.map(j => j.bot || j.cid === sauf ? null : j.nom) : sieges.map((s, i) => s && s.cid !== sauf ? monNom({ ...s, maison: i }) : null);
 function peindreSalon() {
   $('#maisons').innerHTML = MA.map((m, i) => { const s = sieges[i]; return `<div class="maison ${s ? '' : 'libre'}" style="--c:${m.col}"><img src="img/b-${m.cle}.webp" alt="">${s ? sprite(s.perso, 2) : ''}<h3>${s ? esc(monNom({ ...s, maison: i })) : m.nom}</h3><p class="note">${s ? (Reseau.enLigne(s.cid) ? m.nom : 'Déconnecté') : 'Libre, sinon l’ordinateur'}</p></div>`; }).join('');
@@ -109,6 +110,18 @@ Reseau.salon = (cid, info) => {
   else if (i >= 0) { const s = sieges[i]; coupures[cid] = setTimeout(() => { if (!S && !Reseau.enLigne(cid) && sieges.includes(s)) { sieges[sieges.indexOf(s)] = null; peindreSalon(); } }, 20000); }
   peindreSalon();
 };
+/* ---------- Vue du plateau : boutons, clavier, téléphone ---------- */
+let penche = 0;
+function vuePlein(on = !$('#jeu').classList.contains('plein')) { $('#jeu').classList.toggle('plein', on); if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); [0, 250, 700].forEach(t => setTimeout(Tele.marges, t)); }
+function bougerVue(v) {
+  if (v === 'plein') return vuePlein(); const c = Tele.vue; if (!c) return bulle('La vue en relief n’est pas disponible sur cet appareil.');
+  if (v === 'vue') bulle(c.vue() === 'plateau' ? 'Plateau entier' : 'La vue suit le pion', 1500); if (v === 'plus') c.zoom(.8); if (v === 'moins') c.zoom(1.25); if (v === 'tourne') c.tourne(Math.PI / 4); if (v === 'gauche') c.tourne(-.2); if (v === 'droite') c.tourne(.2); if (v === 'haut') c.tourne(0, .12); if (v === 'bas') c.tourne(0, -.12);
+  if (v === 'incline') { c.tourne(0, [-.3, .75, -.45][penche]); penche = (penche + 1) % 3; } if (v === 'recentre') { penche = 0; c.recentre(); }
+}
+$('#vues').onclick = e => { const b = e.target.closest('button'); if (b) { bougerVue(b.dataset.v); b.blur(); } };
+addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) vuePlein(false); });
+Tele.choisir = c => { if (mode !== 'local' || S?.phase !== 'choix' || S.p !== moi || enBoucle || !S.options.some(o => o.c === c)) return false; recevoir(moi, 'choix', c); return true; };
+Manette.camera(null);
 const majAbs = () => { if (!enBoucle) { const v = M.vue(S); Tele.peindre(v); diffuser(); programmer(); } };
 Reseau.recu = (de, m) => {
   if (mode === 'invite') return invite(m); if (mode !== 'hote') return;
@@ -118,12 +131,13 @@ Reseau.recu = (de, m) => {
   }
   if (m.t === 'rejouer') { if (S?.phase === 'fin' && !enBoucle) lancerPartie(1); return; }
   if (m.t === 'recit') { if (S?.j.some(j => j.cid === de)) m.g === 'passer' ? Recit.passer() : Recit.suite(); return; }
+  if (m.t === 'cam' && S && S.j[S.p]?.cid === de && Tele.vue) { if (m.v) { if (['vue', 'plus', 'moins'].includes(m.v)) bougerVue(m.v); } else { const f = (x, k) => Number.isFinite(x) ? Math.max(-k, Math.min(k, x)) : 0; Tele.vue.tourne(f(m.x, 200) * .009, f(m.y, 200) * .006); if (m.z > .3 && m.z < 3) Tele.vue.zoom(m.z); } return; }
   if (m.t === 'action' && S) { const p = S.j.findIndex(j => j.cid === de); if (p >= 0) recevoir(p, String(m.a), m.arg); }
 };
 
 /* ---------- Téléphone ---------- */
 let etatNet = '', rompu = false;
-function rejoindre(code) { setMode('invite'); $('#tele').hidden = true; Manette.vider(); ecran('rejoindre'); $('#rCode').value = code || ''; if (code) connecter(); }
+function rejoindre(code) { setMode('invite'); Sons.ambiance(''); Manette.camera(g => Reseau.envoie({ t: 'cam', ...g })); $('#tele').hidden = true; Manette.vider(); ecran('rejoindre'); $('#rCode').value = code || ''; if (code) connecter(); }
 function connecter() { const c = $('#rCode').value.trim(); if (!c) return; $('#rEtat').textContent = 'Connexion…'; Reseau.quitter(); Reseau.rejoindre(c, { ...profil }); try { history.replaceState(null, '', location.pathname + '?join=' + Reseau.code); } catch {} }
 function invite(m) {
   if (m.t === 'refus') { $('#rEtat').textContent = m.m || 'Place refusée.'; ecran('rejoindre'); Reseau.quitter(); return; }
@@ -133,26 +147,29 @@ function invite(m) {
     dessinerProfil({ prises: m.prises, change: m.tard ? null : () => dit(false), bouton: { txt: m.tard ? 'Entrer dans la partie' : 'Tout le monde est là, lancer !', f: () => dit(true) }, note: m.tard ? 'La partie a commencé. Tu prends la place de l’ordinateur.' : 'Ton choix s’affiche sur la télé.' }); if (!nouveau) { $('#manette .corps').scrollTop = y; if (foc) { const i = $('#pNom'); i.focus(); i.setSelectionRange(99, 99); } }
   }
   if (m.t === 'recit') { etatNet = ''; ecran('jeu'); Manette.recit(); }
-  if (m.t === 'etat' && m.v?.v === 1) { etatNet = ''; ecran('jeu'); Manette.etat(m.v, m.p, m.reste); }
+  if (m.t === 'etat' && m.v?.v === 3) { etatNet = ''; ecran('jeu'); Manette.etat(m.v, m.p, m.reste); }
 }
 Reseau.etat = e => { if (mode !== 'invite') return; if (e === 'perdu') { if ($('#jeu').hidden) $('#rEtat').textContent = 'Partie introuvable pour l’instant, nouvel essai…'; else bulle('Connexion perdue, nouvel essai…', 4000); rompu = true; } else if (rompu) { rompu = false; bulle('De retour dans la partie.'); } };
 $('#fCode').onsubmit = e => { e.preventDefault(); Sons.joue('clic'); connecter(); };
 
 /* ---------- Boutons ---------- */
-function regles() { fenetre(`<h2>Règles du jeu</h2><div class="reglesJ"><p><b>But :</b> avoir le plus d’étoiles quand la dernière cloche a sonné. À égalité, les Batzen décident.</p><h3>Un tour</h3><ol><li>Chaque maison lance le dé et avance dans les couloirs. Aux croisements, elle choisit son chemin.</li><li>Quand tout le monde a joué, la cloche sonne. Le cours a lieu dans la salle qu’une maison vient d’atteindre, sinon l’emploi du temps décide.</li><li>Tout le monde joue le mini-jeu sur son téléphone. Il rapporte ${M.GAINS.join(', ')} Batzen selon la place.</li></ol><h3>L’étoile</h3><p>Passe sur sa case avec ${M.PRIX} Batzen pour l’acheter. Elle file ensuite ailleurs. Deux mentions surprises donnent encore une étoile à la fin.</p><h3>Les cases</h3><ul><li><b class="c or">+${M.OR}</b> des Batzen</li><li><b class="c vent">−${M.VENT}</b> un courant d’air</li><li><b class="c surprise">?</b> une surprise</li><li><b class="c porte">⌂</b> une salle : cours, goûter à la Grande salle, objet à la Bibliothèque, ou vol au fantôme des toilettes</li></ul></div><button class="or" id="bFermer">Fermer</button>`); $('#bFermer').onclick = fermer; }
-function quitter() { Recit.passer(); partie++; S = null; moi = -1; file = []; enBoucle = false; clearTimeout(minT); oublierCoups(); sieges = [null, null, null, null]; Tele.fermer(); Manette.vider(); Reseau.quitter(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); try { if (location.search) history.replaceState(null, '', location.pathname); } catch {} setMode(''); accueil(); }
-function accueil() { const g = garde.lit('coupe_partie'); $('#bReprendre').hidden = !(g?.S?.v === 1 && (g.mode === 'local' || Reseau.ok)); $('#infoReseau').hidden = Reseau.ok; $('#bHeberger').disabled = $('#bRejoindre').disabled = !Reseau.ok; ecran('accueil'); }
+function regles() { fenetre(`<h2>Règles du jeu</h2><div class="reglesJ"><p><b>But :</b> avoir le plus d’étoiles quand la dernière cloche a sonné. À égalité, les Batzen décident.</p><h3>Un tour</h3><ol><li>Chaque maison lance un dé de 1 à 10 et avance de salle en salle. Avant de lancer, elle peut utiliser un objet de son sac. Aux croisements, elle choisit son chemin.</li><li>Quand tout le monde a joué, la cloche sonne. Le cours a lieu dans une salle qu’une maison a traversée, sinon l’emploi du temps décide.</li><li>Tout le monde joue le mini-jeu sur son téléphone. Il rapporte ${M.GAINS.join(', ')} Batzen selon la place.</li></ol><h3>L’étoile</h3><p>Passe sur sa case avec ${M.PRIX} Batzen pour l’acheter. Elle file ensuite ailleurs. Deux mentions surprises donnent encore une étoile à la fin.</p><h3>Les boutiques</h3><p>L’Épicerie magique, le Comptoir des gobelins et le Hall du concierge ouvrent au passage. Des sacs surprise flottent aussi au-dessus du tapis : passe dessus pour les prendre. Un achat par visite, ${M.SAC_MAX} objets au plus dans le sac.</p><ul class="cata">${Object.entries(M.OBJETS).map(([k, o]) => `<li><i class="obj o-${k}"></i><span><b>${o.nom}</b>, ${o.prix} Batzen. ${o.eff}</span></li>`).join('')}</ul><h3>Entre maisons</h3><p>Si tu t’arrêtes sur la case d’une autre maison, c’est le duel : un dé chacun, la plus haute prend ${M.DUEL} Batzen. Le fantôme peut même voler une étoile, pour ${M.VOL_ETOILE} Batzen. Dès le deuxième tour, un événement change une règle jusqu’à la cloche.</p><h3>Les cases</h3><ul><li><b class="c or">+${M.OR}</b> des Batzen</li><li><b class="c vent">−${M.VENT}</b> un courant d’air</li><li><b class="c surprise">?</b> une surprise</li>${['salle', 'biblio', 'cuisine', 'gare', 'toilettes', 'cour', 'trophees', 'infirmerie', 'observatoire'].map(k => `<li><b class="c porte">⌂</b> <b>${M.SALLES[k].nom}</b>. ${M.SALLES[k].txt}</li>`).join('')}</ul><h3>Bouger la vue</h3><p>Glisse pour tourner et incliner, pince ou utilise la molette pour zoomer, deux doigts ou clic droit pour glisser. Touche une case pour savoir ce qu’elle fait.</p><h3>Musique</h3><p class="note">${Sons.MORCEAUX.map(m => `« ${m.nom} », ${m.de} (${m.licence})`).join('. ')}. Niveau sonore ajusté.</p></div><button class="or" id="bFermer">Fermer</button>`); $('#bFermer').onclick = fermer; }
+function quitter() { Recit.passer(); partie++; S = null; moi = -1; file = []; enBoucle = false; clearTimeout(minT); oublierCoups(); sieges = [null, null, null, null]; Tele.fermer(); Manette.vider(); Reseau.quitter(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); try { if (location.search) history.replaceState(null, '', location.pathname); } catch {} setMode(''); vuePlein(false); Manette.camera(null); accueil(); }
+function accueil() { const g = garde.lit('coupe_partie'); $('#bReprendre').hidden = !(g?.S?.v === 3 && (g.mode === 'local' || Reseau.ok)); $('#infoReseau').hidden = Reseau.ok; $('#bHeberger').disabled = $('#bRejoindre').disabled = !Reseau.ok; ecran('accueil'); Sons.ambiance('chateau'); }
 $('#oTours').innerHTML = Object.entries(M.DUREES).map(([k, t]) => `<option value="${k}" ${+k === tours ? 'selected' : ''}>${t}</option>`).join(''); $('#oTours').onchange = e => { tours = +e.target.value; };
-$('#bRegles1').onclick = regles; $('#bHistoire').onclick = async () => { Sons.joue('clic'); const k = [...Avatars.nommes].sort(() => Math.random() - .5); await Recit.jouer(Recit.histoire([0, 1, 2, 3].map(i => ({ perso: k[i] })))); }; $('#bRegles2').onclick = () => { $('#outils').hidden = true; regles(); }; $('#bLocal').onclick = () => { Sons.joue('clic'); essayer(); };
-$('#bHeberger').onclick = async () => { Sons.joue('clic'); $('#bHeberger').disabled = true; bulle('Ouverture de la partie…'); if (await heberger()) salon(); $('#bHeberger').disabled = !Reseau.ok; };
+$('#bRegles1').onclick = regles; $('#bHistoire').onclick = async () => { Sons.joue('clic'); const k = [...Avatars.nommes].sort(() => Math.random() - .5); await Recit.jouer(Recit.histoire([0, 1, 2, 3].map(i => ({ perso: k[i] })))); }; $('#bRegles2').onclick = () => { $('#outils').hidden = true; regles(); }; $('#bMini').onclick = () => { Sons.joue('clic'); fenetre(`<h2>Mini-jeux seuls</h2><p>Sans plateau : vous choisissez un cours après l’autre, et les points s’additionnent.</p><div class="rang"><button id="bM1" class="or">Seul, sur cet appareil</button><button id="bM2" ${Reseau.ok ? '' : 'disabled'}>Télé et téléphones</button></div>${Reseau.ok ? '' : '<p class="note">Les téléphones fonctionnent depuis la version mise en ligne sur GitHub Pages.</p>'}`); $('#bM1').onclick = () => { fermer(); mini = true; essayer(); }; $('#bM2').onclick = async () => { fermer(); mini = true; bulle('Ouverture de la partie…'); if (await heberger()) salon(); }; };
+$('#cScene').addEventListener('click', e => { const k = e.target.closest('[data-jeu]')?.dataset.jeu; if (!k || S?.phase !== 'programme') return; Sons.joue('clic'); const p = mode === 'local' ? moi : S.j.findIndex(j => !j.bot); recevoir(Math.max(0, p), k === 'finir' ? 'finir' : 'programme', k); });
+$('#bLocal').onclick = () => { mini = false; Sons.joue('clic'); essayer(); };
+$('#bHeberger').onclick = async () => { mini = false; Sons.joue('clic'); $('#bHeberger').disabled = true; bulle('Ouverture de la partie…'); if (await heberger()) salon(); $('#bHeberger').disabled = !Reseau.ok; };
 $('#bRejoindre').onclick = () => rejoindre(''); $('#bRetour').onclick = $('#bRetour2').onclick = quitter; $('#bCommencer').onclick = () => { Sons.joue('clic'); lancerPartie(); };
-$('#bReprendre').onclick = async () => { const g = garde.lit('coupe_partie'); if (!g) return; S = g.S; if (g.mode === 'hote') { bulle('Réouverture de la partie…'); if (!await heberger(g.code)) { S = null; return; } } setMode(g.mode); $('#tele').hidden = false; moi = g.moi; tours = S.tours; S.ev = []; S.j.forEach(j => { if (j.cid) j.abs = false; }); demarrer(); };
-const menu = () => { $('#bSon').textContent = Sons.muet ? 'Son : coupé' : 'Son : activé'; $('#bPlein').hidden = !document.documentElement.requestFullscreen; };
+$('#bReprendre').onclick = async () => { const g = garde.lit('coupe_partie'); if (!g) return; S = g.S; if (g.mode === 'hote') { bulle('Réouverture de la partie…'); if (!await heberger(g.code)) { S = null; return; } } setMode(g.mode); $('#tele').hidden = false; moi = g.moi; tours = S.tours; mini = !!S.mini; S.ev = []; S.j.forEach(j => { if (j.cid) j.abs = false; }); demarrer(); };
+const menu = () => { $('#bSon').textContent = Sons.muet ? 'Son : coupé' : 'Son : activé'; $('#bMus').textContent = Sons.musique ? 'Musique : activée' : 'Musique : coupée'; $('#bMorceau').hidden = !Sons.musique; $('#bPlein').hidden = !document.documentElement.requestFullscreen; };
 $('#cMenu').onclick = () => { menu(); $('#outils').hidden = !$('#outils').hidden; }; addEventListener('pointerdown', e => { if (!e.target.closest('#outils,#cMenu')) $('#outils').hidden = true; });
+$('#bMus').onclick = () => { Sons.musique = !Sons.musique; menu(); }; $('#bMorceau').onclick = () => { const m = Sons.suivant(); bulle(`« ${m.nom} », ${m.de}`, 3000); };
 $('#bSon').onclick = () => { Sons.muet = !Sons.muet; menu(); Sons.joue('clic'); }; $('#bPlein').onclick = () => { const f = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); f?.catch?.(() => bulle('Plein écran refusé ici.')); $('#outils').hidden = true; };
 $('#bCode').onclick = () => { $('#outils').hidden = true; fenetre(`<h2>Rejoindre la partie</h2><div class="qrG">${$('#qr').innerHTML}</div><p class="codeG">${esc(Reseau.code)}</p><button class="or" id="bFermer">Fermer</button>`); $('#bFermer').onclick = fermer; };
 $('#bQuitter').onclick = () => { $('#outils').hidden = true; fenetre('<h2>Quitter la partie ?</h2><p>Elle est sauvegardée : tu pourras la reprendre depuis l’accueil.</p><div class="rang"><button id="bOui" class="or">Quitter</button><button id="bFermer">Rester</button></div>'); $('#bFermer').onclick = fermer; $('#bOui').onclick = () => { fermer(); quitter(); }; };
-$('#annonce').onclick = () => Tele.passer(); addEventListener('keydown', e => { if (Recit.actif) { if ([' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.repeat) { e.preventDefault(); Recit.suite(); } if (e.key === 'Escape') Recit.passer(); return; } if (/INPUT|SELECT|BUTTON/.test(e.target.tagName) || e.repeat) return; if ([' ', 'Enter'].includes(e.key) && Tele.attend) { e.preventDefault(); Tele.passer(); } if (e.key === 'Escape') fermer(); });
+$('#annonce').onclick = () => Tele.passer(); addEventListener('keydown', e => { if (Recit.actif) { if ([' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.repeat) { e.preventDefault(); Recit.suite(); } if (e.key === 'Escape') Recit.passer(); return; } if (/INPUT|SELECT/.test(e.target.tagName) || (e.repeat && !/^Arrow|[-+=]/.test(e.key)) || (e.target.tagName === 'BUTTON' && [' ', 'Enter'].includes(e.key))) return; if ([' ', 'Enter'].includes(e.key) && Tele.attend) { e.preventDefault(); Tele.passer(); } if (e.key === 'Escape') fermer(); const K = { f: 'plein', v: 'vue', '+': 'plus', '=': 'plus', '-': 'moins', ArrowLeft: 'gauche', ArrowRight: 'droite', ArrowUp: 'haut', ArrowDown: 'bas', 0: 'recentre' }[e.key]; if (K && S && !e.metaKey && !e.ctrlKey && mode !== 'invite') { e.preventDefault(); bougerVue(K); } });
 window.Coupe = { get S() { return S; }, get occupe() { return enBoucle; } }; // pour les essais automatiques
 const jn = new URLSearchParams(location.search).get('join'); accueil(); if (jn && Reseau.ok) rejoindre(jn.slice(0, 5));
 }

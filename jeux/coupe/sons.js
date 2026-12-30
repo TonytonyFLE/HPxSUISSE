@@ -1,4 +1,5 @@
-// SONS : tout est fabriqué par le code, sans fichier. Sons.joue(nom, variante)
+// SONS : les bruitages sont fabriqués par le code, sans fichier. Sons.joue(nom, variante)
+// MUSIQUE : trois morceaux libres, dans son/ (auteurs et licences dans MORCEAUX). Sons.ambiance('chateau' | 'cours' | 'silence' | '')
 const Sons = (() => {
   let ac, m, muet = false; try { muet = localStorage.getItem('coupe_muet') === '1'; } catch {}
   const init = () => { if (ac) return; ac = new (window.AudioContext || webkitAudioContext)(); const k = ac.createDynamicsCompressor(); m = ac.createGain(); m.gain.value = .7; m.connect(k); k.connect(ac.destination); };
@@ -24,6 +25,8 @@ const Sons = (() => {
     leve: (t, c = 1) => { B(t, .4, 1500, .2, 4200); T(262 * 2 ** (c / 25), t + .1, .8, { w: 'sine', v: .14 }); },
     faute: t => { B(t, .5, 900, .35, 250); suite(t + .1, [370, 311, 233], .15, .45); },
     silence: t => { T(392, t, 1.4, { w: 'sine', v: .16 }); T(784, t + .02, 1.1, { w: 'sine', v: .07 }); },
+    main: t => T(330, t, .22, { w: 'sine', v: .1, to: 440 }),
+    pouls: t => { T(70, t, .16, { to: 45, w: 'sine', v: .3 }); T(62, t + .2, .14, { to: 40, w: 'sine', v: .18 }); },
     essai: t => T(660, t, .15, S),
     trouve: t => suite(t, [784, 988, 1319], .07, .5, S),
     bulle: (t, n = 1) => { T(260 + n * 45, t, .16, { to: 520 + n * 60, w: 'sine', v: .16 }); T(400 + n * 45, t + .08, .12, { to: 800, w: 'sine', v: .08 }); },
@@ -36,8 +39,27 @@ const Sons = (() => {
     tic: t => T(1000, t, .04, { to: 600, v: .07, w: 'sine' }),
     final: t => suite(t, [523, 659, 784, 1047, 784, 1047, 1319, 1568], .14, .7)
   };
+  const MORCEAUX = [
+    { f: 'sanctuaire', nom: 'Silvan Sanctuary', de: 'Mattias Westlund', licence: 'GPL 2 ou suivante', page: 'https://www.wesnoth.org' },
+    { f: 'magie', nom: 'Magical Theme', de: 'Brandon Morris et remaxim, pour le jeu Flare', licence: 'CC BY-SA 3.0', page: 'https://flarerpg.org' },
+    { f: 'menestrels', nom: 'Traveling Minstrels', de: 'Mattias Westlund', licence: 'GPL 2 ou suivante', page: 'https://www.wesnoth.org' }
+  ];
+  let battement = 0, au, vol, humeur = '', n = 0, coupee = false, geste = false; try { coupee = localStorage.getItem('coupe_musique') === '0'; n = +localStorage.getItem('coupe_morceau') % 3 || 0; } catch {}
+  const FORCE = { chateau: .34, cours: .16, silence: 0, '': 0 };
+  // Le volume passe par Web Audio : iOS ignore celui de la balise audio
+  function regle() {
+    if (!geste) return; const f = coupee || muet ? 0 : FORCE[humeur]; if (!au && !f) return; init();
+    if (!au) { au = new Audio(); au.preload = 'auto'; au.src = `son/${MORCEAUX[n].f}.mp3`; vol = ac.createGain(); vol.gain.value = 0; ac.createMediaElementSource(au).connect(vol).connect(ac.destination); au.onended = () => suivant(); }
+    ac.resume(); if (f && au.paused) au.play().catch(() => {}); const t = ac.currentTime; vol.gain.cancelScheduledValues(t); vol.gain.setValueAtTime(vol.gain.value, t); vol.gain.linearRampToValueAtTime(f, t + (f ? 1.8 : .7)); clearTimeout(regle.t); if (!f) regle.t = setTimeout(() => { if (coupee || muet || !FORCE[humeur]) au.pause(); }, 900);
+  }
+  function suivant() { n = (n + 1) % MORCEAUX.length; try { localStorage.setItem('coupe_morceau', n); } catch {} if (au) { au.src = `son/${MORCEAUX[n].f}.mp3`; regle(); } return MORCEAUX[n]; }
+  ['pointerup', 'keydown'].forEach(k => addEventListener(k, () => { if (!geste) { geste = true; regle(); } }));
+  addEventListener('visibilitychange', () => { if (au) document.hidden ? au.pause() : regle(); });
   return {
+    // Battement régulier des plumes : 850 ms, le rythme que suit l'ordinateur
+    pouls(on) { if (!on) { clearInterval(battement); battement = 0; } else if (!battement) battement = setInterval(() => this.joue('pouls'), 850); },
+    MORCEAUX, suivant, ambiance(h) { if (h !== humeur) { humeur = h; regle(); } }, get musique() { return !coupee; }, set musique(x) { coupee = !x; try { localStorage.setItem('coupe_musique', x ? '1' : '0'); } catch {} regle(); }, get morceau() { return MORCEAUX[n]; },
     joue(n, v) { if (muet || !L[n]) return; try { init(); ac.resume(); L[n](ac.currentTime + .01, v); } catch {} },
-    get muet() { return muet; }, set muet(x) { muet = x; try { localStorage.setItem('coupe_muet', x ? '1' : '0'); } catch {} }
+    get muet() { return muet; }, set muet(x) { muet = x; try { localStorage.setItem('coupe_muet', x ? '1' : '0'); } catch {} regle(); }
   };
 })();

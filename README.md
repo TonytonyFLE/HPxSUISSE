@@ -339,10 +339,15 @@ Le dossier `jeux/coupe/` contient un party game indépendant de la table : le ch
 
 - **Sur la télé** : ouvrir la page sur le Mac, partager l'écran, puis chacun scanne le code avec son téléphone. Une à quatre maisons, l'ordinateur joue les autres.
 - **Seul** : « Essayer seul sur cet appareil ».
+- **Mini-jeux seuls** : le bouton du même nom, sans plateau, avec un classement aux points.
+- **Le plateau** : 16 salles que l'on traverse, 86 cases, un dé de 1 à 10, trois boutiques, dix objets, six sacs surprise à ramasser et un événement par tour dès le deuxième.
+- **La vue** : glisser pour tourner et incliner, molette ou pincement pour zoomer. Au clavier, `F` plein écran, `V` plateau entier, flèches, `+`, `-` et `0`. Le téléphone de la maison qui joue peut aussi bouger la vue de la télé.
+- **Six mini-jeux**, tirés au sort sans remise : Les sept plumes, Le code des plumes, La dose et le poison (un vingt-et-un), Le frein de la dernière chance, Au plus proche, La frise de Meylan.
 - **Avatars** : les 48 socles sont au choix pour toutes les maisons.
 - **L'histoire** (`recit.js`) : le diaporama du début, une ligne par scène (décor, acteurs, place, réplique). Les phrases de chaque heure de la nuit sont dans `CHRONIQUE`.
 - **Les tutoriels** (`tuto.js`) : une démonstration sur la télé et un essai pour rien sur le téléphone, pour chaque mini-jeu.
-- **Les règles** (`moteur.js`) : cases, prix de l'étoile, gains, dates de la frise, contenu du sac. Après un changement, lancer `node jeux/coupe/tests/simuler.js 300 6`.
+- **Les règles** (`moteur.js`) : cases, prix, objets, questions chiffrées, dates de la frise. Après un changement, lancer `node jeux/coupe/tests/simuler.js 300 6`.
+- **La musique** (`son/`) : trois morceaux libres. Auteurs et licences dans [`son/LISEZMOI.md`](jeux/coupe/son/LISEZMOI.md), à garder si le jeu est partagé.
 
 ## Ajouter des images pour de bon
 
