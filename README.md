@@ -362,6 +362,13 @@ Le script :
 
 Les catégories se règlent en haut du script (mots-clés et dossiers).
 
+## Jeux de cours
+
+Des petits jeux à lancer pendant un cours, dans `jeux/`.
+
+- **Les sept plumes** (`jeux/sept-plumes/`), cours de Sortilèges, 2 à 4 joueurs. Ensemble et sans parler, on lève ses plumes de la plus légère à la plus lourde. Trois erreurs et l'exercice est raté. « Ouvrir une partie pour la table » affiche un code QR : l'écran commun montre la salle, chaque téléphone montre sa main secrète. À la fin, le jeu indique ce qu'il faut reporter dans la partie (étoile, points de maison, Lyfta).
+- Vérifier les règles après un changement : `node jeux/sept-plumes/tests/simuler.js 400`.
+
 ## Structure
 
 ```
