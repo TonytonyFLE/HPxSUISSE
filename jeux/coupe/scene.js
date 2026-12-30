@@ -114,9 +114,12 @@ Reseau.salon = (cid, info) => {
 /* ---------- Vue du plateau : boutons, clavier, téléphone ---------- */
 let penche = 0;
 function vuePlein(on = !$('#jeu').classList.contains('plein')) { $('#jeu').classList.toggle('plein', on); if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); [0, 250, 700].forEach(t => setTimeout(Tele.marges, t)); }
+function voirLibre(on) { $('#libre').hidden = !on; document.querySelectorAll('#vues [data-v=observer]').forEach(b => b.setAttribute('aria-pressed', on)); }
+$('#libre').onclick = e => { const b = e.target.closest('button'); if (b) { bougerVue('observer'); b.blur(); } };
 function bougerVue(v) {
   if (v === 'plein') return vuePlein(); const c = Tele.vue; if (!c) return bulle('La vue en relief n’est pas disponible sur cet appareil.');
-  if (v === 'vue') bulle(c.vue() === 'plateau' ? 'Plateau entier' : 'La vue suit le pion', 1500); if (v === 'plus') c.zoom(.8); if (v === 'moins') c.zoom(1.25); if (v === 'tourne') c.tourne(Math.PI / 4); if (v === 'gauche') c.tourne(-.2); if (v === 'droite') c.tourne(.2); if (v === 'haut') c.tourne(0, .12); if (v === 'bas') c.tourne(0, -.12);
+  if (v === 'observer') { const on = c.libre(); voirLibre(on); return; }
+  if (v === 'vue') bulle(c.vue() === 'plateau' ? 'Plateau entier' : 'La vue suit le pion', 1500); voirLibre(c.mode === 'libre'); if (v === 'plus') c.zoom(.8); if (v === 'moins') c.zoom(1.25); if (v === 'tourne') c.tourne(Math.PI / 4); { const F = { gauche: [1, 0], droite: [-1, 0], haut: [0, 1], bas: [0, -1] }[v]; if (F) c.mode === 'libre' ? c.glisse(F[0] * 90, F[1] * 90) : c.tourne(-F[0] * .2, F[1] * .12); }
   if (v === 'incline') { c.tourne(0, [-.3, .75, -.45][penche]); penche = (penche + 1) % 3; } if (v === 'recentre') { penche = 0; c.recentre(); }
 }
 $('#vues').onclick = e => { const b = e.target.closest('button'); if (b) { bougerVue(b.dataset.v); b.blur(); } };
@@ -132,7 +135,7 @@ Reseau.recu = (de, m) => {
   }
   if (m.t === 'rejouer') { if (S?.phase === 'fin' && !enBoucle) lancerPartie(1); return; }
   if (m.t === 'recit') { if (S?.j.some(j => j.cid === de)) m.g === 'passer' ? Recit.passer() : m.g === 'avant' ? Recit.avant() : Recit.suite(true); return; }
-  if (m.t === 'cam' && S && S.j[S.p]?.cid === de && Tele.vue) { if (m.v) { if (['vue', 'plus', 'moins'].includes(m.v)) bougerVue(m.v); } else { const f = (x, k) => Number.isFinite(x) ? Math.max(-k, Math.min(k, x)) : 0; Tele.vue.tourne(f(m.x, 200) * .009, f(m.y, 200) * .006); if (m.z > .3 && m.z < 3) Tele.vue.zoom(m.z); } return; }
+  if (m.t === 'cam' && S && S.j[S.p]?.cid === de && Tele.vue) { if (m.v) { if (['vue', 'plus', 'moins', 'observer'].includes(m.v)) bougerVue(m.v); } else { const f = (x, k) => Number.isFinite(x) ? Math.max(-k, Math.min(k, x)) : 0; Tele.vue.mode === 'libre' ? Tele.vue.glisse(f(m.x, 200) * 2.4, f(m.y, 200) * 2.4) : Tele.vue.tourne(f(m.x, 200) * .009, f(m.y, 200) * .006); if (m.z > .3 && m.z < 3) Tele.vue.zoom(m.z); } return; }
   if (m.t === 'action' && S) { const p = S.j.findIndex(j => j.cid === de); if (p >= 0) recevoir(p, String(m.a), m.arg); }
 };
 
@@ -174,7 +177,7 @@ $('#bMus').onclick = () => { Sons.musique = !Sons.musique; menu(); }; $('#bMorce
 $('#bSon').onclick = () => { Sons.muet = !Sons.muet; menu(); Sons.joue('clic'); }; $('#bPlein').onclick = () => { const f = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); f?.catch?.(() => bulle('Plein écran refusé ici.')); $('#outils').hidden = true; };
 $('#bCode').onclick = () => { $('#outils').hidden = true; fenetre(`<h2>Rejoindre la partie</h2><div class="qrG">${$('#qr').innerHTML}</div><p class="codeG">${esc(Reseau.code)}</p><button class="or" id="bFermer">Fermer</button>`); $('#bFermer').onclick = fermer; };
 $('#bQuitter').onclick = () => { $('#outils').hidden = true; fenetre('<h2>Quitter la partie ?</h2><p>Elle est sauvegardée : tu pourras la reprendre depuis l’accueil.</p><div class="rang"><button id="bOui" class="or">Quitter</button><button id="bFermer">Rester</button></div>'); $('#bFermer').onclick = fermer; $('#bOui').onclick = () => { fermer(); quitter(); }; };
-$('#annonce').onclick = () => Tele.passer(); addEventListener('keydown', e => { if (Recit.actif) { if ([' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.repeat) { e.preventDefault(); Recit.suite(); } if (e.key === 'ArrowLeft' && !e.repeat) Recit.avant(); if (e.key === 'Escape') Recit.passer(); return; } if (/INPUT|SELECT/.test(e.target.tagName) || (e.repeat && !/^Arrow|[-+=]/.test(e.key)) || (e.target.tagName === 'BUTTON' && [' ', 'Enter'].includes(e.key))) return; if ([' ', 'Enter'].includes(e.key) && Tele.attend) { e.preventDefault(); Tele.passer(); } if (e.key === 'Escape') fermer(); const K = { f: 'plein', v: 'vue', '+': 'plus', '=': 'plus', '-': 'moins', ArrowLeft: 'gauche', ArrowRight: 'droite', ArrowUp: 'haut', ArrowDown: 'bas', 0: 'recentre' }[e.key]; if (K && S && !e.metaKey && !e.ctrlKey && mode !== 'invite') { e.preventDefault(); bougerVue(K); } });
+$('#annonce').onclick = () => Tele.passer(); addEventListener('keydown', e => { if (Recit.actif) { if ([' ', 'Enter', 'ArrowRight'].includes(e.key) && !e.repeat) { e.preventDefault(); Recit.suite(); } if (e.key === 'ArrowLeft' && !e.repeat) Recit.avant(); if (e.key === 'Escape') Recit.passer(); return; } if (/INPUT|SELECT/.test(e.target.tagName) || (e.repeat && !/^Arrow|[-+=]/.test(e.key)) || (e.target.tagName === 'BUTTON' && [' ', 'Enter'].includes(e.key))) return; if ([' ', 'Enter'].includes(e.key) && Tele.attend) { e.preventDefault(); Tele.passer(); } if (e.key === 'Escape') fermer(); const K = { f: 'plein', v: 'vue', o: 'observer', O: 'observer', '+': 'plus', '=': 'plus', '-': 'moins', ArrowLeft: 'gauche', ArrowRight: 'droite', ArrowUp: 'haut', ArrowDown: 'bas', 0: 'recentre' }[e.key]; if (K && S && !e.metaKey && !e.ctrlKey && mode !== 'invite') { e.preventDefault(); bougerVue(K); } });
 window.Coupe = { get S() { return S; }, get occupe() { return enBoucle; } }; // pour les essais automatiques
 const jn = new URLSearchParams(location.search).get('join'); Langue.debut(); accueil(); if (jn && Reseau.ok) rejoindre(jn.slice(0, 5));
 }

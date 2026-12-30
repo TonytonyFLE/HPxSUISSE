@@ -121,16 +121,34 @@ const Plateaux = K => {
     const annonce = S => S.ev.push({ t: 'courant', l: S.etoiles.map(e => ({ ...e })) });
     const peche = (S, p, c, tombe) => { const i = S.etoiles.findIndex(e => e.c === c); if (i < 0) return; S.etoiles.splice(i, 1); S.j[p].et++; S.j[p].bord++; S.ev.push({ t: 'peche', p, c, tombe: !!tombe, l: S.etoiles.map(e => ({ ...e })) }); };
     const banque = (S, p) => { const J = S.j[p]; if (!abri(J.pos) || !J.bord) return; S.ev.push({ t: 'banque', p, n: J.bord }); J.bord = 0; };
-    const chemin = (a, b) => { const l = []; let x = b; while (x !== a) { l.unshift(x); x = VOISIN[x].filter(y => y >= 0 && K.dist(a, y) === K.dist(a, x) - 1)[0]; } return l; };
+    // Tous les trajets possibles depuis une case : on contourne les ombres si la portée le permet, au plus court, et par une étoile à longueur égale
+    function trajets(S, a) {
+      const omb = new Set(gele(S) ? [] : S.ombres.map(x => x.c)), et = new Set(S.etoiles.map(e => e.c)), prix = x => 10 + (omb.has(x) ? 1000 : 0) - (et.has(x) ? 1 : 0), N = Math.min(24, S.reste), L = [new Map([[a, { v: 0, d: -1 }]])];
+      for (let n = 1; n <= N; n++) { const m = new Map(); L[n - 1].forEach((q, x) => VOISIN[x].forEach(y => { if (y < 0) return; const v = q.v + prix(y), w = m.get(y); if (!w || v < w.v) m.set(y, { v, d: x }); })); L.push(m); }
+      return b => { if (b === a) return []; let k = -1; L.forEach((m, n) => { if (m.has(b) && (k < 0 || m.get(b).v < L[k].get(b).v)) k = n; }); const l = []; let x = b; for (let n = k; n > 0; n--) { l.unshift(x); x = L[n].get(x).d; } return l; };
+    }
+    // Deux ombres identiques : une bête et un bonus. Après chaque rencontre, elles plongent et échangent peut-être leurs places
+    const loinDe = (S, m) => { const l = eaux.filter(c => CASES[c].type !== 'tourbillon' && S.j.every(j => K.dist(j.pos, c) >= m)); return l.length ? l : eaux; };
+    function plonger(S) { const a = pris(loinDe(S, 4)), l = loinDe(S, 3).filter(c => K.dist(a, c) >= 4), b = pris(l.length ? l : eaux.filter(c => c !== a)); S.clair = false; S.ombres = melange([{ c: a, k: 'bete' }, { c: b, k: 'lune' }]); }
+    const montre = (S, plonge) => S.ev.push({ t: 'ombres', l: S.ombres.map(x => S.clair ? { ...x } : { c: x.c }), plonge: !!plonge });
+    function rencontre(S, p, i) {
+      const { k, c } = S.ombres[i], J = S.j[p], n = k === 'bete' ? Math.ceil(J.or / 2) : 10; S.ev.push({ t: 'ombre', p, k, c, n });
+      if (k === 'lune') { K.payer(S, p, 10, 'lune'); if (J.objets.length < 3) K.cadeau(S, p); } else if (!K.bloque(S, p, 'bete') && n) K.payer(S, p, -n, 'bete');
+      plonger(S); montre(S, true);
+    }
     PL.lac = {
-      nom: 'Le lac aux étoiles', but: 'Pêcher et aborder', d: 'Chacun a son bateau. Les étoiles dérivent : pêche-les, ou prends celles des autres à l’abordage. Gare au silure !', LIGNES: 9, COLS: 13, bord: 1.6, CASES, VOISIN, DEBUT: INDEX['8,6'], gele, NMAX,
+      nom: 'Le lac aux étoiles', but: 'Pêcher et aborder', d: 'Chacun a son bateau. Les étoiles dérivent : pêche-les, ou prends celles des autres à l’abordage. Et gare aux deux ombres !', LIGNES: 9, COLS: 13, bord: 1.6, CASES, VOISIN, DEBUT: INDEX['8,6'], gele, NMAX,
       vend: { epicerie: ['rivella', 'chamois', 'ricola', 'passe'], gobelins: ['gloria', 'fondue', 'huissier', 'brume'] }, bout: { epicerie: { nom: 'Ponton de l’épicerie', img: 'epicerie' }, gobelins: { nom: 'Ponton des gobelins', img: 'gobelins' } },
-      nuits: ['soldes', 'pluie', 'coup', 'gel', 'silure'], surprises: ['yodel', 'anniversaire', 'bourse', 'foehn', 'houle', 'appat'], vent: 'Courant d’air',
-      debut(S) { S.j.forEach(j => { j.bord = 0; }); S.etoiles = []; for (let i = 0; i < 2; i++) S.etoiles.push(naitre(S)); S.silure = INDEX['0,6']; },
+      nuits: ['soldes', 'pluie', 'coup', 'gel', 'faim'], surprises: ['yodel', 'anniversaire', 'bourse', 'foehn', 'houle', 'appat', 'clair'], vent: 'Courant d’air',
+      debut(S) { S.j.forEach(j => { j.bord = 0; }); S.etoiles = []; for (let i = 0; i < 2; i++) S.etoiles.push(naitre(S)); S.marge = 0; plonger(S); },
+      // Le secret des ombres reste chez l'hôte ; une partie commencée avec le silure continue
+      cacher(V) { if (V.ombres && !V.clair) V.ombres = V.ombres.map(({ c }) => ({ c })); }, repare(S) { if (S.ombres || !S.etoiles) return; delete S.silure; S.marge = 0; if (S.nuit === 'silure') S.nuit = 'faim'; if (S.nuits) S.nuits = S.nuits.map(x => x === 'silure' ? 'faim' : x); plonger(S); },
       manche(S) { if (S.tour > 1 && S.etoiles.length < NMAX) { S.etoiles.push(naitre(S)); annonce(S); } },
       // Le dé donne une portée : on touche la case où l'on veut aller
       cap(S) { const a = S.j[S.p].pos; S.phase = 'cap'; S.options = CASES.map((_, c) => c).filter(c => c !== a && K.dist(a, c) <= S.reste); S.options.push(a); K.temps(S, 0); },
-      pas(S, c) { peche(S, S.p, c); banque(S, S.p); return false; },
+      pas(S, c) { peche(S, S.p, c); const i = gele(S) ? -1 : S.ombres.findIndex(x => x.c === c); if (i >= 0) rencontre(S, S.p, i); banque(S, S.p); return false; },
+      // S'il reste de la portée à l'arrivée, on peut repartir vers une autre case
+      encore(S) { const n = S.marge || 0; S.marge = 0; if (!n) return false; S.reste = n; S.etape = true; PL.lac.cap(S); return true; },
       duel(S, p, l) {
         if (abri(S.j[p].pos)) return; const q = l.sort((a, b) => S.j[b].bord - S.j[a].bord)[0]; let a, b; do { a = 1 + de(K.DE); b = 1 + de(K.DE); } while (a === b);
         const g = a > b ? p : q, x = a > b ? q : p, et = S.j[x].bord > 0; S.ev.push({ t: 'abordage', p, q, a, b, g, et }); if (et) { S.j[x].bord--; S.j[x].et--; S.j[g].bord++; S.j[g].et++; } else { const v = -K.payer(S, x, -K.DUEL, 'duel'); if (v) K.payer(S, g, v, 'duel'); }
@@ -139,25 +157,26 @@ const Plateaux = K => {
         if (k.type === 'tourbillon') { const J = S.j[p], a = J.pos; K.payer(S, p, 8, 'tourbillon'); const c = pris(eaux.filter(x => CASES[x].type !== 'tourbillon' && K.dist(a, x) >= 2 && K.dist(a, x) <= 4 && !S.j.some(j => j.pos === x))); J.pos = c; J.dos = -1; S.ev.push({ t: 'tourbillon', p }, { t: 'vole', l: [{ p, c }] }); peche(S, p, c, true); }
         return false;
       },
-      // Après chaque bateau, le courant pousse les étoiles d'une case et le silure s'approche
+      // Après chaque bateau, le courant pousse les étoiles d'une case et les ombres s'approchent
       finTour(S) {
         if (gele(S)) return; let bouge = false;
         S.etoiles.forEach(e => { let v = VOISIN[e.c][e.d]; if (v < 0 || abri(v) || S.etoiles.some(x => x !== e && x.c === v)) { const l = [0, 1, 2, 3].filter(d => { const y = VOISIN[e.c][d]; return y >= 0 && !abri(y) && !S.etoiles.some(x => x !== e && x.c === y); }); if (!l.length) return; e.d = pris(l); v = VOISIN[e.c][e.d]; } e.c = v; bouge = true; }); if (bouge) annonce(S);
         S.j.forEach((j, p) => peche(S, p, j.pos, true));
-        const pas = S.nuit === 'silure' ? 2 : 1; for (let i = 0; i < pas; i++) {
-          const l = S.j.map((j, p) => ({ p, c: j.pos })).filter(x => !abri(x.c)).sort((a, b) => K.dist(S.silure, a.c) - K.dist(S.silure, b.c)); if (!l.length) return; const b = l[0].c;
-          if (S.silure !== b) { S.silure = VOISIN[S.silure].filter(y => y >= 0 && !abri(y)).sort((x, y) => K.dist(x, b) - K.dist(y, b))[0]; S.ev.push({ t: 'silure', c: S.silure }); }
-          if (S.silure === b) { S.ev.push({ t: 'avale', p: l[0].p, n: Math.ceil(S.j[l[0].p].or / 2) }); if (!K.bloque(S, l[0].p, 'silure')) K.payer(S, l[0].p, -Math.ceil(S.j[l[0].p].or / 2), 'silure'); S.silure = eaux.map(c => ({ c, n: Math.min(...S.j.map(j => K.dist(c, j.pos))) + K.alea() })).sort((x, y) => y.n - x.n)[0].c; S.ev.push({ t: 'silure', c: S.silure, plonge: true }); break; }
+        // Les deux ombres suivent chacune la barque la plus proche, de la même façon : rien ne les trahit
+        for (let i = 0; i < (S.nuit === 'faim' ? 2 : 1); i++) {
+          const pris2 = []; S.ombres.forEach(x => { const l = S.j.map((j, p) => ({ p, c: j.pos })).filter(q => !abri(q.c)).sort((a, b) => K.dist(x.c, a.c) - K.dist(x.c, b.c)), but = l.find(q => !pris2.includes(q.p)) || l[0]; if (!but) return; pris2.push(but.p); const v = VOISIN[x.c].filter(y => y >= 0 && !abri(y) && !S.ombres.some(o => o !== x && o.c === y)).sort((a, b) => K.dist(a, but.c) - K.dist(b, but.c))[0]; if (x.c !== but.c && v != null) x.c = v; });
+          montre(S); const k = S.ombres.findIndex(x => S.j.some(j => j.pos === x.c && !abri(j.pos))); if (k >= 0) { rencontre(S, S.j.findIndex(j => j.pos === S.ombres[k].c), k); break; }
         }
       },
       surprise(S, p, s) {
         if (s === 'houle') { S.etoiles = S.etoiles.map(() => naitre(S)); annonce(S); }
-        if (s === 'appat') { const l = K.classement(S).filter(q => q !== p && !abri(S.j[q].pos)); if (l.length) { const c = S.j[l[0]].pos; S.silure = pris(eaux.filter(x => K.dist(x, c) === 2)); S.ev.push({ t: 'silure', c: S.silure, plonge: true }); } }
+if (s === 'clair') { S.clair = true; montre(S); }
+        if (s === 'appat') { const l = K.classement(S).filter(q => q !== p && !abri(S.j[q].pos)); if (l.length) { const c = S.j[l[0]].pos, x = pris(S.ombres), v = eaux.filter(y => K.dist(y, c) === 2 && !S.ombres.some(o => o.c === y)); if (v.length) x.c = pris(v); S.ombres = melange(S.ombres); montre(S, true); } }
       },
-      A: { cap(S, p, c) { if (S.phase !== 'cap' || p !== S.p || !S.options.includes(c)) return false; const a = S.j[p].pos; S.phase = 'tour'; S.options = []; S.route = c === a ? [] : chemin(a, c); S.reste = S.route.length; if (c === a) banque(S, p); K.avancer(S); return true; } },
+      A: { cap(S, p, c) { if (S.phase !== 'cap' || p !== S.p || !S.options.includes(c)) return false; const a = S.j[p].pos; S.phase = 'tour'; S.options = []; S.route = trajets(S, a)(c); S.marge = c === a ? 0 : S.reste - S.route.length; S.etape = false; S.reste = S.route.length; if (c === a) banque(S, p); K.avancer(S); return true; } },
       bot(S, p, cle) {
         if (S.phase !== 'cap') return; return { cle, f() {
-          const J = S.j[p], note = c => { let v = K.alea() * 1.2; const r = c === J.pos ? [] : chemin(J.pos, c), k = CASES[c]; if (r.some(x => S.etoiles.some(e => e.c === x))) v += 12; if (abri(c)) v += J.bord * 5; if (k.bout && J.or > 8 && J.objets.length < 2) v += 2.5; const q = S.j.filter((j, i) => i !== p && j.pos === c); if (q.length && !abri(c)) v += q.some(j => j.bord) ? 5 - J.bord * 2 : 1 - J.bord * 4; if (k.type === 'or') v += 3; if (k.type === 'surprise') v += 2; if (k.type === 'tourbillon') v += 4; if (!abri(c) && !gele(S) && K.dist(S.silure, c) <= 2) v -= J.or / 4; v -= Math.min(9, ...S.etoiles.map(e => K.dist(c, e.c))) * .5; return v; };
+          const J = S.j[p], T = trajets(S, J.pos), note = c => { let v = K.alea() * 1.2; const r = T(c), k = CASES[c]; if (c === J.pos && S.etape) v += 2; if (!gele(S) && r.some(x => S.ombres.some(o => o.c === x))) v += S.clair ? (S.ombres.find(o => r.includes(o.c)).k === 'lune' ? 9 : -9) : 5 - J.or / 3; if (r.some(x => S.etoiles.some(e => e.c === x))) v += 12; if (abri(c)) v += J.bord * 5; if (k.bout && J.or > 8 && J.objets.length < 2) v += 2.5; const q = S.j.filter((j, i) => i !== p && j.pos === c); if (q.length && !abri(c)) v += q.some(j => j.bord) ? 5 - J.bord * 2 : 1 - J.bord * 4; if (k.type === 'or') v += 3; if (k.type === 'surprise') v += 2; if (k.type === 'tourbillon') v += 4; if (!abri(c) && !gele(S) && S.ombres.some(o => K.dist(o.c, c) <= 1)) v += 2 - J.or / 6; v -= Math.min(9, ...S.etoiles.map(e => K.dist(c, e.c))) * .5; return v; };
           return { a: 'cap', arg: S.options.map(c => ({ c, v: note(c) })).sort((a, b) => b.v - a.v)[0].c, ms: 1400 };
         } };
       }

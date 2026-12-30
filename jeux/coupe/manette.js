@@ -7,7 +7,7 @@ const Manette = (() => {
   const attend = t => `<p class="attend">${t}</p>`, nom = p => esc(V.j[p].nom), J = () => V.j[moi];
   const maison = (p, sac) => `<span class="ligneM" style="--c:${MA[V.j[p].maison].col}"><span class="tete">${sprite(V.j[p].perso)}</span><b>${nom(p)}</b><em>${sac ? V.j[p].objets.map(o => `<i class="obj o-${o}"></i>`).join('') : `${Tele.etoile}${V.j[p].et} ${Tele.piece}${V.j[p].or}`}</em></span>`;
   // Sur le téléphone de la maison qui joue : un pavé pour bouger la vue de la télé
-  let regard = null; const camera = () => regard ? '<div class="cam" data-cam><b>Bouger la vue de la télé</b><span>Glisse pour tourner et incliner, pince pour zoomer</span><div><button data-v="moins" aria-label="Éloigner">−</button><button data-v="vue">Plateau entier</button><button data-v="plus" aria-label="Approcher">+</button></div></div>' : '';
+  let regard = null; const camera = () => regard ? '<div class="cam" data-cam><b>Bouger la vue de la télé</b><span>Glisse pour bouger, pince pour zoomer. « Observer » lâche le pion.</span><div><button data-v="moins" aria-label="Éloigner">−</button><button data-v="observer">Observer</button><button data-v="vue">Plateau entier</button><button data-v="plus" aria-label="Approcher">+</button></div></div>' : '';
 
   const P = {
     tour() {

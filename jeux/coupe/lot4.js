@@ -1,4 +1,4 @@
-// LOT 4 : quatre mini-jeux (en trois gestes, mensongère, entre deux tiges, séquence d'étoiles). Même forme que lot3.js. Toutes les classes CSS commencent par x4.
+// LOT 4 : quatre mini-jeux (en trois gestes, mensongère, tige capricieuse, séquence d'étoiles). Même forme que lot3.js. Toutes les classes CSS commencent par x4.
 (() => {
   const M = Moteur, { esc, sprite } = Avatars, ENCRE = '#24120b', avant = { ...Lot2 }, calme = matchMedia('(prefers-reduced-motion: reduce)');
   const st = `stroke="${ENCRE}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`, prof = (n, p = 0) => `<img class="x4prof" src="img/prof-${n}${p}.webp" alt="">`;
@@ -31,12 +31,9 @@
   // seq : étoiles à allumer l'une après l'autre ; chaque éclat a son propre retard
   const voute = (k, seq, c = '') => { const K = M.CONSTELLATIONS[k]; return `<div class="x4ciel ${c}"><div class="x4int"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${traits(K)}</svg>${K.p.map(([x, y], i) => `<span style="left:${x}%;top:${y}%;--c:${ASTRES[i]}">${etoile(i)}${(seq || []).map((q, n) => q === i ? `<i style="animation-delay:${1400 + n * M.PASSEQ}ms"></i>` : '').join('')}</span>`).join('')}</div></div>`; };
   const suiteE = l => `<div class="x4suite">${l.map((x, i) => `<span><small>${i + 1}</small>${etoile(x)}</span>`).join('')}</div>`;
-  const ZONES = ['Plus petite', 'Entre les deux', 'Plus grande'];
-  const serre = (G, tete) => {
-    const H = v => v / 14 * 100, bas = [0, G.a, G.b], hau = [G.a, G.b, 14], bon = G.sous === 'montre' ? M.zoneDe(G.a, G.b, G.x) : -1, pousse = G.sous === 'pousse';
-    const tg = (n, x, c = '') => `<div class="x4tige ${c}" style="left:${x}%;height:${H(n)}%"><b>${c === 'va' ? '' : n}</b><i></i></div>`;
-    return `<div class="x4serre"><div class="x4regle">${Array.from({ length: 13 }, (_, i) => `<span style="bottom:${H(i + 1)}%">${i + 1}</span>`).join('')}</div>${[0, 1, 2].map(z => `<div class="x4zone z${z} ${bon === z ? 'bon' : ''} ${G.cotes[z] ? '' : 'vide'}" style="bottom:${H(bas[z])}%;height:${H(hau[z] - bas[z])}%">${G.cotes[z] && !(G.sous !== 'vif' && tete && G.rep.some(r => r?.m > 0 && r.z === z)) ? `<p><b>+${G.cotes[z]}</b><span>${ZONES[z]}</span></p>` : ''}<div class="tetes">${G.sous !== 'vif' && tete ? G.rep.map((r, p) => r && r.m > 0 && r.z === z ? `<span class="x4mise">${tete(p)}<b>${r.m}</b></span>` : '').join('') : ''}</div></div>`).join('')}${tg(G.a, 30)}${tg(G.b, 62)}${G.sous === 'vif' ? '<div class="x4graine">?</div>' : tg(G.x, 46, pousse ? 'va' : 'neuve')}</div>`;
-  };
+  // La serre : une règle de 0 à 100, le ruban doré à la hauteur demandée, et une ou quatre tiges
+  const regle = '<div class="x4regle">' + [20, 40, 60, 80].map(v => `<span style="bottom:${v}%">${v}</span>`).join('') + '</div>', ruban = but => `<div class="x4ruban" style="bottom:${but}%"><b>${but}</b></div>`;
+  const serre = (G, tete) => { const m = G.sous === 'montre'; return `<div class="x4serre">${regle}${ruban(G.but)}${G.rep.map((r, p) => `<div class="x4tige ${m ? 'va' : ''}" style="left:${24 + p * 20}%;height:${m ? r || 0 : 5}%">${m && r !== null ? `<em>${Math.round(r)}</em>` : ''}<span>${tete ? tete(p) : ''}</span><i></i></div>`).join('')}</div>`; };
 
   /* ---------- Ce qui se joue directement sur le téléphone ---------- */
   // En trois gestes. o : depart, but, sorts, s (sorts déjà lancés), envoi(suite)
@@ -51,12 +48,15 @@
     };
     z.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.k) { if (s.length >= 3) return; s.push(+b.dataset.k); neuf = true; } else s = b.dataset.r === '1' ? s.slice(0, -1) : []; const f = peint(); Sons.joue(f ? 'trouve' : b.dataset.k ? 'bulle' : 'main'); if (f) navigator.vibrate?.(60); o.envoi([...s], f); }); peint();
   }
-  // Entre deux tiges. o : G, pts, envoi({ z, m })
-  let mise = 2;
-  function parier(z, o) {
-    const { G, pts } = o, L = G.tout ? [...new Set([1, Math.ceil(pts / 4), Math.ceil(pts / 2), pts])] : [1, 2, 3, 4, 5].filter(m => m <= pts), H = [[1, G.a - 1], [G.a + 1, G.b - 1], [G.b + 1, 13]]; let m = L.includes(mise) ? mise : L[Math.min(1, L.length - 1)], fait = false;
-    const peint = () => { z.innerHTML = `<p class="x4etape"><b>1</b> Combien de graines ?</p><div class="x4mises n${L.length}">${L.map(v => `<button type="button" data-m="${v}" aria-pressed="${v === m}">${G.tout && v === pts ? `<small>Tout</small>${v}` : v}</button>`).join('')}</div><p class="x4etape"><b>2</b> Où s’arrête la troisième tige ?</p><div class="x4zones">${[2, 1, 0].map(q => G.cotes[q] ? `<button type="button" data-z="${q}" class="z${q}" ${fait ? 'disabled' : ''}><b>${ZONES[q]}</b><small>${H[q][0] === H[q][1] ? `seulement ${H[q][0]}` : `de ${H[q][0]} à ${H[q][1]}`}</small><em>+${m * G.cotes[q]}</em></button>` : '').join('')}</div><button type="button" class="x4passe" data-z="p" ${fait ? 'disabled' : ''}>Ne rien miser</button>`; };
-    z.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.m) { m = mise = +b.dataset.m; Sons.joue('stop'); return peint(); } fait = true; o.envoi(b.dataset.z === 'p' ? { z: 0, m: 0 } : { z: +b.dataset.z, m }); peint(); setTimeout(() => { fait = false; if (z.isConnected) peint(); }, 3000); }); peint();
+  // La tige capricieuse. o : k (plante), but, envoi(secondes, hauteur). Tout se passe sur le téléphone : aucun décalage
+  function arroser(z, o) {
+    const C = M.TIGES[o.k]; z.innerHTML = `<p class="x4car2"><b>${C.nom}</b>${C.d}</p><div class="x4serre seule">${regle}<div class="x4tige" style="left:56%;height:0"><b></b><i></i></div>${C.cache != null ? `<div class="x4rideau" style="bottom:${C.cache}%"></div>` : ''}${ruban(o.but)}</div><button type="button" class="x4eau or enorme">Garde le doigt ici pour arroser</button>`;
+    const t = z.querySelector('.x4tige'), b = z.querySelector('.x4eau'); let t0 = 0, fini = false;
+    const pas = () => { if (!t0 || fini || !z.isConnected) return; const s = (performance.now() - t0) / 1000, h = Math.min(100, C.h(s)); t.style.height = h + '%'; if (h >= 100) return lache(); requestAnimationFrame(pas); };
+    const presse = e => { e.preventDefault(); e.stopPropagation(); if (t0 || fini) return; t0 = performance.now(); b.setPointerCapture?.(e.pointerId ?? 0); b.classList.add('coule'); b.textContent = 'Lâche à la bonne hauteur !'; Sons.joue('bulle'); requestAnimationFrame(pas); };
+    const lache = () => { if (!t0 || fini) return; fini = true; const s = (performance.now() - t0) / 1000, h = M.hautTige(o.k, s); b.disabled = true; b.classList.remove('coule'); b.textContent = 'Lâché !'; z.classList.add('fini5'); t.style.height = h + '%'; Sons.joue('stop'); navigator.vibrate?.(40); setTimeout(() => o.envoi(s, h), 900); };
+    z.addEventListener('pointerdown', e => { try { presse(e); } catch { } }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => b.addEventListener(k, lache)); b.addEventListener('contextmenu', e => e.preventDefault());
+    b.addEventListener('keydown', e => { if ([' ', 'Enter'].includes(e.key)) presse(e); }); b.addEventListener('keyup', e => { if ([' ', 'Enter'].includes(e.key)) { e.preventDefault(); lache(); } }); b.addEventListener('blur', lache);
   }
   // La séquence d'étoiles. o : k, but (bon ordre), lire (l'essai montre d'abord la suite), envoi(liste)
   function pave(z, o) {
@@ -68,12 +68,12 @@
     B.forEach(b => { b.addEventListener('pointerdown', e => { e.preventDefault(); touche(+b.dataset.e); }); b.addEventListener('click', e => { if (!e.detail) touche(+b.dataset.e); }); });
   }
 
-  const E1 = { depart: [0, 0, 0, 0], but: [0, 3, 1, 0], sorts: [2, 0] }, T1 = { a: 3, b: 11, cotes: M.zones(3, 11).map(M.cote), tout: false };
+  const E1 = { depart: [0, 0, 0, 0], but: [0, 3, 1, 0], sorts: [2, 0] }, T1 = { k: 0, but: 60 };
   function monte(el, V, moi, ech, agir) {
     const z = el.querySelector('[data-x4]:not([data-la])'); if (z) {
       z.dataset.la = 1; const G = V.jeu, [k, e] = z.dataset.x4.split('/');
       if (k === 'gestes') gestes(z, e === 'essai' ? { ...E1, s: [], envoi: (s, f) => { if (f) setTimeout(() => Tuto.geste('fin', true), 1300); } } : { ...G, s: G.s[moi], envoi: s => agir('geste', s) });
-      if (k === 'tiges') parier(z, e === 'essai' ? { G: T1, pts: 10, envoi: x => Tuto.geste(`m${x.z}/${x.m}`, true) } : { G, pts: G.pts[moi], envoi: x => agir('miser', x) });
+      if (k === 'tiges') arroser(z, e === 'essai' ? { ...T1, envoi: (s, h) => Tuto.geste('h' + Math.round(h), true) } : { k: G.k, but: G.but, envoi: s => agir('arrose', s) });
       if (k === 'sequence') pave(z, e === 'essai' ? { k: 1, but: [0, 3, 2], lire: true, envoi: (l, f) => setTimeout(() => Tuto.geste(f ? 'bien' : 'mal', true), 900) } : { k: G.k, but: G.envers ? [...G.seq].reverse() : G.seq, envoi: l => agir('rejoue', l) });
     }
     avant.monte(el, V, moi, ech, agir);
@@ -102,9 +102,9 @@
         maison: (G, p) => `${G.sous === 'montre' ? p === G.de ? `a trompé ${G.gagne[p]}` : `+${G.gagne[p]}` : p === G.de ? G.sous === 'annonce' ? 'prépare sa phrase…' : 'attend les votes' : G.sous === 'annonce' ? 'observe' : G.rep[p] === null ? 'hésite…' : 'a voté'} · ${G.pts[p]}`, signe: (G, p) => G.sous !== 'montre' && p === G.de ? 2 : 0
       },
       tiges: {
-        titre: G => G.tout ? 'Dernière plante : tout est permis' : `Plante ${G.n} sur ${G.max}`,
-        scene: G => `${serre(G, tete)}<p class="dit">${G.sous === 'vif' ? 'Où s’arrête la troisième tige\u00a0? En doré, le gain par graine.' : G.sous === 'pousse' ? 'Elle pousse…' : `${G.x} : ${['plus petite', 'entre les deux', 'plus grande'][M.zoneDe(G.a, G.b, G.x)]} !`}</p>`,
-        maison: (G, p) => `${G.sous === 'vif' ? G.rep[p] ? 'a misé' : 'réfléchit…' : G.sous === 'pousse' ? G.rep[p]?.m ? `mise ${G.rep[p].m}` : 'ne mise rien' : G.gagne[p] > 0 ? `+${G.gagne[p]}` : G.gagne[p] < 0 ? `−${-G.gagne[p]}` : '0'} · ${G.pts[p]}`
+        titre: G => G.n === G.max ? 'Dernière plante : elle compte double' : `Plante ${G.n} sur ${G.max}`,
+        scene: G => { const C = M.TIGES[G.k], m = Math.max(...(G.gagne || [0])); return `<p class="x4car2"><b>${C.nom}</b>${C.d}</p>${serre(G, tete)}<p class="dit">${G.sous === 'vif' ? `Lâchez l’arrosoir à ${G.but} !` : m ? `Au plus près : ${G.rep.flatMap((r, p) => r !== null && G.gagne[p] && Math.abs(r - G.but) === Math.min(...G.rep.filter((x, q) => x !== null && G.gagne[q]).map(x => Math.abs(x - G.but))) ? [nom(p)] : []).join(', ')}` : 'Personne n’est tombé assez près.'}</p>`; },
+        maison: (G, p) => `${G.sous === 'vif' ? G.rep[p] !== null ? 'a lâché' : 'arrose…' : `+${G.gagne[p]}`} · ${G.pts[p]}`
       },
       sequence: {
         titre: G => G.envers ? 'Dernière séquence : à l’envers !' : `Séquence ${G.n} sur ${G.max}`,
@@ -133,9 +133,8 @@
         return `<p class="carteM"><small>${qui}</small>${dire(annonce(G))}</p>${G.rep[p] === null ? `<h2>Tu y crois ?</h2><div class="x4oui">${b('croire', true, 'Vérité', 'vert')}${b('croire', false, 'Mensonge', 'rouge')}</div>${P ? `<p class="note">${P.car}</p>` : ''}` : `<h2>${G.rep[p] ? 'Tu y crois' : 'Tu n’y crois pas'}</h2>${attend('On attend les autres…')}`}`;
       },
       tiges(G) {
-        const p = x.moi, r = G.rep[p], g = `<p class="x4graines"><b>${G.pts[p]}</b> graine${G.pts[p] > 1 ? 's' : ''}</p>`; if (G.sous === 'montre') return `<h2>${G.gagne[p] > 0 ? 'Gagné !' : G.gagne[p] < 0 ? 'Perdu…' : 'Rien misé'}</h2><p class="gainM">${G.gagne[p] < 0 ? `−${-G.gagne[p]}` : `+${G.gagne[p]}`}</p>${g}`;
-        if (r || G.sous === 'pousse') return `${g}<h2>${r?.m ? `${r.m} graine${r.m > 1 ? 's' : ''} sur` : 'Tu ne mises rien'}</h2>${r?.m ? `<p class="x4pari z${r.z}">${ZONES[r.z]}</p>` : ''}${attend(G.sous === 'pousse' ? 'Regarde la tige pousser…' : 'On attend les autres…')}`;
-        return `${g}<div class="x4t" data-x4="tiges/${x.V.tour}-${G.n}"></div>`;
+        const p = x.moi, r = G.rep[p]; if (G.sous === 'montre') { const e = r === null ? 0 : Math.round(r) - G.but; return `<h2>${r === null ? 'Pas d’eau cette fois' : r >= 100 ? 'Elle a touché la verrière !' : !e ? 'Pile dessus !' : e > 0 ? `${e} de trop` : `Il manquait ${-e}`}</h2><p class="gainM">+${G.gagne[p]}</p><p class="note">Hauteur demandée : ${G.but}. La tienne : ${Math.round(r || 0)}.</p>`; }
+        return r !== null ? `<h2>Lâché !</h2>${attend('On attend les autres…')}` : `<div class="x4t" data-x4="tiges/${x.V.tour}-${G.n}"></div>`;
       },
       sequence(G) {
         const p = x.moi, r = G.rep[p], n = G.seq.length; if (G.sous === 'ecoute') return `<h2>${G.envers ? 'À l’envers, cette fois !' : 'Regarde le ciel'}</h2><div class="x4seul">${etoile(1, 'tourne4')}</div>${attend(G.envers ? 'Retiens l’ordre, puis commence par la dernière étoile.' : 'La suite s’allume sur la télé.')}`;
@@ -148,7 +147,7 @@
 
   /* ---------- Tutoriels ---------- */
   const nul = [null, null, null, null], zero = [0, 0, 0, 0];
-  const ge = o => ({ n: 1, max: 4, ...E1, g: 2, sol: [0, 2], s: [[], [], [], []], ordre: [], pts: zero, gagne: null, sous: 'vif', ...o }), me = o => ({ n: 1, max: 8, de: -1, pnj: 'fridolin', phrase: M.PNJ.fridolin.faux[0], dit: 1, vraie: 6, rep: nul, pts: zero, vu: {}, gagne: null, sous: 'vif', ...o }), ti = o => ({ n: 1, max: 6, ...T1, rep: nul, pts: [10, 10, 10, 10], gagne: null, sous: 'vif', ...o }), se = o => ({ n: 1, max: 6, k: 1, seq: [0, 3, 2], envers: false, rep: nul, pts: zero, gagne: null, sous: 'ecoute', ...o });
+  const ge = o => ({ n: 1, max: 4, ...E1, g: 2, sol: [0, 2], s: [[], [], [], []], ordre: [], pts: zero, gagne: null, sous: 'vif', ...o }), me = o => ({ n: 1, max: 8, de: -1, pnj: 'fridolin', phrase: M.PNJ.fridolin.faux[0], dit: 1, vraie: 6, rep: nul, pts: zero, vu: {}, gagne: null, sous: 'vif', ...o }), ti = o => ({ n: 1, max: 6, ...T1, rep: nul, pts: zero, gagne: null, sous: 'vif', ...o }), se = o => ({ n: 1, max: 6, k: 1, seq: [0, 3, 2], envers: false, rep: nul, pts: zero, gagne: null, sous: 'ecoute', ...o });
   const demos = {
     gestes: () => [
       ['À gauche, ton objet. À droite, le modèle. Il faut qu’ils deviennent exactement pareils.', ge()],
@@ -161,10 +160,10 @@
       ['On soulève le voile. Bien deviner rapporte 2 points.', me({ sous: 'montre', rep: [true, false, false, true], gagne: [0, 2, 2, 0], vu: { fridolin: [1, 1] } })],
       ['Quand c’est ton tour, annonce une plante à voix haute, vraie ou fausse. Chaque maison trompée te donne 1 point.', me({ sous: 'montre', pnj: '', phrase: '', de: 0, dit: 5, vraie: 5, rep: [null, false, true, false], gagne: [2, 0, 2, 0] })]],
     tiges: () => [
-      ['Deux tiges ont poussé, ici 3 et 11. Une troisième graine attend.', ti()],
-      ['Mise 1 à 5 graines sur une zone. Le chiffre doré dit ce que rapporte chaque graine misée.', ti({ rep: [{ z: 1, m: 3 }, null, { z: 0, m: 1 }, null] })],
-      ['La plante pousse. Personne ne sait où elle va s’arrêter.', ti({ sous: 'pousse', x: 7, rep: [{ z: 1, m: 3 }, { z: 1, m: 2 }, { z: 0, m: 1 }, { z: 2, m: 2 }] })],
-      ['Bonne zone : tu gagnes. Mauvaise zone : tes graines sont perdues. Six plantes, et tout est permis à la dernière.', ti({ sous: 'montre', x: 7, rep: [{ z: 1, m: 3 }, { z: 1, m: 2 }, { z: 0, m: 1 }, { z: 2, m: 2 }], gagne: [3, 2, -1, -2] })]],
+      ['Le ruban doré montre la hauteur à atteindre, ici 60. La même pour tout le monde.', ti()],
+      ['Garde le doigt sur l’arrosoir, et ta tige pousse. Lâche, et elle s’arrête. Un seul essai !', ti({ rep: [-1, null, -1, null] })],
+      ['Les tiges se dévoilent ensemble. Pile dessus : 5 points. Plus tu es loin, moins tu marques.', ti({ sous: 'montre', rep: [61, 52, 74, 40], gagne: [5, 3, 1, 1] })],
+      ['Six plantes, six caractères. La cinquième se cache à mi-chemin, et la dernière est invisible.', ti({ n: 6, k: 5, but: 72, sous: 'montre', rep: [66, 80, 72, 91], gagne: [6, 6, 10, 2] })]],
     sequence: () => [
       ['Les étoiles s’allument l’une après l’autre sur la télé. Retiens leur ordre.', se()],
       ['Ton téléphone montre la même constellation. Touche les étoiles dans le même ordre.', se({ sous: 'vif', rep: [null, 3, null, 1] })],
@@ -174,7 +173,7 @@
   const essais = o => { const { g, coach, encore } = o; return {
     gestes: { init: () => ({ f: 0 }), html: e => e.f ? `<div class="x4seul">${chose(E1.but)}</div>${coach('Oui ! Dans l’autre sens, la tasse finit verte : l’ordre compte.', 'bien')}${encore()}` : `${coach('Fais une grande tasse bleue. Touche un sort pour l’essayer.')}<div class="x4g" data-x4="gestes/essai"></div>`, va(e, a) { if (a === 'fin') e.f = 1; } },
     menteuse: { init: () => ({ r: null }), html: e => `<p class="carteM"><small>${M.PNJ.fridolin.nom}</small>${dire(M.PNJ.fridolin.faux[1].replace('{1}', nomP(1)))}</p>${e.r === null ? coach('On dit qu’il bafouille souvent quand il ment. Tu y crois ?') + `<div class="x4oui">${g('1', 'Vérité', 'vert')}${g('0', 'Mensonge', 'rouge')}</div>` : `<div class="x4seul">${plante(6)}</div>${e.r ? coach('Raté : c’était un cactus câlin. Il avait bafouillé !', 'mal') : coach('Bien vu ! C’était un cactus câlin.', 'bien')}${encore()}`}`, va(e, a) { if (a === '0' || a === '1') { e.r = a === '1'; Sons.joue(e.r ? 'faute' : 'juste'); } } },
-    tiges: { init: () => ({ r: null }), html: e => e.r === null ? `${coach('Les deux tiges mesurent 3 et 11.')}<div class="x4t" data-x4="tiges/essai"></div>` : (() => { const [z, m] = e.r; return `${serre({ ...T1, sous: 'montre', x: 7, rep: nul })}${!m ? coach('Elle s’arrête à 7. Prudent : tu gardes tes graines.') : z === 1 ? coach(`Elle s’arrête à 7, entre les deux. Tu gagnes ${m} graine${m > 1 ? 's' : ''} !`, 'bien') : coach('Elle s’arrête à 7, entre les deux. Ta mise est perdue.', 'mal')}${encore()}`; })(), va(e, a) { if (a[0] === 'm') { e.r = a.slice(1).split('/').map(Number); Sons.joue(e.r[0] === 1 ? 'juste' : 'faute'); } } },
+    tiges: { init: () => ({ r: null }), html: e => e.r === null ? `${coach('Vise le ruban doré, à 60.')}<div class="x4t" data-x4="tiges/essai"></div>` : `<div class="x4seul"><p class="nb"><small>Ta tige</small>${e.r}<i>pour 60</i></p></div>${Math.abs(e.r - 60) <= 4 ? coach('Quelle main ! En jeu, les plantes suivantes sont moins sages.', 'bien') : coach(e.r > 60 ? 'Trop haut. Lâche un peu plus tôt.' : 'Trop bas. Garde le doigt un peu plus longtemps.', 'mal')}${encore()}`, va(e, a) { if (a[0] === 'h') { e.r = +a.slice(1); Sons.joue(Math.abs(e.r - 60) <= 4 ? 'juste' : 'faute'); } } },
     sequence: { init: () => ({ r: '' }), html: e => e.r ? coach(e.r === 'bien' ? 'Parfait, trois sur trois. En jeu, la suite s’allonge.' : 'Pas dans cet ordre. Regarde bien la suite avant de toucher.', e.r) + encore() : `${coach('Regarde la suite, puis refais-la.')}<div class="x4q" data-x4="sequence/essai"></div>`, va(e, a) { if (a === 'bien' || a === 'mal') { e.r = a; Sons.joue(a === 'bien' ? 'juste' : 'faute'); } } }
   }; };
 

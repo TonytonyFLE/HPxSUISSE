@@ -63,7 +63,7 @@ const Moteur = (() => {
     // Quatrième lot
     gestes: { nom: 'En trois gestes', cours: 'biblio', fond: 'meta', prof: 'weibel', qui: 'Chacun pour soi', dit: '« Une tasse, un sort, une cloche. Trois gestes au plus. Au quatrième, elle vous mord. »', regles: ['Transforme l’objet de départ pour qu’il ressemble exactement au modèle.', 'Chaque bouton montre ce que ton objet va devenir. Trois gestes au plus, et l’ordre compte.', 'Tu peux revenir en arrière quand tu veux. La première maison marque 4 points, puis 3, 2 et 1.'] },
     menteuse: { nom: 'La mensongère', cours: 'salle', fond: 'serre', prof: 'bartschi', qui: 'Chacun pour soi, en bluffant', dit: '« Cette plante-là, ma belle, elle fait mentir tous ceux qui la tiennent. Même les honnêtes. Surtout les honnêtes. »', regles: ['Quelqu’un tient un pot caché et annonce quelle plante est dedans. C’est peut-être faux.', 'Vote en secret : vérité ou mensonge. Bien deviner rapporte 2 points.', 'Quand tu tiens le pot, tu marques 1 point par maison trompée. Même la vérité peut tromper !'] },
-    tiges: { nom: 'Entre deux tiges', cours: 'salle', fond: 'serre', prof: 'bartschi', qui: 'Chacun pour soi, en pariant', dit: '« Celle-ci va pousser, je le sens. Jusqu’où ? Ah, ça, elle ne me dit pas tout. »', regles: ['Deux tiges ont poussé. Une troisième arrive : plus petite, entre les deux ou plus grande ?', 'Mise tes graines sur une zone. Plus elle est étroite, plus elle rapporte.', 'Tu commences avec 10 graines. À la dernière plante, tu peux tout miser.'] },
+    tiges: { nom: 'La tige capricieuse', cours: 'salle', fond: 'serre', prof: 'bartschi', qui: 'Chacun pour soi', dit: '« Doucement avec l’arrosoir. Chacune a son caractère, et celle du fond a déjà cassé deux vitres. »', regles: ['Garde le doigt sur l’arrosoir : ta tige pousse. Lâche pile à la hauteur demandée.', 'Chaque plante a son caractère. L’une accélère, l’autre avance par à-coups, une autre se cache.', 'Un seul essai par plante. Plus tu es près, plus tu marques, et la dernière compte double.'] },
     sequence: { nom: 'La séquence d’étoiles', cours: 'observatoire', fond: 'astro', prof: 'ochsner', qui: 'Chacun pour soi', dit: '« Le ciel se répète depuis quatre milliards d’années. Vous, essayez au moins une fois. »', regles: ['À la télé, les étoiles s’allument l’une après l’autre. Retiens leur ordre.', 'Refais-le sur ton téléphone. À la première erreur, tu t’arrêtes.', '1 point par étoile juste, et 2 de plus si tout est juste. À la fin, il faut la refaire à l’envers !'] }
   };
   // prix en Batzen ; w : chance de le trouver gratuitement (0 : seulement en boutique) ; cible : il faut choisir une maison
@@ -89,8 +89,8 @@ const Moteur = (() => {
     ulrich: { qui: 'ulrich0', nom: 'Le fantôme brade', txt: 'Voler une étoile ne coûte que 25 Batzen.' },
     foire: { qui: 'tante0', nom: 'Jour de foire', txt: 'Chaque placement compte 3 Batzen de plus.' },
     tunnel: { qui: 'chef0', nom: 'Le long tunnel', txt: 'Baissez la tête ! Qui est sur un toit retourne en queue de train.' },
-    gel: { qui: 'furrer3', nom: 'Le lac gèle', txt: 'Les étoiles et le silure sont pris dans la glace. Vous, vous glissez.' },
-    silure: { qui: 'gisler2', nom: 'Le silure a faim', txt: 'Il nage deux fois plus vite. Un ponton, vite !' },
+    gel: { qui: 'furrer3', nom: 'Le lac gèle', txt: 'Les étoiles et les deux ombres sont prises dans la glace. Vous, vous glissez.' },
+    faim: { qui: 'gisler2', nom: 'Les ombres s’agitent', txt: 'Elles nagent deux fois plus vite. Un ponton, vite ?' },
     seve: { qui: 'ent0', nom: 'La sève monte', txt: 'Les vieux arbres vous catapultent gratuitement.' }
   };
   const SURPRISES = {
@@ -107,7 +107,8 @@ const Moteur = (() => {
     aiguillage: { nom: 'Erreur d’aiguillage', txt: 'Le wagon de tête se retrouve en queue, avec ses passagers.' },
     chariot: { nom: 'Le chariot à bonbons', txt: 'Tu sautes dessus. Il te dépose à côté de la maison la plus avancée.' },
     houle: { nom: 'Grosse houle', txt: 'Les étoiles dérivent toutes vers un autre coin du lac.' },
-    appat: { nom: 'Un appât bien placé', txt: 'Le silure refait surface tout près d’un rival bien classé.' },
+    appat: { nom: 'Un appât bien placé', txt: 'Une ombre refait surface tout près d’un rival bien classé. Laquelle ?' },
+    clair: { nom: 'Eau claire', txt: 'La lune perce l’eau : on voit enfin qui est qui, jusqu’à la prochaine plongée.' },
     hirondelle: { nom: 'La messagère hirondelle', txt: 'Elle t’emporte tout près de l’étoile.' },
     champignon: { nom: 'Champignon à ressort', txt: 'Boing ! Un étage plus haut.' }
   };
@@ -294,8 +295,16 @@ const Moteur = (() => {
     fridolin: { nom: 'Fridolin, le fantôme', car: 'On dit qu’il bafouille souvent quand il ment.', ment: .5, trahi: true, vrai: ['C’est {1}, évidemment.', 'Facile ! C’est {1}.'], faux: ['Euh… attendez… c’est {1} ?', 'C’est… comment dire… oui, voilà, c’est {1}.'] },
     grison: { nom: 'La directrice Grison', car: 'On dit qu’elle parle trop quand elle ment.', ment: .5, trahi: true, vrai: ['C’est {1}.', 'Il me semble que c’est {1}.'], faux: ['C’est {1}. Un cadeau de ma cousine d’Olten, celle qui a deux chats et un vélo.', 'C’est {1}. Je l’ai achetée un mardi, il pleuvait, le vendeur avait un très joli gilet.'] }
   };
-  // Entre deux tiges : hauteurs de 1 à 13, toutes différentes. k : nombre de hauteurs possibles dans chaque zone (dessous, entre, dessus)
-  const zones = (a, b) => [a - 1, b - a - 1, 13 - b], cote = k => k ? Math.max(1, Math.min(8, Math.round(11 / k) - 1)) : 0, zoneDe = (a, b, x) => x < a ? 0 : x < b ? 1 : 2;
+  // La tige capricieuse : h(t), hauteur de 0 à 100 après t secondes d'eau ; plus : ce qu'elle pousse encore une fois lâchée ; cache : hauteur où commence le rideau
+  const TIGES = [
+    { nom: 'La sage', d: 'Elle pousse toujours à la même vitesse.', h: t => 19 * t },
+    { nom: 'La pressée', d: 'Elle démarre doucement, puis elle accélère.', h: t => 6 * t + 4.2 * t * t },
+    { nom: 'La hoqueteuse', d: 'Elle pousse par petits bonds réguliers.', h: t => { const n = Math.floor(t / .75), f = Math.min(1, (t / .75 - n) / .55); return 13 * (n + f * f * (3 - 2 * f)); } },
+    { nom: 'La têtue', d: 'Une fois lâchée, elle pousse encore de 15. Lâche plus tôt !', h: t => 20 * t, plus: 15 },
+    { nom: 'La timide', d: 'À partir de 30, elle pousse derrière un rideau. Compte dans ta tête.', h: t => 17 * t, cache: 30 },
+    { nom: 'L’invisible', d: 'Elle pousse à la vitesse de la sage, mais tu ne vois rien du tout. Compte double !', h: t => 19 * t, cache: 0, double: true }
+  ];
+  const hautTige = (k, t) => t <= 0 ? 0 : Math.round(Math.min(100, TIGES[k].h(t) + (TIGES[k].plus || 0)) * 10) / 10, noteTige = (k, but, x) => { const e = Math.abs(x - but), n = x >= 100 ? 0 : e <= 1.5 ? 5 : e <= 4 ? 4 : e <= 8 ? 3 : e <= 13 ? 2 : e <= 20 ? 1 : 0; return n * (TIGES[k].double ? 2 : 1); };
 
   /* ---------- Outils ---------- */
   const temps = (S, ms) => { S.tid++; S.ms = ms; };
@@ -352,6 +361,7 @@ const Moteur = (() => {
       if (l.length > 1) { S.phase = 'choix'; S.options = l.map(o => ({ ...o, etoile: DIST[o.c][S.etoile], epicerie: vers(o.c, 'epicerie', S), gobelins: vers(o.c, 'gobelins', S), hall: vers(o.c, 'hall', S) })); temps(S, 0); return; }
       if (pas(S, l[0].c)) return;
     }
+    if (PL?.encore?.(S)) return;
     arriver(S);
   }
   // Un pas. Rend true si une décision interrompt le déplacement.
@@ -801,24 +811,16 @@ const Moteur = (() => {
       }
     },
 
-    /* Entre deux tiges : miser sur la hauteur de la troisième plante */
+    /* La tige capricieuse : arroser, puis lâcher à la bonne hauteur. Le téléphone mesure la durée, l'hôte calcule la hauteur */
     tiges: {
-      debut(S) { Object.assign(S.jeu, { n: 0, max: 6, pts: S.j.map(() => 10) }); JEU.tiges.plante(S); },
-      plante(S) { const G = S.jeu; G.n++; G.pts = G.pts.map(x => x || 2); do { const l = melange([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]); [G.a, G.b] = l.slice(0, 2).sort((x, y) => x - y); G.x = l[2]; } while (G.b - G.a < 2); G.cotes = zones(G.a, G.b).map(cote); G.tout = G.n === G.max; G.rep = S.j.map(() => null); G.gagne = null; G.sous = 'vif'; temps(S, G.tout ? 30000 : 22000); S.ev.push({ t: 'j', k: 'carte' }); },
-      A: { miser(S, p, x) {
-        const G = S.jeu, m = x?.m, z = x?.z; if (G.sous !== 'vif' || G.rep[p] !== null || !entier(m, 0, G.tout ? G.pts[p] : Math.min(5, G.pts[p])) || !entier(z, 0, 2) || (m && !G.cotes[z])) return false;
-        G.rep[p] = { z, m }; S.ev.push({ t: 'j', k: 'rep', p }); if (G.rep.every(r => r)) JEU.tiges.pousse(S); return true;
-      } },
-      pousse(S) { S.jeu.sous = 'pousse'; temps(S, 4200); S.ev.push({ t: 'j', k: 'pousse' }); },
-      temps(S) {
-        const G = S.jeu; if (G.sous === 'vif') return JEU.tiges.pousse(S);
-        if (G.sous === 'pousse') { const z = zoneDe(G.a, G.b, G.x); G.gagne = G.rep.map(r => !r || !r.m ? 0 : r.z === z ? r.m * G.cotes[z] : -r.m); G.gagne.forEach((g, p) => { G.pts[p] += g; }); G.sous = 'montre'; temps(S, 6000); S.ev.push({ t: 'j', k: 'montre' }); return; }
-        if (G.n < G.max) return JEU.tiges.plante(S); bilan(S, rangs(G.pts));
-      },
-      vue(G, p) { if (G.sous !== 'vif') return; delete G.x; if (G.rep) G.rep = G.rep.map((r, q) => q === p || !r ? r : { z: -1, m: -1 }); },
-      bot(S, p) { const G = S.jeu; if (G.sous !== 'vif' || G.rep[p]) return null; return { cle: 'ti' + G.n, f() {
-        const k = zones(G.a, G.b), l = [0, 1, 2].filter(z => k[z]).map(z => ({ z, v: k[z] / 11 * (G.cotes[z] + 1) + M.alea() * .45 })).sort((a, b) => b.v - a.v), z = l[0].z, sur = k[z] > 5, max = Math.max(...G.pts), m = G.tout ? G.pts[p] === max ? Math.ceil(G.pts[p] * .3) : Math.ceil(G.pts[p] * (.4 + M.alea() * .6)) : Math.min(5, G.pts[p], 1 + de(sur ? 5 : 3)); return { a: 'miser', arg: { z, m }, ms: 4000 + M.alea() * 8000 };
-      } }; }
+      debut(S) { Object.assign(S.jeu, { n: 0, max: TIGES.length, pts: S.j.map(() => 0), ecart: S.j.map(() => 0) }); JEU.tiges.plante(S); },
+      plante(S) { const G = S.jeu; G.k = G.n++; G.but = 42 + de(45); G.rep = S.j.map(() => null); G.gagne = null; G.sous = 'vif'; temps(S, 25000); S.ev.push({ t: 'j', k: 'carte' }); },
+      A: { arrose(S, p, s) { const G = S.jeu; if (G.sous !== 'vif' || G.rep[p] !== null || !Number.isFinite(s) || s < 0) return false; G.rep[p] = hautTige(G.k, Math.min(s, 30)); S.ev.push({ t: 'j', k: 'rep', p }); if (G.rep.every(r => r !== null)) JEU.tiges.montre(S); return true; } },
+      montre(S) { const G = S.jeu; G.gagne = G.rep.map(x => x === null ? 0 : noteTige(G.k, G.but, x)); G.gagne.forEach((g, p) => { G.pts[p] += g; G.ecart[p] += Math.abs((G.rep[p] ?? 0) - G.but); }); G.sous = 'montre'; temps(S, 8500); S.ev.push({ t: 'j', k: 'pousse' }); },
+      // À points égaux, le plus petit écart total passe devant
+      temps(S) { const G = S.jeu; if (G.sous === 'vif') return JEU.tiges.montre(S); if (G.n < G.max) return JEU.tiges.plante(S); bilan(S, rangs(G.pts.map((x, p) => x - G.ecart[p] / 10000))); },
+      vue(G, p) { if (G.sous === 'vif') G.rep = G.rep?.map((r, q) => q === p || r === null ? r : -1); },
+      bot(S, p) { const G = S.jeu; if (G.sous !== 'vif' || G.rep[p] !== null) return null; return { cle: 'ti' + G.n, f() { let t = 0; while (t < 20 && hautTige(G.k, t + .02) < G.but) t += .02; const flou = [.35, .3, .4, .5, .9, 1.1][G.k]; return { a: 'arrose', arg: Math.max(.1, t + (M.alea() + M.alea() - 1) * flou), ms: 4000 + M.alea() * 5000 }; } }; }
     },
 
     /* La séquence d'étoiles : une étoile de plus à chaque manche, et la dernière fois à l'envers */
@@ -893,12 +895,13 @@ const Moteur = (() => {
     if (p === -1) { if (a !== 'temps' || !S.ms) return false; if (S.phase === 'jeu') JEU[S.jeu.cle].temps(S); else if (['regle', 'bilan'].includes(S.phase)) A.suite(S); else return false; return true; }
     if (!entier(p, 0, S.n - 1)) return false;
     if (S.phase === 'jeu') { const G = JEU[S.jeu.cle].A; return Object.hasOwn(G, a) ? G[a](S, p, arg) : false; }
+    PL?.repare?.(S);
     if (PL && Object.hasOwn(PL.A, a)) return PL.A[a](S, p, arg);
     return a !== 'suite' && Object.hasOwn(A, a) ? A[a](S, p, arg) : false;
   };
   M.lever = (S, l) => S.phase === 'jeu' && S.jeu.cle === 'plumes' && JEU.plumes.lever(S, l);
   // Ce qu'un siège a le droit de voir (-1 : la télé, aucun secret)
-  M.vue = (S, p = -1) => { monte(S.plateau); const V = JSON.parse(JSON.stringify(S)); delete V.sac; delete V.dates; delete V.nombres; delete V.mots; delete V.betes; delete V.pots; delete V.nuits; delete V.cache; delete V.achete; V.prixEt = prixEtoile(S); V.prixVol = prixVol(S); if (V.phase !== 'regle' && V.jeu) JEU[V.jeu.cle].vue(V.jeu, p); return V; };
+  M.vue = (S, p = -1) => { monte(S.plateau); PL?.repare?.(S); if (S.jeu?.cotes) { delete S.jeu.cotes; JEU.tiges.debut(S); } const V = JSON.parse(JSON.stringify(S)); delete V.sac; delete V.dates; delete V.nombres; delete V.mots; delete V.betes; delete V.pots; delete V.nuits; delete V.cache; PL?.cacher?.(V); delete V.achete; V.prixEt = prixEtoile(S); V.prixVol = prixVol(S); if (V.phase !== 'regle' && V.jeu) JEU[V.jeu.cle].vue(V.jeu, p); return V; };
 
   /* ---------- Ordinateur : { cle, f } ; f() rend { a, arg, ms }. Même clé = même décision en cours. ---------- */
   M.bot = (S, p) => {
@@ -936,13 +939,13 @@ const Moteur = (() => {
   // CASES, VOISIN et DIST suivent la partie en cours : chaque action commence par monter son plateau
   const SURPRISES_C = ['chateau', 'foehn', 'yodel', 'amende', 'anniversaire', 'bourse', 'filante', 'passage'], NUITS_C = ['soldes', 'pluie', 'timide', 'tempete', 'coup', 'ulrich'];
   const fabrique = typeof module !== 'undefined' && typeof require !== 'undefined' ? require('./plateaux.js') : Plateaux;
-  const AUTRES = fabrique({ de, pris, melange, entier, alea: () => M.alea(), temps, payer, bloque, donner, avancer, finTour, classement, prixEtoile, dist: (a, b) => DIST[a][b], DE, DUEL });
+  const AUTRES = fabrique({ de, pris, melange, entier, alea: () => M.alea(), temps, payer, bloque, donner, cadeau: (S, p) => donner(S, p, objetGratuit()), avancer, finTour, classement, prixEtoile, dist: (a, b) => DIST[a][b], DE, DUEL });
   Object.values(AUTRES).forEach(x => { x.DIST = mesure(x.CASES, x.VOISIN); });
   const CHATEAU = { nom: 'Le château', but: 'Trouver l’étoile', d: 'Seize salles qui bougent, trois boutiques et un fantôme voleur. L’étoile change de place à chaque achat.', CASES, VOISIN, DIST, LIGNES, COLS, DEBUT, vent: 'Courant d’air' };
   const PLATEAUX = { chateau: CHATEAU, ...AUTRES };
   function monte(k) { k = Object.hasOwn(PLATEAUX, k || '') ? k : 'chateau'; if (k === plateau && (k === 'chateau' ? !PL : PL)) return; plateau = k; const P = PLATEAUX[k]; PL = k === 'chateau' ? null : P; CASES = P.CASES; VOISIN = P.VOISIN; DIST = P.DIST; }
   Object.defineProperties(M, Object.fromEntries(Object.entries({ CASES: () => CASES, VOISIN: () => VOISIN, DIST: () => DIST, LIGNES: () => PLATEAUX[plateau].LIGNES, COLS: () => PLATEAUX[plateau].COLS, PL: () => PL, plateau: () => plateau }).map(([k, get]) => [k, { get, enumerable: true }])));
   M.comptoir = (V, s) => PL ? PL.bout[s] : { nom: SALLES[s].nom, img: s };
-  return Object.assign(M, { PLATEAUX, monte, typeDe, boutDe, MAISONS, PLACES, SALLES, JEUX, OBJETS, NUITS, DE, SAC_MAX, TRAIN, GLORIA, DUEL, VOL_ETOILE, SURPRISES, MENTIONS, DATES, COULEURS, ENSEIGNES, RANGS, total21, NOMBRES, VOLS, arret, VOL2, parcours, passe, hasard, FORMES, TEINTES, MOTS, SIGNES, DECRETS, droit, candidat, CONSTELLATIONS, BOCAUX, REPAIRE, PAS, liens, suivre, EMOTIONS, TRAITS, AFFAIRES, VIVRES, suit, croquis, ciel, METAS, SORTS, mue, memeObjet, PLANTES, PNJ, zones, cote, zoneDe, CIELS, PASSEQ, matiere: s => SALLES[s].mat || SALLES[s].nom, LIENS, PRIX, OR, VENT, DUREES, GAINS, creer, classement, rang });
+  return Object.assign(M, { PLATEAUX, monte, typeDe, boutDe, MAISONS, PLACES, SALLES, JEUX, OBJETS, NUITS, DE, SAC_MAX, TRAIN, GLORIA, DUEL, VOL_ETOILE, SURPRISES, MENTIONS, DATES, COULEURS, ENSEIGNES, RANGS, total21, NOMBRES, VOLS, arret, VOL2, parcours, passe, hasard, FORMES, TEINTES, MOTS, SIGNES, DECRETS, droit, candidat, CONSTELLATIONS, BOCAUX, REPAIRE, PAS, liens, suivre, EMOTIONS, TRAITS, AFFAIRES, VIVRES, suit, croquis, ciel, METAS, SORTS, mue, memeObjet, PLANTES, PNJ, TIGES, hautTige, noteTige, CIELS, PASSEQ, matiere: s => SALLES[s].mat || SALLES[s].nom, LIENS, PRIX, OR, VENT, DUREES, GAINS, creer, classement, rang });
 })();
 if (typeof module !== 'undefined') module.exports = Moteur;

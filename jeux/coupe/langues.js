@@ -1545,15 +1545,12 @@ Lis la dernière règle à voix haute, cela aide. | Lies die letzte Regel laut v
 
 En trois gestes | In drei Handgriffen | Three Moves
 La mensongère | Die Lügenpflanze | The Lying Plant
-Entre deux tiges | Zwischen zwei Stängeln | Between Two Stems
 La séquence d’étoiles | Die Sternenfolge | The Star Sequence
 Botanique | Kräuterkunde | Herbology
 Cours de botanique : l’hiver, les plantes dorment ici, au chaud. Arrête-toi pour le goûter : +5 Batzen. | Kräuterkunde: Im Winter schlafen die Pflanzen hier im Warmen. Bleib zum Zvieri stehen: +5 Batzen. | Herbology class: in winter the plants sleep here, in the warm. Stop for a snack: +5 Batzen.
 Chacun pour soi, en bluffant | Jeder für sich, mit Bluff | Everyone for themselves, bluffing
-Chacun pour soi, en pariant | Jeder für sich, mit Einsatz | Everyone for themselves, betting
 « Une tasse, un sort, une cloche. Trois gestes au plus. Au quatrième, elle vous mord. » | «Eine Tasse, ein Zauber, eine Glocke. Höchstens drei Handgriffe. Beim vierten beißt sie.» | “A cup, a spell, a bell. Three moves at most. On the fourth, it bites.”
 « Cette plante-là, ma belle, elle fait mentir tous ceux qui la tiennent. Même les honnêtes. Surtout les honnêtes. » | «Diese Pflanze hier, meine Schöne, die bringt alle zum Lügen, die sie halten. Auch die Ehrlichen. Vor allem die Ehrlichen.» | “This plant, my beauty, makes everyone who holds it lie. Even the honest ones. Especially the honest ones.”
-« Celle-ci va pousser, je le sens. Jusqu’où ? Ah, ça, elle ne me dit pas tout. » | «Die hier wird wachsen, das spüre ich. Wie hoch? Tja, alles sagt sie mir auch nicht.» | “This one is going to grow, I can feel it. How far? Ah, she doesn’t tell me everything.”
 « Le ciel se répète depuis quatre milliards d’années. Vous, essayez au moins une fois. » | «Der Himmel wiederholt sich seit vier Milliarden Jahren. Versuchen Sie es wenigstens einmal.» | “The sky has been repeating itself for four billion years. Try it at least once.”
 Transforme l’objet de départ pour qu’il ressemble exactement au modèle. | Verwandle den Gegenstand, bis er genau wie die Vorlage aussieht. | Transform the starting object until it looks exactly like the model.
 Chaque bouton montre ce que ton objet va devenir. Trois gestes au plus, et l’ordre compte. | Jede Taste zeigt, was aus deinem Gegenstand wird. Höchstens drei Handgriffe, und die Reihenfolge zählt. | Each button shows what your object will become. Three moves at most, and the order matters.
@@ -1561,9 +1558,6 @@ Tu peux revenir en arrière quand tu veux. La première maison marque 4 points, 
 Quelqu’un tient un pot caché et annonce quelle plante est dedans. C’est peut-être faux. | Jemand hält einen verdeckten Topf und sagt, welche Pflanze darin ist. Vielleicht stimmt es nicht. | Someone holds a hidden pot and announces which plant is inside. It may be false.
 Vote en secret : vérité ou mensonge. Bien deviner rapporte 2 points. | Stimm heimlich ab: Wahrheit oder Lüge. Richtig geraten bringt 2 Punkte. | Vote in secret: truth or lie. A correct guess is worth 2 points.
 Quand tu tiens le pot, tu marques 1 point par maison trompée. Même la vérité peut tromper ! | Wenn du den Topf hältst, bekommst du 1 Punkt pro getäuschtes Haus. Auch die Wahrheit kann täuschen! | When you hold the pot, you score 1 point per house you fool. Even the truth can fool people!
-Deux tiges ont poussé. Une troisième arrive : plus petite, entre les deux ou plus grande ? | Zwei Stängel sind gewachsen. Ein dritter kommt: kleiner, dazwischen oder größer? | Two stems have grown. A third is coming: smaller, in between or taller?
-Mise tes graines sur une zone. Plus elle est étroite, plus elle rapporte. | Setz deine Samen auf eine Zone. Je schmaler sie ist, desto mehr bringt sie. | Bet your seeds on a zone. The narrower it is, the more it pays.
-Tu commences avec 10 graines. À la dernière plante, tu peux tout miser. | Du beginnst mit 10 Samen. Bei der letzten Pflanze darfst du alles setzen. | You start with 10 seeds. On the last plant, you can bet everything.
 À la télé, les étoiles s’allument l’une après l’autre. Retiens leur ordre. | Auf dem Fernseher leuchten die Sterne nacheinander auf. Merk dir die Reihenfolge. | On the TV, the stars light up one after the other. Remember the order.
 Refais-le sur ton téléphone. À la première erreur, tu t’arrêtes. | Mach es auf deinem Handy nach. Beim ersten Fehler ist Schluss. | Repeat it on your phone. You stop at the first mistake.
 1 point par étoile juste, et 2 de plus si tout est juste. À la fin, il faut la refaire à l’envers ! | 1 Punkt pro richtigen Stern, und 2 mehr, wenn alles stimmt. Am Schluss geht es rückwärts! | 1 point per correct star, and 2 more if it is all correct. At the end, you have to do it backwards!
@@ -1691,9 +1685,6 @@ Tu n’y crois pas | Du glaubst es nicht | You don’t believe it
 Plus petite | Kleiner | Smaller
 Entre les deux | Dazwischen | In between
 Plus grande | Größer | Taller
-Combien de graines ? | Wie viele Samen? | How many seeds?
-Où s’arrête la troisième tige ? | Wo hört der dritte Stängel auf? | Where does the third stem stop?
-Où s’arrête la troisième tige ? En doré, le gain par graine. | Wo hört der dritte Stängel auf? In Gold: Gewinn pro Samen. | Where does the third stem stop? In gold: winnings per seed.
 Tout | Alles | All
 seulement {1} | nur {1} | only {1}
 de {1} à {2} | {1} bis {2} | {1} to {2}
@@ -1744,7 +1735,6 @@ Un pot est caché sous un voile. Quelqu’un annonce ce qu’il contient. C’es
 Chaque personnage a son caractère. Écoute bien sa phrase, puis vote sur ton téléphone. | Jede Figur hat ihren Charakter. Achte auf ihren Satz und stimm dann auf dem Handy ab. | Each character has their own personality. Listen to what they say, then vote on your phone.
 On soulève le voile. Bien deviner rapporte 2 points. | Das Tuch wird gelüftet. Richtig geraten bringt 2 Punkte. | The cloth is lifted. A correct guess is worth 2 points.
 Quand c’est ton tour, annonce une plante à voix haute, vraie ou fausse. Chaque maison trompée te donne 1 point. | Wenn du dran bist, sag laut eine Pflanze an, wahr oder falsch. Jedes getäuschte Haus gibt dir 1 Punkt. | On your turn, announce a plant out loud, true or false. Each house you fool gives you 1 point.
-Deux tiges ont poussé, ici 3 et 11. Une troisième graine attend. | Zwei Stängel sind gewachsen, hier 3 und 11. Ein dritter Samen wartet. | Two stems have grown, here 3 and 11. A third seed is waiting.
 Mise 1 à 5 graines sur une zone. Le chiffre doré dit ce que rapporte chaque graine misée. | Setz 1 bis 5 Samen auf eine Zone. Die goldene Zahl zeigt, was jeder gesetzte Samen bringt. | Bet 1 to 5 seeds on a zone. The golden number shows what each seed pays.
 La plante pousse. Personne ne sait où elle va s’arrêter. | Die Pflanze wächst. Niemand weiß, wo sie aufhört. | The plant grows. Nobody knows where it will stop.
 Bonne zone : tu gagnes. Mauvaise zone : tes graines sont perdues. Six plantes, et tout est permis à la dernière. | Richtige Zone: Du gewinnst. Falsche Zone: Deine Samen sind weg. Sechs Pflanzen, und bei der letzten ist alles erlaubt. | Right zone: you win. Wrong zone: your seeds are lost. Six plants, and anything goes on the last one.
@@ -1757,10 +1747,6 @@ Fais une grande tasse bleue. Touche un sort pour l’essayer. | Mach eine große
 On dit qu’il bafouille souvent quand il ment. Tu y crois ? | Man sagt, er stottert oft, wenn er lügt. Glaubst du ihm? | They say he often stammers when he lies. Do you believe him?
 Raté : c’était un cactus câlin. Il avait bafouillé ! | Daneben: Es war ein Kuschelkaktus. Er hat gestottert! | Missed: it was a cuddly cactus. He stammered!
 Bien vu ! C’était un cactus câlin. | Gut erkannt! Es war ein Kuschelkaktus. | Well spotted! It was a cuddly cactus.
-Les deux tiges mesurent 3 et 11. | Die beiden Stängel messen 3 und 11. | The two stems measure 3 and 11.
-Elle s’arrête à 7. Prudent : tu gardes tes graines. | Er hört bei 7 auf. Vorsichtig: Du behältst deine Samen. | It stops at 7. Careful: you keep your seeds.
-Elle s’arrête à 7, entre les deux. Tu gagnes {1} graine(s) ! | Er hört bei 7 auf, dazwischen. Du gewinnst {1} Samen! | It stops at 7, in between. You win {1} {1|seed|seeds}!
-Elle s’arrête à 7, entre les deux. Ta mise est perdue. | Er hört bei 7 auf, dazwischen. Dein Einsatz ist weg. | It stops at 7, in between. Your bet is lost.
 Parfait, trois sur trois. En jeu, la suite s’allonge. | Perfekt, drei von drei. Im Spiel wird die Folge länger. | Perfect, three out of three. In the game, the sequence gets longer.
 Pas dans cet ordre. Regarde bien la suite avant de toucher. | Nicht in dieser Reihenfolge. Schau dir die Folge genau an, bevor du tippst. | Not in that order. Watch the sequence carefully before tapping.
 Regarde la suite, puis refais-la. | Schau dir die Folge an und mach sie nach. | Watch the sequence, then repeat it.
@@ -1776,7 +1762,6 @@ Remonter le train | Bis zur Lok vorrücken | Work your way up the train
 Du dernier wagon à la locomotive, par les couloirs ou par les toits. Le chef de train y vend les étoiles. | Vom letzten Wagen bis zur Lokomotive, durch die Gänge oder über die Dächer. Dort verkauft der Zugchef die Sterne. | From the last carriage to the engine, through the corridors or over the roofs. The conductor sells the stars there.
 Le lac aux étoiles | Der Sternensee | The lake of stars
 Pêcher et aborder | Fischen und entern | Fish and board
-Chacun a son bateau. Les étoiles dérivent : pêche-les, ou prends celles des autres à l’abordage. Gare au silure ! | Jeder hat sein eigenes Boot. Die Sterne treiben: Fisch sie heraus oder entere die anderen. Vorsicht vor dem Wels! | Everyone has a boat. The stars drift: fish them out, or board the others to take theirs. Beware of the catfish!
 La forêt suspendue | Der hängende Wald | The hanging forest
 Grimper jusqu’au village | Bis zum Dorf hinaufklettern | Climb up to the village
 Quatre étages, du sous-bois au village du peuple oiseau. L’étoile change de place à chaque achat, et des marmottes te renvoient en bas. | Vier Stockwerke, vom Unterholz bis zum Dorf des Vogelvolks. Der Stern wechselt nach jedem Kauf den Platz, und Murmeltiere schicken dich wieder nach unten. | Four levels, from the undergrowth to the village of the bird people. The star moves after every purchase, and marmots send you back down.
@@ -1790,7 +1775,6 @@ Le couloir a des boutiques. Le toit est plus court, mais gare aux tunnels. | Im 
 Un sort peut envoyer le wagon de tête en queue de train, avec tout le monde dedans. | Ein Zauber kann den vordersten Wagen ans Zugende schicken, mit allen, die darin sind. | A spell can send the front carriage to the back of the train, with everyone in it.
 Le dé donne une portée : choisis où aller. Passe sur une étoile pour la pêcher. Après chaque bateau, le courant la pousse d’une case, dans le sens de sa flèche. | Der Würfel gibt die Reichweite an: Wähl dein Ziel. Fahr über einen Stern, um ihn herauszufischen. Nach jedem Boot treibt ihn die Strömung ein Feld weiter, in Pfeilrichtung. | The die gives your range: choose where to go. Pass over a star to fish it out. After each boat, the current pushes it one space, the way its arrow points.
 Arrête-toi sur un autre bateau pour l’aborder : la plus haute au dé prend une étoile à bord. Un ponton met tes étoiles à l’abri. | Halt auf einem anderen Boot, um es zu entern: Wer höher würfelt, nimmt einen Stern von Bord. An einem Steg sind deine Sterne sicher. | Stop on another boat to board it: the higher roll takes a star from on board. A jetty keeps your stars safe.
-Le silure suit le bateau le plus proche. S’il le rattrape, il avale la moitié de ses Batzen. | Der Wels folgt dem nächsten Boot. Holt er es ein, verschluckt er die Hälfte seiner Batzen. | The catfish follows the nearest boat. If it catches up, it swallows half its Batzen.
 Quatre étages, du sous-bois au village suspendu. Passe sur l’étoile avec {1} Batzen pour l’acheter. Elle change ensuite de place. | Vier Stockwerke, vom Unterholz bis zum hängenden Dorf. Geh mit {1} Batzen über den Stern, um ihn zu kaufen. Danach wechselt er den Platz. | Four levels, from the undergrowth to the hanging village. Pass over the star with {1} Batzen to buy it. Then it moves elsewhere.
 Pour 5 Batzen, un vieil arbre te catapulte à l’étage du dessus. | Für 5 Batzen schleudert dich ein alter Baum ein Stockwerk höher. | For 5 Batzen, an old tree catapults you up one level.
 Les marmottes renvoient tout un étage en bas. Et un sentier caché mène à une étoile gratuite. | Die Murmeltiere schicken ein ganzes Stockwerk nach unten. Und ein versteckter Pfad führt zu einem kostenlosen Stern. | The marmots send a whole level back down. And a hidden path leads to a free star.
@@ -1825,7 +1809,6 @@ Ponton des gobelins | Koboldsteg | Goblin jetty
 Marché suspendu | Hängender Markt | Hanging market
 Souche des gobelins | Koboldstumpf | Goblin stump
 Orties | Brennnesseln | Nettles
-Silure | Wels | Catfish
 Commerce | Geschäft | Shop
 En passant devant, tu peux y placer des Batzen. Qui a mis le plus en est propriétaire. | Im Vorbeigehen kannst du Batzen anlegen. Wer am meisten angelegt hat, besitzt es. | As you pass, you can put Batzen into it. Whoever has put in the most owns it.
 La luge-taxi | Das Schlittentaxi | The sledge taxi
@@ -1847,7 +1830,6 @@ Arrête-toi : devine son wagon parmi trois, et gagne 20 Batzen. | Halt hier: Err
 Arrêt en gare | Halt am Bahnhof | Station stop
 Arrête-toi : descendre est risqué, mais une étoile gratuite t’attend une fois sur deux. | Halt hier: Aussteigen ist riskant, aber jedes zweite Mal wartet ein kostenloser Stern. | Stop here: getting off is risky, but half the time a free star is waiting.
 Ponton | Steg | Jetty
-À l’abri du silure et des abordages. Tes étoiles à bord sont mises en sécurité. | Sicher vor dem Wels und vor dem Entern. Deine Sterne an Bord werden in Sicherheit gebracht. | Safe from the catfish and from boarding. The stars you have on board are secured.
 Eau libre | Offenes Wasser | Open water
 Rien à signaler. | Nichts Besonderes. | Nothing to report.
 Le tourbillon | Der Strudel | The whirlpool
@@ -1895,7 +1877,6 @@ Le courant la pousse droit dans le filet de {1}. | Die Strömung treibt ihn dire
 {1} la pêche au vol. | {1} fischt ihn im Vorbeifahren heraus. | {1} fishes it out on the way past.
 {1} étoiles à l’abri | {1} Sterne in Sicherheit | {1} stars safe
 Une étoile à l’abri | Ein Stern in Sicherheit | One star safe
-Le silure ! | Der Wels! | The catfish!
 Il avale la moitié des Batzen de {1} : {2}. | Er verschluckt die Hälfte der Batzen von {1}: {2}. | It swallows half of {1}’s Batzen: {2}.
 Il goûte la bourse de {1}. Vide. Il boude. | Er probiert den Beutel von {1}. Leer. Er schmollt. | It tastes {1}’s purse. Empty. It sulks.
 Dans le tourbillon ! | In den Strudel! | Into the whirlpool!
@@ -1959,7 +1940,6 @@ Tourbillon : +8 Batzen | Strudel: +8 Batzen | Whirlpool: +8 Batzen
 Case dorée : +{1} Batzen | Goldenes Feld: +{1} Batzen | Gold space: +{1} Batzen
 Case {1} | Feld {1} | Space {1}
 Jusqu’à {1} case(s). Cap sur… | Bis zu {1} {1|Feld|Felder}. Kurs auf… | Up to {1} {1|space|spaces}. Set course for…
-Ou touche une case claire. S : le silure. | Oder tipp auf ein helles Feld. S: der Wels. | Or tap a light space. S: the catfish.
 à {1} pas | in {1} {1|Schritt|Schritten} | {1} {1|step|steps} away
 Les lettres sont aussi sur le plateau. | Die Buchstaben stehen auch auf dem Spielbrett. | The letters are also on the board.
 Ton sac est vide. Les boutiques et les sacs surprise en donnent. | Dein Beutel ist leer. Gegenstände gibt es in Läden und Überraschungssäcken. | Your bag is empty. You get items from shops and surprise bags.
@@ -1976,8 +1956,6 @@ Chaque placement compte 3 Batzen de plus. | Jede Anlage zählt 3 Batzen mehr. | 
 Le long tunnel | Der lange Tunnel | The long tunnel
 Baissez la tête ! Qui est sur un toit retourne en queue de train. | Köpfe runter! Wer auf einem Dach ist, muss ans Zugende. | Mind your heads! Anyone on a roof goes to the back of the train.
 Le lac gèle | Der See friert zu | The lake freezes over
-Les étoiles et le silure sont pris dans la glace. Vous, vous glissez. | Die Sterne und der Wels sind im Eis gefangen. Ihr dagegen gleitet weiter. | The stars and the catfish are stuck in the ice. You just glide along.
-Le silure a faim | Der Wels hat Hunger | The catfish is hungry
 Il nage deux fois plus vite. Un ponton, vite ! | Er schwimmt doppelt so schnell. Schnell zu einem Steg! | It swims twice as fast. Quick, find a jetty!
 La sève monte | Der Saft steigt | The sap is rising
 Les vieux arbres vous catapultent gratuitement. | Die alten Bäume schleudern euch kostenlos nach oben. | The old trees catapult you for free.
@@ -1992,7 +1970,6 @@ Tu sautes dessus. Il te dépose à côté de la maison la plus avancée. | Du sp
 Grosse houle | Hoher Wellengang | Heavy swell
 Les étoiles dérivent toutes vers un autre coin du lac. | Alle Sterne treiben in eine andere Ecke des Sees. | All the stars drift to another corner of the lake.
 Un appât bien placé | Ein gut gelegter Köder | Well-placed bait
-Le silure refait surface tout près d’un rival bien classé. | Der Wels taucht ganz in der Nähe eines gut platzierten Rivalen auf. | The catfish surfaces right next to a high-ranking rival.
 La messagère hirondelle | Die Botin Schwalbe | The swallow messenger
 Elle t’emporte tout près de l’étoile. | Sie trägt dich ganz nah an den Stern. | She carries you right up close to the star.
 Champignon à ressort | Sprungpilz | Springy mushroom
@@ -2021,8 +1998,6 @@ D’autres étoiles sont tombées dans le lac, juste sous le château. Elles flo
 « Le dé dit jusqu’où tu peux ramer. Passe sur une étoile, elle est à toi, gratuitement. Après chaque bateau, le courant la pousse d’une case. Suis sa flèche. » | «Der Würfel sagt, wie weit du rudern kannst. Fahr über einen Stern, und er gehört dir, kostenlos. Nach jedem Boot treibt ihn die Strömung ein Feld weiter. Folg seinem Pfeil.» | “The die says how far you can row. Pass over a star and it’s yours, for free. After each boat, the current pushes it one space. Follow its arrow.”
 2. Aborder | 2. Entern | 2. Board
 « Une étoile à bord n’est pas une étoile gardée. Arrête-toi sur un autre bateau, et le dé décide. Pour la mettre à l’abri, touche un ponton. » | «Ein Stern an Bord ist noch kein sicherer Stern. Halt auf einem anderen Boot, und der Würfel entscheidet. Um ihn in Sicherheit zu bringen, leg an einem Steg an.» | “A star on board is not a star you keep. Stop on another boat, and the die decides. To keep it safe, reach a jetty.”
-3. Le silure | 3. Der Wels | 3. The catfish
-« Lui, c’est le silure du lac, un poisson de quatre-vingts ans. Il suit le bateau le plus proche. S’il t’attrape, il avale la moitié de tes Batzen. Il n’est pas méchant. Il collectionne. » | «Das ist der Wels vom See, ein achtzig Jahre alter Fisch. Er folgt dem nächsten Boot. Wenn er dich erwischt, verschluckt er die Hälfte deiner Batzen. Er ist nicht böse. Er sammelt.» | “That’s the lake catfish, an eighty-year-old fish. He follows the nearest boat. If he catches you, he swallows half your Batzen. He isn’t mean. He’s a collector.”
 Les dernières étoiles se sont prises dans les branches, au-dessus du village du peuple oiseau. | Die letzten Sterne haben sich in den Ästen verfangen, über dem Dorf des Vogelvolks. | The last stars got caught in the branches, above the village of the bird people.
 « Vous montez, vous prenez votre étoile, vous redescendez. Et vous ne réveillez pas les marmottes. » | «Ihr steigt hinauf, nehmt euren Stern und geht wieder hinunter. Und ihr weckt die Murmeltiere nicht.» | “You go up, you take your star, you go back down. And you do not wake the marmots.”
 1. Grimper | 1. Klettern | 1. Climb
@@ -2036,6 +2011,84 @@ Orties ! | Brennnesseln! | Nettles!
 Verglas ! | Glatteis! | Black ice!
 Pas assez de Batzen | Nicht genug Batzen | Not enough Batzen
 Sac surprise | Überraschungssack | Surprise bag
+La tige capricieuse | Der launische Stängel | The Moody Stem
+« Doucement avec l’arrosoir. Chacune a son caractère, et celle du fond a déjà cassé deux vitres. » | «Sachte mit der Gießkanne. Jede hat ihren eigenen Kopf, und die ganz hinten hat schon zwei Scheiben zerbrochen.» | “Easy with the watering can. Each one has its own temper, and the one at the back has already broken two panes.”
+Garde le doigt sur l’arrosoir : ta tige pousse. Lâche pile à la hauteur demandée. | Halt den Finger auf der Gießkanne: Dein Stängel wächst. Lass genau auf der verlangten Höhe los. | Keep your finger on the watering can: your stem grows. Let go exactly at the requested height.
+Chaque plante a son caractère. L’une accélère, l’autre avance par à-coups, une autre se cache. | Jede Pflanze hat ihren Charakter. Eine wird schneller, eine wächst ruckweise, eine versteckt sich. | Each plant has its own character. One speeds up, one grows in jerks, one hides.
+Un seul essai par plante. Plus tu es près, plus tu marques, et la dernière compte double. | Nur ein Versuch pro Pflanze. Je näher du bist, desto mehr Punkte, und die letzte zählt doppelt. | One try per plant. The closer you are, the more you score, and the last one counts double.
+Chacun a son bateau. Les étoiles dérivent : pêche-les, ou prends celles des autres à l’abordage. Et gare aux deux ombres ! | Jeder hat sein Boot. Die Sterne treiben: Fisch sie, oder hol dir die der anderen beim Entern. Und Achtung vor den beiden Schatten! | Everyone has a boat. The stars drift: fish them out, or board the others and take theirs. And beware of the two shadows!
+La sage | Die Brave | The Good One
+Elle pousse toujours à la même vitesse. | Sie wächst immer gleich schnell. | It always grows at the same speed.
+La pressée | Die Eilige | The Hasty One
+Elle démarre doucement, puis elle accélère. | Sie beginnt langsam und wird dann schneller. | It starts slowly, then speeds up.
+La hoqueteuse | Die mit dem Schluckauf | The Hiccuping One
+Elle pousse par petits bonds réguliers. | Sie wächst in kleinen, regelmäßigen Sprüngen. | It grows in small, regular hops.
+La têtue | Die Sture | The Stubborn One
+Une fois lâchée, elle pousse encore de 15. Lâche plus tôt ! | Nach dem Loslassen wächst sie noch um 15. Lass früher los! | Once released, it grows another 15. Let go earlier!
+La timide | Die Schüchterne | The Shy One
+À partir de 30, elle pousse derrière un rideau. Compte dans ta tête. | Ab 30 wächst sie hinter einem Vorhang. Zähl im Kopf mit. | From 30 up, it grows behind a curtain. Count in your head.
+L’invisible | Die Unsichtbare | The Invisible One
+Elle pousse à la vitesse de la sage, mais tu ne vois rien du tout. Compte double ! | Sie wächst so schnell wie die Brave, aber du siehst gar nichts. Zählt doppelt! | It grows as fast as the Good One, but you can’t see a thing. Counts double!
+Garde le doigt ici pour arroser | Zum Gießen Finger hier halten | Hold your finger here to water
+Lâche à la bonne hauteur ! | Auf der richtigen Höhe loslassen! | Let go at the right height!
+Lâché ! | Losgelassen! | Released!
+Dernière plante : elle compte double | Letzte Pflanze: Sie zählt doppelt | Last plant: it counts double
+Lâchez l’arrosoir à {1} ! | Lasst die Gießkanne bei {1} los! | Let go of the can at {1}!
+Au plus près : {1} | Am nächsten dran: {1} | Closest: {1}
+Personne n’est tombé assez près. | Niemand war nah genug dran. | Nobody got close enough.
+a lâché | hat losgelassen | has let go
+arrose… | gießt … | watering…
+Pas d’eau cette fois | Diesmal kein Wasser | No water this time
+Elle a touché la verrière ! | Sie hat das Glasdach berührt! | It hit the glass roof!
+Pile dessus ! | Genau getroffen! | Spot on!
+{1} de trop | {1} zu viel | {1} too many
+Il manquait {1} | Es fehlten {1} | {1} short
+Hauteur demandée : {1}. La tienne : {2}. | Verlangte Höhe: {1}. Deine: {2}. | Requested height: {1}. Yours: {2}.
+Le ruban doré montre la hauteur à atteindre, ici 60. La même pour tout le monde. | Das goldene Band zeigt die verlangte Höhe, hier 60. Für alle gleich. | The golden ribbon shows the height to reach, here 60. The same for everyone.
+Garde le doigt sur l’arrosoir, et ta tige pousse. Lâche, et elle s’arrête. Un seul essai ! | Halt den Finger auf der Gießkanne, und dein Stängel wächst. Lass los, und er bleibt stehen. Nur ein Versuch! | Keep your finger on the can and your stem grows. Let go and it stops. Only one try!
+Les tiges se dévoilent ensemble. Pile dessus : 5 points. Plus tu es loin, moins tu marques. | Alle Stängel werden zusammen gezeigt. Genau getroffen: 5 Punkte. Je weiter weg, desto weniger. | The stems are revealed together. Spot on: 5 points. The further away, the less you score.
+Six plantes, six caractères. La cinquième se cache à mi-chemin, et la dernière est invisible. | Sechs Pflanzen, sechs Charaktere. Die fünfte versteckt sich unterwegs, und die letzte ist unsichtbar. | Six plants, six characters. The fifth hides halfway up, and the last one is invisible.
+Vise le ruban doré, à 60. | Ziel auf das goldene Band, bei 60. | Aim for the golden ribbon, at 60.
+Ta tige | Dein Stängel | Your stem
+pour 60 | von 60 | for 60
+Quelle main ! En jeu, les plantes suivantes sont moins sages. | Was für ein Händchen! Im Spiel sind die nächsten Pflanzen weniger brav. | What a touch! In the game, the next plants are less well behaved.
+Trop haut. Lâche un peu plus tôt. | Zu hoch. Lass etwas früher los. | Too high. Let go a little earlier.
+Trop bas. Garde le doigt un peu plus longtemps. | Zu niedrig. Halt den Finger etwas länger. | Too low. Hold your finger a little longer.
+Observer | Umschauen | Look around
+Observer le plateau librement | Das Spielbrett frei anschauen | Look around the board freely
+Observer le plateau librement (O) | Das Spielbrett frei anschauen (O) | Look around the board freely (O)
+Vue libre : glisse pour te promener | Freie Sicht: Zieh, um dich umzusehen | Free view: drag to look around
+Revenir au pion | Zurück zur Figur | Back to the pawn
+Glisse pour bouger, pince pour zoomer. « Observer » lâche le pion. | Zum Bewegen ziehen, zum Zoomen zwei Finger. «Umschauen» löst sich von der Figur. | Drag to move, pinch to zoom. “Look around” leaves the pawn.
+Les étoiles et les deux ombres sont prises dans la glace. Vous, vous glissez. | Die Sterne und die beiden Schatten sind im Eis gefangen. Ihr dagegen rutscht. | The stars and the two shadows are caught in the ice. You, however, slide.
+Les ombres s’agitent | Die Schatten werden unruhig | The Shadows Stir
+Elles nagent deux fois plus vite. Un ponton, vite ? | Sie schwimmen doppelt so schnell. Schnell zu einem Steg? | They swim twice as fast. Quick, a jetty?
+Une ombre refait surface tout près d’un rival bien classé. Laquelle ? | Ein Schatten taucht ganz nah bei einem gut platzierten Rivalen auf. Welcher? | A shadow resurfaces right next to a well-placed rival. Which one?
+Eau claire | Klares Wasser | Clear Water
+La lune perce l’eau : on voit enfin qui est qui, jusqu’à la prochaine plongée. | Der Mond durchdringt das Wasser: Endlich sieht man, wer wer ist, bis zum nächsten Abtauchen. | The moon shines through the water: at last you can see which is which, until the next dive.
+La vouivre ! | Die Vouivre! | The Vouivre!
+La carpe de lune ! | Der Mondkarpfen! | The Moon Carp!
+Vouivre | Vouivre | Vouivre
+Carpe de lune | Mondkarpfen | Moon Carp
+La vouivre | Die Vouivre | The vouivre
+La carpe de lune | Der Mondkarpfen | The moon carp
+Une ombre | Ein Schatten | A shadow
+elle prend la moitié des Batzen | nimmt die Hälfte der Batzen | takes half the Batzen
+10 Batzen et un cadeau | 10 Batzen und ein Geschenk | 10 Batzen and a gift
+cadeau ou créature ? | Geschenk oder Bestie? | gift or creature?
+Elle happe la moitié des Batzen de {1} : {2}. | Sie schnappt sich die Hälfte der Batzen von {1}: {2}. | It snatches half of {1}’s Batzen: {2}.
+Elle fouille la barque de {1}. Rien. Elle soupire. | Sie durchsucht das Boot von {1}. Nichts. Sie seufzt. | It searches {1}’s boat. Nothing. It sighs.
+{1} reçoit 10 Batzen et un cadeau. | {1} bekommt 10 Batzen und ein Geschenk. | {1} gets 10 Batzen and a gift.
+À l’abri des ombres et des abordages. Le phare garde tes étoiles : plus personne ne peut les prendre. | Geschützt vor Schatten und Entern. Der Leuchtturm bewacht deine Sterne: Niemand kann sie mehr nehmen. | Safe from shadows and boarding. The lighthouse keeps your stars: nobody can take them any more.
+Une ombre peut passer par ici. | Hier kann ein Schatten vorbeikommen. | A shadow may pass through here.
+Encore {1} case(s). On continue ? | Noch {1} Feld{1||er}. Weiter? | {1} more square(s). Keep going?
+S’arrêter ici | Hier anhalten | Stop here
+Touche une case claire. S’il te reste des cases à l’arrivée, tu peux repartir. « ? » : une ombre. | Tipp auf ein helles Feld. Hast du am Ziel noch Felder übrig, darfst du weiter. «?»: ein Schatten. | Tap a bright square. If you have squares left on arrival, you can set off again. “?”: a shadow.
+Le dé donne une portée : choisis où aller, puis repars s’il te reste des cases. Passe sur une étoile pour la pêcher. Après chaque bateau, le courant la pousse d’une case, dans le sens de sa flèche. | Der Würfel gibt die Reichweite: Wähl ein Ziel, und fahr weiter, wenn noch Felder übrig sind. Fahr über einen Stern, um ihn zu fischen. Nach jedem Boot schiebt ihn die Strömung ein Feld in Pfeilrichtung. | The die gives your range: choose where to go, then set off again if you have squares left. Pass over a star to fish it out. After each boat, the current pushes it one square, in the direction of its arrow.
+Une étoile à bord peut être volée : arrête-toi sur un autre bateau pour l’aborder, la plus haute au dé en prend une. Un ponton met tes étoiles à l’abri dans son phare. | Ein Stern an Bord kann gestohlen werden: Halt auf einem anderen Boot an, um es zu entern, der höchste Wurf nimmt einen. Ein Steg bringt deine Sterne in seinem Leuchtturm in Sicherheit. | A star on board can be stolen: stop on another boat to board it, and the highest roll takes one. A jetty keeps your stars safe in its lighthouse.
+Deux ombres pareilles suivent les bateaux. L’une est la carpe de lune : 10 Batzen et un cadeau. L’autre est la vouivre : elle prend la moitié des Batzen. Après chaque rencontre, elles plongent et se mélangent. | Zwei gleiche Schatten folgen den Booten. Der eine ist der Mondkarpfen: 10 Batzen und ein Geschenk. Der andere ist die Vouivre: Sie nimmt die Hälfte der Batzen. Nach jeder Begegnung tauchen sie ab und mischen sich. | Two identical shadows follow the boats. One is the moon carp: 10 Batzen and a gift. The other is the vouivre: it takes half your Batzen. After each encounter, they dive and get shuffled.
+3. Les deux ombres | 3. Die zwei Schatten | 3. The Two Shadows
+« Il y a deux ombres, là-dessous. L’une est la carpe de lune : elle offre 10 Batzen et un cadeau. L’autre est la vouivre : elle prend la moitié de ta bourse. Et moi non plus, je ne les distingue pas. » | «Da unten sind zwei Schatten. Der eine ist der Mondkarpfen: Er schenkt dir 10 Batzen und ein Geschenk. Der andere ist die Vouivre: Sie nimmt die Hälfte deiner Batzen. Und ich kann sie auch nicht auseinanderhalten.» | “There are two shadows down there. One is the moon carp: it gives you 10 Batzen and a gift. The other is the vouivre: it takes half your purse. And I can’t tell them apart either.”
 `.trim().split('\n').filter(Boolean).map(l => l.split(' | '));
   // Objets de l'étagère : forme et couleur, combinées
   const FORMES = 'Fiole Flasche Flask|Livre Buch Book|Clé Schlüssel Key|Bougie Kerze Candle|Chapeau Hut Hat|Cloche Glocke Bell|Champignon Pilz Mushroom|Couronne Krone Crown|Lanterne Laterne Lantern|Tasse Tasse Cup|Sablier Sanduhr Hourglass|Boule_de_cristal Kristallkugel Crystal_ball', TEINTES = 'rouge rot red|jaune gelb yellow|vert grün green|bleu blau blue|violet violett purple', lit = t => t.split('|').map(l => l.split(' ').map(x => x.replace(/_/g, ' ')));
