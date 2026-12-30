@@ -1764,6 +1764,278 @@ Elle s’arrête à 7, entre les deux. Ta mise est perdue. | Er hört bei 7 auf,
 Parfait, trois sur trois. En jeu, la suite s’allonge. | Perfekt, drei von drei. Im Spiel wird die Folge länger. | Perfect, three out of three. In the game, the sequence gets longer.
 Pas dans cet ordre. Regarde bien la suite avant de toucher. | Nicht in dieser Reihenfolge. Schau dir die Folge genau an, bevor du tippst. | Not in that order. Watch the sequence carefully before tapping.
 Regarde la suite, puis refais-la. | Schau dir die Folge an und mach sie nach. | Watch the sequence, then repeat it.
+Où joue-t-on ce soir ? | Wo spielen wir heute Abend? | Where shall we play tonight?
+Le château | Das Schloss | The castle
+Trouver l’étoile | Den Stern finden | Find the star
+Seize salles qui bougent, trois boutiques et un fantôme voleur. L’étoile change de place à chaque achat. | Sechzehn Räume, die sich bewegen, drei Läden und ein diebisches Gespenst. Der Stern wechselt nach jedem Kauf den Platz. | Sixteen moving rooms, three shops and a thieving ghost. The star moves after every purchase.
+Le village alpin | Das Alpendorf | The alpine village
+Investir dans les commerces | In Geschäfte investieren | Invest in the shops
+Place tes Batzen dans les commerces. Qui a mis le plus en est propriétaire, et chacun vaut de 1 à 3 étoiles. | Leg deine Batzen in den Geschäften an. Wer am meisten angelegt hat, besitzt sie. Jedes ist 1 bis 3 Sterne wert. | Put your Batzen into the shops. Whoever has put in the most owns them, and each is worth 1 to 3 stars.
+Le HMS Express | Der HMS-Express | The HMS Express
+Remonter le train | Bis zur Lok vorrücken | Work your way up the train
+Du dernier wagon à la locomotive, par les couloirs ou par les toits. Le chef de train y vend les étoiles. | Vom letzten Wagen bis zur Lokomotive, durch die Gänge oder über die Dächer. Dort verkauft der Zugchef die Sterne. | From the last carriage to the engine, through the corridors or over the roofs. The conductor sells the stars there.
+Le lac aux étoiles | Der Sternensee | The lake of stars
+Pêcher et aborder | Fischen und entern | Fish and board
+Chacun a son bateau. Les étoiles dérivent : pêche-les, ou prends celles des autres à l’abordage. Gare au silure ! | Jeder hat sein eigenes Boot. Die Sterne treiben: Fisch sie heraus oder entere die anderen. Vorsicht vor dem Wels! | Everyone has a boat. The stars drift: fish them out, or board the others to take theirs. Beware of the catfish!
+La forêt suspendue | Der hängende Wald | The hanging forest
+Grimper jusqu’au village | Bis zum Dorf hinaufklettern | Climb up to the village
+Quatre étages, du sous-bois au village du peuple oiseau. L’étoile change de place à chaque achat, et des marmottes te renvoient en bas. | Vier Stockwerke, vom Unterholz bis zum Dorf des Vogelvolks. Der Stern wechselt nach jedem Kauf den Platz, und Murmeltiere schicken dich wieder nach unten. | Four levels, from the undergrowth to the village of the bird people. The star moves after every purchase, and marmots send you back down.
+Les autres plateaux | Die anderen Spielbretter | The other boards
+Mêmes dés, mêmes objets, mêmes mini-jeux. Seule change la façon de gagner des étoiles. La maison dernière au classement choisit le mini-jeu parmi trois. | Gleiche Würfel, gleiche Gegenstände, gleiche Minispiele. Nur die Sterne gewinnt man anders. Das letztplatzierte Haus wählt eines von drei Minispielen. | Same dice, same items, same mini-games. Only the way to win stars changes. The house in last place picks one of three mini-games.
+Passe devant un commerce pour y placer des Batzen. La maison qui a placé le plus en est propriétaire. | Geh an einem Geschäft vorbei, um dort Batzen anzulegen. Es gehört dem Haus, das am meisten angelegt hat. | Pass a shop to put Batzen into it. The house that has put in the most owns it.
+Un commerce vaut 1 étoile, puis 2 dès 20 Batzen placés en tout, toutes maisons confondues, et 3 dès 50. On peut donc te le reprendre jusqu’au bout. | Ein Geschäft ist 1 Stern wert, ab 20 angelegten Batzen aller Häuser zusammen 2 und ab 50 sogar 3. Man kann es dir also bis zum Schluss wegnehmen. | A shop is worth 1 star, then 2 from 20 Batzen in total, all houses together, and 3 from 50. So it can be taken from you right to the end.
+La luge te dépose où tu veux, la grand-tante place pour toi, et le gobelin pique dans la part des autres. | Der Schlitten bringt dich, wohin du willst, die Großtante legt für dich an, und der Kobold bedient sich bei den anderen. | The sledge drops you where you like, the great-aunt invests for you, and the goblin helps himself to the others’ shares.
+Remonte du dernier wagon à la locomotive. Le chef de train y vend une étoile pour {1} Batzen, puis tu repars de l’arrière. | Rück vom letzten Wagen bis zur Lokomotive vor. Dort verkauft der Zugchef einen Stern für {1} Batzen, dann beginnst du wieder hinten. | Go from the last carriage to the engine. The conductor sells a star there for {1} Batzen, then you start again from the back.
+Le couloir a des boutiques. Le toit est plus court, mais gare aux tunnels. | Im Gang gibt es Läden. Der Weg über das Dach ist kürzer, aber Vorsicht vor den Tunneln. | The corridor has shops. The roof is shorter, but beware of the tunnels.
+Un sort peut envoyer le wagon de tête en queue de train, avec tout le monde dedans. | Ein Zauber kann den vordersten Wagen ans Zugende schicken, mit allen, die darin sind. | A spell can send the front carriage to the back of the train, with everyone in it.
+Le dé donne une portée : choisis où aller. Passe sur une étoile pour la pêcher. Après chaque bateau, le courant la pousse d’une case, dans le sens de sa flèche. | Der Würfel gibt die Reichweite an: Wähl dein Ziel. Fahr über einen Stern, um ihn herauszufischen. Nach jedem Boot treibt ihn die Strömung ein Feld weiter, in Pfeilrichtung. | The die gives your range: choose where to go. Pass over a star to fish it out. After each boat, the current pushes it one space, the way its arrow points.
+Arrête-toi sur un autre bateau pour l’aborder : la plus haute au dé prend une étoile à bord. Un ponton met tes étoiles à l’abri. | Halt auf einem anderen Boot, um es zu entern: Wer höher würfelt, nimmt einen Stern von Bord. An einem Steg sind deine Sterne sicher. | Stop on another boat to board it: the higher roll takes a star from on board. A jetty keeps your stars safe.
+Le silure suit le bateau le plus proche. S’il le rattrape, il avale la moitié de ses Batzen. | Der Wels folgt dem nächsten Boot. Holt er es ein, verschluckt er die Hälfte seiner Batzen. | The catfish follows the nearest boat. If it catches up, it swallows half its Batzen.
+Quatre étages, du sous-bois au village suspendu. Passe sur l’étoile avec {1} Batzen pour l’acheter. Elle change ensuite de place. | Vier Stockwerke, vom Unterholz bis zum hängenden Dorf. Geh mit {1} Batzen über den Stern, um ihn zu kaufen. Danach wechselt er den Platz. | Four levels, from the undergrowth to the hanging village. Pass over the star with {1} Batzen to buy it. Then it moves elsewhere.
+Pour 5 Batzen, un vieil arbre te catapulte à l’étage du dessus. | Für 5 Batzen schleudert dich ein alter Baum ein Stockwerk höher. | For 5 Batzen, an old tree catapults you up one level.
+Les marmottes renvoient tout un étage en bas. Et un sentier caché mène à une étoile gratuite. | Die Murmeltiere schicken ein ganzes Stockwerk nach unten. Und ein versteckter Pfad führt zu einem kostenlosen Stern. | The marmots send a whole level back down. And a hidden path leads to a free star.
+L’auberge du Bouquetin | Gasthaus Steinbock | The Ibex Inn
+Auberge | Gasthaus | Inn
+La fromagerie | Die Käserei | The cheese dairy
+Fromagerie | Käserei | Dairy
+Le café du belvédère | Das Aussichtscafé | The viewpoint café
+Belvédère | Aussicht | Viewpoint
+L’atelier de balais | Die Besenwerkstatt | The broom workshop
+Balais | Besen | Brooms
+La boulangerie | Die Bäckerei | The bakery
+Boulangerie | Bäckerei | Bakery
+Le tailleur magique | Der Zauberschneider | The magic tailor
+Tailleur | Schneider | Tailor
+La confiserie | Die Confiserie | The sweet shop
+Confiserie | Confiserie | Sweets
+Épicerie du village | Dorfladen | Village grocery
+Guichet des gobelins | Koboldschalter | Goblin counter
+Fourgon à bagages | Gepäckwagen | Luggage van
+Wagon-restaurant | Speisewagen | Dining car
+Wagon-couchettes | Liegewagen | Sleeping car
+Wagon-salon | Salonwagen | Lounge car
+Wagon-salon des gobelins | Salonwagen der Kobolde | Goblins’ lounge car
+Compartiments | Abteilwagen | Compartments
+Locomotive | Lokomotive | Engine
+Contrôle des billets | Fahrkartenkontrolle | Ticket inspection
+Par le toit | Übers Dach | Over the roof
+Par le couloir | Durch den Gang | Through the corridor
+Ponton de l’épicerie | Steg des Krämers | Grocery jetty
+Ponton des gobelins | Koboldsteg | Goblin jetty
+Marché suspendu | Hängender Markt | Hanging market
+Souche des gobelins | Koboldstumpf | Goblin stump
+Orties | Brennnesseln | Nettles
+Silure | Wels | Catfish
+Commerce | Geschäft | Shop
+En passant devant, tu peux y placer des Batzen. Qui a mis le plus en est propriétaire. | Im Vorbeigehen kannst du Batzen anlegen. Wer am meisten angelegt hat, besitzt es. | As you pass, you can put Batzen into it. Whoever has put in the most owns it.
+La luge-taxi | Das Schlittentaxi | The sledge taxi
+Arrête-toi : elle te dépose devant le commerce de ton choix. | Halt hier: Er bringt dich zu einem Geschäft deiner Wahl. | Stop here: it drops you in front of the shop of your choice.
+La ruse du gobelin | Die List des Kobolds | The goblin’s trick
+Arrête-toi : il prend jusqu’à 10 Batzen dans un placement d’une autre maison, et te les donne. | Halt hier: Er nimmt bis zu 10 Batzen aus der Anlage eines anderen Hauses und gibt sie dir. | Stop here: he takes up to 10 Batzen from another house’s share and gives them to you.
+La grand-tante | Die Großtante | The great-aunt
+Arrête-toi : elle place 15 Batzen pour toi, dans un commerce au hasard. | Halt hier: Sie legt 15 Batzen für dich an, in einem zufälligen Geschäft. | Stop here: she invests 15 Batzen for you, in a random shop.
+Boutique | Laden | Shop
+Elle ouvre au passage. Un achat par visite. | Er öffnet im Vorbeigehen. Ein Kauf pro Besuch. | It opens as you pass. One purchase per visit.
+La locomotive | Die Lokomotive | The engine
+Le chef de train vend une étoile, puis tu repars du dernier wagon. | Der Zugchef verkauft einen Stern, dann beginnst du wieder im letzten Wagen. | The conductor sells a star, then you start again from the last carriage.
+Tunnel | Tunnel | Tunnel
+Si tu t’arrêtes ici, sur le toit, tu retournes au dernier wagon. | Wenn du hier auf dem Dach anhältst, musst du zurück in den letzten Wagen. | If you stop here, on the roof, you go back to the last carriage.
+Le wagon qui saute | Der springende Wagen | The jumping carriage
+Arrête-toi : le wagon de tête passe en queue de train, avec ses passagers. | Halt hier: Der vorderste Wagen kommt ans Zugende, samt Fahrgästen. | Stop here: the front carriage moves to the back of the train, with its passengers.
+Le voleur | Der Dieb | The thief
+Arrête-toi : devine son wagon parmi trois, et gagne 20 Batzen. | Halt hier: Errate seinen Wagen unter dreien und gewinn 20 Batzen. | Stop here: guess his carriage out of three and win 20 Batzen.
+Arrêt en gare | Halt am Bahnhof | Station stop
+Arrête-toi : descendre est risqué, mais une étoile gratuite t’attend une fois sur deux. | Halt hier: Aussteigen ist riskant, aber jedes zweite Mal wartet ein kostenloser Stern. | Stop here: getting off is risky, but half the time a free star is waiting.
+Ponton | Steg | Jetty
+À l’abri du silure et des abordages. Tes étoiles à bord sont mises en sécurité. | Sicher vor dem Wels und vor dem Entern. Deine Sterne an Bord werden in Sicherheit gebracht. | Safe from the catfish and from boarding. The stars you have on board are secured.
+Eau libre | Offenes Wasser | Open water
+Rien à signaler. | Nichts Besonderes. | Nothing to report.
+Le tourbillon | Der Strudel | The whirlpool
+Arrête-toi : +8 Batzen, puis il te recrache plus loin. | Halt hier: +8 Batzen, dann spuckt er dich weiter weg wieder aus. | Stop here: +8 Batzen, then it spits you out further away.
+Le vieil arbre | Der alte Baum | The old tree
+En passant, paie 5 Batzen : il te catapulte à l’étage du dessus. | Zahl im Vorbeigehen 5 Batzen: Er schleudert dich ein Stockwerk höher. | As you pass, pay 5 Batzen: it catapults you up one level.
+Les marmottes | Die Murmeltiere | The marmots
+Arrête-toi : elles font rouler des troncs, et tout l’étage retourne en bas. | Halt hier: Sie rollen Baumstämme, und das ganze Stockwerk muss nach unten. | Stop here: they roll logs, and the whole level goes back down.
+Ronces | Dornen | Brambles
+−8 Batzen si tu t’y arrêtes. | −8 Batzen, wenn du hier anhältst. | −8 Batzen if you stop here.
+−{1} Batzen si tu t’y arrêtes. | −{1} Batzen, wenn du hier anhältst. | −{1} Batzen if you stop here.
+Le sentier caché | Der versteckte Pfad | The hidden path
+Arrête-toi : il mène à une étoile gratuite. | Halt hier: Er führt zu einem kostenlosen Stern. | Stop here: it leads to a free star.
+L’étoile du sentier | Der Stern am Pfad | The star on the path
+Gratuite pour qui arrive jusqu’ici. | Kostenlos für alle, die es bis hierher schaffen. | Free for whoever gets this far.
+Plus un Batzen à placer | Kein Batzen mehr zum Anlegen | Not a Batzen left to invest
+{1} Batzen placés : {2} | {1} Batzen angelegt: {2} | {1} Batzen invested: {2}
+Changement de patron ! | Neuer Chef! | Change of boss!
+Nouveau propriétaire ! | Neuer Besitzer! | New owner!
+Le commerce s’agrandit ! | Das Geschäft wird größer! | The shop is growing!
+Le commerce rétrécit… | Das Geschäft schrumpft… | The shop is shrinking…
+{1} : {2}, {3} étoile(s). | {1}: {2}, {3} {3|Stern|Sterne}. | {1}: {2}, {3} {3|star|stars}.
+En luge ! | Auf den Schlitten! | Sledge time!
+La grand-tante de l’Oberland | Die Großtante aus dem Oberland | The great-aunt from the Oberland
+« Tiens, mon petit. {1} Batzen, bien placés. » {2} reçoit une part : {3}. | «Hier, mein Schatz. {1} Batzen, gut angelegt.» {2} bekommt einen Anteil: {3}. | “Here you are, dear. {1} Batzen, well invested.” {2} gets a share: {3}.
+« Rien à prendre chez les autres. Quelle époque. » | «Bei den anderen gibt es nichts zu holen. Was für Zeiten.» | “Nothing to take from the others. What times we live in.”
+Il prend {1} Batzen dans la part de {2} : {3}. | Er nimmt {1} Batzen aus dem Anteil von {2}: {3}. | He takes {1} Batzen from {2}’s share: {3}.
+{1} : moins {2} Batzen | {1}: minus {2} Batzen | {1}: minus {2} Batzen
+Le wagon de tête se détache ! | Der vorderste Wagen löst sich! | The front carriage is coming loose!
+Tunnel ! | Tunnel! | Tunnel!
+« Baissez la tête ! » Retour au dernier wagon : {1}. | «Köpfe runter!» Zurück in den letzten Wagen: {1}. | “Mind your heads!” Back to the last carriage: {1}.
+« Baissez la tête ! » Personne n’était sur les toits. | «Köpfe runter!» Niemand war auf den Dächern. | “Mind your heads!” Nobody was on the roofs.
+Bon voyage ! | Gute Reise! | Have a good trip!
+« Et maintenant, laissez passer les autres. » {1} repart du dernier wagon. | «Und jetzt lassen Sie die anderen durch.» {1} beginnt wieder im letzten Wagen. | “And now, let the others through.” {1} starts again from the last carriage.
+« Prenez au moins un chocolat. » {1} repart du dernier wagon avec 6 Batzen. | «Nehmen Sie wenigstens eine Schokolade.» {1} beginnt mit 6 Batzen wieder im letzten Wagen. | “At least have a chocolate.” {1} starts again from the last carriage with 6 Batzen.
+Attrapé ! | Erwischt! | Caught!
+Raté ! | Daneben! | Missed!
+Le voleur se cachait ici : {1}. | Der Dieb hat sich hier versteckt: {1}. | The thief was hiding here: {1}.
+À l’heure ! | Pünktlich! | Right on time!
+Le train repart sans toi ! | Der Zug fährt ohne dich ab! | The train leaves without you!
+{1} remonte avec une étoile. | {1} steigt mit einem Stern wieder ein. | {1} gets back on with a star.
+{1} rattrape de justesse le dernier wagon. | {1} erwischt gerade noch den letzten Wagen. | {1} just manages to catch the last carriage.
+Une étoile à bord ! | Ein Stern an Bord! | A star on board!
+Le courant la pousse droit dans le filet de {1}. | Die Strömung treibt ihn direkt ins Netz von {1}. | The current pushes it straight into {1}’s net.
+{1} la pêche au vol. | {1} fischt ihn im Vorbeifahren heraus. | {1} fishes it out on the way past.
+{1} étoiles à l’abri | {1} Sterne in Sicherheit | {1} stars safe
+Une étoile à l’abri | Ein Stern in Sicherheit | One star safe
+Le silure ! | Der Wels! | The catfish!
+Il avale la moitié des Batzen de {1} : {2}. | Er verschluckt die Hälfte der Batzen von {1}: {2}. | It swallows half of {1}’s Batzen: {2}.
+Il goûte la bourse de {1}. Vide. Il boude. | Er probiert den Beutel von {1}. Leer. Er schmollt. | It tastes {1}’s purse. Empty. It sulks.
+Dans le tourbillon ! | In den Strudel! | Into the whirlpool!
+À l’abordage ! | Entern! | Boarding time!
+{1} prend une étoile ! | {1} nimmt einen Stern! | {1} takes a star!
+Accroche-toi ! | Halt dich fest! | Hold on!
+« Je plie, je plie… et je lâche. » | «Ich biege mich, ich biege mich… und lasse los.» | “I bend, I bend… and I let go.”
+Des marmottes ! | Murmeltiere! | Marmots!
+Elles sifflent, et les troncs roulent. Tout l’étage descend : {1}. | Sie pfeifen, und die Baumstämme rollen. Das ganze Stockwerk muss hinunter: {1}. | They whistle, and the logs roll. The whole level goes down: {1}.
+Aïe, des ronces ! | Autsch, Dornen! | Ouch, brambles!
+« Par ici. Et pas un mot aux autres. » Une étoile attend {1} au bout. | «Hier entlang. Und kein Wort zu den anderen.» Am Ende wartet ein Stern auf {1}. | “This way. And not a word to the others.” A star awaits {1} at the end.
+L’étoile du sentier ! | Der Stern am Pfad! | The star on the path!
+{1} la cueille, gratuitement. | {1} pflückt ihn, ganz umsonst. | {1} picks it, free of charge.
+{1} place des Batzen ? | Legt {1} Batzen an? | Will {1} invest Batzen?
+Où glisse {1} ? | Wohin rutscht {1}? | Where will {1} slide to?
+{1} cherche le voleur | {1} sucht den Dieb | {1} is looking for the thief
+{1} descend du train ? | Steigt {1} aus? | Will {1} get off the train?
+Où navigue {1} ? | Wohin fährt {1}? | Where is {1} sailing to?
+{1} grimpe dans l’arbre ? | Klettert {1} auf den Baum? | Will {1} climb the tree?
+{1} choisit le mini-jeu | {1} wählt das Minispiel | {1} is choosing the mini-game
+{1} choisit le mini-jeu. | {1} wählt das Minispiel. | {1} is choosing the mini-game.
+Dernière au classement, ta maison choisit le mini-jeu | Dein Haus ist Letzter und wählt das Minispiel | Your house is last, so it picks the mini-game
+{1} regarde la vitrine. | {1} schaut ins Schaufenster. | {1} is looking in the window.
+{1} monte dans la luge. | {1} steigt auf den Schlitten. | {1} is getting on the sledge.
+{1} cherche le voleur. | {1} sucht den Dieb. | {1} is looking for the thief.
+{1} hésite à descendre. | {1} überlegt, ob es sich lohnt auszusteigen. | {1} is thinking about getting off.
+{1} parle au vieil arbre. | {1} spricht mit dem alten Baum. | {1} is talking to the old tree.
+{1} tient la barre. | {1} steht am Ruder. | {1} is at the helm.
+Vaut | Wert: | Worth
+Tu gardes la tête | Du bleibst vorn | You stay in the lead
+Tu deviens propriétaire | Du wirst Besitzer | You become the owner
+Encore {1} pour dépasser {2} | Noch {1}, um {2} zu überholen | {1} more to overtake {2}
+Tout : {1} | Alles: {1} | All: {1}
+Ne rien placer | Nichts anlegen | Invest nothing
+2 étoiles dès 20 Batzen en tout. Il en manque {1}. | 2 Sterne ab insgesamt 20 Batzen. Es fehlen noch {1}. | 2 stars from 20 Batzen in total. {1} to go.
+3 étoiles dès 50 Batzen en tout. Il en manque {1}. | 3 Sterne ab insgesamt 50 Batzen. Es fehlen noch {1}. | 3 stars from 50 Batzen in total. {1} to go.
+Ce commerce est au plus haut. | Mehr geht bei diesem Geschäft nicht. | This shop is at its highest level.
+Où te dépose la luge ? | Wohin bringt dich der Schlitten? | Where should the sledge drop you?
+libre | frei | free
+à toi | gehört dir | yours
+Où se cache le voleur ? | Wo versteckt sich der Dieb? | Where is the thief hiding?
+Bonne réponse : 20 Batzen. Un seul essai. | Richtige Antwort: 20 Batzen. Nur ein Versuch. | Correct answer: 20 Batzen. One try only.
+Le train s’arrête en gare | Der Zug hält am Bahnhof | The train stops at a station
+Une étoile brille sur le quai. Tu descends la chercher ? | Auf dem Bahnsteig leuchtet ein Stern. Steigst du aus und holst ihn? | A star is shining on the platform. Will you get off and fetch it?
+Une chance sur deux : une étoile gratuite. Sinon, retour au dernier wagon. | Chance eins zu zwei: ein kostenloser Stern. Sonst zurück in den letzten Wagen. | A one in two chance: a free star. If not, back to the last carriage.
+Rester à bord | An Bord bleiben | Stay on board
+Le vieil arbre te tend une branche | Der alte Baum reicht dir einen Ast | The old tree holds out a branch
+Grimper pour {1} Batzen | Für {1} Batzen hinaufklettern | Climb up for {1} Batzen
+Grimper gratuitement | Kostenlos hinaufklettern | Climb up for free
+à {1}, un étage plus haut | in {1}, ein Stockwerk höher | {1} away, one level up
+Continuer à pied | Zu Fuß weitergehen | Carry on walking
+à {1}, encore {2} pas | in {1}, noch {2} {2|Schritt|Schritte} | {1} away, {2} {2|step|steps} left
+Pêcher l’étoile | Den Stern fischen | Fish the star
+Aborder {1} | {1} entern | Board {1}
+{1} étoile(s) à bord | {1} {1|Stern|Sterne} an Bord | {1} {1|star|stars} on board
+rien à bord | nichts an Bord | nothing on board
+étoiles à l’abri | Sterne in Sicherheit | stars kept safe
+à l’abri | in Sicherheit | safe spot
+Case surprise | Überraschungsfeld | Surprise space
+Tourbillon : +8 Batzen | Strudel: +8 Batzen | Whirlpool: +8 Batzen
+Case dorée : +{1} Batzen | Goldenes Feld: +{1} Batzen | Gold space: +{1} Batzen
+Case {1} | Feld {1} | Space {1}
+Jusqu’à {1} case(s). Cap sur… | Bis zu {1} {1|Feld|Felder}. Kurs auf… | Up to {1} {1|space|spaces}. Set course for…
+Ou touche une case claire. S : le silure. | Oder tipp auf ein helles Feld. S: der Wels. | Or tap a light space. S: the catfish.
+à {1} pas | in {1} {1|Schritt|Schritten} | {1} {1|step|steps} away
+Les lettres sont aussi sur le plateau. | Die Buchstaben stehen auch auf dem Spielbrett. | The letters are also on the board.
+Ton sac est vide. Les boutiques et les sacs surprise en donnent. | Dein Beutel ist leer. Gegenstände gibt es in Läden und Überraschungssäcken. | Your bag is empty. You get items from shops and surprise bags.
+Étoiles à bord, à mettre à l’abri | Sterne an Bord, noch nicht in Sicherheit | Stars on board, not safe yet
+Pas sur cette case. | Nicht auf diesem Feld. | Not on this space.
+Commencer la partie | Spiel beginnen | Start playing
+Professeur Gisler | Professor Gisler | Professor Gisler
+Le chef de train | Der Zugchef | The conductor
+Le chef Grand-Duc | Häuptling Uhu | Chief Eagle-Owl
+La messagère Hirondelle | Die Botin Schwalbe | Swallow the messenger
+Un vieil arbre | Ein alter Baum | An old tree
+Jour de foire | Markttag | Fair day
+Chaque placement compte 3 Batzen de plus. | Jede Anlage zählt 3 Batzen mehr. | Every investment counts 3 extra Batzen.
+Le long tunnel | Der lange Tunnel | The long tunnel
+Baissez la tête ! Qui est sur un toit retourne en queue de train. | Köpfe runter! Wer auf einem Dach ist, muss ans Zugende. | Mind your heads! Anyone on a roof goes to the back of the train.
+Le lac gèle | Der See friert zu | The lake freezes over
+Les étoiles et le silure sont pris dans la glace. Vous, vous glissez. | Die Sterne und der Wels sind im Eis gefangen. Ihr dagegen gleitet weiter. | The stars and the catfish are stuck in the ice. You just glide along.
+Le silure a faim | Der Wels hat Hunger | The catfish is hungry
+Il nage deux fois plus vite. Un ponton, vite ! | Er schwimmt doppelt so schnell. Schnell zu einem Steg! | It swims twice as fast. Quick, find a jetty!
+La sève monte | Der Saft steigt | The sap is rising
+Les vieux arbres vous catapultent gratuitement. | Die alten Bäume schleudern euch kostenlos nach oben. | The old trees catapult you for free.
+Un tuyau du facteur | Ein Tipp vom Briefträger | A tip from the postman
+Dix Batzen placés pour toi, dans un commerce au hasard. | Zehn Batzen für dich angelegt, in einem zufälligen Geschäft. | Ten Batzen invested for you, in a random shop.
+La neige glisse du toit | Schnee rutscht vom Dach | Snow slides off the roof
+Un commerce ferme pour travaux : son propriétaire y perd 15 Batzen. | Ein Geschäft schließt wegen Bauarbeiten: Der Besitzer verliert dort 15 Batzen. | A shop closes for repairs: its owner loses 15 Batzen there.
+Erreur d’aiguillage | Falsche Weiche | Wrong points
+Le wagon de tête se retrouve en queue, avec ses passagers. | Der vorderste Wagen landet am Zugende, samt Fahrgästen. | The front carriage ends up at the back, with its passengers.
+Le chariot à bonbons | Der Süßigkeitenwagen | The sweet trolley
+Tu sautes dessus. Il te dépose à côté de la maison la plus avancée. | Du springst auf. Er bringt dich zu dem Haus, das am weitesten vorn ist. | You hop on. It drops you beside the house that is furthest ahead.
+Grosse houle | Hoher Wellengang | Heavy swell
+Les étoiles dérivent toutes vers un autre coin du lac. | Alle Sterne treiben in eine andere Ecke des Sees. | All the stars drift to another corner of the lake.
+Un appât bien placé | Ein gut gelegter Köder | Well-placed bait
+Le silure refait surface tout près d’un rival bien classé. | Der Wels taucht ganz in der Nähe eines gut platzierten Rivalen auf. | The catfish surfaces right next to a high-ranking rival.
+La messagère hirondelle | Die Botin Schwalbe | The swallow messenger
+Elle t’emporte tout près de l’étoile. | Sie trägt dich ganz nah an den Stern. | She carries you right up close to the star.
+Champignon à ressort | Sprungpilz | Springy mushroom
+Boing ! Un étage plus haut. | Boing! Ein Stockwerk höher. | Boing! One level up.
+Le village aux étoiles | Das Sternendorf | The village of stars
+Quelques étoiles ont franchi le mur du château. Elles se sont posées sur les enseignes du village, bien au chaud. | Einige Sterne sind über die Schlossmauer geflogen. Sie haben es sich auf den Ladenschildern im Dorf gemütlich gemacht. | A few stars made it over the castle wall. They settled on the shop signs in the village, nice and warm.
+« Une étoile sur une enseigne appartient au patron. Et le patron, c’est celui qui a mis le plus de Batzen. C’est dans le contrat. Page neuf. » | «Ein Stern auf dem Ladenschild gehört dem Chef. Und Chef ist, wer am meisten Batzen angelegt hat. Steht im Vertrag. Seite neun.» | “A star on a shop sign belongs to the boss. And the boss is whoever put in the most Batzen. It’s in the contract. Page nine.”
+1. Placer | 1. Anlegen | 1. Invest
+« Passe devant un commerce, place ce que tu veux. Celui qui a mis le plus prend l’étoile. Tant qu’il reste devant, bien sûr. » | «Geh an einem Geschäft vorbei und leg an, was du willst. Wer am meisten angelegt hat, bekommt den Stern. Solange er vorn bleibt, natürlich.» | “Walk past a shop and put in what you like. Whoever has put in the most gets the star. As long as they stay ahead, of course.”
+2. Agrandir | 2. Ausbauen | 2. Expand
+« Dès 20 Batzen placés en tout, le commerce vaut deux étoiles. Dès 50, trois. Peu importe qui a payé. J’adore cette règle. » | «Ab insgesamt 20 angelegten Batzen ist das Geschäft zwei Sterne wert. Ab 50 drei. Egal, wer bezahlt hat. Ich liebe diese Regel.» | “From 20 Batzen in total, the shop is worth two stars. From 50, three. No matter who paid. I love that rule.”
+3. Les coups de pouce | 3. Kleine Hilfen | 3. A helping hand
+« La luge t’emmène où tu veux. Moi, je place 15 Batzen pour toi. Et le petit vert, là, il se sert chez les autres. Méfie-toi de lui, mon petit. » | «Der Schlitten bringt dich, wohin du willst. Ich lege 15 Batzen für dich an. Und der kleine Grüne da bedient sich bei den anderen. Nimm dich vor ihm in Acht, mein Schatz.» | “The sledge takes you wherever you like. I invest 15 Batzen for you. And that little green one helps himself to the others’ money. Watch out for him, dear.”
+Une poignée d’étoiles a sauté dans le dernier train. Il roule toute la nuit, sans terminus. | Eine Handvoll Sterne ist in den letzten Zug gesprungen. Er fährt die ganze Nacht, ohne Endstation. | A handful of stars jumped onto the last train. It runs all night, with no final stop.
+« Billets, s’il vous plaît. Les étoiles ? Dans ma locomotive. Il faudra remonter tout le train. » | «Die Fahrkarten, bitte. Die Sterne? In meiner Lokomotive. Da müssen Sie durch den ganzen Zug.» | “Tickets, please. The stars? In my engine. You’ll have to walk the whole length of the train.”
+1. Remonter le train | 1. Nach vorn rücken | 1. Move up the train
+« Une étoile, {1} Batzen. Après l’achat, vous repartez du dernier wagon. C’est le règlement, et ça fait du monde dans les couloirs. » | «Ein Stern, {1} Batzen. Nach dem Kauf beginnen Sie wieder im letzten Wagen. So ist die Vorschrift, und es bringt Leben in die Gänge.» | “One star, {1} Batzen. After buying, you start again from the last carriage. Those are the rules, and it keeps the corridors lively.”
+2. Couloir ou toit | 2. Gang oder Dach | 2. Corridor or roof
+« Dans le couloir, des boutiques, et un voleur à trouver. Sur le toit, c’est plus court. Mais si vous vous arrêtez sous un tunnel, vous repartez de l’arrière. » | «Im Gang gibt es Läden und einen Dieb zu finden. Über das Dach ist es kürzer. Aber wer an einem Tunnel anhält, beginnt wieder hinten.» | “In the corridor there are shops, and a thief to find. The roof is shorter. But if you stop at a tunnel, you start again from the back.”
+3. Le wagon qui saute | 3. Der springende Wagen | 3. The jumping carriage
+« Parfois, le wagon de tête passe en queue, avec ses passagers. Je n’ai jamais compris comment. Je siffle, c’est tout. » | «Manchmal kommt der vorderste Wagen ans Ende, samt Fahrgästen. Ich habe nie verstanden, wie. Ich pfeife nur.» | “Sometimes the front carriage moves to the back, with its passengers. I’ve never understood how. I just blow my whistle.”
+La nuit du lac | Die Nacht am See | The night of the lake
+D’autres étoiles sont tombées dans le lac, juste sous le château. Elles flottent. Elles dérivent. Elles sont assez contentes. | Andere Sterne sind in den See gefallen, direkt unter dem Schloss. Sie schwimmen. Sie treiben. Sie sind recht zufrieden. | Other stars fell into the lake, just below the castle. They float. They drift. They are rather pleased.
+« Prenez chacun une barque. Et ne tapez pas sur la coque. Il y a quelqu’un, là-dessous. » | «Nehmt euch jeder ein Boot. Und klopft nicht an den Rumpf. Da unten ist jemand.» | “Take a boat each. And don’t knock on the hull. There’s someone down there.”
+1. Pêcher | 1. Fischen | 1. Fish
+« Le dé dit jusqu’où tu peux ramer. Passe sur une étoile, elle est à toi, gratuitement. Après chaque bateau, le courant la pousse d’une case. Suis sa flèche. » | «Der Würfel sagt, wie weit du rudern kannst. Fahr über einen Stern, und er gehört dir, kostenlos. Nach jedem Boot treibt ihn die Strömung ein Feld weiter. Folg seinem Pfeil.» | “The die says how far you can row. Pass over a star and it’s yours, for free. After each boat, the current pushes it one space. Follow its arrow.”
+2. Aborder | 2. Entern | 2. Board
+« Une étoile à bord n’est pas une étoile gardée. Arrête-toi sur un autre bateau, et le dé décide. Pour la mettre à l’abri, touche un ponton. » | «Ein Stern an Bord ist noch kein sicherer Stern. Halt auf einem anderen Boot, und der Würfel entscheidet. Um ihn in Sicherheit zu bringen, leg an einem Steg an.» | “A star on board is not a star you keep. Stop on another boat, and the die decides. To keep it safe, reach a jetty.”
+3. Le silure | 3. Der Wels | 3. The catfish
+« Il a quatre-vingts ans et il suit le bateau le plus proche. S’il t’attrape, il avale la moitié de tes Batzen. Il n’est pas méchant. Il collectionne. » | «Er ist achtzig Jahre alt und folgt dem nächsten Boot. Wenn er dich erwischt, verschluckt er die Hälfte deiner Batzen. Er ist nicht böse. Er sammelt.» | “He’s eighty years old and he follows the nearest boat. If he catches you, he swallows half your Batzen. He isn’t mean. He’s a collector.”
+Les dernières étoiles se sont prises dans les branches, au-dessus du village du peuple oiseau. | Die letzten Sterne haben sich in den Ästen verfangen, über dem Dorf des Vogelvolks. | The last stars got caught in the branches, above the village of the bird people.
+« Vous montez, vous prenez votre étoile, vous redescendez. Et vous ne réveillez pas les marmottes. » | «Ihr steigt hinauf, nehmt euren Stern und geht wieder hinunter. Und ihr weckt die Murmeltiere nicht.» | “You go up, you take your star, you go back down. And you do not wake the marmots.”
+1. Grimper | 1. Klettern | 1. Climb
+« Quatre étages, et une étoile quelque part. {1} Batzen, et elle est à toi. Ensuite, elle change de branche. » | «Vier Stockwerke, und irgendwo ein Stern. {1} Batzen, und er gehört dir. Dann wechselt er den Ast.» | “Four levels, and a star somewhere. {1} Batzen and it’s yours. Then it moves to another branch.”
+2. Les vieux arbres | 2. Die alten Bäume | 2. The old trees
+« Cinq Batzen, et je te lance à l’étage du dessus. Je suis vieux. Je vise encore très bien. » | «Fünf Batzen, und ich werfe dich ein Stockwerk höher. Ich bin alt. Zielen kann ich noch sehr gut.» | “Five Batzen, and I throw you up one level. I’m old. My aim is still very good.”
+3. Attention en marchant | 3. Pass auf, wohin du trittst | 3. Mind your step
+« Les ronces piquent la bourse. Les marmottes envoient tout l’étage en bas. Et si tu trouves le point d’exclamation… chut. » | «Dornen stechen in den Geldbeutel. Murmeltiere schicken das ganze Stockwerk nach unten. Und wenn du das Ausrufezeichen findest… pst.» | “Brambles prick your purse. Marmots send the whole level down. And if you find the exclamation mark… hush.”
+Contrôle des billets ! | Fahrkartenkontrolle! | Tickets, please!
+Orties ! | Brennnesseln! | Nettles!
+Verglas ! | Glatteis! | Black ice!
+Pas assez de Batzen | Nicht genug Batzen | Not enough Batzen
+Sac surprise | Überraschungssack | Surprise bag
 `.trim().split('\n').filter(Boolean).map(l => l.split(' | '));
   // Objets de l'étagère : forme et couleur, combinées
   const FORMES = 'Fiole Flasche Flask|Livre Buch Book|Clé Schlüssel Key|Bougie Kerze Candle|Chapeau Hut Hat|Cloche Glocke Bell|Champignon Pilz Mushroom|Couronne Krone Crown|Lanterne Laterne Lantern|Tasse Tasse Cup|Sablier Sanduhr Hourglass|Boule_de_cristal Kristallkugel Crystal_ball', TEINTES = 'rouge rot red|jaune gelb yellow|vert grün green|bleu blau blue|violet violett purple', lit = t => t.split('|').map(l => l.split(' ').map(x => x.replace(/_/g, ' ')));

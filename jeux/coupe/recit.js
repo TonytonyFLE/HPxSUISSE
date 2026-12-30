@@ -2,14 +2,15 @@
 // à l'autre glisse vers sa nouvelle place. Toucher : finir la phrase, puis scène suivante.
 const Recit = (() => {
   const M = Moteur, MA = M.MAISONS, { esc, sprite } = Avatars, $ = s => document.querySelector(s);
-  const NOMS = { gobelins: 'Le gobelin du Comptoir', furrer: 'Herr Furrer, concierge', fridolin: 'Fridolin Blatter, moniteur de ski, mort en 1924', grison: 'Professeure Grison, directrice' };
+  const NOMS = { gobelins: 'Le gobelin du Comptoir', furrer: 'Herr Furrer, concierge', ...PlateauxUI.NOMS, fridolin: 'Fridolin Blatter, moniteur de ski, mort en 1924', grison: 'Professeure Grison, directrice' };
   const et = '<svg class="et" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.500 3.200 6.900 7.500.9-5.500 5.200 1.400 7.500L12 18.300 5.400 22l1.400-7.500L1.300 9.300l7.500-.9z"/></svg>';
   // La Coupe : pleine, ou vide avec ses logements sombres et sa fêlure
   const coupe = (vide, n = 5) => `<svg class="coupeS" viewBox="0 0 120 150" aria-hidden="true"><g stroke="#24120B" stroke-width="4" stroke-linejoin="round"><path d="M26 28C2 24 2 66 34 72M94 28c24-4 24 38-8 44" fill="none" stroke="#24120B" stroke-width="13"/><path d="M26 28C2 24 2 66 34 72M94 28c24-4 24 38-8 44" fill="none" stroke="#C79E73" stroke-width="6"/><path d="M22 14h76c2 44-8 78-38 82C30 92 20 58 22 14z" fill="#F2C46B"/><path d="M30 18h12c0 34 4 56 14 72-20-8-27-36-26-72z" fill="#fff0b8" stroke="none"/><path d="M52 96h16v18H52z" fill="#C79E73"/><path d="M34 114h52l6 24H28z" fill="#8a5a2c"/><path d="M18 8h84v10H18z" fill="#ffe09a"/></g>${[[46, 36], [74, 36], [60, 52], [48, 68], [72, 68]].map(([x, y], i) => `<path transform="translate(${x - 9} ${y - 9}) scale(.75)" d="m12 1.500 3.200 6.900 7.500.9-5.500 5.200 1.400 7.500L12 18.300 5.400 22l1.400-7.500L1.300 9.300l7.500-.9z" fill="${vide || i >= n ? '#6b4316' : '#fff'}" stroke="#24120B" stroke-width="2"/>`).join('')}${vide ? '<path d="M66 18 58 34l10 10-9 14 7 10" fill="none" stroke="#24120B" stroke-width="3.500"/>' : ''}</svg>`;
   const pluie = n => `<div class="envol">${Array.from({ length: n }, (_, i) => `<i style="--x:${Math.cos(i * 2.4) * (45 + i * 5)};--y:${-25 - (i * 37) % 55};--r:${i * 80}deg;animation-delay:${i * 45}ms">${et}</i>`).join('')}</div>`;
   const P = (n, pose = 0) => `<img src="img/prof-${n}${pose}.webp" alt="">`;
   // Acteur : [clé, image, gauche %, hauteur, options]
-  function histoire(j) {
+  function histoire(j, plateau) {
+    if (plateau && plateau !== 'chateau') return PlateauxUI.histoire(plateau, j, et);
     const eleves = (y, h = 50) => j.map((x, i) => ['m' + i, sprite(x.perso, 2), 17 + i * 22, h, { bas: y, c: 'saute', d: i * 160 }]);
     return [
       { d: 'cour', titre: 'La nuit des étoiles', t: 'C’est la dernière nuit de l’année au Hörnli. Demain, le train redescend vers Bâle. Le château dort, ou presque.' },

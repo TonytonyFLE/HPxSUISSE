@@ -2,17 +2,18 @@
 // make() rend null sans WebGL : tele.js dessine alors un plan à plat.
 // Repère : 1 unité = 1 case. x = colonne - 9,5 ; z = ligne - 7,5. La caméra suit le pion ; la main peut tourner, incliner, zoomer, glisser.
 const Table3D = { make(el, { M, touche }) {
+  const PL = M.PL, CASES = M.CASES, VOISIN = M.VOISIN, COLS = M.COLS, LIGNES = M.LIGNES, TEINTE = { village: '#0f1834', train: '#0a0f26', lac: '#0b1836', foret: '#0c1a18' }[M.plateau] || '#0b0d1c'; // le plateau de cette table
   if (!window.THREE) return null; const T = THREE; let R;
   try { R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); } catch { return null; }
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, PI = Math.PI;
   let pr = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(pr); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; el.prepend(R.domElement);
-  const sc = new T.Scene(); sc.background = new T.Color('#0b0d1c'); sc.fog = new T.Fog('#0b0d1c', 26, 60);
+  const sc = new T.Scene(); sc.background = new T.Color(TEINTE); sc.fog = new T.Fog(TEINTE, 26, 60);
   const cam = new T.PerspectiveCamera(34, 1, .1, 120); sc.add(cam);
   sc.add(new T.HemisphereLight('#cdd2ff', '#7a5238', 1.5));
   const sol = new T.DirectionalLight('#e6e2ff', 1.35); sol.position.set(-8, 17, 9); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -.0008; sol.shadow.normalBias = .025;
-  Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 13, bottom: -13, near: 2, far: 40 }); sc.add(sol);
+  Object.assign(sol.shadow.camera, PL ? { left: -COLS / 2 - 3, right: COLS / 2 + 3, top: 12, bottom: -12, near: 2, far: 44 } : { left: -14, right: 14, top: 13, bottom: -13, near: 2, far: 40 }); sc.add(sol);
   const lampe = new T.PointLight('#ffb060', 7, 6.5, 1.5); lampe.position.set(0, 2, 0); sc.add(lampe);
-  [[-5, -4], [5, -4], [-5, 4], [5, 4]].forEach(([x, z]) => { const l = new T.PointLight('#ff9a4a', 11, 9, 1.6); l.position.set(x, 2.6, z); sc.add(l); });
+  (PL ? [[-.3, -3], [.3, -3], [0, 4]].map(([x, z]) => [x * COLS, z]) : [[-5, -4], [5, -4], [-5, 4], [5, 4]]).forEach(([x, z]) => { const l = new T.PointLight('#ff9a4a', 11, 9, 1.6); l.position.set(x, 2.6, z); sc.add(l); });
 
   /* ----- Outils ----- */
   const charge = new T.TextureLoader(), cache = {}, net = t => { t.colorSpace = T.SRGBColorSpace; t.magFilter = T.NearestFilter; t.anisotropy = R.capabilities.getMaxAnisotropy(); return t; };
@@ -27,7 +28,7 @@ const Table3D = { make(el, { M, touche }) {
   const POLICE = '"Alegreya Sans",sans-serif';
 
   /* ----- Chantier : des blocs colorés, réunis en un seul objet pour rester rapide ----- */
-  const DX = (M.COLS - 1) / 2, DZ = (M.LIGNES - 1) / 2, ici = c => new T.Vector3(M.CASES[c].c - DX, 0, M.CASES[c].r - DZ), O3 = new T.Object3D();
+  const DX = (COLS - 1) / 2, DZ = (LIGNES - 1) / 2, ici = c => new T.Vector3(CASES[c].c - DX, CASES[c].y || 0, CASES[c].r - DZ), O3 = new T.Object3D();
   function chantier() {
     const p = [], n = [], u = [], k = [];
     const pose = (g, col, x, y, z, ry = 0, rx = 0, rz = 0) => { O3.position.set(x, y, z); O3.rotation.set(rx, ry, rz); O3.updateMatrix(); const q = g.index ? g.toNonIndexed() : g; q.applyMatrix4(O3.matrix); p.push(q.attributes.position.array); n.push(q.attributes.normal.array); u.push(q.attributes.uv.array); const c = new T.Color(col), l = new Float32Array(q.attributes.position.count * 3); for (let i = 0; i < l.length; i += 3) { l[i] = c.r; l[i + 1] = c.g; l[i + 2] = c.b; } k.push(l); return B; };
@@ -46,26 +47,28 @@ const Table3D = { make(el, { M, touche }) {
   /* ----- Table, neige, forêt ----- */
   const bois = repete(toile(512, 512, (g, w) => { for (let k = 0; k < 8; k++) { g.fillStyle = ['#3a2418', '#40291b', '#352015', '#3d2619'][k % 4]; g.fillRect(0, k * 64, w, 64); for (let i = 0; i < 26; i++) { g.fillStyle = i % 2 ? '#2c1a1155' : '#5a3b2744'; g.fillRect((i * 97 + k * 53) % w, k * 64 + (i * 13) % 60, 60 + i * 7 % 90, 2); } g.fillStyle = '#1c100a'; g.fillRect(0, k * 64, w, 3); g.fillRect((k * 197) % w, k * 64, 3, 64); } })); bois.repeat.set(12, 12);
   const table = new T.Mesh(new T.PlaneGeometry(130, 130), mat('#fff', { map: bois })); table.rotation.x = -PI / 2; table.position.y = -1.1; table.receiveShadow = true; sc.add(table);
-  const socle = new T.Mesh(new T.CylinderGeometry(1, 1.03, .5, 72), [mat('#6b4327'), mat('#dfe6f5'), mat('#4b2f1d')]); socle.scale.set(16.6, 1, 13.4); socle.position.y = -.86 + .1; socle.receiveShadow = socle.castShadow = true; sc.add(socle);
+  const socle = new T.Mesh(new T.CylinderGeometry(1, 1.03, .5, 72), [mat('#6b4327'), mat('#dfe6f5'), mat('#4b2f1d')]); socle.scale.set(PL ? COLS * .5 + 6 : 16.6, 1, PL ? LIGNES * .5 + 6.5 : 13.4); if (PL) socle.material[1].color.set({ lac: '#2f5a46', foret: '#24452f' }[M.plateau] || '#dfe6f5'); socle.position.y = -.86 + .1; socle.receiveShadow = socle.castShadow = true;
+  // Le château est posé sur une table ; les autres plateaux ont un sol à perte de vue
+  if (!PL) sc.add(socle); else { table.visible = false; const [col, y] = { village: ['#e9f0fb', -.05], train: ['#dfe7f6', -.75], lac: ['#3f7a4a', -.3], foret: ['#2f5f3a', -.07] }[M.plateau], sol = new T.Mesh(new T.PlaneGeometry(160, 160).rotateX(-PI / 2), mat(col)); sol.position.y = y; sol.receiveShadow = true; sc.add(sol); }
   const hasard = (g => () => (g = (g * 16807) % 2147483647) / 2147483647)(4242);
-  { const A = chantier(); let n = 0; for (let i = 0; i < 900 && n < 100; i++) { const a = hasard() * 2 * PI, q = .74 + hasard() * .22, x = Math.cos(a) * 16.6 * q, z = Math.sin(a) * 13.4 * q; if (Math.abs(x) < 11.2 && z > -11 && z < 9) continue; if (z > 8 && x > -4.4 && x < -1.2) continue; n++; const h = (z > 6 ? .6 : 1) + hasard() * .7, r = .26 + hasard() * .16; A.c(.06, .08, .3, x, -.55, z, '#4a3020', 6); for (let k = 0; k < 3; k++) { const y = -.38 + k * h * .3, R = r * (1.25 - k * .3); A.c(.01, R, h * .5, x, y, z, k === 2 ? '#e9f0fb' : ['#1f4a3a', '#2a5a46'][n % 2], 7); A.c(.01, R * .72, h * .2, x, y + h * .31, z, '#e9f0fb', 7); } }
+  if (!PL) { const A = chantier(); let n = 0; for (let i = 0; i < 900 && n < 100; i++) { const a = hasard() * 2 * PI, q = .74 + hasard() * .22, x = Math.cos(a) * 16.6 * q, z = Math.sin(a) * 13.4 * q; if (Math.abs(x) < 11.2 && z > -11 && z < 9) continue; if (z > 8 && x > -4.4 && x < -1.2) continue; n++; const h = (z > 6 ? .6 : 1) + hasard() * .7, r = .26 + hasard() * .16; A.c(.06, .08, .3, x, -.55, z, '#4a3020', 6); for (let k = 0; k < 3; k++) { const y = -.38 + k * h * .3, R = r * (1.25 - k * .3); A.c(.01, R, h * .5, x, y, z, k === 2 ? '#e9f0fb' : ['#1f4a3a', '#2a5a46'][n % 2], 7); A.c(.01, R * .72, h * .2, x, y + h * .31, z, '#e9f0fb', 7); } }
     for (let i = 0; i < 16; i++) { const a = i * 2.4, x = Math.cos(a) * 14.4, z = Math.sin(a) * 11.4; if (Math.abs(x) < 11 && Math.abs(z) < 9) continue; A.s(.2 + hasard() * .25, x, -.5, z, '#8a90a6', 6); } sc.add(A.fin(UNI)); }
   // Le chemin d'entrée, au sud
-  { const A = chantier(); for (let i = 0; i < 9; i++) A.b(.9 - (i % 3) * .1, .05, .3, -3 + (i % 2 ? .07 : -.05), -.5, 8.7 + i * .4, i % 2 ? '#8d8580' : '#a19890'); sc.add(A.fin(PIERRE)); }
-  const flammes = [[-18.6, -9, 2], [18.2, -10, 1.6], [19, -8, 1.1], [-17.8, 10.4, 1.3], [17.6, 10.6, 1.8]].map(([x, z, h], i) => { const b = new T.Mesh(new T.CylinderGeometry(.32, .36, h, 20), mat('#f3e6c8', { emissive: '#5a3a18' })); b.position.set(x, h / 2 - 1.1, z); b.castShadow = true; sc.add(b); const f = new T.Sprite(new T.SpriteMaterial({ map: lueur, blending: T.AdditiveBlending, depthWrite: false })); f.position.set(x, h - .75, z); f.userData.i = i; sc.add(f); if (i % 3 === 0) { const l = new T.PointLight('#ffa347', 12, 10, 1.7); l.position.set(x, h - .3, z); sc.add(l); } return f; });
+  if (!PL) { const A = chantier(); for (let i = 0; i < 9; i++) A.b(.9 - (i % 3) * .1, .05, .3, -3 + (i % 2 ? .07 : -.05), -.5, 8.7 + i * .4, i % 2 ? '#8d8580' : '#a19890'); sc.add(A.fin(PIERRE)); }
+  const flammes = (PL ? [] : [[-18.6, -9, 2], [18.2, -10, 1.6], [19, -8, 1.1], [-17.8, 10.4, 1.3], [17.6, 10.6, 1.8]]).map(([x, z, h], i) => { const b = new T.Mesh(new T.CylinderGeometry(.32, .36, h, 20), mat('#f3e6c8', { emissive: '#5a3a18' })); b.position.set(x, h / 2 - 1.1, z); b.castShadow = true; sc.add(b); const f = new T.Sprite(new T.SpriteMaterial({ map: lueur, blending: T.AdditiveBlending, depthWrite: false })); f.position.set(x, h - .75, z); f.userData.i = i; sc.add(f); if (i % 3 === 0) { const l = new T.PointLight('#ffa347', 12, 10, 1.7); l.position.set(x, h - .3, z); sc.add(l); } return f; });
 
   /* ----- Le tapis : il suit les passages ouverts et reste en place quand une salle s'envole ----- */
-  const Q = 104, tapisT = toile(M.COLS * Q, M.LIGNES * Q, (g, w, h) => {
-    const bande = (l, col) => { g.fillStyle = col; M.CASES.forEach((k, c) => { const x = (k.c + .5) * Q, y = (k.r + .5) * Q; g.fillRect(x - l, y - l, 2 * l, 2 * l); M.VOISIN[c].forEach((v, d) => { if (v < 0) return; if (d === 1) g.fillRect(x, y - l, Q, 2 * l); if (d === 2) g.fillRect(x - l, y, 2 * l, Q); }); }); };
+  if (!PL) { const Q = 104, tapisT = toile(COLS * Q, LIGNES * Q, (g, w, h) => {
+    const bande = (l, col) => { g.fillStyle = col; CASES.forEach((k, c) => { const x = (k.c + .5) * Q, y = (k.r + .5) * Q; g.fillRect(x - l, y - l, 2 * l, 2 * l); VOISIN[c].forEach((v, d) => { if (v < 0) return; if (d === 1) g.fillRect(x, y - l, Q, 2 * l); if (d === 2) g.fillRect(x - l, y, 2 * l, Q); }); }); };
     bande(Q * .42, '#2c0910'); bande(Q * .4, '#d9a94e'); bande(Q * .365, '#5c1220'); bande(Q * .34, '#8c1f30');
-    M.CASES.forEach((k, c) => { const x = (k.c + .5) * Q, y = (k.r + .5) * Q; g.save(); g.translate(x, y); g.fillStyle = '#b8424f'; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { g.save(); g.translate(a * Q * .25, b * Q * .25); g.rotate(PI / 4); g.fillRect(-5, -5, 10, 10); g.restore(); }); if (k.type === 'porte') { g.strokeStyle = '#d9a94e'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, Q * .47, 0, 7); g.fillStyle = '#5c1220'; g.fill(); g.stroke(); } g.restore(); });
+    CASES.forEach((k, c) => { const x = (k.c + .5) * Q, y = (k.r + .5) * Q; g.save(); g.translate(x, y); g.fillStyle = '#b8424f'; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { g.save(); g.translate(a * Q * .25, b * Q * .25); g.rotate(PI / 4); g.fillRect(-5, -5, 10, 10); g.restore(); }); if (k.type === 'porte') { g.strokeStyle = '#d9a94e'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, Q * .47, 0, 7); g.fillStyle = '#5c1220'; g.fill(); g.stroke(); } g.restore(); });
   }, true);
-  const tapis = new T.Mesh(new T.PlaneGeometry(M.COLS, M.LIGNES).rotateX(-PI / 2), mat('#fff', { map: tapisT, transparent: true, alphaTest: .5 })); tapis.receiveShadow = true; tapis.position.y = .085; sc.add(tapis);
-  const fond = boite(M.COLS + .7, .6, M.LIGNES + .7, mat('#1a1420')); fond.position.y = -.36; sc.add(fond);
+  const tapis = new T.Mesh(new T.PlaneGeometry(COLS, LIGNES).rotateX(-PI / 2), mat('#fff', { map: tapisT, transparent: true, alphaTest: .5 })); tapis.receiveShadow = true; tapis.position.y = .085; sc.add(tapis);
+  const fond = boite(COLS + .7, .6, LIGNES + .7, mat('#1a1420')); fond.position.y = -.36; sc.add(fond); }
 
   /* ----- Tours et façade nord ----- */
   const nord = new T.Group(); sc.add(nord);
-  { const A = chantier(), L = M.COLS / 2 + .5, P2 = M.LIGNES / 2 + .5, G = '#a89d93', H = '#cfc4b8', U = chantier(), F = chantier();
+  if (!PL) { const A = chantier(), L = COLS / 2 + .5, P2 = LIGNES / 2 + .5, G = '#a89d93', H = '#cfc4b8', U = chantier(), F = chantier();
     const tour = (B, x, z, r, h, t = '#2c3f86', y = -.6) => { B.c(r, r * 1.08, h - y, x, y, z, G, 16); B.c(r * 1.16, r * 1.02, .16, x, h, z, H, 16); U.c(.01, r * 1.28, r * 1.9, x, h + .16, z, t, 16); U.c(.012, .012, .5, x, h + .16 + r * 1.8, z, '#caa35a', 5); U.b(.3, .17, .02, x + .16, h + r * 1.8 + .42, z, '#C8382C'); U.b(.05, .13, .03, x + .16, h + r * 1.8 + .44, z, '#fff'); U.b(.15, .045, .03, x + .16, h + r * 1.8 + .482, z, '#fff'); [0, 1, 2].forEach(i => { const a = .3 + i * .9; F.b(.12, .24, .05, x + Math.sin(a) * r, h * .55 + (i % 2) * .25, z + Math.cos(a) * r, '#ffd27a', a); }); };
     tour(A, -L, P2, .5, .6); tour(A, L, P2, .5, .6); tour(A, -L - .2, -P2, .8, 2); tour(A, L + .2, -P2, .8, 2); tour(A, -3.9, P2, .32, .5, '#8c1f30'); tour(A, -2.1, P2, .32, .5, '#8c1f30');
     sc.add(A.fin(PIERRE), U.fin(UNI), F.fin(FEU, false));
@@ -76,7 +79,7 @@ const Table3D = { make(el, { M, touche }) {
   }
   // Passages : une arche là où l'on passe, une porte close là où le chemin s'arrête
   const torches = [];
-  { const A = chantier(), U = chantier(), ouvert = new Set(M.LIENS.flatMap(([a, b]) => [a + '>' + b, b + '>' + a])); M.PLACES.forEach((p, k) => {
+  if (!PL) { const A = chantier(), U = chantier(), ouvert = new Set(M.LIENS.flatMap(([a, b]) => [a + '>' + b, b + '>' + a])); M.PLACES.forEach((p, k) => {
       const x = p.c - DX, z = p.r - DZ; [[k - 4, 0, -2.46, 0], [k + 1, 2.46, 0, 1], [k + 4, 0, 1.46, 0], [k - 1, -2.46, 0, 1]].forEach(([v, a, b, t], d) => {
         const w = (l, h, e, u, y, col, B = A) => t ? B.b(e, h, l, x + a, y, z + b + u, col) : B.b(l, h, e, x + a + u, y, z + b, col);
         if (ouvert.has(k + '>' + v)) { if (d === 0 || d === 3) [-.56, .56].forEach(u => { w(.17, .84, .32, u, .02, '#d8cdbf'); w(.25, .07, .4, u, .86, '#efe4d2'); w(.13, .13, .13, u, .93, '#d9a94e', U); }); }
@@ -84,7 +87,7 @@ const Table3D = { make(el, { M, touche }) {
         else w(1.06, .16, .1, 0, .02, '#cabfb2');
       }); [[-.95, .72, -2.24], [.95, .72, -2.24], [-2.24, .62, 1.24], [2.24, .62, 1.24]].forEach(([a, y, b], i) => { torches.push(new T.Vector3(x + a, y + .16, z + b)); U.c(.06, .03, .16, x + a, y - .06, z + b, '#4a3020', 7); if (i > 1) A.b(.18, .6, .18, x + a, .02, z + b, '#b3a89d'); });
     }); sc.add(A.fin(PIERRE), U.fin(UNI)); }
-  const feuM = new T.PointsMaterial({ map: lueur, size: .75, transparent: true, blending: T.AdditiveBlending, depthWrite: false }); sc.add(new T.Points(new T.BufferGeometry().setFromPoints(torches), feuM));
+  const feuM = new T.PointsMaterial({ map: lueur, size: .75, transparent: true, blending: T.AdditiveBlending, depthWrite: false }); sc.add(new T.Points(new T.BufferGeometry().setFromPoints(torches.length ? torches : [new T.Vector3(0, -9, 0)]), feuM));
 
   /* ----- Pastilles des cases ----- */
   const icone = {
@@ -103,14 +106,29 @@ const Table3D = { make(el, { M, touche }) {
     observatoire(g) { g.fillStyle = '#ffd34d'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * PI / 5 - PI / 2, q = i % 2 ? 17 : 40; g.lineTo(64 + Math.cos(a) * q, 66 + Math.sin(a) * q); } g.fill(); },
     vol(g) { g.save(); g.translate(64, 64); g.rotate(-PI / 5); g.fillStyle = '#c8873e'; g.fillRect(-44, -5, 58, 10); g.fillStyle = '#F2C46B'; g.beginPath(); g.moveTo(10, -9); g.lineTo(46, -20); g.lineTo(46, 20); g.lineTo(10, 9); g.fill(); g.fillStyle = '#C8382C'; g.fillRect(10, -9, 7, 18); g.restore(); }
   });
-  const PAST = { or: ['#F2C46B', '#24120B', '+' + M.OR], vent: ['#C8382C', '#fff', '−' + M.VENT], surprise: ['#7E4BC4', '#fff', '?'] }, FONDS = { epicerie: '#7c211a', gobelins: '#1f5a3a', hall: '#7c211a', cour: '#4a7fb8', observatoire: '#2b1d5a' }, pasts = {};
+  const maison = (g, col) => { g.fillStyle = col; g.fillRect(36, 58, 56, 38); g.beginPath(); g.moveTo(26, 60); g.lineTo(64, 28); g.lineTo(102, 60); g.fill(); g.fillStyle = '#F2C46B'; g.fillRect(56, 70, 16, 26); };
+  const mot = (g, t, q = 78, col = '#fff') => { g.fillStyle = col; g.font = `800 ${q}px ${POLICE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 70); };
+  Object.assign(icone, {
+    invest: g => maison(g, '#fff4dc'), ruse: g => icone.gobelins(g), bout: g => icone.epicerie(g), ponton: g => { g.strokeStyle = '#F2C46B'; g.lineWidth = 9; g.beginPath(); g.arc(64, 34, 10, 0, 7); g.moveTo(64, 44); g.lineTo(64, 98); g.moveTo(44, 56); g.lineTo(84, 56); g.moveTo(32, 74); g.quadraticCurveTo(38, 100, 64, 100); g.quadraticCurveTo(90, 100, 96, 74); g.stroke(); },
+    luge(g) { g.strokeStyle = '#F2C46B'; g.lineWidth = 9; g.beginPath(); g.moveTo(26, 88); g.lineTo(88, 88); g.quadraticCurveTo(108, 86, 102, 60); g.stroke(); g.fillStyle = '#C8382C'; g.fillRect(32, 54, 58, 14); g.fillRect(40, 66, 7, 22); g.fillRect(74, 66, 7, 22); },
+    tante(g) { g.fillStyle = '#F2C46B'; g.beginPath(); g.arc(64, 72, 28, 0, 7); g.fill(); g.fillRect(50, 28, 28, 14); g.fillRect(56, 40, 16, 10); mot(g, '15', 34, '#24120B'); },
+    tunnel(g) { g.fillStyle = '#8d8f9a'; g.beginPath(); g.arc(64, 70, 40, PI, 0); g.lineTo(104, 98); g.lineTo(24, 98); g.fill(); g.fillStyle = '#0b0d1c'; g.beginPath(); g.arc(64, 74, 26, PI, 0); g.lineTo(90, 98); g.lineTo(38, 98); g.fill(); },
+    sort(g) { g.strokeStyle = '#d8a8ff'; g.lineWidth = 10; g.beginPath(); g.arc(64, 64, 30, .5, 5.2); g.stroke(); g.fillStyle = '#d8a8ff'; g.beginPath(); g.moveTo(74, 22); g.lineTo(100, 40); g.lineTo(70, 54); g.fill(); },
+    voleur(g) { g.fillStyle = '#24120B'; g.beginPath(); g.ellipse(64, 60, 42, 20, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(48, 60, 9, 0, 7); g.arc(80, 60, 9, 0, 7); g.fill(); },
+    halte(g) { g.fillStyle = '#fff'; g.fillRect(28, 34, 72, 40); g.fillRect(60, 74, 8, 26); mot(g, '', 10); g.fillStyle = '#C8382C'; g.font = `800 30px ${POLICE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('HMS', 64, 56); },
+    loco: g => icone.gare(g), arbre(g) { g.fillStyle = '#8a5a2c'; g.fillRect(56, 62, 16, 38); g.fillStyle = '#6fd07a'; g.beginPath(); g.arc(64, 46, 28, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(64, 26); g.lineTo(80, 46); g.lineTo(70, 46); g.lineTo(70, 64); g.lineTo(58, 64); g.lineTo(58, 46); g.lineTo(48, 46); g.fill(); },
+    marmotte(g) { g.fillStyle = '#b98352'; g.beginPath(); g.ellipse(64, 72, 28, 32, 0, 0, 7); g.arc(46, 42, 9, 0, 7); g.arc(82, 42, 9, 0, 7); g.fill(); g.fillStyle = '#24120B'; g.fillRect(50, 54, 8, 9); g.fillRect(70, 54, 8, 9); g.fillStyle = '#fff'; g.fillRect(57, 74, 14, 12); },
+    ronces: g => mot(g, '−8'), sentier: g => mot(g, '!', 86, '#ffe27a'), secret(g) { icone.observatoire(g); }
+  });
+  const PAST = { or: ['#F2C46B', '#24120B', '+' + M.OR], vent: ['#C8382C', '#fff', '−' + M.VENT], surprise: ['#7E4BC4', '#fff', '?'] }, FONDS = { epicerie: '#7c211a', gobelins: '#1f5a3a', hall: '#7c211a', cour: '#4a7fb8', observatoire: '#2b1d5a', invest: '#7a3a14', bout: '#7c211a', ruse: '#1f5a3a', luge: '#3a6aa8', tante: '#6a3a6a', tunnel: '#5a1f1f', sort: '#4a2486', voleur: '#8a7a2a', halte: '#1f6a45', loco: '#7c211a', ponton: '#1b2c6e', arbre: '#1f5a3a', marmotte: '#5a3416', ronces: '#8c1f30', sentier: '#1f4a5a', secret: '#2b1d5a' }, pasts = {};
   const pastille = k => pasts[k] ??= mat('#fff', { map: toile(128, 128, (g, w, h, t) => {
     const p = PAST[k]; g.fillStyle = '#24120B'; g.fillRect(0, 0, w, h); g.fillStyle = p?.[0] || FONDS[k] || '#1b2c6e'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = p ? '#ffffff88' : '#F2C46B'; g.lineWidth = 6; g.stroke();
     if (p) { g.fillStyle = p[1]; g.font = `800 78px ${POLICE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p[2], 64, 70); } else if (icone[k]) icone[k](g); else image(`i-${k}.png`, i => { g.imageSmoothingEnabled = false; g.drawImage(i, 24, 24, 80, 80); t.needsUpdate = true; });
   }, true) });
   const DESSUS = new T.CircleGeometry(.31, 28).rotateX(-PI / 2), TOUR = new T.CylinderGeometry(.33, .36, .07, 28), portesM = {}; const YD = .115;
-  const pose4 = (m, l, y) => { l.forEach((c, i) => { O3.position.copy(ici(c)); O3.position.y = y; O3.rotation.set(0, 0, 0); O3.updateMatrix(); m.setMatrixAt(i, O3.matrix); }); sc.add(m); return m; };
-  { const de = k => M.CASES.flatMap((x, c) => x.type === k ? [c] : []); ['or', 'vent', 'surprise'].forEach(k => { const l = de(k); pose4(new T.InstancedMesh(DESSUS, pastille(k), l.length), l, YD).receiveShadow = true; }); const j = pose4(new T.InstancedMesh(TOUR, mat('#3a2a20'), M.CASES.length), M.CASES.map((_, c) => c), YD - .037); j.receiveShadow = true;
+  const pose4 = (m, l, y) => { l.forEach((c, i) => { O3.position.copy(ici(c)); O3.position.y += y; O3.rotation.set(0, 0, 0); O3.updateMatrix(); m.setMatrixAt(i, O3.matrix); }); sc.add(m); return m; };
+  const PIEDS = PL ? PL.type ? [] : CASES.flatMap((x, c) => ['eau', 'tourbillon'].includes(x.type) ? [] : [c]) : CASES.map((_, c) => c);
+  { const de = k => CASES.flatMap((x, c) => x.type === k ? [c] : []); (PL ? PL.type ? [] : [...new Set(CASES.map(x => x.type))].filter(k => !['eau', 'tourbillon'].includes(k)) : ['or', 'vent', 'surprise']).forEach(k => { const l = de(k); pose4(new T.InstancedMesh(DESSUS, pastille(k), l.length), l, YD).receiveShadow = true; }); const j = pose4(new T.InstancedMesh(TOUR, mat('#3a2a20'), Math.max(1, PIEDS.length)), PIEDS, YD - .037); j.receiveShadow = true; if (!PIEDS.length) j.visible = false;
     de('porte').forEach(c => { const m = new T.Mesh(DESSUS, pastille('salle')); m.scale.setScalar(1.3); m.position.copy(ici(c)); m.position.y = YD + .004; m.receiveShadow = true; sc.add(m); portesM[c] = m; }); }
 
   /* ----- Salles meublées : 5 cases sur 4. Le repère local est le centre du chemin ; x de -2,5 à 2,5, z de -2,5 à 1,5 ----- */
@@ -148,7 +166,7 @@ const Table3D = { make(el, { M, touche }) {
   const salles = {}, billes = [];
   const enseigne = k => { const nom = Langue.tr(M.SALLES[k].nom), cours = M.SALLES[k].jeux, vend = M.SALLES[k].vend; return toile(640, 128, g => { g.font = `800 66px ${POLICE}`; const l = Math.min(620, g.measureText(nom).width + 60), x = 320 - l / 2; g.fillStyle = '#24120B'; g.fillRect(x - 4, 14, l + 8, 100); g.fillStyle = cours ? '#F2C46B' : vend ? '#C8382C' : '#142052'; g.fillRect(x + 4, 22, l - 8, 84); g.strokeStyle = '#fff0c8'; g.lineWidth = 4; g.strokeRect(x + 9, 27, l - 18, 74); g.fillStyle = cours ? '#24120B' : '#fff4dc'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(nom, 320, 68, 580); }, true); };
   function figurine(n, h = 1) { const g = new T.Group(), m = new T.Mesh(new T.PlaneGeometry(1, 1).translate(0, .5, 0), new T.MeshBasicMaterial({ transparent: true, alphaTest: .4, side: T.DoubleSide, visible: false })); m.castShadow = true; g.add(m); image(`${n}.webp`, i => { const c = toile(i.width, i.height, x => x.drawImage(i, 0, 0), true); m.material.map = c; m.material.visible = true; m.material.needsUpdate = true; m.scale.set(h * i.width / i.height, h, 1); }); billes.push(g); return g; }
-  Object.keys(M.SALLES).forEach(k => {
+  if (!PL) Object.keys(M.SALLES).forEach(k => {
     const D = DECO[k], g = new T.Group(), A = chantier(), U = chantier(), F = chantier(), H = '#efe4d2'; D.f(U, F);
     const s = new T.Mesh(new T.PlaneGeometry(4.9, 3.9).rotateX(-PI / 2), mat('#fff', { map: solS(D.sol, D.orne) })); s.position.set(0, .06, -.5); s.receiveShadow = true; U.b(4.9, .22, 3.9, 0, -.24, -.5, '#3a2a20');
     // Murs : hauts au nord, à mi-hauteur sur les côtés, bas au sud pour ne rien cacher
@@ -158,28 +176,32 @@ const Table3D = { make(el, { M, touche }) {
     const u = U.fin(UNI), f = F.fin(FEU, false); u.position.y = f.position.y = .06; g.add(s, A.fin(PIERRE), u, f, p, n); sc.add(g); salles[k] = { g, p, n, vole: D.vole };
   });
   Langue.change(() => Object.keys(salles).forEach(k => { const m = salles[k].n.material; m.map.dispose(); m.map = enseigne(k); m.needsUpdate = true; frais = true; }));
-  const lieu = k => new T.Vector3(M.PLACES[k].c - DX, 0, M.PLACES[k].r - DZ), portes = l => Object.entries(portesM).forEach(([c, m]) => { m.material = pastille(l[M.CASES[c].place]); });
+  const lieu = k => new T.Vector3(M.PLACES[k].c - DX, 0, M.PLACES[k].r - DZ), portes = l => Object.entries(portesM).forEach(([c, m]) => { m.material = pastille(l[CASES[c].place]); });
   function poserSalles(l) { l.forEach((k, i) => { salles[k].g.position.copy(lieu(i)); salles[k].g.rotation.y = 0; }); portes(l); }
   async function bougerSalles(l) { suivi = -1; const a = l.map(k => salles[k].g.position.clone()); await anim(2300, t => { const e = doux(t); l.forEach((k, i) => { const b = lieu(i), g = salles[k].g; if (a[i].distanceTo(b) < .1) return; g.position.lerpVectors(a[i], b, e); g.position.y = Math.sin(t * PI) * (i % 2 ? 1.9 : 3); g.rotation.y = Math.sin(t * PI) * .5 * (i % 2 ? 1 : -1); }); }); poserSalles(l); }
 
   /* ----- Neige qui tombe ----- */
-  const flocons = calme ? null : (() => { const n = 320, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = (hasard() - .5) * 32; a[i * 3 + 1] = hasard() * 8; a[i * 3 + 2] = (hasard() - .5) * 26; } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(a, 3)); const p = new T.Points(g, new T.PointsMaterial({ color: '#fff', size: .055, transparent: true, opacity: .75, depthWrite: false })); p.frustumCulled = false; sc.add(p); return p; })();
+  const flocons = calme ? null : (() => { const n = 320, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = (hasard() - .5) * (PL ? COLS + 12 : 32); a[i * 3 + 1] = hasard() * 8; a[i * 3 + 2] = (hasard() - .5) * 26; } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(a, 3)); const p = new T.Points(g, new T.PointsMaterial({ color: M.plateau === 'foret' ? '#ffe27a' : '#fff', size: M.plateau === 'foret' ? .08 : .055, transparent: true, opacity: .75, depthWrite: false })); p.frustumCulled = false; sc.add(p); return p; })();
 
   /* ----- Gloria : les plantes posées dans les couloirs ----- */
-  let plantes = []; const poserPieges = l => { plantes.forEach(p => { sc.remove(p); billes.splice(billes.indexOf(p), 1); }); plantes = l.map(({ c, p }) => { const g = figurine('o-gloria', .8), s = new T.Mesh(new T.CylinderGeometry(.2, .22, .05, 20), mat(M.MAISONS[p].col)); g.add(s); g.position.copy(ici(c)); g.position.y = .12; g.position.z -= .1; sc.add(g); return g; }); };
+  let plantes = []; const poserPieges = l => { plantes.forEach(p => { sc.remove(p); billes.splice(billes.indexOf(p), 1); }); plantes = l.map(({ c, p }) => { const g = figurine('o-gloria', .8), s = new T.Mesh(new T.CylinderGeometry(.2, .22, .05, 20), mat(M.MAISONS[p].col)); g.add(s); g.position.copy(ici(c)); g.position.y += .12; g.position.z -= .1; sc.add(g); return g; }); };
 
   /* ----- Sacs surprise : un cadeau qui flotte au-dessus de sa case ----- */
   const cadeaux = Array.from({ length: 6 }, (_, i) => { const g = new T.Group(), U = chantier(); U.b(.3, .26, .3, 0, -.13, 0, ['#7E4BC4', '#35B36B', '#4C8DF6'][i % 3]); U.b(.32, .05, .32, 0, .09, 0, '#F2C46B'); U.b(.07, .27, .32, 0, -.13, 0, '#F2C46B'); U.b(.32, .27, .07, 0, -.13, 0, '#F2C46B'); U.s(.07, -.07, .19, 0, '#F2C46B', 6); U.s(.07, .07, .19, 0, '#F2C46B', 6); const h = new T.Sprite(new T.SpriteMaterial({ map: lueur, blending: T.AdditiveBlending, depthWrite: false, opacity: .55 })); h.scale.setScalar(1); g.add(U.fin(UNI), h); g.visible = false; g.userData.c = -1; sc.add(g); return g; });
-  const poserSacs = l => cadeaux.forEach((g, i) => { g.visible = l[i] != null; if (g.visible) { g.userData.c = l[i]; g.position.copy(ici(l[i])); g.position.y = .62; } });
+  const poserSacs = l => cadeaux.forEach((g, i) => { g.visible = l[i] != null; if (g.visible) { g.userData.c = l[i]; g.position.copy(ici(l[i])); g.userData.y = g.position.y; g.position.y += .62; } });
 
   /* ----- Repères de choix ----- */
   const cadreG = (() => { const s = new T.Shape(), a = .48, b = .39; s.moveTo(-a, -a); s.lineTo(a, -a); s.lineTo(a, a); s.lineTo(-a, a); s.closePath(); const h = new T.Path(); h.moveTo(-b, -b); h.lineTo(-b, b); h.lineTo(b, b); h.lineTo(b, -b); h.closePath(); s.holes.push(h); return new T.ShapeGeometry(s).rotateX(-PI / 2); })();
   const reperes = ['A', 'B', 'C', 'D'].map(l => { const m = new T.Mesh(cadreG, new T.MeshBasicMaterial({ color: '#7fe3ff', transparent: true, depthWrite: false })); m.visible = false; m.renderOrder = 3; const s = new T.Sprite(new T.SpriteMaterial({ map: toile(128, 128, g => { g.fillStyle = '#24120B'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.fillStyle = '#7fe3ff'; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill(); g.fillStyle = '#0d1538'; g.font = `800 92px ${POLICE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, 64, 71); }, true), depthTest: false })); s.scale.setScalar(.62); s.position.y = .75; s.renderOrder = 6; m.add(s); sc.add(m); return m; });
-  let large2 = false; const choix = (l = []) => reperes.forEach((m, i) => { m.visible = !!l[i]; if (l[i]) { m.position.copy(ici(l[i].c)); m.position.y = .15; } large2 = l.length > 0; });
+  let large2 = false; const choix = (l = []) => reperes.forEach((m, i) => { m.visible = !!l[i]; if (l[i]) { m.position.copy(ici(l[i].c)); m.position.y += .15; } large2 = l.length > 0; });
+
+  // Les cases à portée du dé, sur le lac
+  const porteeM = new T.InstancedMesh(new T.CircleGeometry(.4, 24).rotateX(-PI / 2), new T.MeshBasicMaterial({ color: '#7fe3ff', transparent: true, opacity: .4, depthWrite: false }), Math.max(1, CASES.length)); porteeM.count = 0; porteeM.renderOrder = 2; porteeM.frustumCulled = false; sc.add(porteeM);
+  const portee = (l = []) => { l.forEach((c, i) => { O3.position.copy(ici(c)); O3.position.y += .14; O3.rotation.set(0, 0, 0); O3.updateMatrix(); porteeM.setMatrixAt(i, O3.matrix); }); porteeM.count = l.length; porteeM.instanceMatrix.needsUpdate = true; loinCap = l.length > 0; }; let loinCap = false;
 
   /* ----- Étoile ----- */
-  const etoile = new T.Group(); { const s = new T.Shape(); for (let i = 0; i < 10; i++) { const a = i * PI / 5, r = i % 2 ? .15 : .34; s[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); } s.closePath(); const m = new T.Mesh(new T.ExtrudeGeometry(s, { depth: .09, bevelEnabled: true, bevelSize: .025, bevelThickness: .03, bevelSegments: 2 }).translate(0, 0, -.045), mat('#ffd34d', { emissive: '#a86a00' })); m.castShadow = true; const h = new T.Sprite(new T.SpriteMaterial({ map: lueur, blending: T.AdditiveBlending, depthWrite: false, opacity: .8 })); h.scale.setScalar(1.7); m.scale.setScalar(1.3); const l = new T.PointLight('#ffd060', 7, 5, 1.5), ray = new T.Mesh(new T.CylinderGeometry(.34, .12, 5, 20, 1, true).translate(0, 1.6, 0), new T.MeshBasicMaterial({ color: '#ffd060', transparent: true, opacity: .16, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending })); etoile.add(m, h, l, ray); etoile.userData = { m, h }; sc.add(etoile); }
-  let etC = 0; const etY = 1.15, ouEtoile = c => { const v = ici(c); v.y = etY; return v; };
+  const faitEtoile = () => { const etoile = new T.Group(); { const s = new T.Shape(); for (let i = 0; i < 10; i++) { const a = i * PI / 5, r = i % 2 ? .15 : .34; s[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); } s.closePath(); const m = new T.Mesh(new T.ExtrudeGeometry(s, { depth: .09, bevelEnabled: true, bevelSize: .025, bevelThickness: .03, bevelSegments: 2 }).translate(0, 0, -.045), mat('#ffd34d', { emissive: '#a86a00' })); m.castShadow = true; const h = new T.Sprite(new T.SpriteMaterial({ map: lueur, blending: T.AdditiveBlending, depthWrite: false, opacity: .8 })); h.scale.setScalar(1.7); m.scale.setScalar(1.3); const l = new T.PointLight('#ffd060', 7, 5, 1.5), ray = new T.Mesh(new T.CylinderGeometry(.34, .12, 5, 20, 1, true).translate(0, 1.6, 0), new T.MeshBasicMaterial({ color: '#ffd060', transparent: true, opacity: .16, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending })); etoile.add(m, h, l, ray); etoile.userData = { m, h }; sc.add(etoile); } return etoile; }, etoile = faitEtoile(); etoile.visible = !PL || !!PL.niv || !!PL.fixe;
+  let etC = 0; const etY = 1.15, ouEtoile = c => { const v = ici(c); v.y += etY; return v; };
   function poserEtoile(c) { etC = c; etoile.position.copy(ouEtoile(c)); }
   async function volerEtoile(c) { const a = etoile.position.clone(), b = ouEtoile(c); etC = c; await anim(1300, t => { const e = doux(t); etoile.position.lerpVectors(a, b, e); etoile.position.y += Math.sin(t * PI) * 3; }); eclats(b, '#ffe6a0'); }
 
@@ -189,12 +211,12 @@ const Table3D = { make(el, { M, touche }) {
   const PP = new T.PlaneGeometry(1.44, 1.2).translate(0, .6, 0);
   function pions(j) {
     P.forEach(p => { sc.remove(p.g); p.t.dispose(); });
-    P = j.map(q => { const g = new T.Group(), t = planche(q.perso), col = M.MAISONS[q.maison].col, s = new T.Mesh(new T.CylinderGeometry(.27, .3, .1, 36), mat(col)), b = new T.Mesh(new T.CylinderGeometry(.305, .32, .045, 36), mat('#F2C46B')), v = new T.Mesh(PP, new T.MeshBasicMaterial({ map: t, alphaTest: .45, side: T.DoubleSide })); t.repeat.x = .25; s.position.y = .07; b.position.y = .02; v.position.y = .1; g.add(b, s, v); g.traverse(o => { o.castShadow = true; }); sc.add(g); return { g, v, t, pos: q.pos, dir: null, pose: 0, b: null }; });
+    P = j.map(q => { const g = new T.Group(), t = planche(q.perso), col = M.MAISONS[q.maison].col, s = new T.Mesh(new T.CylinderGeometry(.27, .3, .1, 36), mat(col)), b = new T.Mesh(new T.CylinderGeometry(.305, .32, .045, 36), mat('#F2C46B')), v = new T.Mesh(PP, new T.MeshBasicMaterial({ map: t, alphaTest: .45, side: T.DoubleSide })); t.repeat.x = .25; s.position.y = .07; b.position.y = .02; v.position.y = .1; g.add(b, s, v); if (M.plateau === 'lac') g.add(Mondes.bateau(outils, col)); g.traverse(o => { o.castShadow = true; }); sc.add(g); return { g, v, t, pos: q.pos, dir: null, pose: 0, b: null }; });
     placer(j.map(q => q.pos), true);
   }
-  const place = i => { const p = P[i], l = P.map((_, k) => k).filter(k => P[k].pos === p.pos), v = ici(p.pos), n = l.length, k = l.indexOf(i); v.y = .13; if (n > 1) { v.x += (k - (n - 1) / 2) * (n > 2 ? .3 : .42); v.z += (k % 2 ? .16 : -.12); } return v; };
+  const place = i => { const p = P[i], l = P.map((_, k) => k).filter(k => P[k].pos === p.pos), v = ici(p.pos), n = l.length, k = l.indexOf(i); v.y += .13; if (n > 1 && M.plateau === 'lac') { v.x += (k % 2 ? .46 : -.46); v.z += k > 1 ? .3 : -.3; } else if (n > 1) { v.x += (k - (n - 1) / 2) * (n > 2 ? .3 : .42); v.z += (k % 2 ? .16 : -.12); } return v; };
   function placer(l, direct) { l.forEach((c, i) => { P[i].pos = c; }); P.forEach((p, i) => { p.b = place(i); if (direct) p.g.position.copy(p.b); }); }
-  function pas(i, c, ms = 330) { const p = P[i]; const a = p.g.position.clone(), b = ici(c); b.y = .13; p.pos = c; p.dir = [b.x - a.x, b.z - a.z]; P.forEach((q, k) => { q.b = place(k); }); p.pas = 1; return anim(ms, t => { p.g.position.lerpVectors(a, b, t); p.g.position.y = .13 + Math.sin(t * PI) * .36; }).then(() => { p.pas = 0; }); }
+  function pas(i, c, ms = 330) { const p = P[i]; const a = p.g.position.clone(), b = ici(c), saut = Math.abs(b.y + .13 - a.y) > .6 ? .9 : M.plateau === 'lac' ? .04 : .36; b.y += .13; p.pos = c; p.dir = [b.x - a.x, b.z - a.z]; P.forEach((q, k) => { q.b = place(k); }); p.pas = 1; return anim(ms, t => { p.g.position.lerpVectors(a, b, t); p.g.position.y += Math.sin(t * PI) * saut; }).then(() => { p.pas = 0; }); }
   async function vole(l) { const A = l.map(e => P[e.p].g.position.clone()); l.forEach(e => { P[e.p].pos = e.c; P[e.p].pas = 1; }); P.forEach((q, k) => { q.b = place(k); }); suivi = -1; await anim(1400, t => { const e = doux(t); l.forEach((x, i) => { const p = P[x.p]; p.g.position.lerpVectors(A[i], p.b, e); p.g.position.y += Math.sin(t * PI) * (2.2 + i * .7); p.g.rotation.y = t * PI * 4; }); }); l.forEach(x => { P[x.p].g.rotation.y = c.y; P[x.p].pas = 0; }); }
 
   /* ----- Dés ----- */
@@ -208,17 +230,17 @@ const Table3D = { make(el, { M, touche }) {
   /* ----- Effets ----- */
   const grains = [], grainT = toile(16, 16, g => { g.fillStyle = '#fff'; g.fillRect(4, 4, 8, 8); });
   function eclats(v, col = '#ffe6a0', n = 22) { if (calme) return; for (let i = 0; i < n; i++) { const a = i / n * 2 * PI, s = new T.Sprite(new T.SpriteMaterial({ map: grainT, color: col, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); s.position.copy(v); s.scale.setScalar(.13); sc.add(s); grains.push({ s, v: [Math.cos(a) * 1.5, 1.4 + (i % 3) * .5, Math.sin(a) * 1.5], t: 0 }); } }
-  const eclatPion = (i, col) => { const v = P[i].g.position.clone(); v.y = .8; eclats(v, col); };
+  const eclatPion = (i, col) => { const v = P[i].g.position.clone(); v.y += .67; eclats(v, col); };
 
   /* ----- Caméra ----- */
   // `mode` : suivre le pion, ou tout le plateau. `off` : ce que la main ajoute (rotation, inclinaison, zoom, glissement).
   const c = { v: new T.Vector3(), e: 1, d: 24, y: 0 }, off = { y: 0, e: 0, z: 1, x: 0, p: 0 }; let suivi = -1, mode = 'suivi', W = 1, H = 1, mg = [0, 0, 0, 0], frais = true;
-  const BX = M.COLS / 2 + .55, BZ = M.LIGNES / 2 + .55, coins = [-BX, BX].flatMap(x => [-BZ, BZ].map(z => new T.Vector3(x, 0, z))), borne = (x, a, b) => Math.min(b, Math.max(a, x));
+  const BX = COLS / 2 + (PL?.bord ?? .55), BZ = LIGNES / 2 + (PL?.bord ?? .55), coins = [-BX, BX].flatMap(x => [-BZ, BZ].map(z => new T.Vector3(x, 0, z))), borne = (x, a, b) => Math.min(b, Math.max(a, x));
   const place2 = () => [Math.max(.2, (W - mg[0] - mg[1]) / W), Math.max(.2, (H - mg[2] - mg[3]) / H), Math.tan(cam.fov * PI / 360), W / H];
   function recul(e, y) { const [lx, ly, tn, asp] = place2(), se = Math.sin(e), ce = Math.cos(e), sy = Math.sin(y), cy = Math.cos(y); let d = 4; for (const k of coins) { const f = k.x * sy + k.z * cy, p = f * ce, u = f * se, r = k.x * cy - k.z * sy; d = Math.max(d, p + Math.abs(r) / (tn * asp * lx), p + Math.abs(u) / (tn * ly)); } return d; }
   function camera(dt) {
-    const [lx, ly, tn, asp] = place2(), pres = suivi >= 0 && P[suivi] && mode === 'suivi', large = W * lx > H * ly * 1.35, v = new T.Vector3(0, 0, .1); let e, d; const y = off.y;
-    if (pres) { v.copy(P[suivi].g.position); v.y = .5; e = borne(.86 + off.e, .2, 1.52); d = Math.max(2.8 / (tn * ly), 3.4 / (tn * asp * lx)) * (large2 ? 1.18 : 1); } else { e = borne((large ? .98 : 1.2) + off.e, .2, 1.52); d = recul(e, y) * 1.01; }
+    const [lx, ly, tn, asp] = place2(), pres = suivi >= 0 && P[suivi] && mode === 'suivi' && !loinCap, large = W * lx > H * ly * 1.35, v = new T.Vector3(0, 0, .1); let e, d; const y = off.y;
+    if (pres) { v.copy(P[suivi].g.position); if (PL) v.y += .37; else v.y = .5; e = borne(.86 + off.e, .2, 1.52); d = Math.max(2.8 / (tn * ly), 3.4 / (tn * asp * lx)) * (large2 ? 1.18 : 1); } else { if (PL) v.y = M.plateau === 'foret' ? 1.5 : .6; e = borne((large ? .98 : 1.2) + off.e, .2, 1.52); d = recul(e, y) * 1.01; }
     v.x = borne(v.x + off.x, -BX, BX); v.z = borne(v.z + off.p, -BZ, BZ); d *= off.z;
     const s = calme || frais ? 1 : 1 - Math.exp(-dt * 3.4), s2 = calme || frais ? 1 : 1 - Math.exp(-dt * 10); frais = false; c.e += (e - c.e) * s2; c.y += (y - c.y) * s2; c.d += (d - c.d) * s; c.v.lerp(v, s);
     cam.position.set(Math.sin(c.y) * Math.cos(c.e), Math.sin(c.e), Math.cos(c.y) * Math.cos(c.e)).multiplyScalar(c.d).add(c.v); cam.lookAt(c.v); cam.setViewOffset(W, H, (mg[1] - mg[0]) / 2, (mg[3] - mg[2]) / 2, W, H); cam.updateMatrixWorld();
@@ -235,10 +257,14 @@ const Table3D = { make(el, { M, touche }) {
   { const cv = R.domElement, ptr = new Map(); let bouge = 0, pin = null; cv.style.touchAction = 'none'; cv.oncontextmenu = e => e.preventDefault();
     cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); if (!ptr.size) bouge = 0; ptr.set(e.pointerId, [e.clientX, e.clientY]); pin = null; };
     cv.onpointermove = e => { const o = ptr.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; bouge += Math.abs(dx) + Math.abs(dy); ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) { if (bouge > 8) e.buttons & 2 || e.shiftKey ? commandes.glisse(dx, dy) : commandes.tourne(dx * .006, dy * .004); return; } const [a, b] = [...ptr.values()], q = [Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (pin) { commandes.zoom(pin[0] / Math.max(1, q[0])); commandes.glisse(q[1] - pin[1], q[2] - pin[2]); } pin = q; };
-    cv.onpointerup = cv.onpointercancel = e => { const seul = ptr.size === 1; ptr.delete(e.pointerId); pin = null; if (!seul || bouge > 8 || e.type === 'pointercancel') return; const b = cv.getBoundingClientRect(), r = new T.Raycaster(); r.setFromCamera(new T.Vector2((e.clientX - b.left) / W * 2 - 1, 1 - (e.clientY - b.top) / H * 2), cam); const p = r.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -.11), new T.Vector3()); if (!p) return; const x = p.x + DX, z = p.z + DZ, k = M.CASES.findIndex(q => q.r === Math.round(z) && q.c === Math.round(x)); touche?.(k >= 0 ? { c: k } : { place: M.PLACES.findIndex(q => Math.abs(q.r - .5 - z) < 2 && Math.abs(q.c - x) < 2.5) }); };
+    cv.onpointerup = cv.onpointercancel = e => { const seul = ptr.size === 1; ptr.delete(e.pointerId); pin = null; if (!seul || bouge > 8 || e.type === 'pointercancel') return; const b = cv.getBoundingClientRect(), r = new T.Raycaster(); r.setFromCamera(new T.Vector2((e.clientX - b.left) / W * 2 - 1, 1 - (e.clientY - b.top) / H * 2), cam); const p = r.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -.11), new T.Vector3()); if (PL) { const u = new T.Vector3(); let m = null; CASES.forEach((_, i) => { u.copy(ici(i)); u.y += .15; u.project(cam); const q = Math.hypot((u.x + 1) / 2 * W - (e.clientX - b.left), (1 - u.y) / 2 * H - (e.clientY - b.top)); if (!m || q < m.q) m = { q, i }; }); touche?.(m && m.q < Math.max(26, 700 / c.d) ? { c: m.i } : {}); return; } if (!p) return; const x = p.x + DX, z = p.z + DZ, k = CASES.findIndex(q => q.r === Math.round(z) && q.c === Math.round(x)); touche?.(k >= 0 ? { c: k } : { place: M.PLACES.findIndex(q => Math.abs(q.r - .5 - z) < 2 && Math.abs(q.c - x) < 2.5) }); };
     cv.addEventListener('wheel', e => { e.preventDefault(); if (e.ctrlKey || !e.shiftKey) commandes.zoom(Math.exp(e.deltaY * (e.ctrlKey ? .008 : .0012))); else commandes.tourne(e.deltaX * .004 + e.deltaY * .004); }, { passive: false });
   }
   const taille = () => { W = el.clientWidth; H = el.clientHeight; if (!W || !H) return; R.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); frais = true; }; new ResizeObserver(taille).observe(el); taille();
+
+  /* ----- Le décor des autres plateaux (mondes.js) ----- */
+  const outils = { T, sc, M, PL, CASES, VOISIN, COLS, LIGNES, DX, DZ, PI, chantier, mat, toile, image, figurine, ici, PIERRE, UNI, FEU, lueur, anim, doux, hasard, pastille, faitEtoile, calme, POLICE, DESSUS, TOUR, YD, eclats, boite, frais() { frais = true; } };
+  const monde = PL ? Mondes[M.plateau](outils) : null;
 
   /* ----- Boucle ----- */
   let av = performance.now(), lent = 0, nb = 0; const w = new T.Vector3();
@@ -249,21 +275,22 @@ const Table3D = { make(el, { M, touche }) {
     P.forEach((p, i) => {
       if (!p.pas) { p.g.position.lerp(w.copy(p.b), calme ? 1 : 1 - Math.exp(-dt * 6)); }
       let n = p.pose; if (!n && p.pas && p.dir && p.dir[1] < -.3) n = 1; p.t.offset.x = n * .25; p.v.rotation.x = -Math.max(0, c.e - .55) * .8; if (!p.pas || Math.abs(p.g.rotation.y - c.y) < 1) p.g.rotation.y = c.y;
-      if (i === actif) { anneau.position.set(p.g.position.x, .155, p.g.position.z); anneau.scale.setScalar(1 + Math.sin(t * .005) * .08); }
+      if (i === actif) { anneau.position.set(p.g.position.x, p.b.y + .025, p.g.position.z); anneau.scale.setScalar(1 + Math.sin(t * .005) * .08); }
     });
     anneau.visible = actif >= 0 && !!P[actif]; if (!calme) { etoile.userData.m.rotation.y = t * .0018; etoile.userData.m.position.y = Math.sin(t * .0025) * .07; }
     const occ = P.some(p => p.pos === etC); etoile.userData.m.position.y += occ ? .45 : 0;
     reperes.forEach(m => { m.material.opacity = .65 + Math.sin(t * .008) * .35; });
     flammes.forEach(f => { const k = calme ? 1 : .95 + Math.sin(t * .011 + f.userData.i * 2) * .07 + Math.sin(t * .023 + f.userData.i) * .05; f.scale.set(k * 1.3, k * 1.6, 1); });
-    cadeaux.forEach((g, i) => { if (g.visible && !calme) { g.rotation.y = t * .0013 + i; g.position.y = .66 + Math.sin(t * .0022 + i * 2) * .07; } });
+    cadeaux.forEach((g, i) => { if (g.visible && !calme) { g.rotation.y = t * .0013 + i; g.position.y = g.userData.y + .66 + Math.sin(t * .0022 + i * 2) * .07; } });
     billes.forEach(g => { g.rotation.y = c.y - (g.parent === sc ? 0 : g.parent.rotation.y); g.children[0].rotation.x = -Math.max(0, c.e - .6) * .7; });
     if (!calme) { feuM.size = .6 + Math.sin(t * .012) * .035 + Math.sin(t * .031) * .03; for (const k in salles) if (salles[k].vole) salles[k].p.position.y = .3 + Math.sin(t * .002) * .1; const a = flocons.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) - dt * (.35 + (i % 5) * .07); if (y < 0) y = 8; a.setY(i, y); a.setX(i, a.getX(i) + Math.sin(t * .001 + i) * dt * .12); } a.needsUpdate = true; }
     for (let i = grains.length - 1; i >= 0; i--) { const g = grains[i]; g.t += dt / .9; if (g.t >= 1) { sc.remove(g.s); g.s.material.dispose(); grains.splice(i, 1); continue; } g.s.position.x += g.v[0] * dt; g.s.position.y += (g.v[1] - g.t * 4) * dt; g.s.position.z += g.v[2] * dt; g.s.material.opacity = 1 - g.t; }
-    camera(dt); { const lx = (W - mg[0] - mg[1]) / W; devant.scale.setScalar(Math.min(.64, W / H * lx * .7)); } sc.fog.near = c.d + 9; sc.fog.far = c.d + 42; R.render(sc, cam);
+    monde?.boucle?.(t, dt, c.d > 16); camera(dt); { const lx = (W - mg[0] - mg[1]) / W; devant.scale.setScalar(Math.min(.64, W / H * lx * .7)); } sc.fog.near = c.d + 9; sc.fog.far = c.d + 42; R.render(sc, cam);
     // Appareil lent : moins de pixels, puis plus d'ombres
     if (++nb > 40) { lent = lent * .95 + ms * .05; if (nb > 160 && lent > 45) { nb = 0; lent = 0; if (pr > 1) { pr = 1; R.setPixelRatio(1); taille(); } else if (R.shadowMap.enabled) { sol.castShadow = false; R.shadowMap.enabled = false; } } }
   });
   return {
+    monde, portee, fin() { R.setAnimationLoop(null); sc.traverse(o => { o.geometry?.dispose(); [o.material].flat().forEach(m => { m?.map?.dispose(); m?.dispose?.(); }); }); R.dispose(); R.forceContextLoss(); R.domElement.remove(); },
     pions, placer, pas, vole, des, lance, choix, poserEtoile, volerEtoile, poserSalles, bougerSalles, poserPieges, poserSacs, commandes, eclat: eclatPion,
     actif(i) { actif = i; }, suivre(i) { suivi = i; }, pose(i, n) { if (P[i]) P[i].pose = n; },
     marges(g, d, h, b) { mg = [g, d, h, b]; },

@@ -2,7 +2,7 @@
 const Tele = (() => {
   const $ = s => document.querySelector(s), M = Moteur, { esc, sprite, plume } = Avatars, MA = M.MAISONS;
   const attends = ms => new Promise(r => setTimeout(r, ms));
-  let T3 = null, V = null, A = null, vivant = 0, acteur = -1, pot = 0, nuit = ''; // A : scores affichés pendant l'animation
+  let T3 = null, T3pl = '', V = null, A = null, vivant = 0, acteur = -1, pot = 0, nuit = ''; // A : scores affichés pendant l'animation
   const maj = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; return true; } };
   const J = p => V.j[p], coul = p => MA[J(p).maison].col, nom = p => J(p).nom, tete = p => `<div class="tete" style="--c:${coul(p)}">${sprite(J(p).perso)}</div>`;
   const carte21 = (c, i = 0) => { const e = M.ENSEIGNES[Math.floor(c / 13)], n = c % 13, f = n > 9 ? ['furrer2', 'dufaux0', 'meylan0'][n - 10] : ''; return `<div class="c21 ${f ? 'fig' : ''}" style="--e:${e.col};--i:${i}" title="${M.RANGS[n]}, ${e.nom}"><b>${n ? M.RANGS[n] : 'A'}<i>${e.s}</i></b>${f ? `<img src="img/prof-${f}.webp" alt="">` : `<span>${n ? e.s : '<u>' + e.s + '</u>'}</span>`}</div>`; };
@@ -23,16 +23,16 @@ const Tele = (() => {
   async function ouvrir(v) {
     vivant++; rendu = false; V = v; A = JSON.parse(JSON.stringify(v.j)); fermerCours(); $('#fin').hidden = true; $('#annonce').hidden = true; bandeau('');
     try { await Promise.all(['800 40px "Alegreya Sans"', '700 20px "Alegreya Sans"'].map(f => document.fonts.load(f))); } catch {}
-    if (!T3) T3 = Table3D.make($('#table'), { M, touche: x => toucher(x) }); $('#ecran').classList.toggle('sans3d', !T3);
-    T3?.marche(true); T3?.pions(v.j); T3?.poserSalles(v.salles); T3?.poserPieges(v.pieges); T3?.poserSacs(v.capsules); pot = v.pot; nuit = v.nuit; if (v.etoile >= 0) T3?.poserEtoile(v.etoile); T3?.choix(); T3?.des(false); scores(); marges(); peindre(v);
+    M.monte(v.plateau); if (T3 && T3pl !== M.plateau) { T3.fin(); T3 = null; } T3pl = M.plateau; if (!T3) T3 = Table3D.make($('#table'), { M, touche: x => toucher(x) }); $('#ecran').classList.toggle('sans3d', !T3);
+    T3?.marche(true); T3?.pions(v.j); if (!M.PL) T3?.poserSalles(v.salles); T3?.monde?.maj?.(v); T3?.portee(); T3?.poserPieges(v.pieges); T3?.poserSacs(v.capsules); pot = v.pot; nuit = v.nuit; if (v.etoile >= 0) T3?.poserEtoile(v.etoile); T3?.choix(); T3?.des(false); scores(); marges(); peindre(v);
   }
   function marges() { if (!T3) return; const h = $('#hud').getBoundingClientRect(), e = $('#ecran').getBoundingClientRect(), haut = h.width > e.width * .6; const m = $('#manette').getBoundingClientRect(), fl = $('#jeu').classList.contains('plein') && document.body.classList.contains('m-local') && m.width > 0, bas = fl && e.height > e.width; T3.marges(haut ? 4 : Math.max(0, h.right - e.left) + 4, fl && !bas ? e.right - m.left + 6 : 6, haut ? h.bottom - e.top : 8, bas ? e.bottom - m.top + 6 : 8); }
   addEventListener('resize', () => [0, 300].forEach(t => setTimeout(marges, t)));
   { const o = new ResizeObserver(() => requestAnimationFrame(marges)); ['#ecran', '#manette'].forEach(q => o.observe($(q))); }
   function scores() { $('#hud').hidden = !!V.mini;
     const rg = p => 1 + A.filter(q => q.et > A[p].et || (q.et === A[p].et && q.or > A[p].or)).length;
-    $('#tours').innerHTML = `<small>Tour</small> <b>${V.tour}</b><small> sur ${V.tours}</small><span title="Marmite des cuisines"><i class="marm"></i>${pot}</span>`; const nu = $('#nuit'); nu.hidden = !nuit; if (nuit) nu.innerHTML = `<b>${esc(M.NUITS[nuit].nom)}</b> ${esc(M.NUITS[nuit].txt)}`;
-    maj($('#plaques'), V.j.map((j, p) => `<div class="plaque ${acteur === p ? 'actif' : ''} ${j.abs ? 'absent' : ''}" data-p="${p}" style="--c:${coul(p)}">${tete(p)}<div class="qui"><b>${esc(j.nom)}</b><span class="val">${etoile}<em>${A[p].et}</em>${piece}<em>${A[p].or}</em></span></div><span class="rg r${rg(p)}">${rg(p)}<sup>${rg(p) === 1 ? 'er' : 'e'}</sup></span><div class="objs">${A[p].objets.map(o => `<i class="obj o-${o}" title="${M.OBJETS[o].nom}"></i>`).join('')}${V.j[p].colle ? '<i class="obj o-fondue colle" title="Dé englué : 1 à 4"></i>' : ''}</div></div>`).join(''));
+    $('#tours').innerHTML = `<small>Tour</small> <b>${V.tour}</b><small> sur ${V.tours}</small>${M.PL ? '' : `<span title="Marmite des cuisines"><i class="marm"></i>${pot}</span>`}`; const nu = $('#nuit'); nu.hidden = !nuit; if (nuit) nu.innerHTML = `<b>${esc(M.NUITS[nuit].nom)}</b> ${esc(M.NUITS[nuit].txt)}`;
+    maj($('#plaques'), V.j.map((j, p) => `<div class="plaque ${acteur === p ? 'actif' : ''} ${j.abs ? 'absent' : ''}" data-p="${p}" style="--c:${coul(p)}">${tete(p)}<div class="qui"><b>${esc(j.nom)}</b><span class="val">${etoile}<em>${A[p].et}</em>${piece}<em>${A[p].or}</em>${A[p].bord ? `<i class="bordI" title="Étoiles à bord, à mettre à l’abri">${A[p].bord}</i>` : ''}</span></div><span class="rg r${rg(p)}">${rg(p)}<sup>${rg(p) === 1 ? 'er' : 'e'}</sup></span><div class="objs">${A[p].objets.map(o => `<i class="obj o-${o}" title="${M.OBJETS[o].nom}"></i>`).join('')}${V.j[p].colle ? '<i class="obj o-fondue colle" title="Dé englué : 1 à 4"></i>' : ''}</div></div>`).join(''));
   }
   function gagne(p, n, court) {
     A[p].or += n; scores(); const f = document.createElement('b'), pl = document.querySelector(`.plaque[data-p="${p}"]`), e = $('#ecran').getBoundingClientRect(); f.className = n > 0 ? 'plus' : 'moins'; f.textContent = (n > 0 ? '+' : '−') + Math.abs(n);
@@ -43,15 +43,15 @@ const Tele = (() => {
   /* ---------- Événements du château ---------- */
   const E = {
     async manche(e) {
-      nuit = '';      scores(); T3?.choix(); T3?.suivre(-1); T3?.actif(-1); await annonce(`<div class="gros"><small>${e.dernier ? 'Dernier tour' : `Tour ${e.n} sur ${V.tours}`}</small>${e.dernier ? 'L’aube approche' : Recit.heure(e.n, V.tours)}</div>`, 1900, 'manche');
+      nuit = ''; T3?.monde?.geler?.(false); scores(); T3?.choix(); T3?.suivre(-1); T3?.actif(-1); await annonce(`<div class="gros"><small>${e.dernier ? 'Dernier tour' : `Tour ${e.n} sur ${V.tours}`}</small>${e.dernier ? 'L’aube approche' : Recit.heure(e.n, V.tours)}</div>`, 1900, 'manche');
       if (e.dernier) return pop(prof('grison', 3), 'La directrice', '« Le jour se lève. Une étoile qui n’est pas rapportée à temps reste au château. Dernier tour. »');
     },
-    async nuit(e) { nuit = e.k; const n = M.NUITS[e.k]; scores(); await pop(`<img class="prof" src="img/prof-${n.qui}.webp" alt="">`, n.nom, n.txt, { son: 'surprise', ms: 3600 }); },
+    async nuit(e) { nuit = e.k; T3?.monde?.geler?.(nuit === 'gel'); const n = M.NUITS[e.k]; scores(); await pop(`<img class="prof" src="img/prof-${n.qui}.webp" alt="">`, n.nom, n.txt, { son: 'surprise', ms: 3600 }); },
     async tour(e) { acteur = e.p; scores(); T3?.actif(e.p); T3?.suivre(e.p); T3?.pose(e.p, 0); T3?.des(true, 1, V.j[e.p].colle && V.p === e.p ? 4 : 10); Sons.joue('tour', J(e.p).maison); bandeau(`${tete(e.p)}<b>À ${esc(nom(e.p))} de jouer</b>`, coul(e.p)); await attends(650); },
     async de(e) { bandeau(''); if (T3) { if (!e.choisi) { Sons.joue('des'); await T3.lance(e.des); } else T3.des(false); } await annonce(`<div class="gros de">${e.des.length > 1 || e.plus ? `<small>${e.des.join(' + ')}${e.plus ? ` + ${e.plus} de Rivella` : ''}</small>` : ''}${e.total}</div>`, 750); T3?.des(false); },
     async pas(e) { T3?.choix(); T3?.des(false); Sons.joue('pas', e.reste); compteur(e.p, e.reste); T3?.suivre(e.p); await (T3?.pas(e.p, e.c) ?? attends(200)); if (!T3) plat(); if (!e.reste) compteur(); },
     async or(e) { gagne(e.p, e.n); await attends(['surprise', 'fantome', 'duel', 'gloria'].includes(e.motif) ? 250 : 550); },
-    async vent(e) { Sons.joue('vent'); bandeau(`${tete(e.p)}<b>Courant d’air !</b>`, coul(e.p)); await attends(500); },
+    async vent(e) { Sons.joue('vent'); bandeau(`${tete(e.p)}<b>${M.PL ? esc(M.PL.vent) : 'Courant d’air'} !</b>`, coul(e.p)); await attends(500); },
     async salle(e) {
       const s = M.SALLES[e.salle], q = nom(e.p), dit = t => bandeau(`${tete(e.p)}<b>${esc(t)}</b>`, coul(e.p)); Sons.joue(e.salle === 'toilettes' ? 'fantome' : 'entre');
       if (e.salle === 'toilettes') return pop('<img class="prof" src="img/prof-fantome0.webp" alt="">', s.nom, `Le fantôme veut bien voler pour ${q}. Des Batzen, ou même une étoile.`);
@@ -60,13 +60,13 @@ const Tele = (() => {
       dit(e.salle === 'trophees' ? 'Prime de la salle des trophées' : e.salle === 'infirmerie' ? `L’infirmière soigne ${q}` : e.salle === 'observatoire' ? 'Le télescope effraie l’étoile !' : e.salle === 'cour' ? `${q} ramasse de la neige` : e.salle === 'salle' ? 'Goûter à la Grande salle' : e.salle === 'biblio' ? `${q} fouille la bibliothèque` : s.jeux ? `${q} arrive en ${s.nom}` : `${q} devant : ${s.nom}`); await attends(550);
     },
     async inscrit(e) { Sons.joue('essai'); bandeau(`${tete(e.p)}<b>Cours possible : ${esc(M.matiere(e.salle))}</b>`, coul(e.p)); await attends(450); },
-    async boutique(e) { Sons.joue('entre'); bandeau(`${tete(e.p)}<b>${esc(M.SALLES[e.salle].nom)}</b>`, coul(e.p)); await attends(500); },
+    async boutique(e) { Sons.joue('entre'); bandeau(`${tete(e.p)}<b>${esc(M.comptoir(V, e.salle).nom)}</b>`, coul(e.p)); await attends(500); },
     async vitrine(e) { bandeau(`${tete(e.p)}<b>${e.plein ? 'Boutique : le sac est déjà plein' : 'Boutique : pas assez de Batzen'}</b>`, coul(e.p)); await attends(900); bandeau(''); },
     async achat(e) { A[e.p].objets.push(e.o); gagne(e.p, -e.prix, 1); etal(); const o = M.OBJETS[e.o]; await pop(`<i class="obj grand o-${e.o}"></i>`, o.nom, `${nom(e.p)} l’achète pour ${e.prix} Batzen.`, { son: 'or', ms: 1900, c: coul(e.p) }); },
     async train(e) { bandeau(''); await pop('<img class="prof" src="img/prof-gare0.webp" alt="">', 'En voiture !', `Direction : ${M.SALLES[e.salle].nom}.`, { son: 'entre', ms: 1700 }); },
     async pot(e) { pot = e.n; scores(); },
     async sacs(e) { T3?.poserSacs(e.l); await attends(250); },
-    async ramasse(e) { T3?.poserSacs(V.capsules); T3?.eclat(e.p, '#d8a8ff'); Sons.joue('surprise'); await attends(350); },
+    async ramasse(e) { T3?.poserSacs(V.wagons ? [] : V.capsules); T3?.eclat(e.p, '#d8a8ff'); Sons.joue('surprise'); await attends(350); },
     async plante(e) { T3?.poserPieges(V.pieges); Sons.joue('objet'); await attends(700); },
     async croque(e) { T3?.eclat(e.p, '#8df0a4'); await pop('<i class="obj grand o-gloria"></i>', 'Gloria a faim !', `La plante de ${nom(e.q)} attrape ${nom(e.p)}.`, { son: 'boum', c: coul(e.q), ms: 2300 }); T3?.poserPieges(V.pieges); },
     async bloque(e) { const l = A[e.p].objets; l.splice(l.indexOf('ricola'), 1); scores(); T3?.eclat(e.p, '#ffe26a'); await pop('<i class="obj grand o-ricola"></i>', 'Bien protégé !', `La Ricola de ${nom(e.p)} bloque le mauvais tour.`, { son: 'juste', c: coul(e.p), ms: 2400 }); },
@@ -90,23 +90,24 @@ const Tele = (() => {
     async mention(e) { T3?.suivre(-1); if (!rendu) { rendu = true; await pop(prof('fridolin'), 'Fridolin, très gêné', '« Euh… il m’en restait deux dans le bonnet. Donnez-les à qui le mérite, moi je file ! »', { son: 'fantome' }); } const m = M.MENTIONS[e.k]; e.q.forEach(p => { A[p].et++; T3?.pose(p, 2); T3?.eclat(p); }); scores(); await pop(prof('grison', 2), m.nom, `${m.txt} : ${e.q.map(nom).join(' et ')}. Une étoile de plus !`, { son: 'etoile', ms: 4600 }); },
     async fin(e) { finale(e.podium); }
   };
+  Object.assign(E, PlateauxUI.tele({ pop, annonce, bandeau, attends, tete, coul, nom, gagne, scores, prof, get T3() { return T3; }, get V() { return V; }, get A() { return A; } }));
   let premier = true, rendu = false;
   const compteur = (p, n) => { const f = $('#flotte'); let c = f.querySelector('.reste'); if (!n) return c?.remove(); if (!c) { c = document.createElement('b'); c.className = 'reste'; f.append(c); } c.textContent = n; const pos = () => { if (!c.isConnected || !T3) return; const [x, y] = T3.ecran(p); c.style.left = x + 'px'; c.style.top = y + 'px'; requestAnimationFrame(pos); }; if (!c.dataset.ok) { c.dataset.ok = 1; pos(); } };
   // Joue les événements, puis montre l'état final
   // Ce que vend la boutique, pour que toute la table voie
-  function etal(v) { const el = $('#etal'); el.hidden = !v; if (!v) { delete el.dataset.h; return; } const J1 = v.j[v.p]; maj(el, `<img class="prof" src="img/prof-${v.salle}0.webp" alt=""><div><h3>${esc(M.SALLES[v.salle].nom)}${v.nuit === 'soldes' ? ' <small>moitié prix</small>' : ''}</h3><ul>${v.options.map(({ o, prix }) => `<li class="${J1.or < prix ? 'cher' : ''}"><i class="obj o-${o}"></i><b>${esc(M.OBJETS[o].nom)}</b><em>${prix} ${piece}</em></li>`).join('')}</ul></div>`); }
+  function etal(v) { const el = $('#etal'); el.hidden = !v; if (!v) { delete el.dataset.h; return; } const J1 = v.j[v.p]; maj(el, `<img class="prof" src="img/prof-${M.comptoir(v, v.salle).img}0.webp" alt=""><div><h3>${esc(M.comptoir(v, v.salle).nom)}${v.nuit === 'soldes' ? ' <small>moitié prix</small>' : ''}</h3><ul>${v.options.map(({ o, prix }) => `<li class="${J1.or < prix ? 'cher' : ''}"><i class="obj o-${o}"></i><b>${esc(M.OBJETS[o].nom)}</b><em>${prix} ${piece}</em></li>`).join('')}</ul></div>`); }
   // Toucher le plateau : la case ou la salle s'explique. `choisir` rend true si le toucher était un choix de chemin.
   let choisir = () => false, tFiche;
   function toucher({ c, place }) {
-    if (!V || $('#cours').hidden === false) return; if (c != null && choisir(c)) return; const f = $('#fiche'), k = M.CASES[c], s = k?.type === 'porte' ? V.salles[k.place] : place >= 0 ? V.salles[place] : null, ici = c != null ? V.j.filter(j => j.pos === c).map(j => j.nom) : [];
-    const T = s ? [M.SALLES[s].nom, M.SALLES[s].txt] : c == null ? null : c === V.etoile ? ['L’étoile', `Passe dessus avec ${V.prixEt} Batzen pour l’acheter.`] : { or: ['Case dorée', `+${M.OR} Batzen si tu t’y arrêtes.`], vent: ['Courant d’air', `−${M.VENT} Batzen si tu t’y arrêtes. Ils tombent dans la marmite des cuisines.`], surprise: ['Surprise', 'Une carte au hasard, bonne ou mauvaise.'] }[k.type]; const g = V.pieges.find(x => x.c === c); if (T && V.capsules.includes(c)) T[1] += ' Un sac surprise flotte ici : passe dessus pour prendre un objet.';
+    if (!V || $('#cours').hidden === false) return; if (c != null && choisir(c)) return; const f = $('#fiche'), k = M.CASES[c], s = M.PL ? null : k?.type === 'porte' ? V.salles[k.place] : place >= 0 ? V.salles[place] : null, ici = c != null ? V.j.filter(j => j.pos === c).map(j => j.nom) : [];
+    let T = s ? [M.SALLES[s].nom, M.SALLES[s].txt] : c == null ? null : c === V.etoile ? ['L’étoile', `Passe dessus avec ${V.prixEt} Batzen pour l’acheter.`] : { or: ['Case dorée', `+${M.OR} Batzen si tu t’y arrêtes.`], vent: ['Courant d’air', `−${M.VENT} Batzen si tu t’y arrêtes. Ils tombent dans la marmite des cuisines.`], surprise: ['Surprise', 'Une carte au hasard, bonne ou mauvaise.'] }[k.type]; const Fp = M.PL && c != null && c !== V.etoile ? PlateauxUI.fiche(c, V) : null; if (Fp) { T = [...Fp]; } const g = V.pieges.find(x => x.c === c); if (T && V.capsules.includes(c)) T[1] += ' Un sac surprise flotte ici : passe dessus pour prendre un objet.';
     if (!T) { f.hidden = true; return; } f.innerHTML = `<b>${esc(T[0])}</b> ${esc(T[1])}${g ? ` <b>Attention :</b> Gloria, posée par ${esc(nom(g.p))}.` : ''}${ici.length ? ` <i>Ici : ${ici.map(esc).join(', ')}.</i>` : ''}`; f.hidden = false; clearTimeout(tFiche); tFiche = setTimeout(() => { f.hidden = true; }, 5500);
   }
   async function jouer(v, ev) {
-    const n = vivant; V = v; premier = v.tour === 1 && ev.some(e => e.t === 'manche' && e.n === 1);
+    const n = vivant; V = v; M.monte(v.plateau); premier = v.tour === 1 && ev.some(e => e.t === 'manche' && e.n === 1);
     if (ev.some(e => ['manche', 'mention', 'fin'].includes(e.t))) fermerCours();
     if (v.phase !== 'boutique') etal(); for (const e of ev) { if (n !== vivant) return; if (e.t === 'j') bruit(e); else if (E[e.t]) await E[e.t](e); }
-    if (n === vivant) { A = JSON.parse(JSON.stringify(v.j)); peindre(v); }
+    if (n === vivant) { A = JSON.parse(JSON.stringify(v.j)); M.monte(v.plateau); peindre(v); }
   }
 
   /* ---------- Cours : mini-jeux ---------- */
@@ -188,13 +189,13 @@ const Tele = (() => {
 
   /* ---------- État ---------- */
   function peindre(v) {
-    V = v; acteur = ['tour', 'choix', 'etoile', 'cible', 'classe', 'boutique', 'gare'].includes(v.phase) ? v.p : -1; pot = v.pot; nuit = v.nuit; scores(); etal(v.phase === 'boutique' ? v : null); Sons.pouls(v.phase === 'jeu' && v.jeu.cle === 'plumes' && v.jeu.bat && v.jeu.sous === 'vif'); Sons.ambiance(v.phase === 'jeu' ? (v.jeu.cle === 'plumes' ? 'silence' : 'cours') : 'chateau');
+    V = v; acteur = ['tour', 'choix', 'etoile', 'cible', 'classe', 'boutique', 'gare', ...PlateauxUI.PHASES].includes(v.phase) ? v.p : -1; pot = v.pot; nuit = v.nuit; scores(); etal(v.phase === 'boutique' ? v : null); Sons.pouls(v.phase === 'jeu' && v.jeu.cle === 'plumes' && v.jeu.bat && v.jeu.sous === 'vif'); Sons.ambiance(v.phase === 'jeu' ? (v.jeu.cle === 'plumes' ? 'silence' : 'cours') : 'chateau');
     if (v.phase === 'programme') return programme(v); if (['regle', 'jeu', 'bilan'].includes(v.phase)) return cours(v); fermerCours();
-    if (v.phase === 'fin') { if ($('#fin').hidden) finale(v.podium); return; } $('#fin').hidden = true; T3?.placer(v.j.map(j => j.pos)); T3?.poserPieges(v.pieges); T3?.poserSacs(v.capsules); T3?.actif(v.phase === 'classe' ? -1 : v.p); T3?.choix(v.phase === 'choix' ? v.options : []); if (!T3) plat();
-    const q = v.p, dit = { tour: `À ${nom(q)} de jouer`, choix: `Par où passe ${nom(q)} ?`, etoile: `${nom(q)} prend l’étoile ?`, cible: v.motif === 'fantome' ? `Le fantôme attend ${nom(q)}` : v.motif === 'neige' ? `${nom(q)} vise quelqu’un…` : `${nom(q)} : ${M.OBJETS[v.motif]?.cible}`, boutique: `${nom(q)} fait ses achats`, gare: `Où va ${nom(q)} ?`, classe: `${nom(q)}, dans quelle salle va-t-on ?` }[v.phase];
-    if (v.phase === 'tour') T3?.des(true, v.double ? 2 : 1, v.j[q].colle ? 4 : 10); else T3?.des(false); if (v.phase !== 'classe') T3?.suivre(q); bandeau(`${tete(q)}<b>${esc(dit)}</b>${v.phase === 'choix' ? `<span>${v.reste} pas</span>` : v.phase === 'tour' && v.bonus ? `<span>+${v.bonus}</span>` : ''}`, coul(q));
+    if (v.phase === 'fin') { if ($('#fin').hidden) finale(v.podium); return; } $('#fin').hidden = true; T3?.placer(v.j.map(j => j.pos)); T3?.monde?.maj?.(v); T3?.portee(v.phase === 'cap' ? v.options : []); T3?.poserPieges(v.pieges); T3?.poserSacs(v.capsules); T3?.actif(v.phase === 'classe' ? -1 : v.p); T3?.choix(v.phase === 'choix' ? v.options : []); if (!T3) plat();
+    const q = v.p, dit = (M.PL && PlateauxUI.attente(v, nom)) || { tour: `À ${nom(q)} de jouer`, choix: `Par où passe ${nom(q)} ?`, etoile: `${nom(q)} prend l’étoile ?`, cible: v.motif === 'fantome' ? `Le fantôme attend ${nom(q)}` : v.motif === 'neige' ? `${nom(q)} vise quelqu’un…` : `${nom(q)} : ${M.OBJETS[v.motif]?.cible}`, boutique: `${nom(q)} fait ses achats`, gare: `Où va ${nom(q)} ?`, classe: `${nom(q)}, dans quelle salle va-t-on ?` }[v.phase];
+    if (v.phase === 'tour') T3?.des(true, v.double ? 2 : 1, v.j[q].colle ? 4 : 10); else T3?.des(false); if (v.phase !== 'classe') T3?.suivre(q); bandeau(`${tete(q)}<b>${esc(dit)}</b>${['choix', 'cap'].includes(v.phase) ? `<span>${v.reste} pas</span>` : v.phase === 'tour' && v.bonus ? `<span>+${v.bonus}</span>` : ''}`, coul(q));
   }
   // Repli sans WebGL : plan à plat
-  function plat() { $('#table').innerHTML = `<div class="plan" style="grid-template:repeat(${M.LIGNES},1fr)/repeat(${M.COLS},1fr)">${M.CASES.map((k, c) => `<i class="t-${k.type}" style="grid-area:${k.r + 1}/${k.c + 1}">${c === V.etoile ? etoile : V.capsules.includes(c) ? '<s></s>' : ''}${V.j.map((j, p) => j.pos === c ? `<u style="background:${coul(p)}"></u>` : '').join('')}</i>`).join('')}${V.salles.map((s, i) => `<b style="grid-area:${M.PLACES[i].r - 1}/${M.PLACES[i].c + 2}/span 1/span 2">${esc(M.SALLES[s].nom)}</b>`).join('')}</div>`; }
+  function plat() { if (M.PL) { $('#table').innerHTML = `<div class="plan libre">${M.CASES.map((k, c) => { const t = M.typeDe(V, c); return `<i class="t-${t}" style="left:${(k.c + .5) / (M.COLS + .6) * 100}%;top:${(k.r + .5 - (k.y || 0) * (V.wagons ? 0 : .0)) / M.LIGNES * 100}%">${c === V.etoile || V.etoiles?.some(e => e.c === c) ? etoile : c === V.silure ? 'S' : { invest: '⌂', bout: '⌂', surprise: '?', ponton: '⚓' }[t] || ''}${V.j.map((j, p) => j.pos === c ? `<u style="background:${coul(p)}"></u>` : '').join('')}</i>`; }).join('')}</div>`; return; } $('#table').innerHTML = `<div class="plan" style="grid-template:repeat(${M.LIGNES},1fr)/repeat(${M.COLS},1fr)">${M.CASES.map((k, c) => `<i class="t-${k.type}" style="grid-area:${k.r + 1}/${k.c + 1}">${c === V.etoile ? etoile : V.capsules.includes(c) ? '<s></s>' : ''}${V.j.map((j, p) => j.pos === c ? `<u style="background:${coul(p)}"></u>` : '').join('')}</i>`).join('')}${V.salles.map((s, i) => `<b style="grid-area:${M.PLACES[i].r - 1}/${M.PLACES[i].c + 2}/span 1/span 2">${esc(M.SALLES[s].nom)}</b>`).join('')}</div>`; }
   return { ouvrir, jouer, peindre, chrono, marges, passer: () => sauter?.(), get attend() { return !!sauter; }, avatars(v) { V = v; T3?.pions(v.j); scores(); }, fermer() { vivant++; T3?.marche(false); etal(); $('#nuit').hidden = true; sauter?.(1); }, points, etoile, piece, carte21, get vue() { return T3?.commandes; }, set choisir(f) { choisir = f; } };
 })();

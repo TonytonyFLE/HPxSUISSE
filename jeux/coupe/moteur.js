@@ -18,17 +18,18 @@ const Moteur = (() => {
 
   /* ---------- Plateau : seize salles que l'on traverse, reliées par des portes ---------- */
   // Chaque salle occupe 5 cases sur 4. Le chemin passe par son centre : c'est la case de la salle (type « porte »).
-  const LIGNES = 16, COLS = 20, CASES = [], INDEX = {}, DIR = [[-1, 0], [0, 1], [1, 0], [0, -1]]; // haut, droite, bas, gauche
+  let CASES = [], VOISIN, DIST, PL, plateau = 'chateau'; const LIGNES = 16, COLS = 20, INDEX = {}, DIR = [[-1, 0], [0, 1], [1, 0], [0, -1]]; // haut, droite, bas, gauche
   const PLACES = Array.from({ length: 16 }, (_, k) => ({ a: k >> 2, b: k % 4, r: (k >> 2) * 4 + 2, c: (k % 4) * 5 + 2 }));
   const MURS = ['1-2', '4-8', '9-10', '7-11']; // passages fermés, pour créer des boucles
   const LIENS = PLACES.flatMap((p, k) => [[p.b < 3 ? k + 1 : -1, 0], [p.a < 3 ? k + 4 : -1, 1]]).map(([y], i) => [i >> 1, y]).filter(([x, y]) => y >= 0 && !MURS.includes(x + '-' + y));
   const caseEn = (r, c) => { const k = r + ',' + c; if (INDEX[k] == null) { INDEX[k] = CASES.length; CASES.push({ r, c, type: 'or' }); } return INDEX[k]; };
   LIENS.forEach(([x, y]) => { const A = PLACES[x], B = PLACES[y]; for (let r = A.r, c = A.c; ; r += Math.sign(B.r - r), c += Math.sign(B.c - c)) { caseEn(r, c); if (r === B.r && c === B.c) break; } });
-  const VOISIN = CASES.map(({ r, c }) => DIR.map(([a, b]) => INDEX[(r + a) + ',' + (c + b)] ?? -1));
+  VOISIN = CASES.map(({ r, c }) => DIR.map(([a, b]) => INDEX[(r + a) + ',' + (c + b)] ?? -1));
   PLACES.forEach((p, k) => { p.centre = INDEX[p.r + ',' + p.c]; p.portes = [p.centre]; CASES[p.centre].type = 'porte'; CASES[p.centre].place = k; });
   { let n = 0; CASES.forEach(k => { if (k.type === 'porte') return; n++; k.type = n % 5 === 3 ? 'surprise' : n % 6 === 1 ? 'vent' : 'or'; }); }
   const DEBUT = PLACES[13].centre; // le hall d'entrée, au sud
-  const DIST = CASES.map((_, a) => { const d = Array(CASES.length).fill(99), f = [a]; d[a] = 0; while (f.length) { const x = f.shift(); for (const y of VOISIN[x]) if (y >= 0 && d[y] === 99) { d[y] = d[x] + 1; f.push(y); } } return d; });
+  const mesure = (C, V) => C.map((_, a) => { const d = Array(C.length).fill(99), f = [a]; d[a] = 0; while (f.length) { const x = f.shift(); for (const y of V[x]) if (y >= 0 && d[y] === 99) { d[y] = d[x] + 1; f.push(y); } } return d; });
+  DIST = mesure(CASES, VOISIN);
 
   const COURS_TXT = 'Salle de cours. Traverse-la, et tout le monde peut s’y retrouver à la cloche. Arrête-toi au centre : +3 Batzen.';
   const SALLES = {
@@ -85,7 +86,12 @@ const Moteur = (() => {
     timide: { qui: 'fridolin0', nom: 'Étoile timide', txt: 'L’étoile ne coûte que 15 Batzen.' },
     tempete: { qui: 'furrer3', nom: 'Tempête dans les couloirs', txt: 'Les courants d’air coûtent le double.' },
     coup: { qui: 'grison2', nom: 'Un coup de pouce', txt: 'La maison dernière au classement reçoit un objet.' },
-    ulrich: { qui: 'ulrich0', nom: 'Le fantôme brade', txt: 'Voler une étoile ne coûte que 25 Batzen.' }
+    ulrich: { qui: 'ulrich0', nom: 'Le fantôme brade', txt: 'Voler une étoile ne coûte que 25 Batzen.' },
+    foire: { qui: 'tante0', nom: 'Jour de foire', txt: 'Chaque placement compte 3 Batzen de plus.' },
+    tunnel: { qui: 'chef0', nom: 'Le long tunnel', txt: 'Baissez la tête ! Qui est sur un toit retourne en queue de train.' },
+    gel: { qui: 'furrer3', nom: 'Le lac gèle', txt: 'Les étoiles et le silure sont pris dans la glace. Vous, vous glissez.' },
+    silure: { qui: 'gisler2', nom: 'Le silure a faim', txt: 'Il nage deux fois plus vite. Un ponton, vite !' },
+    seve: { qui: 'ent0', nom: 'La sève monte', txt: 'Les vieux arbres vous catapultent gratuitement.' }
   };
   const SURPRISES = {
     chateau: { nom: 'Le château bouge', txt: 'Deux salles échangent leur place.' },
@@ -95,7 +101,15 @@ const Moteur = (() => {
     anniversaire: { nom: 'C’est ton anniversaire', txt: 'Chaque maison t’offre deux Batzen.' },
     bourse: { nom: 'La bourse de l’école', txt: 'La maison la moins riche reçoit huit Batzen.' },
     filante: { nom: 'L’étoile file', txt: 'Elle change de couloir.' },
-    passage: { nom: 'Passage secret', txt: 'Un tableau pivote. Te voilà tout près de l’étoile.' }
+    passage: { nom: 'Passage secret', txt: 'Un tableau pivote. Te voilà tout près de l’étoile.' },
+    placement: { nom: 'Un tuyau du facteur', txt: 'Dix Batzen placés pour toi, dans un commerce au hasard.' },
+    avalanche: { nom: 'La neige glisse du toit', txt: 'Un commerce ferme pour travaux : son propriétaire y perd 15 Batzen.' },
+    aiguillage: { nom: 'Erreur d’aiguillage', txt: 'Le wagon de tête se retrouve en queue, avec ses passagers.' },
+    chariot: { nom: 'Le chariot à bonbons', txt: 'Tu sautes dessus. Il te dépose à côté de la maison la plus avancée.' },
+    houle: { nom: 'Grosse houle', txt: 'Les étoiles dérivent toutes vers un autre coin du lac.' },
+    appat: { nom: 'Un appât bien placé', txt: 'Le silure refait surface tout près d’un rival bien classé.' },
+    hirondelle: { nom: 'La messagère hirondelle', txt: 'Elle t’emporte tout près de l’étoile.' },
+    champignon: { nom: 'Champignon à ressort', txt: 'Boing ! Un étage plus haut.' }
   };
   const MENTIONS = {
     eleve: { nom: 'Mention du meilleur élève', txt: 'Le plus de Batzen gagnés en cours', v: j => j.st.cours },
@@ -285,13 +299,16 @@ const Moteur = (() => {
 
   /* ---------- Outils ---------- */
   const temps = (S, ms) => { S.tid++; S.ms = ms; };
+  const typeDe = (S, c) => PL?.type ? PL.type(S, c) : CASES[c].type, SIMPLES = ['or', 'vent', 'surprise', 'eau'];
   const salleDe = (S, c) => CASES[c].type === 'porte' ? S.salles[CASES[c].place] : null;
+  // La boutique d'une case : une salle du château, ou un comptoir du plateau
+  const boutDe = (S, c) => PL ? (PL.boutDe ? PL.boutDe(S, c) : CASES[c].bout) || null : SALLES[salleDe(S, c)]?.vend ? salleDe(S, c) : null;
   const prixEtoile = S => S.nuit === 'timide' ? 15 : PRIX, prixVol = S => S.nuit === 'ulrich' ? 25 : VOL_ETOILE, prixObjet = (S, o) => S.nuit === 'soldes' ? Math.ceil(OBJETS[o].prix / 2) : OBJETS[o].prix;
   const objetGratuit = () => { const l = Object.keys(OBJETS).flatMap(k => Array(OBJETS[k].w).fill(k)); return pris(l); };
   const donner = (S, p, o) => { const J = S.j[p]; if (J.objets.length >= SAC_MAX) return payer(S, p, 5, 'sac'); J.objets.push(o); S.ev.push({ t: 'objet', p, o }); };
   // Une Ricola dans le sac bloque un mauvais tour, puis disparaît
   const bloque = (S, q, o) => { const i = S.j[q].objets.indexOf('ricola'); if (i < 0) return false; S.j[q].objets.splice(i, 1); S.ev.push({ t: 'bloque', p: q, o }); return true; };
-  const marmite = (S, v) => { S.pot += v; if (v) S.ev.push({ t: 'pot', n: S.pot }); };
+  const marmite = (S, v) => { if (PL) return; S.pot += v; if (v) S.ev.push({ t: 'pot', n: S.pot }); };
   const payer = (S, p, n, motif) => { const J = S.j[p], v = Math.max(-J.or, n); J.or += v; if (v < 0) J.st.perdus -= v; if (v) S.ev.push({ t: 'or', p, n: v, motif }); return v; };
   const classement = S => S.j.map((_, p) => p).sort((a, b) => S.j[b].et - S.j[a].et || S.j[b].or - S.j[a].or || a - b);
   const rang = (S, p) => 1 + S.j.filter(q => q.et > S.j[p].et || (q.et === S.j[p].et && q.or > S.j[p].or)).length;
@@ -299,36 +316,39 @@ const Moteur = (() => {
   const rangs = l => l.map(x => l.filter(y => y > x).length);
   // Des sacs surprise flottent dans les couloirs : un objet pour qui passe dessus. Ils reviennent à chaque tour.
   const NSACS = 6;
-  function semer(S) { const l = melange(CASES.map((_, c) => c).filter(c => CASES[c].type !== 'porte' && !S.capsules.includes(c) && !S.j.some(j => j.pos === c))), n = NSACS - S.capsules.length; if (n > 0) { S.capsules.push(...l.slice(0, n)); S.ev.push({ t: 'sacs', l: [...S.capsules] }); } }
+  function semer(S) { const l = melange(CASES.map((_, c) => c).filter(c => SIMPLES.includes(typeDe(S, c)) && !CASES[c].cache && !S.capsules.includes(c) && !S.j.some(j => j.pos === c))), n = NSACS - S.capsules.length; if (n > 0) { S.capsules.push(...l.slice(0, n)); S.ev.push({ t: 'sacs', l: [...S.capsules] }); } }
   function placerEtoile(S) {
-    const libre = CASES.map((_, c) => c).filter(c => CASES[c].type !== 'porte' && c !== S.etoile), pres = c => Math.min(...S.j.map(j => DIST[c][j.pos]));
+    if (PL && (PL.fixe || !PL.niv)) return;
+    const libre = CASES.map((_, c) => c).filter(c => SIMPLES.includes(typeDe(S, c)) && !CASES[c].cache && c !== S.etoile), pres = c => Math.min(...S.j.map(j => DIST[j.pos][c]));
     const bien = libre.filter(c => pres(c) >= 5 && pres(c) <= 10), l = bien.length ? bien : libre.filter(c => pres(c) >= 3); S.etoile = pris(l.length ? l : libre); S.ev.push({ t: 'etoilePlace', c: S.etoile });
   }
 
   function creer(joueurs, opt = {}) {
-    const S = { v: 3, mini: !!opt.mini, urne: [], n: joueurs.length, tour: 0, tours: DUREES[opt.tours] ? +opt.tours : 6, phase: 'tour', p: 0, ordre: [], rangTour: 0, tid: 0, ms: 0, ev: [], etoile: -1, reste: 0, arrives: [], vus: {}, dernier: '', nuit: '', pot: 5, pieges: [], capsules: [], jeu: null, prets: [], options: [],
+    monte(opt.mini ? 'chateau' : opt.plateau);
+    const S = { plateau, v: 3, mini: !!opt.mini, urne: [], n: joueurs.length, tour: 0, tours: DUREES[opt.tours] ? +opt.tours : 6, phase: 'tour', p: 0, ordre: [], rangTour: 0, tid: 0, ms: 0, ev: [], etoile: -1, reste: 0, arrives: [], vus: {}, dernier: '', nuit: '', pot: 5, pieges: [], capsules: [], jeu: null, prets: [], options: [],
       salles: ['sorti', 'epicerie', 'gare', 'observatoire', 'biblio', 'salle', 'cour', 'potions', 'toilettes', 'hist', 'cuisine', 'gobelins', 'infirmerie', 'hall', 'vol', 'trophees'],
-      j: joueurs.map(j => ({ maison: j.maison, nom: j.nom, perso: j.perso, bot: !!j.bot, cid: j.cid || '', or: DEPART, et: 0, pos: DEBUT, dos: -1, objets: [], colle: false, elan: 0, st: { cours: 0, pas: 0, surprises: 0, perdus: 0, gagnes: 0 } })) };
-    S.debut = de(S.n); if (S.mini) { S.j.forEach(j => { j.or = 0; }); programme(S); return S; } placerEtoile(S); manche(S); return S;
+      j: joueurs.map(j => ({ maison: j.maison, nom: j.nom, perso: j.perso, bot: !!j.bot, cid: j.cid || '', or: DEPART, et: 0, pos: PL ? PL.DEBUT : DEBUT, dos: -1, objets: [], colle: false, elan: 0, st: { cours: 0, pas: 0, surprises: 0, perdus: 0, gagnes: 0 } })) };
+    S.debut = de(S.n); if (S.mini) { S.j.forEach(j => { j.or = 0; }); programme(S); return S; } if (PL) { S.salles = []; S.pot = 0; PL.debut(S); } placerEtoile(S); manche(S); return S;
   }
   // Mini-jeux seuls : on choisit un jeu après l'autre
   function programme(S) { S.phase = 'programme'; S.jeu = null; S.ev.push({ t: 'programme' }); temps(S, 0); }
   function manche(S) {
     S.tour++; S.arrives = []; S.jeu = null; S.rangTour = 0; S.ordre = S.j.map((_, i) => (S.debut + S.tour - 1 + i) % S.n);
     S.nuit = ''; S.ev.push({ t: 'manche', n: S.tour, dernier: S.tour === S.tours });
-    if (S.tour > 1) { if (!S.nuits?.length) S.nuits = melange(Object.keys(NUITS)); S.nuit = S.nuits.pop(); S.ev.push({ t: 'nuit', k: S.nuit }); if (S.nuit === 'coup') donner(S, classement(S)[S.n - 1], objetGratuit()); }
-    semer(S); debutTour(S);
+    if (S.tour > 1) { if (!S.nuits?.length) S.nuits = melange(PL ? PL.nuits : NUITS_C); S.nuit = S.nuits.pop(); S.ev.push({ t: 'nuit', k: S.nuit }); if (S.nuit === 'coup') donner(S, classement(S)[S.n - 1], objetGratuit()); }
+    PL?.manche?.(S); semer(S); debutTour(S);
   }
   function debutTour(S) { S.p = S.ordre[S.rangTour]; S.phase = 'tour'; S.reste = 0; S.joue = false; S.bonus = 0; S.double = false; S.options = []; temps(S, 0); S.ev.push({ t: 'tour', p: S.p }); }
-  function finTour(S) { S.rangTour++; if (S.rangTour < S.n) debutTour(S); else cloche(S); }
+  function finTour(S) { S.route = null; S.reste = 0; PL?.finTour?.(S); S.rangTour++; if (S.rangTour < S.n) debutTour(S); else cloche(S); }
 
   /* ---------- Déplacement ---------- */
-  function lancer(S, des, choisi) { const plus = S.bonus || 0; S.bonus = 0; S.reste = des.reduce((a, b) => a + b, 0) + plus; S.ev.push({ t: 'de', p: S.p, des, plus, choisi: !!choisi, total: S.reste }); avancer(S); }
+  function lancer(S, des, choisi) { const plus = S.bonus || 0; S.bonus = 0; S.reste = des.reduce((a, b) => a + b, 0) + plus; S.ev.push({ t: 'de', p: S.p, des, plus, choisi: !!choisi, total: S.reste }); if (PL?.cap) PL.cap(S); else avancer(S); }
   const vers = (c, k, S) => Math.min(...PLACES[S.salles.indexOf(k)].portes.map(x => DIST[c][x])) + 1;
   function avancer(S) {
     const J = S.j[S.p];
     while (S.reste > 0) {
-      const l = VOISIN[J.pos].map((c, d) => ({ c, d })).filter(o => o.c >= 0 && o.c !== J.dos);
+      const l = S.route?.length ? [{ c: S.route.shift() }] : VOISIN[J.pos].map((c, d) => ({ c, d })).filter(o => o.c >= 0 && o.c !== J.dos); if (!l.length) { S.reste = 0; break; }
+      if (l.length > 1 && PL) { S.phase = 'choix'; S.options = l.map(({ c }) => { const a = CASES[J.pos], b = CASES[c], x = b.c - a.c, z = b.r - a.r; return { c, d: Math.abs(z) > Math.abs(x) || b.y > a.y + 1 ? z < 0 ? 0 : 2 : x > 0 ? 1 : 3, etoile: S.etoile >= 0 ? DIST[c][S.etoile] : 99, vers: PL.vers?.(S, c) || null, boutique: 1 + Math.min(...CASES.map((_, i) => boutDe(S, i) ? DIST[c][i] : 99)) }; }); temps(S, 0); return; }
       if (l.length > 1) { S.phase = 'choix'; S.options = l.map(o => ({ ...o, etoile: DIST[o.c][S.etoile], epicerie: vers(o.c, 'epicerie', S), gobelins: vers(o.c, 'gobelins', S), hall: vers(o.c, 'hall', S) })); temps(S, 0); return; }
       if (pas(S, l[0].c)) return;
     }
@@ -341,22 +361,24 @@ const Moteur = (() => {
     const k = S.pieges.findIndex(x => x.c === c && x.p !== S.p);
     if (k >= 0) { const q = S.pieges.splice(k, 1)[0].p; S.ev.push({ t: 'croque', p: S.p, q, c }); if (!bloque(S, S.p, 'gloria')) { const v = -payer(S, S.p, -GLORIA, 'gloria'); if (v) payer(S, q, v, 'gloria'); } }
     if (c === S.etoile) { if (J.or >= prixEtoile(S)) { S.phase = 'etoile'; temps(S, 0); return true; } S.ev.push({ t: 'tropCher', p: S.p, manque: prixEtoile(S) - J.or }); }
+    if (PL) return PL.pas(S, c) || boutique(S);
     // Passer devant une salle de cours suffit pour y inscrire tout le monde
     const s = salleDe(S, c); if (SALLES[s]?.jeux && !S.arrives.some(a => a.salle === s)) { S.arrives.push({ p: S.p, salle: s }); S.ev.push({ t: 'inscrit', p: S.p, salle: s }); }
     return boutique(S);
   }
   // Les boutiques ouvrent au passage, sans s'arrêter dessus
   function boutique(S) {
-    const J = S.j[S.p], s = salleDe(S, J.pos), l = SALLES[s]?.vend; if (!l) return false;
+    const J = S.j[S.p], s = boutDe(S, J.pos), l = PL ? PL.vend[s] : SALLES[s]?.vend; if (!l) return false;
     if (J.objets.length >= SAC_MAX || J.or < Math.min(...l.map(o => prixObjet(S, o)))) { S.ev.push({ t: 'vitrine', p: S.p, salle: s, plein: J.objets.length >= SAC_MAX }); return false; }
     S.phase = 'boutique'; S.salle = s; S.options = l.map(o => ({ o, prix: prixObjet(S, o) })); S.ev.push({ t: 'boutique', p: S.p, salle: s }); temps(S, 0); return true;
   }
   function arriver(S) {
-    const p = S.p, J = S.j[p], k = CASES[J.pos]; S.phase = 'tour'; S.options = [];
-    const l = S.j.map((_, i) => i).filter(i => i !== p && S.j[i].pos === J.pos); if (l.length) duel(S, p, pris(l));
+    const p = S.p, J = S.j[p], k = PL ? { ...CASES[J.pos], type: typeDe(S, J.pos) } : CASES[J.pos]; S.phase = 'tour'; S.options = [];
+    const l = S.j.map((_, i) => i).filter(i => i !== p && S.j[i].pos === J.pos); if (l.length) { if (PL?.duel) PL.duel(S, p, l); else if (k.type !== 'loco') duel(S, p, pris(l)); }
     if (k.type === 'or') payer(S, p, OR * (S.nuit === 'pluie' ? 2 : 1), 'case');
     if (k.type === 'vent') { S.ev.push({ t: 'vent', p }); marmite(S, -payer(S, p, -VENT * (S.nuit === 'tempete' ? 2 : 1), 'case')); }
     if (k.type === 'surprise') surprise(S, p);
+    if (PL) { if (!PL.arriver(S, p, k)) finTour(S); return; }
     if (k.type !== 'porte' || !entrer(S, p, salleDe(S, J.pos))) finTour(S);
   }
   // Rend true si la salle attend une décision
@@ -378,7 +400,7 @@ const Moteur = (() => {
   // Deux maisons sur la même case : un dé chacune, la plus haute prend 5 Batzen
   function duel(S, p, q) { let a, b; do { a = 1 + de(DE); b = 1 + de(DE); } while (a === b); const g = a > b ? p : q, x = a > b ? q : p; S.ev.push({ t: 'duel', p, q, a, b, g }); const v = -payer(S, x, -DUEL, 'duel'); if (v) payer(S, g, v, 'duel'); }
   function surprise(S, p) {
-    const J = S.j[p]; J.st.surprises++; if (!S.sac?.length) S.sac = melange(Object.keys(SURPRISES)); const s = S.sac.pop(), e = { t: 'surprise', p, s }; S.ev.push(e);
+    const J = S.j[p]; J.st.surprises++; if (!S.sac?.length) S.sac = melange(PL ? PL.surprises : SURPRISES_C); const s = S.sac.pop(), e = { t: 'surprise', p, s }; S.ev.push(e); PL?.surprise(S, p, s);
     if (s === 'chateau') { const [a, b] = melange(PLACES.map((_, i) => i)); [S.salles[a], S.salles[b]] = [S.salles[b], S.salles[a]]; S.ev.push({ t: 'salles', a, b, salles: [...S.salles] }); }
     if (s === 'foehn') echanger(S, p, pris(S.j.map((_, i) => i).filter(i => i !== p)));
     if (s === 'yodel') payer(S, p, 6, 'surprise');
@@ -395,6 +417,8 @@ const Moteur = (() => {
   // Un jeu qui demande plusieurs vraies personnes ne sort pas du chapeau contre l'ordinateur, mais reste au menu
   const urne = S => { const n = S.j.filter(j => !j.bot).length, ok = k => JEUX[k] && (JEUX[k].humains || 0) <= n; if (!S.urne.some(ok)) S.urne = Object.keys(JEUX); return S.urne.filter(ok); };
   function cloche(S) {
+    // Loin du château, la maison dernière au classement choisit parmi trois mini-jeux
+    if (PL) { const u = urne(S), v = u.filter(k => k !== S.dernier); S.ev.push({ t: 'cloche' }); S.phase = 'classe'; S.p = classement(S)[S.n - 1]; S.options = melange(v.length ? v : u).slice(0, 3); temps(S, 0); return; }
     const u = urne(S), l = [...new Set(S.arrives.map(a => a.salle))].filter(s => SALLES[s].jeux.some(k => u.includes(k))); S.ev.push({ t: 'cloche' });
     if (l.length > 1) { S.phase = 'classe'; S.p = classement(S)[S.n - 1]; S.options = l; temps(S, 0); return; }
     ouvrirCours(S, l[0] || null, l.length ? S.arrives.find(a => a.salle === l[0]).p : -1);
@@ -838,7 +862,7 @@ const Moteur = (() => {
       if (boutique(S)) return true; if (!entrer(S, p, s, true)) finTour(S); return true;
     },
     choix(S, p, c) { if (S.phase !== 'choix' || p !== S.p || !S.options.some(o => o.c === c)) return false; S.phase = 'tour'; S.options = []; if (!pas(S, c)) avancer(S); return true; },
-    etoile(S, p, oui) { if (S.phase !== 'etoile' || p !== S.p) return false; S.phase = 'tour'; if (oui) { const J = S.j[p]; const prix = prixEtoile(S); if (J.or < prix) return false; J.or -= prix; J.et++; S.ev.push({ t: 'etoile', p, prix }); placerEtoile(S); } avancer(S); return true; },
+    etoile(S, p, oui) { if (S.phase !== 'etoile' || p !== S.p) return false; S.phase = 'tour'; if (oui) { const J = S.j[p]; const prix = prixEtoile(S); if (J.or < prix) return false; J.or -= prix; J.et++; S.ev.push({ t: 'etoile', p, prix }); S.achete = true; placerEtoile(S); } avancer(S); return true; },
     cible(S, p, a) {
       const q = Number.isInteger(a) ? a : a?.q, vol = a?.m === 'et', J = S.j[p]; if (S.phase !== 'cible' || p !== S.p || !S.options.includes(q)) return false; const o = S.motif, B = S.j[q];
       if (vol && (o !== 'fantome' || !B.et || J.or < prixVol(S))) return false; if (o === 'fantome' && !vol && !B.or) return false;
@@ -852,7 +876,7 @@ const Moteur = (() => {
     },
     programme(S, p, cle) { if (S.phase !== 'programme' || !(cle === 'hasard' || Object.hasOwn(JEUX, cle))) return false; S.tour++; S.nJeux = (S.nJeux || 0) + 1; ouvrirCours(S, null, -1, cle === 'hasard' ? null : cle); return true; },
     finir(S) { if (S.phase !== 'programme' || !S.nJeux) return false; S.phase = 'fin'; S.podium = classement(S); temps(S, 0); S.ev.push({ t: 'fin', podium: S.podium }); return true; },
-    classe(S, p, salle) { if (S.phase !== 'classe' || p !== S.p || !S.options.includes(salle)) return false; ouvrirCours(S, salle, p); return true; },
+    classe(S, p, salle) { if (S.phase !== 'classe' || p !== S.p || !S.options.includes(salle)) return false; if (PL) ouvrirCours(S, null, p, salle); else ouvrirCours(S, salle, p); return true; },
     pret(S, p) { if (!['regle', 'bilan'].includes(S.phase) || S.prets[p]) return false; S.prets[p] = true; if (S.j.every((j, q) => j.bot || j.abs || S.prets[q])) A.suite(S); return true; },
     suite(S) { if (S.phase === 'regle') { S.phase = 'jeu'; S.ev.push({ t: 'jeu', cle: S.jeu.cle }); JEU[S.jeu.cle].debut(S); } else apresBilan(S); }
   };
@@ -861,24 +885,27 @@ const Moteur = (() => {
     const J = S.j[p], autres = S.j.filter((_, q) => q !== p);
     if (o === 'ricola') return 'Agit tout seul, garde-le.'; if (o === 'cor' && J.or < prixEtoile(S)) return `Il te faut ${prixEtoile(S)} Batzen pour l’étoile.`;
     if (o === 'huissier' && !autres.some(q => q.objets.length)) return 'Personne n’a d’objet.'; if (o === 'cloche' && !autres.some(q => q.or || q.et)) return 'Rien à voler.';
-    if (o === 'gloria' && CASES[J.pos].type === 'porte') return 'Pas au centre d’une salle.'; return '';
+    if (o === 'gloria' && !SIMPLES.includes(typeDe(S, J.pos))) return PL ? 'Pas sur cette case.' : 'Pas au centre d’une salle.'; return '';
   };
   M.agir = (S, p, a, arg) => {
+    monte(S.plateau);
     if (S.phase === 'fin') return false;
     if (p === -1) { if (a !== 'temps' || !S.ms) return false; if (S.phase === 'jeu') JEU[S.jeu.cle].temps(S); else if (['regle', 'bilan'].includes(S.phase)) A.suite(S); else return false; return true; }
     if (!entier(p, 0, S.n - 1)) return false;
     if (S.phase === 'jeu') { const G = JEU[S.jeu.cle].A; return Object.hasOwn(G, a) ? G[a](S, p, arg) : false; }
+    if (PL && Object.hasOwn(PL.A, a)) return PL.A[a](S, p, arg);
     return a !== 'suite' && Object.hasOwn(A, a) ? A[a](S, p, arg) : false;
   };
   M.lever = (S, l) => S.phase === 'jeu' && S.jeu.cle === 'plumes' && JEU.plumes.lever(S, l);
   // Ce qu'un siège a le droit de voir (-1 : la télé, aucun secret)
-  M.vue = (S, p = -1) => { const V = JSON.parse(JSON.stringify(S)); delete V.sac; delete V.dates; delete V.nombres; delete V.mots; delete V.betes; delete V.pots; delete V.nuits; V.prixEt = prixEtoile(S); V.prixVol = prixVol(S); if (V.phase !== 'regle' && V.jeu) JEU[V.jeu.cle].vue(V.jeu, p); return V; };
+  M.vue = (S, p = -1) => { monte(S.plateau); const V = JSON.parse(JSON.stringify(S)); delete V.sac; delete V.dates; delete V.nombres; delete V.mots; delete V.betes; delete V.pots; delete V.nuits; delete V.cache; delete V.achete; V.prixEt = prixEtoile(S); V.prixVol = prixVol(S); if (V.phase !== 'regle' && V.jeu) JEU[V.jeu.cle].vue(V.jeu, p); return V; };
 
   /* ---------- Ordinateur : { cle, f } ; f() rend { a, arg, ms }. Même clé = même décision en cours. ---------- */
   M.bot = (S, p) => {
+    monte(S.plateau);
     if (S.phase === 'jeu') return JEU[S.jeu.cle].bot(S, p);
     if (S.phase === 'fin' || ['regle', 'bilan', 'programme'].includes(S.phase) || p !== S.p) return null;
-    const J = S.j[p], cle = `${S.phase}/${S.tid}`;
+    const J = S.j[p], cle = `${S.phase}/${S.tid}`, B = PL?.bot(S, p, cle); if (B) return B;
     if (S.phase === 'tour') return { cle, f() {
       const d = DIST[J.pos][S.etoile], riche = J.or >= prixEtoile(S), a = o => !S.joue && J.objets.includes(o) && !M.empeche(S, p, o), use = (o, n) => ({ a: 'objet', arg: n ? { o, n } : { o }, ms: 900 });
       const menace = S.j.some((q, i) => i !== p && q.or >= prixEtoile(S) && DIST[q.pos][S.etoile] <= 8);
@@ -900,11 +927,22 @@ const Moteur = (() => {
     if (S.phase === 'cible') return { cle, f() {
       const l = [...S.options], o = S.motif;
       if (o === 'fantome') { const e = l.filter(q => S.j[q].et).sort((a, b) => S.j[b].et - S.j[a].et); if (e.length && J.or >= prixVol(S)) return { a: 'cible', arg: { q: e[0], m: 'et' }, ms: 1300 }; return { a: 'cible', arg: l.filter(q => S.j[q].or).sort((a, b) => S.j[b].or - S.j[a].or)[0], ms: 1200 }; }
-      l.sort(o === 'huissier' ? () => M.alea() - .5 : (a, b) => DIST[S.j[a].pos][S.etoile] - DIST[S.j[b].pos][S.etoile]); return { a: 'cible', arg: l[0], ms: 1200 };
+      l.sort(o === 'huissier' || S.etoile < 0 ? () => M.alea() - .5 : (a, b) => DIST[S.j[a].pos][S.etoile] - DIST[S.j[b].pos][S.etoile]); return { a: 'cible', arg: l[0], ms: 1200 };
     } };
     if (S.phase === 'classe') return { cle, f: () => ({ a: 'classe', arg: pris(S.options), ms: 1500 }) };
     return null;
   };
-  return Object.assign(M, { MAISONS, CASES, VOISIN, PLACES, DIST, SALLES, JEUX, OBJETS, NUITS, LIGNES, COLS, DE, SAC_MAX, TRAIN, GLORIA, DUEL, VOL_ETOILE, SURPRISES, MENTIONS, DATES, COULEURS, ENSEIGNES, RANGS, total21, NOMBRES, VOLS, arret, VOL2, parcours, passe, hasard, FORMES, TEINTES, MOTS, SIGNES, DECRETS, droit, candidat, CONSTELLATIONS, BOCAUX, REPAIRE, PAS, liens, suivre, EMOTIONS, TRAITS, AFFAIRES, VIVRES, suit, croquis, ciel, METAS, SORTS, mue, memeObjet, PLANTES, PNJ, zones, cote, zoneDe, CIELS, PASSEQ, matiere: s => SALLES[s].mat || SALLES[s].nom, LIENS, PRIX, OR, VENT, DUREES, GAINS, creer, classement, rang });
+  /* ---------- Les plateaux : le château, et ceux de plateaux.js ---------- */
+  // CASES, VOISIN et DIST suivent la partie en cours : chaque action commence par monter son plateau
+  const SURPRISES_C = ['chateau', 'foehn', 'yodel', 'amende', 'anniversaire', 'bourse', 'filante', 'passage'], NUITS_C = ['soldes', 'pluie', 'timide', 'tempete', 'coup', 'ulrich'];
+  const fabrique = typeof module !== 'undefined' && typeof require !== 'undefined' ? require('./plateaux.js') : Plateaux;
+  const AUTRES = fabrique({ de, pris, melange, entier, alea: () => M.alea(), temps, payer, bloque, donner, avancer, finTour, classement, prixEtoile, dist: (a, b) => DIST[a][b], DE, DUEL });
+  Object.values(AUTRES).forEach(x => { x.DIST = mesure(x.CASES, x.VOISIN); });
+  const CHATEAU = { nom: 'Le château', but: 'Trouver l’étoile', d: 'Seize salles qui bougent, trois boutiques et un fantôme voleur. L’étoile change de place à chaque achat.', CASES, VOISIN, DIST, LIGNES, COLS, DEBUT, vent: 'Courant d’air' };
+  const PLATEAUX = { chateau: CHATEAU, ...AUTRES };
+  function monte(k) { k = Object.hasOwn(PLATEAUX, k || '') ? k : 'chateau'; if (k === plateau && (k === 'chateau' ? !PL : PL)) return; plateau = k; const P = PLATEAUX[k]; PL = k === 'chateau' ? null : P; CASES = P.CASES; VOISIN = P.VOISIN; DIST = P.DIST; }
+  Object.defineProperties(M, Object.fromEntries(Object.entries({ CASES: () => CASES, VOISIN: () => VOISIN, DIST: () => DIST, LIGNES: () => PLATEAUX[plateau].LIGNES, COLS: () => PLATEAUX[plateau].COLS, PL: () => PL, plateau: () => plateau }).map(([k, get]) => [k, { get, enumerable: true }])));
+  M.comptoir = (V, s) => PL ? PL.bout[s] : { nom: SALLES[s].nom, img: s };
+  return Object.assign(M, { PLATEAUX, monte, typeDe, boutDe, MAISONS, PLACES, SALLES, JEUX, OBJETS, NUITS, DE, SAC_MAX, TRAIN, GLORIA, DUEL, VOL_ETOILE, SURPRISES, MENTIONS, DATES, COULEURS, ENSEIGNES, RANGS, total21, NOMBRES, VOLS, arret, VOL2, parcours, passe, hasard, FORMES, TEINTES, MOTS, SIGNES, DECRETS, droit, candidat, CONSTELLATIONS, BOCAUX, REPAIRE, PAS, liens, suivre, EMOTIONS, TRAITS, AFFAIRES, VIVRES, suit, croquis, ciel, METAS, SORTS, mue, memeObjet, PLANTES, PNJ, zones, cote, zoneDe, CIELS, PASSEQ, matiere: s => SALLES[s].mat || SALLES[s].nom, LIENS, PRIX, OR, VENT, DUREES, GAINS, creer, classement, rang });
 })();
 if (typeof module !== 'undefined') module.exports = Moteur;
