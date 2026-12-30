@@ -1544,20 +1544,14 @@ Le greffier approuve. Il ne le montrera pas. | Die Kanzlei ist zufrieden. Zeigen
 Lis la dernière règle à voix haute, cela aide. | Lies die letzte Regel laut vor, das hilft. | Read the last rule out loud, it helps.
 
 En trois gestes | In drei Handgriffen | Three Moves
-La mensongère | Die Lügenpflanze | The Lying Plant
 La séquence d’étoiles | Die Sternenfolge | The Star Sequence
 Botanique | Kräuterkunde | Herbology
 Cours de botanique : l’hiver, les plantes dorment ici, au chaud. Arrête-toi pour le goûter : +5 Batzen. | Kräuterkunde: Im Winter schlafen die Pflanzen hier im Warmen. Bleib zum Zvieri stehen: +5 Batzen. | Herbology class: in winter the plants sleep here, in the warm. Stop for a snack: +5 Batzen.
-Chacun pour soi, en bluffant | Jeder für sich, mit Bluff | Everyone for themselves, bluffing
 « Une tasse, un sort, une cloche. Trois gestes au plus. Au quatrième, elle vous mord. » | «Eine Tasse, ein Zauber, eine Glocke. Höchstens drei Handgriffe. Beim vierten beißt sie.» | “A cup, a spell, a bell. Three moves at most. On the fourth, it bites.”
-« Cette plante-là, ma belle, elle fait mentir tous ceux qui la tiennent. Même les honnêtes. Surtout les honnêtes. » | «Diese Pflanze hier, meine Schöne, die bringt alle zum Lügen, die sie halten. Auch die Ehrlichen. Vor allem die Ehrlichen.» | “This plant, my beauty, makes everyone who holds it lie. Even the honest ones. Especially the honest ones.”
 « Le ciel se répète depuis quatre milliards d’années. Vous, essayez au moins une fois. » | «Der Himmel wiederholt sich seit vier Milliarden Jahren. Versuchen Sie es wenigstens einmal.» | “The sky has been repeating itself for four billion years. Try it at least once.”
 Transforme l’objet de départ pour qu’il ressemble exactement au modèle. | Verwandle den Gegenstand, bis er genau wie die Vorlage aussieht. | Transform the starting object until it looks exactly like the model.
 Chaque bouton montre ce que ton objet va devenir. Trois gestes au plus, et l’ordre compte. | Jede Taste zeigt, was aus deinem Gegenstand wird. Höchstens drei Handgriffe, und die Reihenfolge zählt. | Each button shows what your object will become. Three moves at most, and the order matters.
 Tu peux revenir en arrière quand tu veux. La première maison marque 4 points, puis 3, 2 et 1. | Du kannst jederzeit zurück. Das erste Haus bekommt 4 Punkte, dann 3, 2 und 1. | You can go back whenever you like. The first house scores 4 points, then 3, 2 and 1.
-Quelqu’un tient un pot caché et annonce quelle plante est dedans. C’est peut-être faux. | Jemand hält einen verdeckten Topf und sagt, welche Pflanze darin ist. Vielleicht stimmt es nicht. | Someone holds a hidden pot and announces which plant is inside. It may be false.
-Vote en secret : vérité ou mensonge. Bien deviner rapporte 2 points. | Stimm heimlich ab: Wahrheit oder Lüge. Richtig geraten bringt 2 Punkte. | Vote in secret: truth or lie. A correct guess is worth 2 points.
-Quand tu tiens le pot, tu marques 1 point par maison trompée. Même la vérité peut tromper ! | Wenn du den Topf hältst, bekommst du 1 Punkt pro getäuschtes Haus. Auch die Wahrheit kann täuschen! | When you hold the pot, you score 1 point per house you fool. Even the truth can fool people!
 À la télé, les étoiles s’allument l’une après l’autre. Retiens leur ordre. | Auf dem Fernseher leuchten die Sterne nacheinander auf. Merk dir die Reihenfolge. | On the TV, the stars light up one after the other. Remember the order.
 Refais-le sur ton téléphone. À la première erreur, tu t’arrêtes. | Mach es auf deinem Handy nach. Beim ersten Fehler ist Schluss. | Repeat it on your phone. You stop at the first mistake.
 1 point par étoile juste, et 2 de plus si tout est juste. À la fin, il faut la refaire à l’envers ! | 1 Punkt pro richtigen Stern, und 2 mehr, wenn alles stimmt. Am Schluss geht es rückwärts! | 1 point per correct star, and 2 more if it is all correct. At the end, you have to do it backwards!
@@ -1632,14 +1626,6 @@ Elle part vers le sud en octobre. | Es zieht im Oktober nach Süden. | It flies 
 Il a étudié le droit magique à Berne. | Er hat in Bern Zauberrecht studiert. | It studied magical law in Bern.
 Fridolin, le fantôme | Fridolin, das Gespenst | Fridolin, the ghost
 La directrice Grison | Direktorin Grison | Headmistress Grison
-On dit qu’il ne ment presque jamais. | Man sagt, er lügt fast nie. | They say he almost never lies.
-On dit qu’il ment comme il respire. | Man sagt, er lügt wie gedruckt. | They say he lies as he breathes.
-On dit qu’il bafouille souvent quand il ment. | Man sagt, er stottert oft, wenn er lügt. | They say he often stammers when he lies.
-On dit qu’elle parle trop quand elle ment. | Man sagt, sie redet zu viel, wenn sie lügt. | They say she talks too much when she lies.
-On dit qu’il ne ment presque jamais. Ce soir : {1} mensonge(s) sur {2}. | Man sagt, er lügt fast nie. Heute Abend: {1} von {2} gelogen. | They say he almost never lies. Tonight: {1} {1|lie|lies} out of {2}.
-On dit qu’il ment comme il respire. Ce soir : {1} mensonge(s) sur {2}. | Man sagt, er lügt wie gedruckt. Heute Abend: {1} von {2} gelogen. | They say he lies as he breathes. Tonight: {1} {1|lie|lies} out of {2}.
-On dit qu’il bafouille souvent quand il ment. Ce soir : {1} mensonge(s) sur {2}. | Man sagt, er stottert oft, wenn er lügt. Heute Abend: {1} von {2} gelogen. | They say he often stammers when he lies. Tonight: {1} {1|lie|lies} out of {2}.
-On dit qu’elle parle trop quand elle ment. Ce soir : {1} mensonge(s) sur {2}. | Man sagt, sie redet zu viel, wenn sie lügt. Heute Abend: {1} von {2} gelogen. | They say she talks too much when she lies. Tonight: {1} {1|lie|lies} out of {2}.
 « C’est {1}. Point. » | «Das ist {1}. Punkt.» | “It’s {1}. Full stop.”
 « C’est {1}. J’ai vérifié deux fois. » | «Das ist {1}. Ich habe zweimal nachgesehen.» | “It’s {1}. I checked twice.”
 « Parole de gobelin : c’est {1} ! » | «Koboldehrenwort: Das ist {1}!» | “Goblin’s honour: it’s {1}!”
@@ -1731,10 +1717,6 @@ Refais la suite | Mach die Folge nach | Repeat the sequence
 Chaque bouton montre l’objet avant et après. Ici, Gonflette agrandit, mais rend vert. | Jede Taste zeigt den Gegenstand vorher und nachher. Aufpumpen macht ihn groß, aber auch grün. | Each button shows the object before and after. Here, Pump Up makes it bigger, but green.
 L’ordre compte. Gonflette puis Givre : une grande tasse bleue, comme le modèle ! | Die Reihenfolge zählt. Aufpumpen, dann Raureif: eine große blaue Tasse, wie die Vorlage! | The order matters. Pump Up then Frost: a big blue cup, like the model!
 Trois gestes au plus, mais tu peux toujours revenir en arrière. Plus tu trouves vite, plus tu marques. | Höchstens drei Handgriffe, aber du kannst immer zurück. Je schneller du es findest, desto mehr Punkte. | Three moves at most, but you can always go back. The faster you find it, the more you score.
-Un pot est caché sous un voile. Quelqu’un annonce ce qu’il contient. C’est peut-être faux. | Ein Topf steht unter einem Tuch. Jemand sagt, was darin ist. Vielleicht stimmt es nicht. | A pot is hidden under a cloth. Someone announces what is in it. It may be false.
-Chaque personnage a son caractère. Écoute bien sa phrase, puis vote sur ton téléphone. | Jede Figur hat ihren Charakter. Achte auf ihren Satz und stimm dann auf dem Handy ab. | Each character has their own personality. Listen to what they say, then vote on your phone.
-On soulève le voile. Bien deviner rapporte 2 points. | Das Tuch wird gelüftet. Richtig geraten bringt 2 Punkte. | The cloth is lifted. A correct guess is worth 2 points.
-Quand c’est ton tour, annonce une plante à voix haute, vraie ou fausse. Chaque maison trompée te donne 1 point. | Wenn du dran bist, sag laut eine Pflanze an, wahr oder falsch. Jedes getäuschte Haus gibt dir 1 Punkt. | On your turn, announce a plant out loud, true or false. Each house you fool gives you 1 point.
 Mise 1 à 5 graines sur une zone. Le chiffre doré dit ce que rapporte chaque graine misée. | Setz 1 bis 5 Samen auf eine Zone. Die goldene Zahl zeigt, was jeder gesetzte Samen bringt. | Bet 1 to 5 seeds on a zone. The golden number shows what each seed pays.
 La plante pousse. Personne ne sait où elle va s’arrêter. | Die Pflanze wächst. Niemand weiß, wo sie aufhört. | The plant grows. Nobody knows where it will stop.
 Bonne zone : tu gagnes. Mauvaise zone : tes graines sont perdues. Six plantes, et tout est permis à la dernière. | Richtige Zone: Du gewinnst. Falsche Zone: Deine Samen sind weg. Sechs Pflanzen, und bei der letzten ist alles erlaubt. | Right zone: you win. Wrong zone: your seeds are lost. Six plants, and anything goes on the last one.
@@ -1744,7 +1726,6 @@ Ton téléphone montre la même constellation. Touche les étoiles dans le même
 La suite s’allonge à chaque manche. Et la dernière se refait à l’envers ! | Die Folge wird jede Runde länger. Und die letzte geht rückwärts! | The sequence gets longer every round. And the last one is played backwards!
 Oui ! Dans l’autre sens, la tasse finit verte : l’ordre compte. | Ja! Andersherum wird die Tasse grün: Die Reihenfolge zählt. | Yes! The other way round, the cup ends up green: the order matters.
 Fais une grande tasse bleue. Touche un sort pour l’essayer. | Mach eine große blaue Tasse. Berühr einen Zauber, um ihn auszuprobieren. | Make a big blue cup. Tap a spell to try it.
-On dit qu’il bafouille souvent quand il ment. Tu y crois ? | Man sagt, er stottert oft, wenn er lügt. Glaubst du ihm? | They say he often stammers when he lies. Do you believe him?
 Raté : c’était un cactus câlin. Il avait bafouillé ! | Daneben: Es war ein Kuschelkaktus. Er hat gestottert! | Missed: it was a cuddly cactus. He stammered!
 Bien vu ! C’était un cactus câlin. | Gut erkannt! Es war ein Kuschelkaktus. | Well spotted! It was a cuddly cactus.
 Parfait, trois sur trois. En jeu, la suite s’allonge. | Perfekt, drei von drei. Im Spiel wird die Folge länger. | Perfect, three out of three. In the game, the sequence gets longer.
@@ -2089,6 +2070,37 @@ Une étoile à bord peut être volée : arrête-toi sur un autre bateau pour l�
 Deux ombres pareilles suivent les bateaux. L’une est la carpe de lune : 10 Batzen et un cadeau. L’autre est la vouivre : elle prend la moitié des Batzen. Après chaque rencontre, elles plongent et se mélangent. | Zwei gleiche Schatten folgen den Booten. Der eine ist der Mondkarpfen: 10 Batzen und ein Geschenk. Der andere ist die Vouivre: Sie nimmt die Hälfte der Batzen. Nach jeder Begegnung tauchen sie ab und mischen sich. | Two identical shadows follow the boats. One is the moon carp: 10 Batzen and a gift. The other is the vouivre: it takes half your Batzen. After each encounter, they dive and get shuffled.
 3. Les deux ombres | 3. Die zwei Schatten | 3. The Two Shadows
 « Il y a deux ombres, là-dessous. L’une est la carpe de lune : elle offre 10 Batzen et un cadeau. L’autre est la vouivre : elle prend la moitié de ta bourse. Et moi non plus, je ne les distingue pas. » | «Da unten sind zwei Schatten. Der eine ist der Mondkarpfen: Er schenkt dir 10 Batzen und ein Geschenk. Der andere ist die Vouivre: Sie nimmt die Hälfte deiner Batzen. Und ich kann sie auch nicht auseinanderhalten.» | “There are two shadows down there. One is the moon carp: it gives you 10 Batzen and a gift. The other is the vouivre: it takes half your purse. And I can’t tell them apart either.”
+Les lierres rivaux | Die Efeu-Rivalen | The Rival Ivies
+Chacun pour soi, en direct | Jeder für sich, live | Everyone for themselves, live
+« Le lierre partage tout, ma belle. Le soleil, l’eau, les secrets. Tout, sauf la place. » | «Efeu teilt alles, meine Schöne. Die Sonne, das Wasser, die Geheimnisse. Alles, nur nicht den Platz.» | “Ivy shares everything, my beauty. The sun, the water, the secrets. Everything except space.”
+Ton lierre avance tout seul sur la télé. Fais-le tourner avec les flèches. | Dein Efeu wächst auf dem Fernseher von selbst. Lenk ihn mit den Pfeilen. | Your ivy grows by itself on the TV. Steer it with the arrows.
+Un mur, une branche, la tienne ou une autre : il se coince. Coupe la route aux autres ! | Eine Mauer, ein Zweig, deiner oder ein fremder: Er bleibt stecken. Schneid den anderen den Weg ab! | A wall, a branch, yours or another’s: it gets stuck. Cut the others off!
+1 point par maison coincée avant toi, et 1 point par fleur de lune cueillie. Trois manches. | 1 Punkt pro Haus, das vor dir stecken bleibt, und 1 Punkt pro gepflückter Mondblume. Drei Runden. | 1 point per house stuck before you, and 1 point per moonflower picked. Three rounds.
+Repérez votre lierre et sa direction… | Sucht euren Efeu und seine Richtung … | Find your ivy and its direction…
+Le dernier lierre libre gagne la manche ! | Der letzte freie Efeu gewinnt die Runde! | The last free ivy wins the round!
+Tous coincés en même temps ! | Alle gleichzeitig stecken geblieben! | All stuck at the same time!
+{1} a tenu le plus longtemps ! | {1} hat am längsten durchgehalten! | {1} held out the longest!
+Le massif vu de dessus | Das Beet von oben | The flower bed seen from above
+pousse… | wächst … | growing…
+coincé | steckt fest | stuck
+Le dernier libre, c’est toi ! | Du bist als Letztes frei! | You’re the last one free!
+Manche finie | Runde vorbei | Round over
+Dont {1} fleur(s) de lune. | Davon {1} Mondblume{1||n}. | Including {1} moonflower(s).
+Ton lierre a cette couleur | Dein Efeu hat diese Farbe | Your ivy is this colour
+Regarde la télé. Touche une flèche ou glisse le doigt. | Schau auf den Fernseher. Tipp auf einen Pfeil oder wisch mit dem Finger. | Watch the TV. Tap an arrow or swipe.
+Coincé ! | Festgesteckt! | Stuck!
+Les autres poussent encore… | Die anderen wachsen noch … | The others are still growing…
+Haut | Hoch | Up
+Droite | Rechts | Right
+Bas | Runter | Down
+Gauche | Links | Left
+Quatre lierres, un par maison. Repère ta couleur et ta direction de départ. | Vier Efeuranken, eine pro Haus. Merk dir deine Farbe und deine Startrichtung. | Four ivies, one per house. Spot your colour and your starting direction.
+Ils avancent tout seuls, de plus en plus vite. Sur ton téléphone, tu ne fais que tourner. | Sie wachsen von selbst, immer schneller. Auf dem Handy lenkst du nur. | They grow by themselves, faster and faster. On your phone, all you do is turn.
+Un mur ou une branche, et il se coince. Passe devant les autres pour leur fermer la route ! | Eine Mauer oder ein Zweig, und er steckt fest. Zieh vor die anderen, um ihnen den Weg zu versperren! | A wall or a branch, and it gets stuck. Get in front of the others to block their way!
+1 point par maison coincée avant toi, et 1 par fleur de lune. Oseras-tu le détour ? | 1 Punkt pro Haus, das vor dir feststeckt, und 1 pro Mondblume. Traust du dich, den Umweg zu nehmen? | 1 point per house stuck before you, and 1 per moonflower. Will you risk the detour?
+Cueille les trois fleurs sans te coincer. | Pflück die drei Blumen, ohne stecken zu bleiben. | Pick the three flowers without getting stuck.
+Trois fleurs, bravo ! En jeu, trois autres lierres te barrent la route. | Drei Blumen, bravo! Im Spiel versperren dir drei andere Efeuranken den Weg. | Three flowers, well done! In the game, three other ivies block your way.
+Coincé ! Tourne avant le mur, et jamais sur ta propre branche. | Festgesteckt! Bieg vor der Mauer ab, und nie in deinen eigenen Zweig. | Stuck! Turn before the wall, and never into your own branch.
 `.trim().split('\n').filter(Boolean).map(l => l.split(' | '));
   // Objets de l'étagère : forme et couleur, combinées
   const FORMES = 'Fiole Flasche Flask|Livre Buch Book|Clé Schlüssel Key|Bougie Kerze Candle|Chapeau Hut Hat|Cloche Glocke Bell|Champignon Pilz Mushroom|Couronne Krone Crown|Lanterne Laterne Lantern|Tasse Tasse Cup|Sablier Sanduhr Hourglass|Boule_de_cristal Kristallkugel Crystal_ball', TEINTES = 'rouge rot red|jaune gelb yellow|vert grün green|bleu blau blue|violet violett purple', lit = t => t.split('|').map(l => l.split(' ').map(x => x.replace(/_/g, ' ')));

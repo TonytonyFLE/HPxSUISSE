@@ -35,7 +35,7 @@ const Moteur = (() => {
   const SALLES = {
     sorti: { nom: 'Sortilèges', txt: COURS_TXT, jeux: ['plumes', 'code'] }, potions: { nom: 'Potions', txt: COURS_TXT, jeux: ['dose', 'placard'] }, hist: { nom: 'Histoire de la magie', txt: COURS_TXT, jeux: ['frise', 'proche'] }, vol: { nom: 'Vol sur balai', txt: COURS_TXT, jeux: ['balai', 'cerceaux'] },
     hall: { nom: 'Hall du concierge', txt: 'Boutique ouverte au passage. Herr Furrer revend les objets confisqués.', vend: ['chamois', 'ricola', 'gloria', 'fondue', 'brume'] }, cour: { nom: 'Cour enneigée', mat: 'Défense contre les forces du mal', jeux: ['malefice', 'ombre'], txt: 'Cours de défense. Arrête-toi : tu provoques une maison en duel de boules de neige.' }, trophees: { nom: 'Salle des trophées', mat: 'Droit magique', jeux: ['clause', 'guichet'], txt: 'Cours de droit magique. Arrête-toi : 4 Batzen, et 3 de plus par étoile de retard sur la première maison.' }, infirmerie: { nom: 'Infirmerie', mat: 'Soins aux créatures magiques', jeux: ['bete', 'portrait'], txt: 'Cours de soins aux créatures. Arrête-toi : plus de fondue, et une Ricola offerte.' }, observatoire: { nom: 'Observatoire', mat: 'Astronomie', jeux: ['telescope', 'sequence'], txt: 'Cours d’astronomie. Arrête-toi : l’étoile file se cacher ailleurs.' },
-    salle: { nom: 'Grande salle', mat: 'Botanique', jeux: ['menteuse', 'tiges'], txt: 'Cours de botanique : l’hiver, les plantes dorment ici, au chaud. Arrête-toi pour le goûter : +5 Batzen.' }, biblio: { nom: 'Bibliothèque', mat: 'Métamorphose', jeux: ['etagere', 'gestes'], txt: 'Cours de métamorphose. Arrête-toi : un objet gratuit, au hasard.' },
+    salle: { nom: 'Grande salle', mat: 'Botanique', jeux: ['lierres', 'tiges'], txt: 'Cours de botanique : l’hiver, les plantes dorment ici, au chaud. Arrête-toi pour le goûter : +5 Batzen.' }, biblio: { nom: 'Bibliothèque', mat: 'Métamorphose', jeux: ['etagere', 'gestes'], txt: 'Cours de métamorphose. Arrête-toi : un objet gratuit, au hasard.' },
     toilettes: { nom: 'Toilettes hantées', txt: 'Arrête-toi : le fantôme vole des Batzen pour toi, ou une étoile si tu le paies.' }, cuisine: { nom: 'Cuisines', mat: 'Cuisine magique', jeux: ['deborde', 'caquelon'], txt: 'Cours de cuisine magique. Les Batzen perdus dans les courants d’air tombent dans la marmite. Arrête-toi : elle est à toi.' }, gare: { nom: 'Gare du château', txt: 'Arrête-toi : pour 5 Batzen, le train te dépose devant la salle de ton choix.' },
     epicerie: { nom: 'Épicerie magique', txt: 'Boutique ouverte au passage. Des objets pour aller plus vite.', vend: ['rivella', 'chamois', 'ricola', 'passe', 'cor'] }, gobelins: { nom: 'Comptoir des gobelins', txt: 'Boutique ouverte au passage. Des objets pour embêter les autres.', vend: ['gloria', 'fondue', 'huissier', 'brume', 'cloche'] }
   };
@@ -62,7 +62,7 @@ const Moteur = (() => {
     caquelon: { nom: 'Le grand caquelon', cours: 'cuisine', fond: 'chef', prof: 'lurati', qui: 'Deux contre deux, en silence', dit: '« Deux cuisiniers, un caquelon, et pas un mot. C’est ainsi que naissent les grandes fondues. Et les grands divorces. »', regles: ['La télé affiche une recette. Tu as six ingrédients : gardes-en un, le reste passe à ton partenaire.', 'Après trois passages, les six ingrédients gardés à deux vont dans le caquelon. Les restes vont à la chèvre.', 'Chaque ligne de la recette réussie vaut 2 points, et la recette entière 3 de plus. Interdit de parler !'] },
     // Quatrième lot
     gestes: { nom: 'En trois gestes', cours: 'biblio', fond: 'meta', prof: 'weibel', qui: 'Chacun pour soi', dit: '« Une tasse, un sort, une cloche. Trois gestes au plus. Au quatrième, elle vous mord. »', regles: ['Transforme l’objet de départ pour qu’il ressemble exactement au modèle.', 'Chaque bouton montre ce que ton objet va devenir. Trois gestes au plus, et l’ordre compte.', 'Tu peux revenir en arrière quand tu veux. La première maison marque 4 points, puis 3, 2 et 1.'] },
-    menteuse: { nom: 'La mensongère', cours: 'salle', fond: 'serre', prof: 'bartschi', qui: 'Chacun pour soi, en bluffant', dit: '« Cette plante-là, ma belle, elle fait mentir tous ceux qui la tiennent. Même les honnêtes. Surtout les honnêtes. »', regles: ['Quelqu’un tient un pot caché et annonce quelle plante est dedans. C’est peut-être faux.', 'Vote en secret : vérité ou mensonge. Bien deviner rapporte 2 points.', 'Quand tu tiens le pot, tu marques 1 point par maison trompée. Même la vérité peut tromper !'] },
+    lierres: { nom: 'Les lierres rivaux', cours: 'salle', fond: 'serre', prof: 'bartschi', qui: 'Chacun pour soi, en direct', dit: '« Le lierre partage tout, ma belle. Le soleil, l’eau, les secrets. Tout, sauf la place. »', regles: ['Ton lierre avance tout seul sur la télé. Fais-le tourner avec les flèches.', 'Un mur, une branche, la tienne ou une autre : il se coince. Coupe la route aux autres !', '1 point par maison coincée avant toi, et 1 point par fleur de lune cueillie. Trois manches.'] },
     tiges: { nom: 'La tige capricieuse', cours: 'salle', fond: 'serre', prof: 'bartschi', qui: 'Chacun pour soi', dit: '« Doucement avec l’arrosoir. Chacune a son caractère, et celle du fond a déjà cassé deux vitres. »', regles: ['Garde le doigt sur l’arrosoir : ta tige pousse. Lâche pile à la hauteur demandée.', 'Chaque plante a son caractère. L’une accélère, l’autre avance par à-coups, une autre se cache.', 'Un seul essai par plante. Plus tu es près, plus tu marques, et la dernière compte double.'] },
     sequence: { nom: 'La séquence d’étoiles', cours: 'observatoire', fond: 'astro', prof: 'ochsner', qui: 'Chacun pour soi', dit: '« Le ciel se répète depuis quatre milliards d’années. Vous, essayez au moins une fois. »', regles: ['À la télé, les étoiles s’allument l’une après l’autre. Retiens leur ordre.', 'Refais-le sur ton téléphone. À la première erreur, tu t’arrêtes.', '1 point par étoile juste, et 2 de plus si tout est juste. À la fin, il faut la refaire à l’envers !'] }
   };
@@ -284,17 +284,9 @@ const Moteur = (() => {
       const c = Object.values(vus).filter(v => v.g === g && v.n === 1); if (c.length) { const v = pris(c); return { depart: o, but: v.o, sorts: l, g, sol: v.s }; }
     }
   };
-  // La mensongère : plantes, et personnages qui ont chacun leur façon de mentir. ment : chance de mentir ; trahi : la phrase change quand il ment
-  const PLANTES = [
-    ['une rhubarbe chauve', 'Elle perd ses feuilles dès qu’on la regarde.'], ['un edelweiss de combat', 'Il donne des coups de pétale.'], ['une ortie chatouilleuse', 'Elle rit avant de piquer.'], ['un géranium espion', 'Il écoute tout depuis le balcon.'], ['une mandragore enrhumée', 'Elle éternue au lieu de hurler.'],
-    ['une gentiane insomniaque', 'Elle fleurit à trois heures du matin.'], ['un cactus câlin', 'Il réclame un bisou. Méfie-toi.'], ['un sapin nain vexé', 'Il mesure douze centimètres et ne veut pas en parler.'], ['une carotte volante', 'Elle part vers le sud en octobre.'], ['un poireau diplômé', 'Il a étudié le droit magique à Berne.']
-  ];
-  const PNJ = {
-    furrer: { nom: 'Herr Furrer', car: 'On dit qu’il ne ment presque jamais.', ment: .12, vrai: ['C’est {1}. Point.', 'C’est {1}. J’ai vérifié deux fois.'] },
-    gobelins: { nom: 'Le gobelin du Comptoir', car: 'On dit qu’il ment comme il respire.', ment: .82, vrai: ['Parole de gobelin : c’est {1} !', 'C’est {1}, et je ne mens jamais, moi !'] },
-    fridolin: { nom: 'Fridolin, le fantôme', car: 'On dit qu’il bafouille souvent quand il ment.', ment: .5, trahi: true, vrai: ['C’est {1}, évidemment.', 'Facile ! C’est {1}.'], faux: ['Euh… attendez… c’est {1} ?', 'C’est… comment dire… oui, voilà, c’est {1}.'] },
-    grison: { nom: 'La directrice Grison', car: 'On dit qu’elle parle trop quand elle ment.', ment: .5, trahi: true, vrai: ['C’est {1}.', 'Il me semble que c’est {1}.'], faux: ['C’est {1}. Un cadeau de ma cousine d’Olten, celle qui a deux chats et un vélo.', 'C’est {1}. Je l’ai achetée un mardi, il pleuvait, le vendeur avait un très joli gilet.'] }
-  };
+  // Les lierres rivaux : une grille vue de dessus. Directions : 0 haut, 1 droite, 2 bas, 3 gauche
+  const HAIE = { W: 30, H: 15, D: [[0, -1], [1, 0], [0, 1], [-1, 0]], DEPART: [[5, 3, 1], [24, 3, 3], [5, 11, 1], [24, 11, 3]] };
+  const pasLierre = (i, d) => { const x = i % HAIE.W + HAIE.D[d][0], y = (i / HAIE.W | 0) + HAIE.D[d][1]; return x < 0 || y < 0 || x >= HAIE.W || y >= HAIE.H ? -1 : y * HAIE.W + x; };
   // La tige capricieuse : h(t), hauteur de 0 à 100 après t secondes d'eau ; plus : ce qu'elle pousse encore une fois lâchée ; cache : hauteur où commence le rideau
   const TIGES = [
     { nom: 'La sage', d: 'Elle pousse toujours à la même vitesse.', h: t => 19 * t },
@@ -789,26 +781,31 @@ const Moteur = (() => {
       bot(S, p) { const G = S.jeu; if (G.sous !== 'vif' || G.ordre.includes(p)) return null; const n = G.s[p].length; return { cle: `ge${G.n}/${n}/${G.s[p]}`, f() { const bon = G.sol.slice(0, n).every((k, i) => k === G.s[p][i]), ms = (n ? 1500 : 6000 + G.n * 2000) + M.alea() * (n ? 3000 : 4000 + G.n * 3000); if (!bon) return { a: 'geste', arg: [], ms: 2500 + M.alea() * 4000 }; return { a: 'geste', arg: [...G.s[p], M.alea() < .87 ? G.sol[n] : pris(G.sorts)].slice(0, 3), ms }; } }; }
     },
 
-    /* La mensongère : quelqu'un annonce une plante cachée, les autres votent. Les maisons de l'ordinateur font parler un personnage */
-    menteuse: {
-      debut(S) { const a = melange(Object.keys(PNJ)), b = melange(Object.keys(PNJ)), o = melange(S.j.map((_, p) => p)); Object.assign(S.jeu, { l: o.flatMap((p, i) => [[-1, a[i]], [p, S.j[p].bot ? b[i] === a[i] ? b[(i + 1) % 4] : b[i] : '']]), n: 0, max: S.n * 2, pts: S.j.map(() => 0), vu: {} }); JEU.menteuse.tourne(S); },
-      tourne(S) {
-        const G = S.jeu; if (!S.pots?.length) S.pots = melange(PLANTES.map((_, i) => i)); [G.de, G.pnj] = G.l[G.n++]; G.vraie = S.pots.pop(); G.rep = S.j.map(() => null); G.gagne = null; G.dit = -1; G.phrase = ''; const autres = melange(PLANTES.map((_, i) => i).filter(i => i !== G.vraie));
-        G.opt = melange([G.vraie, autres[0], autres[1]]); if (!G.pnj) { G.sous = 'annonce'; temps(S, 25000); S.ev.push({ t: 'j', k: 'pot', p: G.de }); return; }
-        const X = PNJ[G.pnj], ment = M.alea() < X.ment; G.dit = ment ? autres[0] : G.vraie; G.phrase = pris(X.trahi && (M.alea() < .82 ? ment : !ment) ? X.faux : X.vrai); JEU.menteuse.ouvre(S);
+    /* Les lierres rivaux : quatre branches poussent en même temps, la dernière libre gagne */
+    lierres: {
+      debut(S) { Object.assign(S.jeu, { n: 0, max: 3, pts: S.j.map(() => 0) }); JEU.lierres.manche(S); },
+      manche(S) { const G = S.jeu, o = melange(HAIE.DEPART); G.n++; G.k = 0; G.gagne = null; G.fleurs = S.j.map(() => 0); G.f = -1; G.ff = 6; G.L = S.j.map((_, p) => { const [x, y, d] = o[p]; return { c: [y * HAIE.W + x], d, q: [], v: true, m: 0 }; }); G.ms = 230; G.sous = 'pause'; temps(S, 4200); S.ev.push({ t: 'j', k: 'manche' }); },
+      A: { vire(S, p, d) { const G = S.jeu, l = G.L[p]; if (!['pause', 'pousse'].includes(G.sous) || !l.v || !entier(d, 0, 3) || l.q.length > 1) return false; const a = l.q.at(-1) ?? l.d; if (a === d || (a + 2) % 4 === d) return false; l.q.push(d); return true; } },
+      // L'ordinateur regarde la place libre de chaque côté, sans voir trop loin, et se trompe parfois
+      flair(S, p, pris1) {
+        const G = S.jeu, l = G.L[p], t = l.c.at(-1), place = i => { const vu = new Set([i]), f = [i]; for (let n = 0; n < f.length && f.length < 45; n++) for (let d = 0; d < 4; d++) { const j = pasLierre(f[n], d); if (j >= 0 && !pris1.has(j) && !vu.has(j)) { vu.add(j); f.push(j); } } return Math.min(45, f.length); };
+        const loin = i => G.f < 0 ? 0 : Math.abs(i % HAIE.W - G.f % HAIE.W) + Math.abs((i / HAIE.W | 0) - (G.f / HAIE.W | 0)), o = [0, 3, 1].map(k => (l.d + k) % 4).map(d => ({ d, i: pasLierre(t, d) })).filter(x => x.i >= 0 && !pris1.has(x.i)); if (!o.length || M.alea() < .012) return l.d;
+        o.forEach(x => { x.v = place(x.i) + (x.d === l.d ? 3 : 0) + M.alea() * 2.6 - loin(x.i) * .35; }); return o.sort((a, b) => b.v - a.v)[0].d;
       },
-      ouvre(S) { S.jeu.sous = 'vif'; temps(S, 20000); S.ev.push({ t: 'j', k: 'annonce' }); },
-      A: {
-        annonce(S, p, i) { const G = S.jeu; if (G.sous !== 'annonce' || p !== G.de || !G.opt.includes(i)) return false; G.dit = i; JEU.menteuse.ouvre(S); return true; },
-        croire(S, p, v) { const G = S.jeu; if (G.sous !== 'vif' || p === G.de || G.rep[p] !== null || typeof v !== 'boolean') return false; G.rep[p] = v; S.ev.push({ t: 'j', k: 'rep', p }); if (G.rep.every((x, q) => q === G.de || x !== null)) JEU.menteuse.montre(S); return true; }
+      avance(S) {
+        const G = S.jeu, pris1 = new Set(G.L.flatMap(l => l.c)), va = []; G.k++;
+        G.L.forEach((l, p) => { if (!l.v) return; l.d = S.j[p].bot || S.j[p].abs ? JEU.lierres.flair(S, p, pris1) : l.q.shift() ?? l.d; va[p] = pasLierre(l.c.at(-1), l.d); });
+        G.L.forEach((l, p) => { if (!l.v) return; if (va[p] < 0 || pris1.has(va[p]) || va.some((x, q) => q !== p && x === va[p])) { l.v = false; l.m = G.k; S.ev.push({ t: 'j', k: 'coince', p }); } });
+        G.L.forEach((l, p) => { if (!l.v) return; l.c.push(va[p]); if (va[p] === G.f) { G.fleurs[p]++; G.f = -1; G.ff = G.k + 7; S.ev.push({ t: 'j', k: 'fleur', p }); } });
+        if (G.f < 0 && G.k >= G.ff) { const o = new Set(G.L.flatMap(l => l.c)), l = Array.from({ length: HAIE.W * HAIE.H }, (_, i) => i).filter(i => !o.has(i) && [0, 1, 2, 3].every(d => { const j = pasLierre(i, d); return j >= 0 && !o.has(j); })); if (l.length) G.f = pris(l); }
+        const vifs = G.L.filter(l => l.v).length; if (vifs <= 1) return JEU.lierres.montre(S);
+        G.ms = G.L.some((l, p) => l.v && !S.j[p].bot && !S.j[p].abs) ? Math.max(135, 236 - 8 * G.n - G.k) : 75; temps(S, G.ms);
       },
-      montre(S) { const G = S.jeu, v = G.dit === G.vraie; G.gagne = G.rep.map(x => x === v ? 2 : 0); if (G.de >= 0) G.gagne[G.de] = G.rep.filter(x => x === !v).length; G.gagne.forEach((g, p) => { G.pts[p] += g; }); if (G.pnj) { const h = G.vu[G.pnj] ||= [0, 0]; h[1]++; if (!v) h[0]++; } G.sous = 'montre'; temps(S, 7500); S.ev.push({ t: 'j', k: v ? 'vrai' : 'faux' }); },
-      temps(S) { const G = S.jeu; if (G.sous === 'annonce') { G.dit = G.vraie; return JEU.menteuse.ouvre(S); } if (G.sous === 'vif') return JEU.menteuse.montre(S); if (G.n < G.max) return JEU.menteuse.tourne(S); bilan(S, rangs(G.pts)); },
-      vue(G, p) { if (G.sous === 'montre') return; delete G.l; if (p < 0 || p !== G.de) { delete G.vraie; delete G.opt; } if (G.rep) G.rep = G.rep.map((x, q) => q === p || x === null ? x : -1); },
-      bot(S, p) {
-        const G = S.jeu; if (G.sous !== 'vif' || p === G.de || G.rep[p] !== null) return null;
-        return { cle: 'me' + G.n, f() { const X = PNJ[G.pnj], c = !X ? .5 : X.trahi ? X.faux.includes(G.phrase) ? .8 : .2 : X.ment; return { a: 'croire', arg: M.alea() < .7 ? M.alea() >= c : M.alea() < .5, ms: 4000 + M.alea() * 7000 }; } };
-      }
+      montre(S) { const G = S.jeu, m = G.L.map(l => l.v ? 1e6 : l.m); G.gagne = m.map((x, p) => m.filter(y => y < x).length + G.fleurs[p]); G.gagne.forEach((g, p) => { G.pts[p] += g; }); G.sous = 'montre'; temps(S, 6500); S.ev.push({ t: 'j', k: 'montre' }); },
+      temps(S) { const G = S.jeu; if (G.sous === 'pause') { G.sous = 'pousse'; temps(S, G.ms); S.ev.push({ t: 'j', k: 'lierre' }); return; } if (G.sous === 'pousse') return JEU.lierres.avance(S); if (G.n < G.max) return JEU.lierres.manche(S); bilan(S, rangs(G.pts)); },
+      // Le téléphone n'a besoin que de savoir si son lierre pousse encore
+      vue(G, p) { if (G.L) G.L = G.L.map(l => p < 0 ? { c: l.c, d: l.d, v: l.v } : { v: l.v }); },
+      bot() { return null; }
     },
 
     /* La tige capricieuse : arroser, puis lâcher à la bonne hauteur. Le téléphone mesure la durée, l'hôte calcule la hauteur */
@@ -901,7 +898,7 @@ const Moteur = (() => {
   };
   M.lever = (S, l) => S.phase === 'jeu' && S.jeu.cle === 'plumes' && JEU.plumes.lever(S, l);
   // Ce qu'un siège a le droit de voir (-1 : la télé, aucun secret)
-  M.vue = (S, p = -1) => { monte(S.plateau); PL?.repare?.(S); if (S.jeu?.cotes) { delete S.jeu.cotes; JEU.tiges.debut(S); } const V = JSON.parse(JSON.stringify(S)); delete V.sac; delete V.dates; delete V.nombres; delete V.mots; delete V.betes; delete V.pots; delete V.nuits; delete V.cache; PL?.cacher?.(V); delete V.achete; V.prixEt = prixEtoile(S); V.prixVol = prixVol(S); if (V.phase !== 'regle' && V.jeu) JEU[V.jeu.cle].vue(V.jeu, p); return V; };
+  M.vue = (S, p = -1) => { monte(S.plateau); PL?.repare?.(S); if (S.phase === 'jeu' && S.jeu?.cle === 'lierres' && !S.jeu.L) JEU.lierres.debut(S); if (S.jeu?.cotes) { delete S.jeu.cotes; JEU.tiges.debut(S); } const V = JSON.parse(JSON.stringify(S)); delete V.sac; delete V.dates; delete V.nombres; delete V.mots; delete V.betes; delete V.pots; delete V.nuits; delete V.cache; PL?.cacher?.(V); delete V.achete; V.prixEt = prixEtoile(S); V.prixVol = prixVol(S); if (V.phase !== 'regle' && V.jeu) JEU[V.jeu.cle].vue(V.jeu, p); return V; };
 
   /* ---------- Ordinateur : { cle, f } ; f() rend { a, arg, ms }. Même clé = même décision en cours. ---------- */
   M.bot = (S, p) => {
@@ -946,6 +943,6 @@ const Moteur = (() => {
   function monte(k) { k = Object.hasOwn(PLATEAUX, k || '') ? k : 'chateau'; if (k === plateau && (k === 'chateau' ? !PL : PL)) return; plateau = k; const P = PLATEAUX[k]; PL = k === 'chateau' ? null : P; CASES = P.CASES; VOISIN = P.VOISIN; DIST = P.DIST; }
   Object.defineProperties(M, Object.fromEntries(Object.entries({ CASES: () => CASES, VOISIN: () => VOISIN, DIST: () => DIST, LIGNES: () => PLATEAUX[plateau].LIGNES, COLS: () => PLATEAUX[plateau].COLS, PL: () => PL, plateau: () => plateau }).map(([k, get]) => [k, { get, enumerable: true }])));
   M.comptoir = (V, s) => PL ? PL.bout[s] : { nom: SALLES[s].nom, img: s };
-  return Object.assign(M, { PLATEAUX, monte, typeDe, boutDe, MAISONS, PLACES, SALLES, JEUX, OBJETS, NUITS, DE, SAC_MAX, TRAIN, GLORIA, DUEL, VOL_ETOILE, SURPRISES, MENTIONS, DATES, COULEURS, ENSEIGNES, RANGS, total21, NOMBRES, VOLS, arret, VOL2, parcours, passe, hasard, FORMES, TEINTES, MOTS, SIGNES, DECRETS, droit, candidat, CONSTELLATIONS, BOCAUX, REPAIRE, PAS, liens, suivre, EMOTIONS, TRAITS, AFFAIRES, VIVRES, suit, croquis, ciel, METAS, SORTS, mue, memeObjet, PLANTES, PNJ, TIGES, hautTige, noteTige, CIELS, PASSEQ, matiere: s => SALLES[s].mat || SALLES[s].nom, LIENS, PRIX, OR, VENT, DUREES, GAINS, creer, classement, rang });
+  return Object.assign(M, { PLATEAUX, monte, typeDe, boutDe, MAISONS, PLACES, SALLES, JEUX, OBJETS, NUITS, DE, SAC_MAX, TRAIN, GLORIA, DUEL, VOL_ETOILE, SURPRISES, MENTIONS, DATES, COULEURS, ENSEIGNES, RANGS, total21, NOMBRES, VOLS, arret, VOL2, parcours, passe, hasard, FORMES, TEINTES, MOTS, SIGNES, DECRETS, droit, candidat, CONSTELLATIONS, BOCAUX, REPAIRE, PAS, liens, suivre, EMOTIONS, TRAITS, AFFAIRES, VIVRES, suit, croquis, ciel, METAS, SORTS, mue, memeObjet, HAIE, pasLierre, TIGES, hautTige, noteTige, CIELS, PASSEQ, matiere: s => SALLES[s].mat || SALLES[s].nom, LIENS, PRIX, OR, VENT, DUREES, GAINS, creer, classement, rang });
 })();
 if (typeof module !== 'undefined') module.exports = Moteur;
