@@ -42,7 +42,7 @@ const Lot2 = (() => {
   function vol(cv, o) {
     const son = n => { if (!o.auto) Sons.joue(n); };
     const im = image(o.perso), col = MA[o.maison].col, e = { r: o.a.r, v: o.a.v, c: 1, h: 1, x: 0, y: LY[1], dx: 0, inv: 0, choc: 0, f: false, chute: 0 }, ecl = []; let i = 0, der = 0, envoi = 0; const t00 = o.t(); while (i < o.parcours.length && o.parcours[i].t < t00) i++;
-    const dist = t => t <= 0 ? t * 13 : 13 * t + .17 * t * t, dit = f => { envoi = performance.now(); o.envoi({ r: e.r, v: e.v, t: Math.round(borne(o.t(), 0, o.duree) * 10) / 10, f }); };
+    const dist = t => t <= 0 ? t * 19 : 19 * t + .3 * t * t, dit = f => { envoi = performance.now(); o.envoi({ r: e.r, v: e.v, t: Math.round(borne(o.t(), 0, o.duree) * 10) / 10, f }); };
     const arbres = Array.from({ length: 26 }, (_, k) => ({ z: k * 6 + 3, x: (k % 2 ? 1 : -1) * (7.5 + (k * 37 % 11)), s: 1.6 + (k * 13 % 7) / 5 }));
     function bouge([a, b]) { if (e.f) return; o.premier?.(); const c = borne(e.c + a, 0, 2), h = borne(e.h + b, 0, 2); if (c !== e.c || h !== e.h) { e.c = c; e.h = h; son('main'); } }
     const j = boucle(cv, now => {
@@ -127,7 +127,7 @@ const Lot2 = (() => {
     const cv = el.querySelector('canvas[data-k]'); if (!cv || cv.dataset.la) return; cv.dataset.la = 1; const G = V.jeu, k = cv.dataset.k;
     if (k === 'cerceaux') { const t0 = ech - M.VOL2.ms + M.VOL2.avant * 1000; ici = vol(cv, { parcours: M.parcours(G.seed), maison: V.j[moi].maison, perso: V.j[moi].perso, duree: M.VOL2.duree, a: G.a[moi], t: () => (performance.now() - t0) / 1000, envoi: x => agir('vol', { r: x.r, v: x.v, t: x.f && x.v ? M.VOL2.duree : x.t }), fini() {} }); }
     if (k === 'telescope') { const t0 = performance.now() - (V.ms - Math.max(0, ech - performance.now())); ici = lunette(cv, { ciel: M.ciel(G.seed), cible: G.cible, indice: () => (performance.now() - t0) / 1000, trouve: () => agir('trouve', G.cible) }); }
-    if (k === 'e-cerceaux') { let d = 0; ici = vol(cv, { parcours: ESSAI_VOL.map(x => ({ ...x })), maison: V.j[moi].maison, perso: V.j[moi].perso, duree: 11, a: { r: 0, v: 3 }, essai: true, premier() { d ||= performance.now(); }, pause: () => !d, t: () => d ? (performance.now() - d) / 1000 : -.01, envoi() {}, fini: e => Tuto.geste(`fin${e.r}/${e.v}`, true) }); }
+    if (k === 'e-cerceaux') { let d = 0; ici = vol(cv, { parcours: ESSAI_VOL.map(x => ({ ...x })), maison: V.j[moi].maison, perso: V.j[moi].perso, duree: 8.8, a: { r: 0, v: 3 }, essai: true, premier() { d ||= performance.now(); }, pause: () => !d, t: () => d ? (performance.now() - d) / 1000 : -.01, envoi() {}, fini: e => Tuto.geste(`fin${e.r}/${e.v}`, true) }); }
     if (k === 'e-telescope') { const c = { co: [{ k: 1, x: 690, y: 610 }, { k: 3, x: 300, y: 330 }], et: M.ciel(7).et.filter(([x, y]) => Math.hypot(x - 690, y - 610) > 85 && Math.hypot(x - 300, y - 330) > 85) }; ici = lunette(cv, { ciel: c, cible: 1, indice: () => 0, trouve: () => Tuto.geste('fin', true) }); }
   }
   // Démonstrations de la télé : le vrai vol, en pilotage automatique
@@ -141,7 +141,7 @@ const Lot2 = (() => {
     const cv = el.querySelector('canvas[data-demo]'); if (!cv) return; const k = cv.dataset.demo, t0 = performance.now(); vol(cv, { parcours: DEMO_VOL[k].map(x => ({ ...x })), maison: 1, perso: 'timo', duree: 60, a: { r: 0, v: 3 }, t: () => (performance.now() - t0) / 1000, envoi() {}, fini() {},
       auto(e, t, i) { if (k === 'choc') return; const l = DEMO_VOL[k].filter((q, n) => n >= i && q.t - DEMO_VOL[k][i].t < .1); if (!l.length || l[0].t - t > .85) return; for (let c = 0; c < 3; c++) for (let h = 0; h < 3; h++) if (l.every(q => M.passe(q, c, h)) && (l.length > 1 || l[0].k !== 'tour' || c === 2 && h === 1)) { e.c = c; e.h = h; return; } } });
   }
-  const ESSAI_VOL = [{ t: 2, k: 'anneau', c: 1, h: 2 }, { t: 4, k: 'tunnel', c: 1, h: 0 }, { t: 4.01, k: 'anneau', c: 1, h: 0 }, { t: 6.2, k: 'tour', c: 1, h: 1 }, { t: 6.21, k: 'anneau', c: 2, h: 1 }, { t: 8.4, k: 'pont', c: 0, h: 2 }, { t: 8.41, k: 'anneau', c: 2, h: 2 }];
+  const ESSAI_VOL = [{ t: 1.8, k: 'anneau', c: 1, h: 2 }, { t: 3.4, k: 'tunnel', c: 1, h: 0 }, { t: 3.41, k: 'anneau', c: 1, h: 0 }, { t: 5.1, k: 'tour', c: 1, h: 1 }, { t: 5.11, k: 'anneau', c: 2, h: 1 }, { t: 6.8, k: 'pont', c: 0, h: 2 }, { t: 6.81, k: 'anneau', c: 2, h: 2 }];
   const toile = (k, h = '') => `<div class="toileJ">${h}<canvas data-k="${k}"></canvas><p class="decompte"></p></div>`, hudVol = '<div class="hudV"></div><div class="avance"><i></i></div>';
 
   /* ---------- Télé ---------- */
@@ -168,14 +168,6 @@ const Lot2 = (() => {
       titre: G => `Caquelon ${G.manche} sur ${G.manches}`,
       scene(G) { const c = G.coup, n = c && nom(c.p); return `<div class="table2"><div>${caquelon(G)}</div><div class="jauge"><b>${G.verse}</b><span>sur ${G.limite}</span></div></div><p class="dit ${G.sous === 'boum' ? 'mal' : ''}">${G.sous === 'boum' ? `${esc(n)} verse ${c.x} : ça déborde !` : G.sous === 'lance' ? c.d ? `${esc(n)} verse ${c.x}` : `${esc(n)} retire ${c.x} avec la louche` : `À ${esc(nom(G.tour))} de verser`}</p>`; },
       maison: (G, p) => G.sortis.includes(p) ? 'éliminé' : `${louche(G.louche[p])} ${p === G.tour && G.sous === 'vif' ? 'choisit son dé…' : 'en jeu'}`, signe: (G, p) => p === G.tour && G.sous === 'vif' ? 2 : 0
-    };
-    C.tribunal = {
-      titre: G => `Affaire ${G.n} sur ${G.max}`,
-      scene(G) {
-        const a = G.accuse, q = `<div class="carte ${G.sous === 'vif' ? 'grandeQ' : ''}">${esc(M.PROCES[G.q])}</div>`; if (G.sous === 'vif') return `${q}<p class="dit">Accusez quelqu’un en secret.</p>`;
-        const contre = x.V.j.flatMap((_, p) => G.voix[p] === a ? [p] : []); return `${q}<div class="barre2"><div class="accuse ${G.coupable === null ? '' : G.coupable ? 'coupable' : 'libre'}" style="--c:${coul(a)}">${sprite(J(a).perso, G.coupable === false ? 2 : 0)}<b>${esc(nom(a))}</b></div><div class="cote"><p>Accusé par</p><div class="tetes">${contre.map(tete).join('') || '<span>le hasard</span>'}</div>${G.defense >= 0 ? `<blockquote>${esc(M.DEFENSES[G.defense])}</blockquote>` : ''}</div></div><p class="dit ${G.coupable ? 'mal' : ''}">${G.sous === 'plaide' ? `La parole est à ${esc(nom(a))} : défends-toi à voix haute !` : G.sous === 'juge' ? 'Coupable ou innocent ? Votez.' : G.coupable ? 'Coupable ! Deux points pour les accusateurs.' : 'Innocent ! Trois points pour la défense.'}</p>`;
-      },
-      maison: (G, p) => `${G.sous === 'vif' ? (G.voix[p] !== null ? 'a accusé' : 'réfléchit…') : p === G.accuse ? 'accusé' : G.sous === 'juge' ? (G.juge[p] !== null ? 'a voté' : 'délibère…') : G.sous === 'verdict' ? { 0: 'innocent', 1: 'coupable' }[G.juge[p]] || 'sans avis' : 'écoute'} · ${G.pts[p]}`
     };
     C.telescope = {
       titre: G => `Ciel ${G.n} sur ${G.max}`,
@@ -209,12 +201,6 @@ const Lot2 = (() => {
       if (G.tour !== p) return `${r}${attend(`À ${nom(G.tour)} de verser.`)}`; const q = G.limite - G.verse;
       return `${r}<h2>À toi de verser !</h2><div class="desD">${[4, 6, 8].map(d => b('verser', d, `<b>1–${d}</b><small>${d <= q ? 'sans risque' : `risque ${Math.round((d - q) / d * 100)} %`}</small>`, d <= q ? 'or' : '')).join('')}</div>${G.louche[p] ? b('louche', null, `${louche(true)} Louche : retirer 4`, 'haut', !G.verse) : '<p class="note">Ta louche est déjà utilisée.</p>'}`;
     };
-    JX.tribunal = G => {
-      const p = x.moi, a = G.accuse, q = `<p class="carteM">${esc(M.PROCES[G.q])}</p>`; if (G.sous === 'vif') return G.voix[p] === null ? `${q}<p class="note">Accuse en secret. Personne ne saura avant le procès.</p>${x.V.j.map((_, i) => i === p ? '' : cible('accuser', i)).join('')}` : `${q}${attend(`Tu accuses ${nom(G.voix[p])}. On attend les autres…`)}`;
-      if (G.sous === 'plaide') return a === p ? `${q}<h2>On t’accuse ! Défends-toi à voix haute</h2><p class="note">Un alibi, une excuse, une contre-attaque… Tout est permis.</p>${b('fini', null, 'J’ai fini de parler', 'or haut')}` : `${q}${attend(`Écoute la défense de ${nom(a)}.`)}`;
-      if (G.sous === 'juge') return a === p ? `${q}${attend('Les jurés délibèrent. Fais ton plus beau sourire.')}` : G.juge[p] === null ? `${q}<h2>${nom(a)}, c’est…</h2>${b('juger', 1, 'Coupable', 'haut rouge')}${b('juger', 0, 'Innocent', 'haut vert')}` : `${q}${attend('A voté ! On attend les autres jurés…')}`;
-      return `${q}<h2>${G.coupable ? 'Coupable !' : 'Innocent !'}</h2><p class="gainM">+${G.gagne[p]}</p>`;
-    };
     JX.telescope = G => { const i = G.ordre.indexOf(x.moi), n = M.CONSTELLATIONS[G.cible].nom; if (G.sous === 'vif' && i < 0) return toile('telescope', `<div class="modele">${motif(G.cible)}<b>${esc(n)}</b></div>`); return `<h2>${i < 0 ? 'Pas trouvée' : i ? `Trouvée en ${i + 1}e` : 'Trouvée en premier !'}</h2><div class="modele grand">${motif(G.cible)}</div>${G.gagne ? `<p class="gainM">+${G.gagne[x.moi]}</p>` : attend('Les autres cherchent encore. Ne dis rien !')}`; };
     return JX;
   };
@@ -245,11 +231,6 @@ const Lot2 = (() => {
       ['À ton tour, choisis un dé : 1 à 4, 1 à 6 ou 1 à 8. Il se verse dans le caquelon.', deb({ sous: 'lance', verse: 15, coup: { p: 0, d: 6, x: 6 } })],
       ['Trop risqué ? Ta louche en retire 4. Elle ne sert qu’une fois.', deb({ sous: 'lance', verse: 14, coup: { p: 1, d: 0, x: 4 }, louche: [1, 0, 1, 1] })],
       ['Qui fait déborder est éliminé. On recommence jusqu’à ce qu’il ne reste qu’une maison.', deb({ sous: 'boum', verse: 23, coup: { p: 2, d: 8, x: 5 }, sortis: [2] })]],
-    tribunal: () => [
-      ['Une question tombe. Sur ton téléphone, accuse quelqu’un en secret.', tri()],
-      ['La maison la plus accusée a 25 secondes pour se défendre à voix haute.', tri({ sous: 'plaide', accuse: 1, voix: [1, 2, 1, 0] })],
-      ['Les autres votent : coupable ou innocent ?', tri({ sous: 'juge', accuse: 1, voix: [1, 2, 1, 0], defense: 6 })],
-      ['Innocente, elle marque 3 points. Coupable, ses accusateurs en marquent 2 chacun.', tri({ sous: 'verdict', accuse: 1, voix: [1, 2, 1, 0], juge: [1, null, 0, 0], coupable: false, gagne: [0, 3, 0, 0] })]],
     telescope: () => [
       ['La télé montre une constellation. Retiens bien sa forme.', tel()],
       ['Sur ton téléphone, tu regardes dans une lunette. Glisse le doigt : elle bouge lentement.', `<div class="lunetteD"><i></i>${motif(M.ciel(21).co[0].k)}</div>`],
@@ -262,7 +243,6 @@ const Lot2 = (() => {
     malefice: { init: () => ({ n: 0, fin: '' }), html: e => `<div class="orbeT" style="--a:${e.n / 9}">${orbe}<b>+${e.n}</b></div>${e.fin === 'passe' ? coach(`Tu gardes ${e.n} point${e.n > 1 ? 's' : ''}. ${e.n < 4 ? 'Tu pouvais oser un peu plus.' : 'Quel courage !'}`, 'bien') + encore() : e.fin ? coach('Boum ! Il a explosé dans tes mains : zéro point.', 'mal') + encore() : e.n ? coach('Un point par seconde. Tu le gardes encore ?') + g('passe', 'Le passer à quelqu’un', 'or haut') : coach('Touche le bouton pour recevoir le maléfice.') + g('prend', 'Le prendre', 'or haut')}`,
       va(e, a) { if (a === 'prend') { const t = () => { if (o.E?.e !== e || e.fin) return; e.n++; if (e.n >= 9) { e.fin = 'boum'; Sons.joue('boum'); } else { Sons.joue('pouls'); setTimeout(t, 1000); } o.redessine(); }; e.n = 1; setTimeout(t, 1000); } if (a === 'passe') { e.fin = 'passe'; Sons.joue('objet'); } } },
     deborde: { init: () => ({ v: 14, m: '', f: '' }), html: e => `<p class="nb"><small>Dans le caquelon</small>${e.v}<i>sur 20</i></p><div class="barreC"><i style="width:${Math.min(100, e.v * 5)}%"></i></div>${e.f === 'mal' ? coach(e.m, 'mal') + encore() : coach(e.m || 'Il reste 6 avant le bord. Quel dé oses-tu ?') + `<div class="desD">${[4, 6, 8].map(d => g('d' + d, `<b>1–${d}</b>`, d <= 20 - e.v ? 'or' : '')).join('')}</div>`}`, va(e, a) { if (a[0] !== 'd') return; const x = 1 + Math.floor(Math.random() * +a[1]); e.v += x; if (e.v > 20) { e.f = 'mal'; e.m = `Tu verses ${x} : ça déborde ! Tu serais éliminé.`; Sons.joue('boum'); } else { e.m = `Tu verses ${x}. Aux autres de jouer… puis encore à toi.`; Sons.joue('bulle'); } } },
-    tribunal: { init: () => ({ r: '' }), html: e => `<p class="carteM">Qui a renversé l’encre dans la bibliothèque ?</p>${!e.r ? coach('Accuse quelqu’un.') + g('fantome', 'Le fantôme') + g('chouette', 'La chouette') : e.r === 'juge' ? coach('Coupable : si tu l’avais accusé, tu gagnes 2 points. Innocent : c’est la défense qui en marque 3.', 'bien') + encore() : `<p class="carteM">${e.r === 'fantome' ? '« Je traverse les encriers, moi. Je ne les renverse pas. »' : '« Hou. »'}</p>${coach('Voilà sa défense. À toi de juger.')}${g('juge', 'Coupable', 'rouge')}${g('juge', 'Innocent', 'vert')}`}`, va(e, a) { e.r = a; Sons.joue('stop'); } },
     telescope: { init: () => ({ fin: 0 }), html: e => e.fin ? coach('Trouvée ! En jeu, le ciel est bien plus grand.', 'bien') + encore() : `<p class="note">Trouve la cloche : elle est en bas à droite.</p><div class="toileE">${toile('e-telescope', `<div class="modele">${motif(1)}</div>`)}</div>`, va(e, a) { if (a === 'fin') e.fin = 1; } }
   }; };
   return { tele, manette, monte, demo, suite, demos, essais, BRUIT, objet, motif, get jeu() { return ici; } };

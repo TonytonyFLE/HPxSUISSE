@@ -8,10 +8,10 @@ const Moteur = (() => {
   const entier = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 
   const MAISONS = [
-    { cle: 'sb', nom: 'Saint-Bernard', les: 'les Saint-Bernard', col: '#E0483E' },
-    { cle: 'su', nom: 'Suricate', les: 'les Suricates', col: '#F2B92E' },
-    { cle: 'lo', nom: 'Loup', les: 'les Loups', col: '#4C8DF6' },
-    { cle: 'pa', nom: 'Papillon', les: 'les Papillons', col: '#35B36B' }
+    { cle: 'sb', nom: 'Barryland', les: 'Barryland', col: '#E0483E' },
+    { cle: 'su', nom: 'Zurichatt', les: 'Zurichatt', col: '#F2B92E' },
+    { cle: 'lo', nom: 'Pescolupi', les: 'Pescolupi', col: '#4C8DF6' },
+    { cle: 'pa', nom: 'Schmitelingrrr', les: 'Schmitelingrrr', col: '#35B36B' }
   ];
   const PRIX = 20, DEPART = 10, GAINS = [8, 5, 3, 1], OR = 3, VENT = 3, GOUTER = 5, GUIDE = 3, SAC_MAX = 3, DE = 10, VOL_ETOILE = 35, DUEL = 5, TRAIN = 5, GLORIA = 8;
   const DUREES = { 3: 'Essai, 3 tours', 6: 'Courte, 6 tours', 10: 'Normale, 10 tours', 15: 'Longue, 15 tours' };
@@ -32,10 +32,10 @@ const Moteur = (() => {
 
   const COURS_TXT = 'Salle de cours. Traverse-la, et tout le monde peut s’y retrouver à la cloche. Arrête-toi au centre : +3 Batzen.';
   const SALLES = {
-    sorti: { nom: 'Sortilèges', txt: COURS_TXT, jeux: ['plumes', 'code'] }, potions: { nom: 'Potions', txt: COURS_TXT, jeux: ['dose'] }, hist: { nom: 'Histoire de la magie', txt: COURS_TXT, jeux: ['frise', 'proche'] }, vol: { nom: 'Vol sur balai', txt: COURS_TXT, jeux: ['balai', 'cerceaux'] },
-    hall: { nom: 'Hall du concierge', txt: 'Boutique ouverte au passage. Herr Furrer revend les objets confisqués.', vend: ['chamois', 'ricola', 'gloria', 'fondue', 'brume'] }, cour: { nom: 'Cour enneigée', mat: 'Défense contre les forces du mal', jeux: ['malefice'], txt: 'Cours de défense. Arrête-toi : tu provoques une maison en duel de boules de neige.' }, trophees: { nom: 'Salle des trophées', mat: 'Droit magique', jeux: ['tribunal'], txt: 'Cours de droit magique. Arrête-toi : 4 Batzen, et 3 de plus par étoile de retard sur la première maison.' }, infirmerie: { nom: 'Infirmerie', txt: 'Arrête-toi : plus de fondue, et une Ricola offerte.' }, observatoire: { nom: 'Observatoire', mat: 'Astronomie', jeux: ['telescope'], txt: 'Cours d’astronomie. Arrête-toi : l’étoile file se cacher ailleurs.' },
+    sorti: { nom: 'Sortilèges', txt: COURS_TXT, jeux: ['plumes', 'code'] }, potions: { nom: 'Potions', txt: COURS_TXT, jeux: ['dose', 'placard'] }, hist: { nom: 'Histoire de la magie', txt: COURS_TXT, jeux: ['frise', 'proche'] }, vol: { nom: 'Vol sur balai', txt: COURS_TXT, jeux: ['balai', 'cerceaux'] },
+    hall: { nom: 'Hall du concierge', txt: 'Boutique ouverte au passage. Herr Furrer revend les objets confisqués.', vend: ['chamois', 'ricola', 'gloria', 'fondue', 'brume'] }, cour: { nom: 'Cour enneigée', mat: 'Défense contre les forces du mal', jeux: ['malefice', 'ombre'], txt: 'Cours de défense. Arrête-toi : tu provoques une maison en duel de boules de neige.' }, trophees: { nom: 'Salle des trophées', mat: 'Droit magique', jeux: ['clause', 'guichet'], txt: 'Cours de droit magique. Arrête-toi : 4 Batzen, et 3 de plus par étoile de retard sur la première maison.' }, infirmerie: { nom: 'Infirmerie', mat: 'Soins aux créatures magiques', jeux: ['bete', 'portrait'], txt: 'Cours de soins aux créatures. Arrête-toi : plus de fondue, et une Ricola offerte.' }, observatoire: { nom: 'Observatoire', mat: 'Astronomie', jeux: ['telescope'], txt: 'Cours d’astronomie. Arrête-toi : l’étoile file se cacher ailleurs.' },
     salle: { nom: 'Grande salle', txt: 'Arrête-toi pour le goûter : +5 Batzen.' }, biblio: { nom: 'Bibliothèque', mat: 'Métamorphose', jeux: ['etagere'], txt: 'Cours de métamorphose. Arrête-toi : un objet gratuit, au hasard.' },
-    toilettes: { nom: 'Toilettes hantées', txt: 'Arrête-toi : le fantôme vole des Batzen pour toi, ou une étoile si tu le paies.' }, cuisine: { nom: 'Cuisines', mat: 'Cuisine magique', jeux: ['deborde'], txt: 'Cours de cuisine magique. Les Batzen perdus dans les courants d’air tombent dans la marmite. Arrête-toi : elle est à toi.' }, gare: { nom: 'Gare du château', txt: 'Arrête-toi : pour 5 Batzen, le train te dépose devant la salle de ton choix.' },
+    toilettes: { nom: 'Toilettes hantées', txt: 'Arrête-toi : le fantôme vole des Batzen pour toi, ou une étoile si tu le paies.' }, cuisine: { nom: 'Cuisines', mat: 'Cuisine magique', jeux: ['deborde', 'caquelon'], txt: 'Cours de cuisine magique. Les Batzen perdus dans les courants d’air tombent dans la marmite. Arrête-toi : elle est à toi.' }, gare: { nom: 'Gare du château', txt: 'Arrête-toi : pour 5 Batzen, le train te dépose devant la salle de ton choix.' },
     epicerie: { nom: 'Épicerie magique', txt: 'Boutique ouverte au passage. Des objets pour aller plus vite.', vend: ['rivella', 'chamois', 'ricola', 'passe', 'cor'] }, gobelins: { nom: 'Comptoir des gobelins', txt: 'Boutique ouverte au passage. Des objets pour embêter les autres.', vend: ['gloria', 'fondue', 'huissier', 'brume', 'cloche'] }
   };
   const JEUX = {
@@ -50,8 +50,15 @@ const Moteur = (() => {
     etagere: { nom: 'L’objet a changé', cours: 'biblio', fond: 'meta', prof: 'weibel', qui: 'Chacun pour soi', dit: '« Regardez bien cette étagère. Dans dix secondes, l’un de ces objets vous mentira. »', regles: ['Mémorise les objets de l’étagère.', 'Le rideau tombe, et un seul objet change de forme ou de couleur.', 'Touche-le : 2 points, et 1 de plus pour la première bonne réponse. Un seul essai.'] },
     malefice: { nom: 'Le maléfice brûlant', cours: 'cour', fond: 'defense', prof: 'tscharner', qui: 'Chacun pour soi', dit: '« Un maléfice, ça ne se garde pas. Sauf si on est très courageux. Ou très bête. »', regles: ['Garder le maléfice rapporte des points chaque seconde, de plus en plus.', 'Il explose sans prévenir : tu perds tes points de la manche. Passe-le avant !', 'Une seule fois dans le jeu, ton bouclier le renvoie aussitôt à qui te l’a donné.'] },
     deborde: { nom: 'Ça déborde !', cours: 'cuisine', fond: 'chef', prof: 'lurati', qui: 'Chacun pour soi', dit: '« Un caquelon, c’est comme un ami : on ne le remplit pas à ras bord. »', regles: ['Chacun son tour, choisis un dé et verse le fromage dans le caquelon commun.', 'Celui qui le fait déborder est éliminé, puis on recommence.', 'Une seule fois, ta louche en retire 4 au lieu de verser.'] },
-    tribunal: { nom: 'Le tribunal des élèves', cours: 'trophees', fond: 'droit', prof: 'ducommun', qui: 'Chacun pour soi, à voix haute', humains: 2, dit: '« Peu importe qui l’a fait. Ce qui compte, c’est qui le raconte le mieux. »', regles: ['Une question tombe. Accuse quelqu’un en secret.', 'La maison la plus accusée se défend à voix haute, puis les autres jugent.', 'Innocente, elle gagne 3 points. Coupable, 2 points pour chaque maison qui l’avait accusée.'] },
-    telescope: { nom: 'La constellation perdue', cours: 'observatoire', fond: 'astro', prof: 'ochsner', qui: 'Chacun pour soi', dit: '« Doucement. Cette lunette pèse deux cents kilos, et le ciel n’est pas pressé. »', regles: ['La télé montre une constellation. Elle se cache quelque part dans le ciel.', 'Glisse le doigt pour déplacer la lunette. Elle est lourde et lente.', 'Garde la constellation au centre. La première maison marque 4 points, puis 3, 2 et 1.'] }
+    guichet: { nom: 'Le guichet du greffier', cours: 'trophees', fond: 'droit', prof: 'ducommun', qui: 'Chacun pour soi', dit: '« Le règlement a changé. Depuis quand ? Depuis maintenant. Au suivant ! »', regles: ['Des sorciers présentent leur permis de balai. Accepte ou refuse, le plus vite possible.', 'Toutes les dix secondes, le greffier ajoute une règle. Les anciennes restent valables.', 'Un bon tampon rapporte 1 point. Une erreur en coûte 1 et bloque ton guichet un instant.'] },
+    clause: { nom: 'La clause interdite', cours: 'trophees', fond: 'droit', prof: 'ducommun', qui: 'Chacun pour soi, à voix haute', dit: '« Chaque mot compte. Certains coûtent simplement plus cher que d’autres. »', regles: ['Fais deviner le mot de ton téléphone à voix haute, sans jamais dire les trois mots interdits.', 'Un mot trouvé rapporte 1 point à toi et 1 point à la maison qui l’a crié en premier.', 'L’huissier surveille ta carte. Un mot interdit, et il crie « Objection ! » : 1 point de moins pour toi.'] },
+    telescope: { nom: 'La constellation perdue', cours: 'observatoire', fond: 'astro', prof: 'ochsner', qui: 'Chacun pour soi', dit: '« Doucement. Cette lunette pèse deux cents kilos, et le ciel n’est pas pressé. »', regles: ['La télé montre une constellation. Elle se cache quelque part dans le ciel.', 'Glisse le doigt pour déplacer la lunette. Elle est lourde et lente.', 'Garde la constellation au centre. La première maison marque 4 points, puis 3, 2 et 1.'] },
+    // Troisième lot
+    placard: { nom: 'Le placard de Dufaux', cours: 'potions', prof: 'dufaux', qui: 'Chacun pour soi', dit: '« Trois bocaux, huit mains. Je connais la suite, et j’ai déjà sorti le balai. »', regles: ['Trois bocaux sur l’étagère. Choisis-en un en secret.', 'Tu es seul dessus : il est à toi, avec ses points.', 'Vous êtes plusieurs : il se casse, et personne ne marque. La dernière étagère compte double.'] },
+    ombre: { nom: 'L’ombre captive', cours: 'cour', fond: 'defense', prof: 'tscharner', qui: 'Deux contre deux', dit: '« Une ombre s’est échappée. Elle ne fait pas de bruit, mais elle laisse toujours une trace. »', regles: ['Une équipe guide l’ombre en secret, l’autre la poursuit avec deux lanternes.', 'À chaque pas, la télé montre si l’ombre a pris un couloir, un escalier ou un passage secret. Elle seule peut prendre les passages.', 'Puis on échange les rôles. L’ombre qui tient le plus longtemps gagne.'] },
+    bete: { nom: 'La bête muette', cours: 'infirmerie', fond: 'soins', prof: 'gisler', qui: 'Chacun pour soi, en mimant', humains: 2, dit: '« Une bête ne ment jamais. Elle exagère, parfois. Souvent. Bon, presque toujours. »', regles: ['La télé décrit une situation. Ton téléphone te donne en secret une intensité, de 1 à 5.', 'Chacun mime à son tour la réaction de sa créature, sans dire son chiffre.', 'Range ensuite les autres, de la réaction la plus calme à la plus forte. Bien mimer rapporte aussi.'] },
+    portrait: { nom: 'Avis de recherche', cours: 'infirmerie', fond: 'soins', prof: 'gisler', qui: 'Chacun pour soi, en dessinant', dit: '« Quatre créatures en fuite, quatre témoins, et pas un seul qui ait vu la même chose. »', regles: ['Un témoin décrit une créature, rien que pour toi. Dessine son portrait-robot.', 'Chaque portrait passe à la télé. Retrouve le vrai témoignage parmi quatre.', 'Bonne réponse : 2 points. Et 1 point pour l’artiste à chaque fois qu’on le comprend.'] },
+    caquelon: { nom: 'Le grand caquelon', cours: 'cuisine', fond: 'chef', prof: 'lurati', qui: 'Deux contre deux, en silence', dit: '« Deux cuisiniers, un caquelon, et pas un mot. C’est ainsi que naissent les grandes fondues. Et les grands divorces. »', regles: ['La télé affiche une recette. Tu as six ingrédients : gardes-en un, le reste passe à ton partenaire.', 'Après trois passages, les six ingrédients gardés à deux vont dans le caquelon. Les restes vont à la chèvre.', 'Chaque ligne de la recette réussie vaut 2 points, et la recette entière 3 de plus. Interdit de parler !'] }
   };
   // prix en Batzen ; w : chance de le trouver gratuitement (0 : seulement en boutique) ; cible : il faut choisir une maison
   const OBJETS = {
@@ -118,12 +125,12 @@ const Moteur = (() => {
 
   // Slalom : le même tirage donne le même parcours sur tous les téléphones. t : seconde de passage, c : couloir (0 à 2), h : hauteur (0 à 2).
   const hasard = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const VOL2 = { avant: 4, duree: 50, ms: 56000 };
+  const VOL2 = { avant: 4, duree: 36, ms: 42000 };
   const parcours = seed => {
     const r = hasard(seed), n = k => Math.floor(r() * k), l = []; let t = 2.2, der = '';
     while (t < VOL2.duree - 1.5) {
       const p = t / VOL2.duree, o = ['tour', 'tunnel', 'pont', ...(p > .3 ? ['porte', 'porte'] : [])].filter(k => k !== der); let k = r() < .42 && der !== 'anneau' ? 'anneau' : o[n(o.length)]; if (t < 3) k = 'anneau';
-      der = k; const x = { t: Math.round(t * 100) / 100, k, c: n(3), h: n(3) }; l.push(x); const e = 1.75 - .75 * p;
+      der = k; const x = { t: Math.round(t * 100) / 100, k, c: n(3), h: n(3) }; l.push(x); const e = 1.3 - .5 * p;
       // Un cerceau dans l'ouverture : la bonne trajectoire rapporte
       if (k !== 'anneau' && r() < .5) l.push({ t: x.t + .01, k: 'anneau', c: k === 'porte' ? x.c : k === 'tour' ? (x.c + 1 + n(2)) % 3 : x.c, h: k === 'tunnel' ? 0 : k === 'pont' ? 2 : 1 });
       t += e;
@@ -133,8 +140,45 @@ const Moteur = (() => {
   const passe = (o, c, h) => o.k === 'tour' ? c !== o.c : o.k === 'porte' ? c === o.c : o.k === 'tunnel' ? h === 0 : o.k === 'pont' ? h === 2 : c === o.c && h === o.h;
   // L'objet a changé : une forme et une couleur
   const FORMES = ['Fiole', 'Livre', 'Clé', 'Bougie', 'Chapeau', 'Cloche', 'Champignon', 'Couronne', 'Lanterne', 'Tasse', 'Sablier', 'Boule de cristal'], TEINTES = [{ nom: 'rouge', col: '#E0483E' }, { nom: 'jaune', col: '#F2C230' }, { nom: 'vert', col: '#3DB46C' }, { nom: 'bleu', col: '#4C8DF6' }, { nom: 'violet', col: '#A765E0' }];
-  const PROCES = ['Qui a mangé la dernière fondue ?', 'Qui a prêté son balai à une chèvre ?', 'Qui ronfle assez fort pour réveiller les fantômes ?', 'Qui a copié ses devoirs sur un portrait ?', 'Qui parle à son chaudron quand personne ne regarde ?', 'Qui a transformé la directrice en marmotte ?', 'Qui a échangé le sel et la poudre à éternuer ?', 'Qui a caché un chamois dans le dortoir ?', 'Qui arriverait en retard à son propre procès ?', 'Qui a laissé la cloche sonner à trois heures du matin ?', 'Qui a vendu la carte du château aux gobelins ?', 'Qui chante sous la douche des toilettes hantées ?', 'Qui a fini le chocolat des professeurs ?', 'Qui a appris un gros mot au perroquet de l’infirmerie ?', 'Qui a perdu les clés de Herr Furrer ?', 'Qui triche aux cartes contre les fantômes ?'];
-  const DEFENSES = ['« Je dormais. Demandez à mon oreiller. »', '« C’était mon jumeau. Je n’ai pas de jumeau, mais c’était lui. »', '« Regardez ce visage. Est-ce le visage d’un coupable ? »', '« J’accuse le portrait du deuxième étage. Il a l’air trop calme. »', '« J’étais en retenue à ce moment-là. Pour autre chose. »', '« Oui, mais c’était pour la science. »', '« Mon balai peut témoigner. »', '« Je ne répondrai qu’en présence de ma chouette. »', '« Tout le monde le fait. Moi, on m’a vu, c’est tout. »', '« J’ai les mains propres. Je les ai lavées exprès. »'];
+  // Le guichet : ce qu'on peut voir sur un permis. x : [détail, valeur]
+  const SIGNES = [
+    { nom: 'un chapeau pointu', x: ['chap', 1] }, { nom: 'un chapeau melon', x: ['chap', 2] }, { nom: 'un bonnet', x: ['chap', 3] }, { nom: 'une barbe', x: ['barbe', 1] }, { nom: 'des lunettes', x: ['lun', 1] },
+    { nom: 'un balai rouge', x: ['balai', 0] }, { nom: 'un balai bleu', x: ['balai', 1] }, { nom: 'un balai jaune', x: ['balai', 2] }, { nom: 'un chat', x: ['ani', 1] }, { nom: 'un hibou', x: ['ani', 2] }, { nom: 'une chèvre', x: ['ani', 3] }, { nom: 'un permis sans signature', x: ['sig', 0] }
+  ];
+  const DECRETS = ['Refuse : {1}', 'Sauf avec : {1}', 'Refuse aussi : {1}', 'Accepte toujours : {1}', 'Jour des contraires : tout est inversé !'], porte = (c, i) => c[SIGNES[i].x[0]] === SIGNES[i].x[1];
+  // l : les quatre signes du règlement ; s : dernier décret en vigueur, de 0 à 4. Vrai : on accepte
+  const droit = (l, c, s) => { const v = s > 2 && porte(c, l[3]) ? true : s > 1 && porte(c, l[2]) ? false : !(porte(c, l[0]) && !(s > 0 && porte(c, l[1]))); return s > 3 ? !v : v; };
+  // Même candidat pour tout le monde au même rang, une fois sur deux à refuser, avec les détails du règlement plus souvent que les autres
+  const candidat = (seed, l, i, s) => {
+    const h = hasard(seed + i * 7919 + s * 104729), n = k => Math.floor(h() * k), veut = h() < .5; let c;
+    for (let k = 0; k < 60; k++) { c = { tete: n(6), chap: n(4), barbe: n(3) ? 0 : 1, lun: n(3) ? 0 : 1, balai: n(3), ani: n(5) % 4, sig: n(6) ? 1 : 0 }; l.slice(0, Math.min(4, s + 1)).forEach(q => { if (h() < .3) c[SIGNES[q].x[0]] = SIGNES[q].x[1]; }); if (droit(l, c, s) === veut) break; } return c;
+  };
+  // La clause interdite : mot à faire deviner, mots bannis, et parfois trois indices pour l'ordinateur
+  const MOTS = [
+    ['Fondue', ['Fromage', 'Pain', 'Caquelon'], ['Elle fait des fils.', 'On la mange à plusieurs, avec de longues fourchettes.', 'Perdre son morceau dedans coûte un gage.']],
+    ['Fantôme', ['Drap', 'Mort', 'Hanter'], ['On le voit surtout la nuit.', 'Aucune porte ne l’arrête.', 'Il dit « hou ».']],
+    ['Dragon', ['Feu', 'Ailes', 'Écailles'], ['Il dort sur son or.', 'Les chevaliers le cherchent, puis le regrettent.', 'Son haleine fait fondre les armures.']],
+    ['Montagne', ['Sommet', 'Neige', 'Alpes'], ['La Suisse en a beaucoup.', 'On y monte lentement et on redescend fatigué.', 'Les chamois y habitent.']],
+    ['Vache', ['Lait', 'Cloche', 'Animal'], ['Elle mange toute la journée.', 'Elle regarde passer les trains.', 'Elle fait « meuh ».']],
+    ['Chocolat', ['Cacao', 'Sucré', 'Noir'], ['Il ne dure jamais longtemps.', 'Il fond dans la poche.', 'Il se casse en carrés.']],
+    ['Réveil', ['Matin', 'Sonner', 'Heure'], ['Personne ne l’aime vraiment.', 'Il est posé près du lit.', 'On le frappe pour gagner cinq minutes.']],
+    ['Parapluie', ['Pluie', 'Mouillé', 'Ouvrir'], ['On l’oublie dans le bus.', 'Le vent le retourne.', 'Il sert quand le ciel est gris.']],
+    ['Miroir', ['Reflet', 'Verre', 'Regarder'], ['Il est souvent dans la salle de bain.', 'Le casser porte malheur.', 'Il te montre ton pire ennemi, ou ton meilleur ami.']],
+    ['Escargot', ['Coquille', 'Lent', 'Bave'], ['Il sort quand il pleut.', 'Il a des yeux au bout des cornes.', 'Il porte sa maison sur le dos.']],
+    ['Valise', ['Voyage', 'Vêtements', 'Bagage'], ['Elle est toujours trop petite.', 'Il faut s’asseoir dessus pour la fermer.', 'On la perd à l’aéroport.']],
+    ['Pirate', ['Bateau', 'Trésor', 'Mer'], ['Il a parfois un perroquet.', 'Son drapeau est noir.', 'Il lui manque un œil, ou une jambe.']],
+    ['Vampire', ['Sang', 'Dents', 'Nuit'], ['Il ne bronze jamais.', 'Il dort dans une boîte.', 'Il déteste l’ail.']],
+    ['Moustache', ['Poils', 'Nez', 'Barbe'], ['On peut la friser.', 'Elle trempe dans la soupe.', 'Les chats en ont une aussi.']],
+    ['Train', ['Gare', 'Rails', 'Wagon'], ['En Suisse, il est à l’heure.', 'On y achète son billet avant.', 'Il aime les tunnels.']],
+    ['Dentiste', ['Dents', 'Mal', 'Bouche'], ['On y va sans se presser.', 'On ne peut pas répondre à ses questions.', 'Il faut ouvrir grand.']],
+    ['Bonhomme de neige', ['Froid', 'Carotte', 'Hiver'], ['Il ne vit pas longtemps.', 'Il a trois boules et un chapeau.', 'Le soleil est son pire ennemi.']],
+    ['Oreiller', ['Lit', 'Tête', 'Dormir'], ['On le retourne pour le côté frais.', 'Il est souvent plein de plumes.', 'On en fait des batailles.']],
+    ['Balai', ['Voler', 'Sorcière', 'Poussière']], ['Baguette magique', ['Sort', 'Bois', 'Agiter']], ['Potion', ['Boire', 'Chaudron', 'Mélanger']], ['Chaudron', ['Potion', 'Cuire', 'Noir']], ['Licorne', ['Cheval', 'Corne', 'Arc-en-ciel']], ['Loup-garou', ['Lune', 'Poils', 'Se transformer']],
+    ['Chat noir', ['Malheur', 'Animal', 'Sorcière']], ['Hibou', ['Oiseau', 'Nuit', 'Plumes']], ['Squelette', ['Os', 'Mort', 'Corps']], ['Bibliothèque', ['Livres', 'Lire', 'Silence']], ['Cachot', ['Prison', 'Cave', 'Enfermer']], ['Procès', ['Juge', 'Tribunal', 'Coupable']],
+    ['Secret', ['Dire', 'Garder', 'Savoir']], ['Tricher', ['Jeu', 'Copier', 'Règles']], ['Retard', ['Heure', 'Attendre', 'Tôt']], ['Vacances', ['École', 'Été', 'Partir']], ['Anniversaire', ['Gâteau', 'Bougies', 'Âge']], ['Ski', ['Neige', 'Piste', 'Descendre']],
+    ['Marmotte', ['Dormir', 'Montagne', 'Animal']], ['Raclette', ['Fromage', 'Pommes de terre', 'Fondre']], ['Téléphone', ['Appeler', 'Écran', 'Parler']], ['Ascenseur', ['Monter', 'Escalier', 'Étage']], ['Clown', ['Cirque', 'Nez', 'Rire']], ['Coiffeur', ['Cheveux', 'Couper', 'Ciseaux']],
+    ['Camping', ['Tente', 'Dormir', 'Nature']], ['Pizza', ['Italie', 'Fromage', 'Ronde']], ['Zombie', ['Mort', 'Cerveau', 'Film']], ['Gâteau', ['Sucre', 'Four', 'Dessert']], ['Moustique', ['Piquer', 'Insecte', 'Été']], ['Ronfler', ['Dormir', 'Bruit', 'Nuit']]
+  ];
   // Constellations inventées : points sur 100, et traits entre les points
   const CONSTELLATIONS = [
     { nom: 'Le Balai', p: [[8, 92], [35, 65], [62, 38], [78, 8], [92, 22], [84, 30]], l: [[0, 1], [1, 2], [2, 3], [2, 4], [2, 5]] },
@@ -153,6 +197,55 @@ const Moteur = (() => {
     const places = mel([0, 1, 2, 3, 5, 6, 7, 8]); mel(CONSTELLATIONS.map((_, i) => i)).slice(0, 6).forEach((k, i) => { const q = places[i]; co.push({ k, x: 175 + (q % 3) * 325 + (r() - .5) * 90, y: 175 + Math.floor(q / 3) * 325 + (r() - .5) * 90 }); });
     while (et.length < 230) { const x = r() * 1000, y = r() * 1000; if (!co.some(c => Math.abs(c.x - x) < 78 && Math.abs(c.y - y) < 78)) et.push([Math.round(x), Math.round(y), .6 + r() * r() * 1.5]); } return { co, et };
   };
+
+  // Le placard : cinq ingrédients, du plus banal au plus rare
+  const BOCAUX = [{ nom: 'Racine banale', col: '#a8834f' }, { nom: 'Bave d’escargot', col: '#9fc65a' }, { nom: 'Plume de corbeau', col: '#7f8cc4' }, { nom: 'Écaille de salamandre', col: '#f07a3a' }, { nom: 'Larme de dragon', col: '#e04ac0' }];
+  // Le château de l'ombre : salles sur 100 × 62, et liaisons [a, b, type]. c : couloir, e : escalier, p : passage secret
+  const REPAIRE = {
+    s: [['Tour nord', 11, 10], ['Bibliothèque', 36, 9], ['Observatoire', 63, 9], ['Serre', 89, 11], ['Dortoir', 9, 32], ['Grande salle', 37, 31], ['Hall', 62, 32], ['Cuisines', 90, 33], ['Cachots', 13, 54], ['Cour', 38, 54], ['Trophées', 64, 54], ['Cave à fromage', 88, 55]],
+    l: [[0, 1, 'c'], [1, 2, 'c'], [2, 3, 'c'], [5, 6, 'c'], [8, 9, 'c'], [9, 10, 'c'], [10, 11, 'c'], [0, 4, 'e'], [4, 8, 'e'], [1, 5, 'e'], [5, 9, 'e'], [2, 6, 'e'], [3, 7, 'e'], [7, 11, 'e'], [6, 10, 'e'], [4, 1, 'p'], [2, 7, 'p'], [8, 5, 'p'], [6, 11, 'p'], [0, 5, 'p'], [3, 6, 'p']]
+  };
+  const PAS = { c: 'un couloir', e: 'un escalier', p: 'un passage secret' }, liens = a => REPAIRE.l.flatMap(([x, y, t]) => x === a ? [{ s: y, t }] : y === a ? [{ s: x, t }] : []);
+  const suivre = a => liens(a).filter(o => o.t !== 'p'); // seule l'ombre passe par les passages secrets
+  const LOIN = REPAIRE.s.map((_, a) => { const d = REPAIRE.s.map(() => 99); d[a] = 0; const f = [a]; while (f.length) { const x = f.shift(); suivre(x).forEach(o => { if (d[o.s] > d[x] + 1) { d[o.s] = d[x] + 1; f.push(o.s); } }); } return d; });
+  // La bête muette : douze émotions. bas et haut : les deux bouts de l'échelle ; actes : ce que joue l'ordinateur, de 1 à 5
+  const EMOTIONS = [
+    { nom: 'Colère', bas: 'Elle s’en fiche', haut: 'Elle brûle la maison', cas: ['Ta créature découvre un chat dans son panier.', 'Quelqu’un a fini la fondue de ta créature.', 'Un élève marche sur la queue de ta créature.'], actes: ['Elle hausse un sourcil et se rendort.', 'Elle soupire très fort.', 'Elle tape de la patte et grogne.', 'Elle renverse sa gamelle et montre les dents.', 'Elle hurle, crache du feu et mord la table.'] },
+    { nom: 'Peur', bas: 'Même pas peur', haut: 'Elle s’évanouit', cas: ['Un fantôme sort de l’armoire.', 'Ta créature voit son reflet pour la première fois.', 'C’est l’heure du vétérinaire.'], actes: ['Elle bâille.', 'Elle cligne des yeux, un peu méfiante.', 'Elle recule et se cache derrière ses pattes.', 'Elle tremble de partout et claque des dents.', 'Elle pousse un cri et tombe raide.'] },
+    { nom: 'Joie', bas: 'Mouais', haut: 'Elle explose de bonheur', cas: ['Tu rentres après une longue journée.', 'Il neige pour la première fois.', 'On offre un bâton à ta créature.'], actes: ['Elle remue une oreille.', 'Elle sourit poliment.', 'Elle frétille et tape des pattes.', 'Elle saute partout en chantant.', 'Elle court en rond, pleure de joie et embrasse le mur.'] },
+    { nom: 'Tristesse', bas: 'Elle a déjà oublié', haut: 'C’est la fin du monde', cas: ['Son jouet préféré est cassé.', 'Tu pars en vacances sans ta créature.', 'Le dernier biscuit est tombé dans le lac.'], actes: ['Elle regarde ailleurs.', 'Elle fait une petite moue.', 'Elle renifle et baisse la tête.', 'Elle pleure dans ses pattes.', 'Elle se roule par terre en sanglotant.'] },
+    { nom: 'Jalousie', bas: 'Tant mieux pour eux', haut: 'Elle fait sa valise', cas: ['Tu caresses le chien du voisin.', 'Une autre créature gagne le concours de beauté.', 'Ton balai reçoit plus de câlins que ta créature.'], actes: ['Elle applaudit gentiment.', 'Elle regarde du coin de l’œil.', 'Elle croise les pattes et tourne le dos.', 'Elle se glisse au milieu et pousse tout le monde.', 'Elle jette tes affaires par la fenêtre.'] },
+    { nom: 'Dégoût', bas: 'Elle en reprend', haut: 'Elle quitte le pays', cas: ['On sert à ta créature une soupe aux chaussettes.', 'Ta créature trouve un fromage oublié sous le lit.', 'Un gobelin fait un bisou à ta créature.'], actes: ['Elle se lèche les babines.', 'Elle renifle deux fois.', 'Elle plisse le nez et recule.', 'Elle tire la langue et se bouche le nez.', 'Elle se frotte la langue avec un tapis.'] },
+    { nom: 'Fierté', bas: 'Ce n’était rien', haut: 'Elle veut sa statue', cas: ['Ta créature a attrapé sa propre queue.', 'Ta créature a gagné un caillou à la tombola.', 'Ta créature a réussi à ouvrir une porte.'], actes: ['Elle hausse les épaules.', 'Elle relève un peu le menton.', 'Elle bombe le torse.', 'Elle salue la foule des deux pattes.', 'Elle défile, envoie des baisers et signe des autographes.'] },
+    { nom: 'Coup de foudre', bas: 'Bonjour, bonsoir', haut: 'Elle l’épouse ce soir', cas: ['Ta créature croise la licorne du professeur Gisler.', 'Ta créature goûte sa première raclette.', 'Le facteur gratte la tête de ta créature.'], actes: ['Elle hoche la tête.', 'Elle bat des cils une fois.', 'Elle rougit et se recoiffe.', 'Elle soupire, la patte sur le cœur.', 'Elle tombe à genoux et chante une sérénade.'] },
+    { nom: 'Surprise', bas: 'Elle l’avait prévu', haut: 'Elle saute au plafond', cas: ['Un lapin sort de ton chapeau.', 'La marmite dit bonjour à ta créature.', 'Tout le château a préparé une fête pour ta créature.'], actes: ['Elle regarde sa montre.', 'Elle lève un sourcil.', 'Elle sursaute un peu.', 'Elle ouvre grand la bouche et recule.', 'Elle bondit au plafond et y reste.'] },
+    { nom: 'Honte', bas: 'Aucune honte', haut: 'Elle change de nom', cas: ['Ta créature a éternué sur la directrice.', 'Ta créature s’est trompée de salle de bain.', 'Son pantalon craque en plein défilé.'], actes: ['Elle sourit et continue.', 'Elle toussote.', 'Elle regarde ses pieds.', 'Elle cache son visage dans ses pattes.', 'Elle rampe vers la sortie sous un tapis.'] },
+    { nom: 'Fatigue', bas: 'En pleine forme', haut: 'Elle dort debout', cas: ['Le cours dure depuis trois heures.', 'Ta créature a couru toute la nuit après un nuage.', 'On lit le règlement de l’école à ta créature.'], actes: ['Elle fait des pompes.', 'Elle s’étire.', 'Elle bâille longuement.', 'Elle s’appuie sur son voisin.', 'Elle ronfle, la tête dans la soupe.'] },
+    { nom: 'Gourmandise', bas: 'Elle n’a pas faim', haut: 'Elle mange aussi l’assiette', cas: ['Un gâteau refroidit sur la fenêtre.', 'Une meule de fromage roule vers ta créature.', 'Tu ouvres un paquet de chips en cachette.'], actes: ['Elle repousse l’assiette.', 'Elle jette un petit coup d’œil.', 'Elle se lèche les lèvres.', 'Elle bave et tend les deux pattes.', 'Elle avale tout, nappe comprise.'] }
+  ];
+  // Avis de recherche : une créature est un tirage dans chaque liste
+  const TRAITS = [
+    ['Un corps rond comme un ballon', 'Un corps long comme une saucisse', 'Un corps carré comme une armoire', 'Un corps en forme de poire', 'Un corps en forme d’étoile'],
+    ['Un seul œil, énorme', 'Trois yeux', 'Des yeux au bout de deux tiges', 'Cinq petits yeux', 'Des lunettes de soleil'],
+    ['Des cornes de chamois', 'Des oreilles de lapin', 'Un chapeau pointu', 'Un sapin sur la tête', 'Une grande crête'],
+    ['Huit pattes', 'Deux pattes à ressort', 'Des roulettes', 'Aucune patte : elle flotte', 'Une seule grosse patte'],
+    ['De toutes petites ailes', 'Une queue en tire-bouchon', 'Des piquants partout', 'Des taches', 'Une très longue moustache']
+  ];
+  const AFFAIRES = ['L’affaire du bretzel volé', 'Panique dans la cave à fromage', 'Le monstre du troisième étage', 'La chose qui a léché le buffet', 'Mystère à la buanderie', 'Le hurleur de minuit', 'L’inconnue du lac', 'Le voleur de pantoufles', 'Il y avait quelqu’un dans mon chaudron', 'La bête qui dit bonjour', 'Terreur au rayon chocolat', 'Elle a mangé mon devoir'];
+  // Le portrait que dessine l'ordinateur : traits { c : couleur, p : [x, y, x, y…] } sur 100 × 100, d'une main un peu tremblante
+  const croquis = t => {
+    const L = [], w = () => (M.alea() - .5) * 2.4, tr = (c, l) => L.push({ c, p: l.flatMap(([x, y]) => [Math.round(Math.max(0, Math.min(100, x + w()))), Math.round(Math.max(0, Math.min(100, y + w())))]) }), rond = (c, x, y, a, b = a, n = 14) => tr(c, Array.from({ length: n + 1 }, (_, i) => [x + a * Math.cos(i / n * 6.283), y + b * Math.sin(i / n * 6.283)]));
+    const [corps, yeux, tete, pattes, plus] = t, c = de(5), B = [[24, 22], [36, 13], [23, 21], [23, 24], [25, 24]][corps], [a, b] = B, X = 50, Y = 52, haut = Y - b, bas = Y + b;
+    if (corps < 2) rond(c, X, Y, a, b, 20); if (corps === 2) tr(c, [[X - a, haut], [X + a, haut], [X + a, bas], [X - a, bas], [X - a, haut]]); if (corps === 3) tr(c, [[X, haut], [X + 9, haut + 8], [X + 12, Y - 2], [X + a, Y + 12], [X + 15, bas], [X - 15, bas], [X - a, Y + 12], [X - 12, Y - 2], [X - 9, haut + 8], [X, haut]]); if (corps === 4) tr(c, Array.from({ length: 11 }, (_, i) => { const r = i % 2 ? .5 : 1.12; return [X + a * r * Math.sin(i / 10 * 6.283), Y - b * r * Math.cos(i / 10 * 6.283)]; }));
+    if (yeux === 0) { rond(0, X, Y - 3, 9); rond(0, X, Y - 3, 3, 3, 8); } if (yeux === 1) [-10, 0, 10].forEach(d => { rond(0, X + d, Y - 4, 4, 4, 9); tr(0, [[X + d, Y - 4], [X + d + 1, Y - 3]]); }); if (yeux === 2) [-1, 1].forEach(d => { tr(0, [[X + d * 7, haut + 5], [X + d * 14, haut - 12]]); rond(0, X + d * 15, haut - 16, 4, 4, 9); }); if (yeux === 3) [-14, -7, 0, 7, 14].forEach(d => rond(0, X + d, Y - 4 + Math.abs(d) / 4, 2, 2, 6)); if (yeux === 4) { [-1, 1].forEach(d => { for (let k = 0; k < 4; k++) tr(0, [[X + d * 2, Y - 7 + k * 2], [X + d * 13, Y - 7 + k * 2]]); }); tr(0, [[X - 18, Y - 8], [X + 18, Y - 8]]); }
+    tr(0, [[X - 6, Y + 8], [X, Y + 11], [X + 6, Y + 8]]);
+    if (tete === 0) [-1, 1].forEach(d => tr(0, [[X + d * 6, haut + 2], [X + d * 8, haut - 12], [X + d * 14, haut - 14]])); if (tete === 1) [-1, 1].forEach(d => rond(c, X + d * 8, haut - 9, 4, 12)); if (tete === 2) tr(4, [[X - 13, haut + 2], [X, haut - 20], [X + 13, haut + 2], [X - 13, haut + 2]]); if (tete === 3) { tr(2, [[X - 10, haut - 3], [X, haut - 13], [X + 10, haut - 3], [X - 10, haut - 3]]); tr(2, [[X - 7, haut - 11], [X, haut - 21], [X + 7, haut - 11], [X - 7, haut - 11]]); tr(0, [[X, haut - 3], [X, haut + 2]]); } if (tete === 4) tr(1, [[X - 14, haut + 4], [X - 11, haut - 10], [X - 6, haut], [X - 2, haut - 15], [X + 3, haut], [X + 8, haut - 12], [X + 13, haut + 4]]);
+    if (pattes === 0) for (let i = 0; i < 8; i++) { const x = X - a * .85 + i * a * 1.7 / 7; tr(0, [[x, bas - 4], [x + (i - 3.5), bas + 14]]); } if (pattes === 1) [-9, 9].forEach(d => tr(0, Array.from({ length: 9 }, (_, i) => [X + d + (i % 2 ? 4 : -4), bas + i * 2.2]))); if (pattes === 2) [-13, 0, 13].forEach(d => rond(0, X + d, bas + 6, 5, 5, 10)); if (pattes === 3) [-1, 0, 1].forEach(d => tr(3, [[X + d * 14 - 5, bas + 13], [X + d * 14, bas + 10], [X + d * 14 + 5, bas + 13]])); if (pattes === 4) { tr(0, [[X - 5, bas], [X - 5, bas + 13], [X - 11, bas + 18], [X + 12, bas + 18], [X + 5, bas + 13], [X + 5, bas]]); }
+    if (plus === 0) [-1, 1].forEach(d => tr(3, [[X + d * a, Y], [X + d * (a + 11), Y - 9], [X + d * (a + 10), Y + 1], [X + d * a, Y + 4]])); if (plus === 1) tr(c, Array.from({ length: 22 }, (_, i) => [X + a + i * .9, Y + 8 + 5 * Math.sin(i * 1.1)])); if (plus === 2) for (let i = 0; i < 12; i++) { const q = i / 12 * 6.283; tr(0, [[X + a * Math.cos(q), Y + b * Math.sin(q)], [X + (a + 7) * Math.cos(q), Y + (b + 7) * Math.sin(q)]]); } if (plus === 3) [[-13, 12], [12, 12], [-9, -11], [13, -10], [0, 16]].forEach(([x, y]) => rond(1, X + x, Y + y * b / 22, 3, 3, 7)); if (plus === 4) [-1, 1].forEach(d => tr(0, [[X, Y + 4], [X + d * 14, Y + 1], [X + d * 30, Y + 7], [X + d * 37, Y]]));
+    return L;
+  };
+  // Le grand caquelon : une recette est une liste [ingrédient, règle, nombre]. min : au moins ; pile : exactement ; non : surtout pas
+  const VIVRES = ['fromage', 'pain', 'ail', 'poivre', 'champignon', 'pomme'], suit = (r, l) => { const n = l.filter(x => x === r[0]).length; return r[1] === 'min' ? n >= r[2] : r[1] === 'pile' ? n === r[2] : n === 0; };
 
   /* ---------- Outils ---------- */
   const temps = (S, ms) => { S.tid++; S.ms = ms; };
@@ -264,7 +357,7 @@ const Moteur = (() => {
   /* ---------- Cours ---------- */
   // Sans remise : un mini-jeu ne revient que lorsque tous les autres sont passés
   // Un jeu qui demande plusieurs vraies personnes ne sort pas du chapeau contre l'ordinateur, mais reste au menu
-  const urne = S => { const n = S.j.filter(j => !j.bot).length, ok = k => (JEUX[k].humains || 0) <= n; if (!S.urne.some(ok)) S.urne = Object.keys(JEUX); return S.urne.filter(ok); };
+  const urne = S => { const n = S.j.filter(j => !j.bot).length, ok = k => JEUX[k] && (JEUX[k].humains || 0) <= n; if (!S.urne.some(ok)) S.urne = Object.keys(JEUX); return S.urne.filter(ok); };
   function cloche(S) {
     const u = urne(S), l = [...new Set(S.arrives.map(a => a.salle))].filter(s => SALLES[s].jeux.some(k => u.includes(k))); S.ev.push({ t: 'cloche' });
     if (l.length > 1) { S.phase = 'classe'; S.p = classement(S)[S.n - 1]; S.options = l; temps(S, 0); return; }
@@ -403,7 +496,7 @@ const Moteur = (() => {
       montre(S) { const G = S.jeu; G.sous = 'montre'; G.pts = G.a.map(JEU.cerceaux.points); S.ev.push({ t: 'j', k: 'montre' }); temps(S, 7000); },
       temps(S) { const G = S.jeu; if (G.sous === 'vif') return JEU.cerceaux.montre(S); bilan(S, rangs(G.pts)); },
       vue() {},
-      bot(S, p) { const G = S.jeu, a = G.a[p]; if (G.sous !== 'vif' || a.f) return null; return { cle: 'ce' + a.t, f() { const t = Math.min(VOL2.duree, a.t + 4), n = parcours(G.seed).filter(o => o.k === 'anneau' && o.t > a.t && o.t <= t).length; let r = a.r; for (let i = 0; i < n; i++) if (M.alea() < .68) r++; return { a: 'vol', arg: { r, v: a.v - (M.alea() < .09 + a.t * .004 ? 1 : 0), t }, ms: a.t ? 4000 : 4000 + VOL2.avant * 1000 }; } }; }
+      bot(S, p) { const G = S.jeu, a = G.a[p]; if (G.sous !== 'vif' || a.f) return null; return { cle: 'ce' + a.t, f() { const t = Math.min(VOL2.duree, a.t + 4), n = parcours(G.seed).filter(o => o.k === 'anneau' && o.t > a.t && o.t <= t).length; let r = a.r; for (let i = 0; i < n; i++) if (M.alea() < .68) r++; return { a: 'vol', arg: { r, v: a.v - (M.alea() < .1 + a.t * .006 ? 1 : 0), t }, ms: a.t ? 4000 : 4000 + VOL2.avant * 1000 }; } }; }
     },
 
     /* L'objet a changé : mémoire, cinq étagères de plus en plus pleines */
@@ -468,25 +561,40 @@ const Moteur = (() => {
       bot(S, p) { const G = S.jeu; if (G.sous !== 'vif' || p !== G.tour) return null; return { cle: 'de' + G.n, f() { const r = G.limite - G.verse, ms = 1500 + M.alea() * 1300; if (r < 4 && G.louche[p] && M.alea() < .85) return { a: 'louche', ms }; const l = [4, 6, 8].filter(d => d <= r); return { a: 'verser', arg: l.length ? r <= 12 ? l.at(-1) : pris(l) : 4, ms }; } }; }
     },
 
-    /* Le tribunal des élèves : accuser, plaider à voix haute, juger */
-    tribunal: {
-      debut(S) { if ((S.proces?.length || 0) < 3) S.proces = melange(PROCES.map((_, i) => i)); Object.assign(S.jeu, { n: 0, max: 3, l: S.proces.splice(0, 3), pts: S.j.map(() => 0) }); JEU.tribunal.ouvre(S); },
-      ouvre(S) { const G = S.jeu; G.n++; G.q = G.l.shift(); G.voix = S.j.map(() => null); G.juge = S.j.map(() => null); G.accuse = -1; G.coupable = null; G.gagne = null; G.sous = 'vif'; temps(S, 30000); S.ev.push({ t: 'j', k: 'carte' }); },
-      A: {
-        accuser(S, p, q) { const G = S.jeu; if (G.sous !== 'vif' || G.voix[p] !== null || !entier(q, 0, S.n - 1) || q === p) return false; G.voix[p] = q; S.ev.push({ t: 'j', k: 'rep', p }); if (G.voix.every(x => x !== null)) JEU.tribunal.plaide(S); return true; },
-        fini(S, p) { const G = S.jeu; if (G.sous !== 'plaide' || p !== G.accuse) return false; JEU.tribunal.vote(S); return true; },
-        juger(S, p, x) { const G = S.jeu; if (G.sous !== 'juge' || p === G.accuse || G.juge[p] !== null || ![0, 1].includes(x)) return false; G.juge[p] = x; S.ev.push({ t: 'j', k: 'rep', p }); if (G.juge.every((y, q) => q === G.accuse || y !== null)) JEU.tribunal.verdict(S); return true; }
+    /* Le guichet du greffier : tamponner vite, avec un règlement qui grandit. Le téléphone juge ses tampons, l'hôte garde les totaux */
+    guichet: {
+      debut(S) { const l = [], vu = new Set(); melange(SIGNES.map((_, i) => i)).forEach(i => { const k = SIGNES[i].x[0]; if (l.length < 4 && !vu.has(k) && !(k === 'sig' && l.length % 2)) { vu.add(k); l.push(i); } }); Object.assign(S.jeu, { seed: de(1e9), l, s: 0, max: 5, a: S.j.map(() => ({ ok: 0, non: 0 })), pts: S.j.map(() => 0), sous: 'vif' }); temps(S, 14000); },
+      A: { tampon(S, p, x) { const G = S.jeu, a = G.a[p]; if (G.sous !== 'vif' || !entier(x?.ok, a.ok, a.ok + 25) || !entier(x?.non, a.non, a.non + 25)) return false; const faute = x.non > a.non; a.ok = x.ok; a.non = x.non; G.pts[p] = Math.max(0, a.ok - a.non); S.ev.push({ t: 'j', k: faute ? 'refus' : 'tampon', p }); return true; } },
+      temps(S) { const G = S.jeu; if (G.sous === 'montre') return bilan(S, rangs(G.pts)); if (G.s < 4) { G.s++; temps(S, 11000); S.ev.push({ t: 'j', k: 'decret' }); return; } G.sous = 'montre'; temps(S, 8000); S.ev.push({ t: 'j', k: 'cloche' }); },
+      vue() {},
+      bot(S, p) { const G = S.jeu, a = G.a[p]; if (G.sous !== 'vif') return null; return { cle: `gu${a.ok + a.non}`, f() { const n = 1 + de(2); let ok = a.ok, non = a.non; for (let i = 0; i < n; i++) if (M.alea() < .93 - .04 * G.s) ok++; else non++; return { a: 'tampon', arg: { ok, non }, ms: (a.ok + a.non ? 0 : 3000) + n * (1500 + M.alea() * 1100) }; } }; }
+    },
+
+    /* La clause interdite : faire deviner un mot sans dire les mots bannis. L'ordinateur, lui, écrit trois indices à la télé */
+    clause: {
+      debut(S) { const h = S.j.filter(j => !j.bot).length, o = melange(S.j.map((_, p) => p)).filter(p => S.j[p].bot || h !== 1); Object.assign(S.jeu, { ordre: o, n: 0, max: o.length, pts: S.j.map(() => 0) }); JEU.clause.tourne(S); } /* une seule vraie personne : elle devine, elle ne parle pas toute seule */,
+      pioche(S, auto) { const ok = i => !auto || MOTS[i][2]; let k = (S.mots || []).findIndex(ok); if (k < 0) { S.mots = melange(MOTS.map((_, i) => i)).filter(i => i !== S.jeu.carte); k = S.mots.findIndex(ok); } return S.mots.splice(k, 1)[0]; },
+      tourne(S) {
+        const G = S.jeu; G.de = G.ordre[G.n++]; G.faits = []; G.c = 0; G.carte = -1; G.auto = S.j[G.de].bot; const h = S.j.map((_, i) => (G.de + 1 + i) % S.n).filter(q => q !== G.de && !S.j[q].bot); G.hui = !G.auto && h.length > 1 ? h[0] : -1; S.ev.push({ t: 'j', k: 'proces', p: G.de });
+        if (G.auto) return JEU.clause.devine(S); G.sous = 'pret'; temps(S, 15000);
       },
-      plaide(S) { const G = S.jeu, n = S.j.map((_, p) => G.voix.filter(v => v === p).length), m = Math.max(...n); G.accuse = pris(n.flatMap((x, p) => x === m ? [p] : [])); G.defense = S.j[G.accuse].bot ? de(DEFENSES.length) : -1; G.sous = 'plaide'; temps(S, 25000); S.ev.push({ t: 'j', k: 'proces', p: G.accuse }); },
-      vote(S) { S.jeu.sous = 'juge'; temps(S, 20000); S.ev.push({ t: 'j', k: 'go' }); },
-      verdict(S) { const G = S.jeu, v = G.juge.filter(x => x !== null); G.coupable = v.filter(x => x).length * 2 > v.length; G.gagne = S.j.map((_, p) => G.coupable ? G.voix[p] === G.accuse ? 2 : 0 : p === G.accuse ? 3 : 0); G.gagne.forEach((g, p) => { G.pts[p] += g; }); G.sous = 'verdict'; temps(S, 7000); S.ev.push({ t: 'j', k: G.coupable ? 'faute' : 'reussi' }); },
-      temps(S) { const G = S.jeu, X = JEU.tribunal; if (G.sous === 'vif') return X.plaide(S); if (G.sous === 'plaide') return X.vote(S); if (G.sous === 'juge') return X.verdict(S); if (G.n < G.max) return X.ouvre(S); bilan(S, rangs(G.pts)); },
-      vue(G, p) { delete G.l; const c = l => l?.map((x, q) => q === p || x === null ? x : -1); if (G.sous === 'vif') G.voix = c(G.voix); if (G.sous === 'juge') G.juge = c(G.juge); },
-      bot(S, p) {
-        const G = S.jeu; if (G.sous === 'vif' && G.voix[p] === null) return { cle: 'ta' + G.n, f: () => ({ a: 'accuser', arg: pris(S.j.map((_, q) => q).filter(q => q !== p)), ms: 4000 + M.alea() * 7000 }) };
-        if (G.sous === 'plaide' && p === G.accuse) return { cle: 'tp' + G.n, f: () => ({ a: 'fini', ms: 8500 }) };
-        if (G.sous === 'juge' && p !== G.accuse && G.juge[p] === null) return { cle: 'tj' + G.n, f: () => ({ a: 'juger', arg: M.alea() < (G.voix[p] === G.accuse ? .7 : .35) ? 1 : 0, ms: 2500 + M.alea() * 4500 }) }; return null;
-      }
+      lance(S) { const G = S.jeu; G.carte = JEU.clause.pioche(S); G.sous = 'vif'; temps(S, 40000); S.ev.push({ t: 'j', k: 'go' }); },
+      suite(S, k, p) { const G = S.jeu; G.faits.push({ m: G.carte, k, p }); G.c++; G.carte = JEU.clause.pioche(S); S.ev.push({ t: 'j', k: { ok: 'trouve', non: 'faute', passe: 'carte' }[k], p }); return true; },
+      devine(S) { const G = S.jeu; G.c++; G.carte = JEU.clause.pioche(S, true); G.opt = melange([G.carte, ...melange(MOTS.map((_, i) => i).filter(i => MOTS[i][2] && i !== G.carte)).slice(0, 3)]); G.ind = 1; G.rep = S.j.map(() => null); G.gagne = -1; G.sous = 'indice'; temps(S, 6500); S.ev.push({ t: 'j', k: 'carte' }); },
+      dit(S, p) { const G = S.jeu; G.gagne = p; if (p >= 0) { G.pts[p]++; if (S.j.filter(j => !j.bot).length > 1) G.pts[G.de]++; } G.faits.push({ m: G.carte, k: p < 0 ? 'passe' : 'ok', p }); G.sous = 'dit'; temps(S, 3500); S.ev.push({ t: 'j', k: p < 0 ? 'montre' : 'trouve', p }); },
+      A: {
+        commence(S, p) { const G = S.jeu; if (G.sous !== 'pret' || p !== G.de) return false; JEU.clause.lance(S); return true; },
+        trouve2(S, p, x) { const G = S.jeu, q = x?.[1]; if (G.sous !== 'vif' || p !== G.de || x?.[0] !== G.c || !entier(q, 0, S.n - 1) || q === p || q === G.hui || S.j[q].bot) return false; G.pts[p]++; G.pts[q]++; return JEU.clause.suite(S, 'ok', q); },
+        passe2(S, p, c) { const G = S.jeu; if (G.sous !== 'vif' || p !== G.de || c !== G.c) return false; return JEU.clause.suite(S, 'passe', -1); },
+        objection(S, p, c) { const G = S.jeu; if (G.sous !== 'vif' || p !== G.hui || c !== G.c || G.faits.filter(f => f.k === 'non').length >= 3) return false; G.pts[p]++; G.pts[G.de] = Math.max(0, G.pts[G.de] - 1); return JEU.clause.suite(S, 'non', p); },
+        mot(S, p, i) { const G = S.jeu; if (G.sous !== 'indice' || p === G.de || G.rep[p] !== null || !entier(i, 0, 3)) return false; G.rep[p] = i; if (G.opt[i] === G.carte) JEU.clause.dit(S, p); else { S.ev.push({ t: 'j', k: 'rep', p }); if (G.rep.every((x, q) => q === G.de || x !== null)) JEU.clause.dit(S, -1); } return true; }
+      },
+      temps(S) {
+        const G = S.jeu, X = JEU.clause; if (G.sous === 'pret') return X.lance(S); if (G.sous === 'vif') { G.carte = -1; G.sous = 'montre'; temps(S, 5000); S.ev.push({ t: 'j', k: 'cloche' }); return; }
+        if (G.sous === 'indice') { if (G.ind >= 3) return X.dit(S, -1); G.ind++; temps(S, 6500); S.ev.push({ t: 'j', k: 'carte' }); return; } if (G.sous === 'dit' && G.c < 2) return X.devine(S); if (G.n < G.max) return X.tourne(S); bilan(S, rangs(G.pts));
+      },
+      vue(G, p) { if (G.sous === 'vif' && p !== G.de && p !== G.hui) delete G.carte; if (G.sous === 'indice') { G.lus = MOTS[G.carte][2].slice(0, G.ind); delete G.carte; } delete G.ordre; },
+      bot(S, p) { const G = S.jeu; if (G.sous !== 'indice' || p === G.de || G.rep[p] !== null) return null; return { cle: `cl${G.n}/${G.c}/${G.ind}`, f() { const bon = G.opt.indexOf(G.carte), s = M.alea() < [.45, .65, .85][G.ind - 1]; return { a: 'mot', arg: s ? bon : pris([0, 1, 2, 3].filter(i => i !== bon)), ms: M.alea() < [.35, .6, .9][G.ind - 1] ? 2000 + M.alea() * 3800 : 9000 }; } }; }
     },
 
     /* La constellation perdue : une lunette lourde, un ciel différent à chaque manche */
@@ -498,6 +606,102 @@ const Moteur = (() => {
       temps(S) { const G = S.jeu; if (G.sous === 'vif') return JEU.telescope.montre(S); if (G.n < G.max) return JEU.telescope.ciel(S); bilan(S, rangs(G.pts)); },
       vue() {},
       bot(S, p) { const G = S.jeu; if (G.sous !== 'vif' || G.ordre.includes(p)) return null; return { cle: 'te' + G.n, f: () => ({ a: 'trouve', arg: G.cible, ms: 13000 + M.alea() * 30000 }) }; }
+    },
+
+    /* Le placard de Dufaux : trois bocaux, être seul sur le sien */
+    placard: {
+      debut(S) { Object.assign(S.jeu, { n: 0, max: 6, pts: S.j.map(() => 0) }); JEU.placard.pose(S); },
+      pose(S) { const G = S.jeu; G.n++; G.l = melange([0, 1, 2, 3, 4]).slice(0, 3).sort((a, b) => a - b); G.x2 = G.n === G.max ? 2 : 1; G.rep = S.j.map(() => null); G.gagne = null; G.sous = 'vif'; temps(S, 18000); S.ev.push({ t: 'j', k: 'carte' }); },
+      A: { bocal(S, p, i) { const G = S.jeu; if (G.sous !== 'vif' || G.rep[p] !== null || !entier(i, 0, 2)) return false; G.rep[p] = i; S.ev.push({ t: 'j', k: 'rep', p }); if (G.rep.every(x => x !== null)) JEU.placard.montre(S); return true; } },
+      montre(S) { const G = S.jeu; G.casse = G.l.map((_, i) => G.rep.filter(x => x === i).length > 1); G.gagne = G.rep.map(i => i === null || G.casse[i] ? 0 : (G.l[i] + 1) * G.x2); G.gagne.forEach((g, p) => { G.pts[p] += g; }); G.sous = 'montre'; temps(S, 6000); S.ev.push({ t: 'j', k: G.casse.some(x => x) ? 'casse' : 'montre' }); },
+      temps(S) { const G = S.jeu; if (G.sous === 'vif') return JEU.placard.montre(S); if (G.n < G.max) return JEU.placard.pose(S); bilan(S, rangs(G.pts)); },
+      vue(G, p) { if (G.sous === 'vif') G.rep = G.rep?.map((x, q) => q === p || x === null ? x : -1); },
+      bot(S, p) { const G = S.jeu; if (G.sous !== 'vif' || G.rep[p] !== null) return null; return { cle: 'pl' + G.n, f() { const w = G.l.map(v => (v + 1.6) ** 1.15); let x = M.alea() * w.reduce((a, b) => a + b, 0), i = 0; while (i < 2 && (x -= w[i]) > 0) i++; return { a: 'bocal', arg: i, ms: 2500 + M.alea() * 5000 }; } }; }
+    },
+
+    /* L'ombre captive : deux contre deux, deux fuites. poss : salles où l'ombre peut être, d'après les traces */
+    ombre: {
+      debut(S) { const o = melange(S.j.map((_, p) => p)); Object.assign(S.jeu, { eq: [[o[0], o[1]], [o[2], o[3]]], fuite: -1, score: [0, 0], max: 8 }); JEU.ombre.lache(S); },
+      lache(S) { const G = S.jeu; G.fuite++; G.n = 0; G.pas = []; G.lant = S.j.map(() => -1); const h = G.eq[1 - G.fuite], d = melange([0, 3, 5, 6, 8, 11]); G.lant[h[0]] = d[0]; G.lant[h[1]] = d[1]; G.poss = REPAIRE.s.map((_, a) => a).filter(a => h.every(q => LOIN[a][G.lant[q]] >= 2)); G.ombre = pris(G.poss); JEU.ombre.bouge(S); S.ev.push({ t: 'j', k: 'manche' }); },
+      libres: G => liens(G.ombre).filter(o => !G.lant.includes(o.s)),
+      bouge(S) { const G = S.jeu; G.n++; G.guide = G.eq[G.fuite][(G.n + G.fuite) % 2]; G.vue = false; G.sous = 'fuite'; if (!JEU.ombre.libres(G).length) return JEU.ombre.finit(S, true); temps(S, 15000); },
+      chasse(S) { const G = S.jeu; G.choix = S.j.map(() => null); G.sous = 'traque'; temps(S, 20000); S.ev.push({ t: 'j', k: 'trace' }); },
+      A: {
+        fuir(S, p, a) { const G = S.jeu; if (G.sous !== 'fuite' || p !== G.guide) return false; const o = JEU.ombre.libres(G).find(x => x.s === a); if (!o) return false; G.ombre = a; G.vue = G.n === 4; G.pas.push({ t: o.t, s: G.vue ? a : -1 }); G.poss = G.vue ? [a] : [...new Set(G.poss.flatMap(x => liens(x).filter(y => y.t === o.t).map(y => y.s)))].filter(x => !G.lant.includes(x)); if (G.n === 1) { S.ev.push({ t: 'j', k: 'trace' }); JEU.ombre.bouge(S); } else JEU.ombre.chasse(S); return true; },
+        traquer(S, p, a) { const G = S.jeu; if (G.sous !== 'traque' || G.lant[p] < 0 || G.choix[p] !== null || (a !== G.lant[p] && !suivre(G.lant[p]).some(o => o.s === a))) return false; G.choix[p] = a; S.ev.push({ t: 'j', k: 'rep', p }); if (G.eq[1 - G.fuite].every(q => G.choix[q] !== null)) JEU.ombre.va(S); return true; }
+      },
+      va(S) { const G = S.jeu; G.eq[1 - G.fuite].forEach(q => { G.lant[q] = G.choix[q] ?? G.lant[q]; }); if (G.lant.includes(G.ombre)) return JEU.ombre.finit(S, true); G.poss = G.poss.filter(x => !G.lant.includes(x)); S.ev.push({ t: 'j', k: 'pas' }); if (G.n >= G.max) return JEU.ombre.finit(S, false); JEU.ombre.bouge(S); },
+      finit(S, pris) { const G = S.jeu; G.pris = pris; G.score[G.fuite] = pris ? G.n - 1 : G.max; G.sous = 'fin'; temps(S, 7000); S.ev.push({ t: 'j', k: pris ? 'capture' : 'evade' }); },
+      temps(S) { const G = S.jeu; if (G.sous === 'fuite') return JEU.ombre.A.fuir(S, G.guide, pris(JEU.ombre.libres(G)).s); if (G.sous === 'traque') return JEU.ombre.va(S); if (!G.fuite) return JEU.ombre.lache(S); bilan(S, rangs(S.j.map((_, p) => G.score[G.eq[0].includes(p) ? 0 : 1]))); },
+      vue(G, p) { if (G.sous === 'fin' || !G.eq) return; const a = G.eq[G.fuite].includes(p); if (!a) delete G.ombre; if (G.choix) G.choix = G.choix.map((x, q) => x === null || (p >= 0 && !a) ? x : -1); },
+      bot(S, p) {
+        const G = S.jeu, h = G.eq?.[1 - G.fuite];
+        if (G.sous === 'fuite' && p === G.guide) return { cle: `om${G.fuite}/${G.n}`, f() { const l = JEU.ombre.libres(G).map(o => ({ s: o.s, v: Math.min(2.2, ...h.map(q => LOIN[o.s][G.lant[q]])) * 2 + (G.n !== 4 ? .35 * G.poss.flatMap(x => liens(x).filter(y => y.t === o.t)).length : liens(o.s).length * .5) + M.alea() })).sort((a, b) => b.v - a.v); return { a: 'fuir', arg: l[0].s, ms: 2500 + M.alea() * 3000 }; } };
+        if (G.sous === 'traque' && h.includes(p) && G.choix[p] === null) return { cle: `ot${G.fuite}/${G.n}`, f() { const q = h.find(x => x !== p), l = [G.lant[p], ...suivre(G.lant[p]).map(o => o.s)].map(s => ({ s, v: (G.poss.includes(s) ? 2 : 0) - G.poss.reduce((n, x) => n + LOIN[s][x], 0) / G.poss.length - (s === G.choix[q] ? 2 : 0) + M.alea() * 1.1 })).sort((a, b) => b.v - a.v); return { a: 'traquer', arg: l[0].s, ms: 2500 + M.alea() * 4000 }; } }; return null;
+      }
+    },
+
+    /* La bête muette : chacun mime une intensité secrète, les autres remettent tout le monde dans l'ordre */
+    bete: {
+      debut(S) { Object.assign(S.jeu, { n: 0, max: 2, pts: S.j.map(() => 0) }); JEU.bete.pose(S); },
+      pose(S) { const G = S.jeu; G.n++; if (!S.betes?.length) S.betes = melange(EMOTIONS.map((_, i) => i)); G.e = S.betes.pop(); G.c = de(3); G.niv = melange([1, 2, 3, 4, 5]).slice(0, S.n); G.ordre = melange(S.j.map((_, p) => p)); G.t = -1; G.acte = 0; G.rep = S.j.map(() => null); G.gagne = null; G.sous = 'lis'; temps(S, 10000); S.ev.push({ t: 'j', k: 'carte' }); },
+      suivant(S) { const G = S.jeu; G.t++; if (G.t >= S.n) { G.sous = 'vif'; temps(S, 40000); S.ev.push({ t: 'j', k: 'go' }); return; } G.sous = 'plaide'; G.joue = G.ordre[G.t]; G.acte = S.j[G.joue].bot ? G.niv[G.joue] : 0; temps(S, G.acte ? 6500 : 15000); S.ev.push({ t: 'j', k: 'scene', p: G.joue }); },
+      A: {
+        fini(S, p) { const G = S.jeu; if (G.sous !== 'plaide' || p !== G.joue) return false; JEU.bete.suivant(S); return true; },
+        ranger(S, p, l) { const G = S.jeu; if (G.sous !== 'vif' || G.rep[p] || !Array.isArray(l) || l.length !== S.n - 1 || new Set(l).size !== l.length || !l.every(q => entier(q, 0, S.n - 1) && q !== p)) return false; G.rep[p] = l; S.ev.push({ t: 'j', k: 'rep', p }); if (G.rep.every(x => x)) JEU.bete.montre(S); return true; }
+      },
+      juste: (G, p) => G.niv.map((_, q) => q).filter(q => q !== p).sort((a, b) => G.niv[a] - G.niv[b]),
+      montre(S) { const G = S.jeu; G.gagne = S.j.map(() => 0); G.rep.forEach((l, p) => { if (!l) return; const b = JEU.bete.juste(G, p); for (let i = 0; i < l.length; i++) { for (let k = i + 1; k < l.length; k++) if (G.niv[l[i]] < G.niv[l[k]]) G.gagne[p]++; if (l[i] === b[i]) G.gagne[l[i]]++; } }); G.gagne.forEach((g, p) => { G.pts[p] += g; }); G.sous = 'montre'; temps(S, 11000); S.ev.push({ t: 'j', k: 'montre' }); },
+      temps(S) { const G = S.jeu; if (['lis', 'plaide'].includes(G.sous)) return JEU.bete.suivant(S); if (G.sous === 'vif') return JEU.bete.montre(S); if (G.n < G.max) return JEU.bete.pose(S); bilan(S, rangs(G.pts)); },
+      vue(G, p) { if (G.sous === 'montre' || !G.niv) return; G.niv = G.niv.map((x, q) => q === p ? x : 0); G.rep = G.rep.map((x, q) => x && q !== p ? [] : x); },
+      bot(S, p) { const G = S.jeu; if (G.sous !== 'vif' || G.rep[p]) return null; return { cle: 'be' + G.n, f() { const v = G.niv.map(x => x + (M.alea() + M.alea() - 1) * 2.2); return { a: 'ranger', arg: S.j.map((_, q) => q).filter(q => q !== p).sort((a, b) => v[a] - v[b]), ms: 5000 + M.alea() * 7000 }; } }; }
+    },
+
+    /* Avis de recherche : dessiner un témoignage, puis retrouver celui des autres */
+    portrait: {
+      debut(S) {
+        const G = S.jeu, tire = () => TRAITS.map(l => de(l.length)); G.t = []; while (G.t.length < S.n) { const x = tire(); if (G.t.every(y => x.filter((v, i) => v === y[i]).length < 3)) G.t.push(x); }
+        G.nom = melange(AFFAIRES.map((_, i) => i)).slice(0, S.n); G.d = S.j.map(() => []); G.fini = S.j.map(() => false); G.pts = S.j.map(() => 0); G.n = 0; G.max = S.n; G.ordre = melange(S.j.map((_, p) => p)); G.sous = 'vif'; temps(S, 75000); S.ev.push({ t: 'j', k: 'manche' });
+      },
+      net: l => Array.isArray(l) && l.length <= 90 && l.reduce((n, x) => n + (x?.p?.length || 0), 0) <= 3600 && l.every(x => entier(x?.c, 0, 5) && Array.isArray(x.p) && x.p.length >= 2 && x.p.length % 2 === 0 && x.p.every(v => entier(v, 0, 100))),
+      A: {
+        trace(S, p, x) { const G = S.jeu; if (G.sous !== 'vif' || G.fini[p] || !x || !JEU.portrait.net(x.l)) return false; G.d[p] = x.l.map(o => ({ c: o.c, p: o.p })); if (x.f && x.l.length) { G.fini[p] = true; S.ev.push({ t: 'j', k: 'rep', p }); if (G.fini.every(y => y)) JEU.portrait.expose(S); } return true; },
+        temoin(S, p, i) { const G = S.jeu; if (G.sous !== 'juge' || p === G.de || G.rep[p] !== null || !entier(i, 0, 3)) return false; G.rep[p] = i; S.ev.push({ t: 'j', k: 'rep', p }); if (G.rep.every((x, q) => q === G.de || x !== null)) JEU.portrait.montre(S); return true; }
+      },
+      expose(S) {
+        const G = S.jeu; G.d = G.d.map((l, p) => l.length ? l : croquis(G.t[p])); G.de = G.ordre[G.n++]; const v = G.t[G.de], O = [v], pareil = (a, b) => a.every((x, i) => x === b[i]);
+        for (let k = 0; O.length < 4; k++) { const x = [...v], l = melange([0, 1, 2, 3, 4]).slice(0, k > 60 ? 3 : 2); l.forEach(i => { x[i] = (x[i] + 1 + de(TRAITS[i].length - 1)) % TRAITS[i].length; }); if (!O.some(o => pareil(o, x))) O.push(x); }
+        G.opt = melange(O); G.bon = G.opt.indexOf(v); G.rep = S.j.map(() => null); G.gagne = null; G.sous = 'juge'; temps(S, 30000); S.ev.push({ t: 'j', k: 'affiche' });
+      },
+      montre(S) { const G = S.jeu; G.gagne = S.j.map((_, p) => p === G.de ? G.rep.filter(x => x === G.bon).length : G.rep[p] === G.bon ? 2 : 0); G.gagne.forEach((g, p) => { G.pts[p] += g; }); G.sous = 'montre'; temps(S, 7000); S.ev.push({ t: 'j', k: 'montre' }); },
+      temps(S) { const G = S.jeu; if (G.sous === 'vif') return JEU.portrait.expose(S); if (G.sous === 'juge') return JEU.portrait.montre(S); if (G.n < G.max) return JEU.portrait.expose(S); bilan(S, rangs(G.pts)); },
+      vue(G, p) { if (!G.t) return; if (G.sous === 'vif') { G.t = G.t.map((x, q) => q === p ? x : null); delete G.d; return; } G.dessin = G.d[G.de]; delete G.d; if (G.sous === 'juge') { delete G.bon; G.t = G.t.map((x, q) => q === p ? x : null); G.rep = G.rep.map((x, q) => q === p || x === null ? x : -1); } },
+      bot(S, p) {
+        const G = S.jeu; if (G.sous === 'vif' && !G.fini[p]) return { cle: 'po', f: () => ({ a: 'trace', arg: { l: croquis(G.t[p]), f: true }, ms: 14000 + M.alea() * 20000 }) };
+        if (G.sous === 'juge' && p !== G.de && G.rep[p] === null) return { cle: 'pj' + G.n, f: () => ({ a: 'temoin', arg: M.alea() < .6 ? G.bon : de(4), ms: 6000 + M.alea() * 9000 }) }; return null;
+      }
+    },
+
+    /* Le grand caquelon : deux contre deux, garder un ingrédient et passer le reste. Les deux équipes reçoivent les mêmes. */
+    caquelon: {
+      debut(S) { const o = melange(S.j.map((_, p) => p)); Object.assign(S.jeu, { eq: [[o[0], o[1]], [o[2], o[3]]], n: 0, max: 3, pts: [0, 0] }); JEU.caquelon.sert(S); },
+      ami: (G, p) => { const e = G.eq.find(l => l.includes(p)); return e[0] === p ? e[1] : e[0]; },
+      sert(S) {
+        const G = S.jeu; G.n++; const [a, b, c, d, e, f] = melange([0, 1, 2, 3, 4, 5]); G.recette = G.n === 1 ? [[a, 'min', 3], [b, 'pile', 1], [c, 'non', 0]] : G.n === 2 ? [[a, 'min', 2], [b, 'min', 2], [c, 'non', 0]] : [[a, 'min', 3], [b, 'pile', 2], [c, 'non', 0]];
+        const l = melange([a, a, a, a, b, b, b, c, c, d, e, f]); G.main = S.j.map(() => []); G.eq.forEach(t => t.forEach((p, i) => { G.main[p] = l.slice(i * 6, i * 6 + 6); })); G.garde = S.j.map(() => []); G.passe = 0; G.bon = null; JEU.caquelon.tour(S); S.ev.push({ t: 'j', k: 'manche' });
+      },
+      tour(S) { const G = S.jeu; G.passe++; G.choix = S.j.map(() => null); G.sous = 'vif'; temps(S, G.passe === 1 ? 30000 : 20000); },
+      A: { garder(S, p, i) { const G = S.jeu; if (G.sous !== 'vif' || G.choix[p] !== null || !entier(i, 0, G.main[p].length - 1)) return false; G.choix[p] = i; S.ev.push({ t: 'j', k: 'rep', p }); if (G.choix.every(x => x !== null)) JEU.caquelon.passer(S); return true; } },
+      passer(S) { const G = S.jeu; S.j.forEach((_, p) => { G.garde[p].push(...G.main[p].splice(G.choix[p] ?? de(G.main[p].length), 1)); }); if (G.passe === 3) return JEU.caquelon.montre(S); const m = G.main; G.main = S.j.map((_, p) => m[JEU.caquelon.ami(G, p)]); S.ev.push({ t: 'j', k: 'passePlat' }); JEU.caquelon.tour(S); },
+      montre(S) { const G = S.jeu; G.bon = G.eq.map(e => G.recette.map(r => suit(r, e.flatMap(p => G.garde[p])))); G.gagne = G.bon.map(l => l.filter(x => x).length * 2 + (l.every(x => x) ? 3 : 0)); G.gagne.forEach((g, i) => { G.pts[i] += g; }); G.sous = 'montre'; temps(S, 10000); S.ev.push({ t: 'j', k: 'cuit' }); },
+      temps(S) { const G = S.jeu; if (G.sous === 'vif') return JEU.caquelon.passer(S); if (G.n < G.max) return JEU.caquelon.sert(S); bilan(S, rangs(S.j.map((_, p) => G.pts[G.eq[0].includes(p) ? 0 : 1]))); },
+      vue(G, p) { if (G.sous !== 'vif') return; G.main = G.main.map((l, q) => q === p ? l : []); G.garde = G.garde.map((l, q) => q === p ? l : l.map(() => -1)); G.choix = G.choix.map((x, q) => q === p || x === null ? x : -1); },
+      bot(S, p) {
+        const G = S.jeu; if (G.sous !== 'vif' || G.choix[p] !== null) return null; return { cle: `ca${G.n}/${G.passe}`, f() {
+          const moi = G.garde[p], lui = G.garde[JEU.caquelon.ami(G, p)], R = G.recette, vu = x => moi.filter(y => y === x).length + (M.alea() < .6 ? lui.filter(y => y === x).length : 0);
+          const v = G.main[p].map((x, i) => { const r = R.find(o => o[0] === x); return { i, v: (!r ? 1 : r[1] === 'non' ? -5 : vu(x) < r[2] ? 3 : r[1] === 'min' ? 1.2 : -3) + M.alea() * 1.3 }; }).sort((a, b) => b.v - a.v); return { a: 'garder', arg: v[0].i, ms: 3000 + M.alea() * 5000 };
+        } };
+      }
     }
   };
 
@@ -562,7 +766,7 @@ const Moteur = (() => {
   };
   M.lever = (S, l) => S.phase === 'jeu' && S.jeu.cle === 'plumes' && JEU.plumes.lever(S, l);
   // Ce qu'un siège a le droit de voir (-1 : la télé, aucun secret)
-  M.vue = (S, p = -1) => { const V = JSON.parse(JSON.stringify(S)); delete V.sac; delete V.dates; delete V.nombres; delete V.proces; delete V.nuits; V.prixEt = prixEtoile(S); V.prixVol = prixVol(S); if (V.phase !== 'regle' && V.jeu) JEU[V.jeu.cle].vue(V.jeu, p); return V; };
+  M.vue = (S, p = -1) => { const V = JSON.parse(JSON.stringify(S)); delete V.sac; delete V.dates; delete V.nombres; delete V.mots; delete V.betes; delete V.nuits; V.prixEt = prixEtoile(S); V.prixVol = prixVol(S); if (V.phase !== 'regle' && V.jeu) JEU[V.jeu.cle].vue(V.jeu, p); return V; };
 
   /* ---------- Ordinateur : { cle, f } ; f() rend { a, arg, ms }. Même clé = même décision en cours. ---------- */
   M.bot = (S, p) => {
@@ -595,6 +799,6 @@ const Moteur = (() => {
     if (S.phase === 'classe') return { cle, f: () => ({ a: 'classe', arg: pris(S.options), ms: 1500 }) };
     return null;
   };
-  return Object.assign(M, { MAISONS, CASES, VOISIN, PLACES, DIST, SALLES, JEUX, OBJETS, NUITS, LIGNES, COLS, DE, SAC_MAX, TRAIN, GLORIA, DUEL, VOL_ETOILE, SURPRISES, MENTIONS, DATES, COULEURS, ENSEIGNES, RANGS, total21, NOMBRES, VOLS, arret, VOL2, parcours, passe, hasard, FORMES, TEINTES, PROCES, DEFENSES, CONSTELLATIONS, ciel, matiere: s => SALLES[s].mat || SALLES[s].nom, LIENS, PRIX, OR, VENT, DUREES, GAINS, creer, classement, rang });
+  return Object.assign(M, { MAISONS, CASES, VOISIN, PLACES, DIST, SALLES, JEUX, OBJETS, NUITS, LIGNES, COLS, DE, SAC_MAX, TRAIN, GLORIA, DUEL, VOL_ETOILE, SURPRISES, MENTIONS, DATES, COULEURS, ENSEIGNES, RANGS, total21, NOMBRES, VOLS, arret, VOL2, parcours, passe, hasard, FORMES, TEINTES, MOTS, SIGNES, DECRETS, droit, candidat, CONSTELLATIONS, BOCAUX, REPAIRE, PAS, liens, suivre, EMOTIONS, TRAITS, AFFAIRES, VIVRES, suit, croquis, ciel, matiere: s => SALLES[s].mat || SALLES[s].nom, LIENS, PRIX, OR, VENT, DUREES, GAINS, creer, classement, rang });
 })();
 if (typeof module !== 'undefined') module.exports = Moteur;

@@ -124,14 +124,6 @@ Brandon Morris et remaxim, pour le jeu Flare | Brandon Morris und remaxim, für 
 « {1} », {2} | «{1}», {2} | “{1}”, {2}
 Niveau sonore ajusté. | Lautstärke angepasst. | Volume adjusted.
 
-Saint-Bernard | Bernhardiner | Saint Bernard
-Suricate | Erdmännchen | Meerkat
-Loup | Wolf | Wolf
-Papillon | Schmetterling | Butterfly
-les Saint-Bernard | die Bernhardiner | the Saint Bernards
-les Suricates | die Erdmännchen | the Meerkats
-les Loups | die Wölfe | the Wolves
-les Papillons | die Schmetterlinge | the Butterflies
 Salle de cours. Traverse-la, et tout le monde peut s’y retrouver à la cloche. Arrête-toi au centre : +3 Batzen. | Klassenzimmer. Geh hindurch, dann kann dort beim Läuten der Unterricht stattfinden. Bleib in der Mitte stehen: +3 Batzen. | Classroom. Walk through it, and everyone may end up there when the bell rings. Stop in the centre: +3 Batzen.
 Sortilèges | Zauberkunst | Charms
 Potions | Zaubertränke | Potions
@@ -474,6 +466,7 @@ Au hasard, sans répétition | Zufällig, ohne Wiederholung | Random, no repeats
 Terminer et voir le podium | Beenden und Podest ansehen | Finish and see the podium
 {1} points | {1} Punkte | {1} points
 points | Punkte | points
+point | Punkt | point
 Regardez, puis essayez sur votre écran | Schaut zu und probiert es dann auf eurem Bildschirm | Watch, then try it on your screen
 Résultat | Ergebnis | Result
 prêt | bereit | ready
@@ -683,7 +676,7 @@ Les étoiles filent dans les couloirs. Réveillé en sursaut, le château se met
 « Une Coupe sans étoiles ne se remet à personne. Les quatre maisons les retrouveront avant l’aube. Celle qui en rapporte le plus gardera la Coupe. » | «Einen Pokal ohne Sterne kann man niemandem überreichen. Die vier Häuser finden sie vor dem Morgengrauen. Wer am meisten zurückbringt, behält den Pokal.» | “A Cup without stars cannot be awarded. The four houses will find them before dawn. Whichever brings back the most keeps the Cup.”
 « Une étoile effrayée, ça s’approche seulement quand on fait tinter {1} Batzen. J’ai compté. » | «Ein verängstigter Stern kommt nur näher, wenn man mit {1} Batzen klimpert. Ich habe gezählt.» | “A frightened star only comes close when you jingle {1} Batzen. I counted.”
 « Et quand la cloche sonne, tout le monde en cours. La nuit n’est pas une excuse. » | «Und wenn die Glocke läutet, gehen alle in den Unterricht. Die Nacht ist keine Ausrede.» | “And when the bell rings, everyone goes to class. Night is no excuse.”
-Saint-Bernard, Suricate, Loup, Papillon. Quatre maisons, un château réveillé, et quelques heures avant l’aube. | Bernhardiner, Erdmännchen, Wolf, Schmetterling. Vier Häuser, ein waches Schloss und ein paar Stunden bis zum Morgengrauen. | Saint Bernard, Meerkat, Wolf, Butterfly. Four houses, a castle wide awake, and a few hours until dawn.
+Barryland, Zurichatt, Pescolupi, Schmitelingrrr. Quatre maisons, un château réveillé, et quelques heures avant l’aube. | Barryland, Zurichatt, Pescolupi, Schmitelingrrr. Vier Häuser, ein waches Schloss und ein paar Stunden bis zum Morgengrauen. | Barryland, Zurichatt, Pescolupi, Schmitelingrrr. Four houses, a castle wide awake, and a few hours until dawn.
 1. Les couloirs | 1. Die Gänge | 1. The corridors
 « Chacun lance le dé, de 1 à 10, et choisit son chemin aux croisements. Case dorée, des Batzen. Case rouge, un courant d’air. Le point d’interrogation, personne ne sait. » | «Alle würfeln, von 1 bis 10, und wählen an Kreuzungen ihren Weg. Goldenes Feld: Batzen. Rotes Feld: ein Luftzug. Beim Fragezeichen weiß es niemand.» | “Everyone rolls the die, from 1 to 10, and chooses their path at crossings. Golden space, Batzen. Red space, a draught. The question mark, nobody knows.”
 2. L’étoile | 2. Der Stern | 2. The star
@@ -723,7 +716,6 @@ Cuisine magique | Magisches Kochen | Magical Cooking
 Cours de cuisine magique. Les Batzen perdus dans les courants d’air tombent dans la marmite. Arrête-toi : elle est à toi. | Unterricht im magischen Kochen. Batzen, die der Luftzug wegweht, fallen in den Kochtopf. Bleib stehen: Er gehört dir. | Magical cooking class. Batzen lost in draughts fall into the pot. Stop here: it’s yours.
 Étagère {1} sur {2} | Regal {1} von {2} | Shelf {1} of {2}
 Caquelon {1} sur {2} | Caquelon {1} von {2} | Pot {1} of {2}
-Affaire {1} sur {2} | Fall {1} von {2} | Case {1} of {2}
 Ciel {1} sur {2} | Himmel {1} von {2} | Sky {1} of {2}
 Le slalom des cerceaux | Der Ringslalom | The Hoop Slalom
 « Monter, descendre, tourner. Le reste, c’est du paysage. Et le paysage, ça fait mal. » | «Steigen, sinken, wenden. Der Rest ist Landschaft. Und Landschaft tut weh.» | “Climb, dive, turn. The rest is scenery. And scenery hurts.”
@@ -745,43 +737,12 @@ Une seule fois dans le jeu, ton bouclier le renvoie aussitôt à qui te l’a do
 Chacun son tour, choisis un dé et verse le fromage dans le caquelon commun. | Wählt der Reihe nach einen Würfel und gießt den Käse ins gemeinsame Caquelon. | Take turns: choose a die and pour cheese into the shared fondue pot.
 Celui qui le fait déborder est éliminé, puis on recommence. | Wer es zum Überlaufen bringt, scheidet aus, dann geht es von vorne los. | Whoever makes it overflow is out, then we start again.
 Une seule fois, ta louche en retire 4 au lieu de verser. | Ein einziges Mal schöpft deine Kelle 4 heraus, statt dass du gießt. | Just once, your ladle takes 4 out instead of pouring.
-Le tribunal des élèves | Das Schülergericht | The Student Court
 Chacun pour soi, à voix haute | Alle gegen alle, laut gesprochen | Every house for itself, out loud
-« Peu importe qui l’a fait. Ce qui compte, c’est qui le raconte le mieux. » | «Egal, wer es war. Es zählt, wer es am besten erzählt.» | “Never mind who did it. What matters is who tells it best.”
-Une question tombe. Accuse quelqu’un en secret. | Eine Frage erscheint. Klage heimlich jemanden an. | A question comes up. Secretly accuse someone.
-La maison la plus accusée se défend à voix haute, puis les autres jugent. | Das meistbeschuldigte Haus verteidigt sich laut, dann urteilen die anderen. | The most accused house defends itself out loud, then the others judge.
-Innocente, elle gagne 3 points. Coupable, 2 points pour chaque maison qui l’avait accusée. | Unschuldig: Es bekommt 3 Punkte. Schuldig: 2 Punkte für jedes Haus, das es angeklagt hat. | Innocent: it earns 3 points. Guilty: 2 points for each house that accused it.
 La constellation perdue | Das verlorene Sternbild | The Lost Constellation
 « Doucement. Cette lunette pèse deux cents kilos, et le ciel n’est pas pressé. » | «Langsam. Dieses Fernrohr wiegt zweihundert Kilo, und der Himmel hat keine Eile.» | “Gently. This telescope weighs two hundred kilos, and the sky is in no hurry.”
 La télé montre une constellation. Elle se cache quelque part dans le ciel. | Der Fernseher zeigt ein Sternbild. Es versteckt sich irgendwo am Himmel. | The TV shows a constellation. It is hiding somewhere in the sky.
 Glisse le doigt pour déplacer la lunette. Elle est lourde et lente. | Zieh mit dem Finger, um das Fernrohr zu bewegen. Es ist schwer und langsam. | Drag your finger to move the telescope. It is heavy and slow.
 Garde la constellation au centre. La première maison marque 4 points, puis 3, 2 et 1. | Halte das Sternbild in der Mitte. Das erste Haus bekommt 4 Punkte, dann 3, 2 und 1. | Keep the constellation in the centre. The first house scores 4 points, then 3, 2 and 1.
-Qui a échangé le sel et la poudre à éternuer ? | Wer hat das Salz mit dem Niespulver vertauscht? | Who swapped the salt for sneezing powder?
-Qui a mangé la dernière fondue ? | Wer hat das letzte Fondue gegessen? | Who ate the last fondue?
-Qui a prêté son balai à une chèvre ? | Wer hat seinen Besen einer Ziege geliehen? | Who lent their broom to a goat?
-Qui ronfle assez fort pour réveiller les fantômes ? | Wer schnarcht so laut, dass die Gespenster aufwachen? | Who snores loudly enough to wake the ghosts?
-Qui a copié ses devoirs sur un portrait ? | Wer hat die Hausaufgaben von einem Porträt abgeschrieben? | Who copied their homework from a portrait?
-Qui parle à son chaudron quand personne ne regarde ? | Wer spricht mit dem Kessel, wenn niemand hinsieht? | Who talks to their cauldron when nobody is looking?
-Qui a transformé la directrice en marmotte ? | Wer hat die Direktorin in ein Murmeltier verwandelt? | Who turned the headmistress into a marmot?
-Qui a caché un chamois dans le dortoir ? | Wer hat eine Gämse im Schlafsaal versteckt? | Who hid a chamois in the dormitory?
-Qui arriverait en retard à son propre procès ? | Wer käme sogar zum eigenen Prozess zu spät? | Who would be late to their own trial?
-Qui a laissé la cloche sonner à trois heures du matin ? | Wer hat um drei Uhr morgens die Glocke läuten lassen? | Who left the bell ringing at three in the morning?
-Qui a vendu la carte du château aux gobelins ? | Wer hat den Kobolden den Schlossplan verkauft? | Who sold the castle map to the goblins?
-Qui chante sous la douche des toilettes hantées ? | Wer singt unter der Dusche im Spuk-WC? | Who sings in the shower of the haunted toilets?
-Qui a fini le chocolat des professeurs ? | Wer hat die Schokolade der Lehrpersonen aufgegessen? | Who finished the teachers’ chocolate?
-Qui a appris un gros mot au perroquet de l’infirmerie ? | Wer hat dem Papagei der Krankenstation ein Schimpfwort beigebracht? | Who taught the infirmary parrot a rude word?
-Qui a perdu les clés de Herr Furrer ? | Wer hat Herrn Furrers Schlüssel verloren? | Who lost Herr Furrer’s keys?
-Qui triche aux cartes contre les fantômes ? | Wer schummelt beim Kartenspiel gegen die Gespenster? | Who cheats at cards against the ghosts?
-« Je dormais. Demandez à mon oreiller. » | «Ich habe geschlafen. Fragt mein Kissen.» | “I was asleep. Ask my pillow.”
-« C’était mon jumeau. Je n’ai pas de jumeau, mais c’était lui. » | «Das war mein Zwilling. Ich habe keinen Zwilling, aber er war es.» | “It was my twin. I don’t have a twin, but it was them.”
-« Regardez ce visage. Est-ce le visage d’un coupable ? » | «Seht euch dieses Gesicht an. Sieht so Schuld aus?» | “Look at this face. Is this the face of a culprit?”
-« J’accuse le portrait du deuxième étage. Il a l’air trop calme. » | «Ich beschuldige das Porträt im zweiten Stock. Es wirkt zu ruhig.» | “I accuse the portrait on the second floor. It looks far too calm.”
-« J’étais en retenue à ce moment-là. Pour autre chose. » | «Ich hatte da gerade Nachsitzen. Wegen etwas anderem.» | “I was in detention at the time. For something else.”
-« Oui, mais c’était pour la science. » | «Ja, aber es war für die Wissenschaft.» | “Yes, but it was for science.”
-« Mon balai peut témoigner. » | «Mein Besen kann das bezeugen.» | “My broom can testify.”
-« Je ne répondrai qu’en présence de ma chouette. » | «Ich antworte nur in Anwesenheit meiner Eule.» | “I will only answer in the presence of my owl.”
-« Tout le monde le fait. Moi, on m’a vu, c’est tout. » | «Das machen alle. Mich hat man eben gesehen.» | “Everybody does it. I just got seen, that’s all.”
-« J’ai les mains propres. Je les ai lavées exprès. » | «Meine Hände sind sauber. Ich habe sie extra gewaschen.» | “My hands are clean. I washed them specially.”
 Le Balai | Der Besen | The Broom
 La Cloche | Die Glocke | The Bell
 La Couronne | Die Krone | The Crown
@@ -822,20 +783,8 @@ Le garder rapporte. Jusqu’à quand ? | Behalten bringt Punkte. Wie lange noch?
 éliminé | ausgeschieden | out
 choisit son dé… | wählt den Würfel… | choosing a die…
 en jeu | im Spiel | still in
-Accusez quelqu’un en secret. | Klagt heimlich jemanden an. | Secretly accuse someone.
-Accusé par | Angeklagt von | Accused by
-le hasard | vom Zufall | pure chance
 La parole est à {1} : défends-toi à voix haute ! | {1} hat das Wort: Verteidige dich laut! | {1} has the floor: defend yourself out loud!
-Coupable ou innocent ? Votez. | Schuldig oder unschuldig? Stimmt ab. | Guilty or innocent? Vote.
-Coupable ! Deux points pour les accusateurs. | Schuldig! Zwei Punkte für alle, die angeklagt haben. | Guilty! Two points for the accusers.
-Innocent ! Trois points pour la défense. | Unschuldig! Drei Punkte für die Verteidigung. | Innocent! Three points for the defense.
-a accusé | hat angeklagt | has accused
-accusé | angeklagt | accused
-a voté | hat abgestimmt | has voted
-délibère… | berät… | deliberating…
-innocent | unschuldig | innocent
 coupable | schuldig | guilty
-sans avis | keine Meinung | no opinion
 écoute | hört zu | listening
 Trouvez | Findet | Find
 {1} était là. | {1} war hier. | {1} was here.
@@ -868,19 +817,9 @@ sans risque | ohne Risiko | no risk
 risque {1} % | Risiko {1} % | {1}% risk
 Louche : retirer 4 | Kelle: 4 herausschöpfen | Ladle: take 4 out
 Ta louche est déjà utilisée. | Deine Kelle ist schon verbraucht. | Your ladle is already used.
-Accuse en secret. Personne ne saura avant le procès. | Klage heimlich an. Niemand erfährt es vor dem Prozess. | Accuse in secret. Nobody will know before the trial.
-Tu accuses {1}. On attend les autres… | Du klagst {1} an. Warten auf die anderen… | You accuse {1}. Waiting for the others…
-On t’accuse ! Défends-toi à voix haute | Du bist angeklagt! Verteidige dich laut | You stand accused! Defend yourself out loud
-Un alibi, une excuse, une contre-attaque… Tout est permis. | Ein Alibi, eine Ausrede, ein Gegenangriff… Alles ist erlaubt. | An alibi, an excuse, a counter-attack… Anything goes.
-J’ai fini de parler | Ich bin fertig | I rest my case
 Écoute la défense de {1}. | Hör dir die Verteidigung von {1} an. | Listen to {1}’s defense.
-Les jurés délibèrent. Fais ton plus beau sourire. | Die Jury berät. Lächle so schön du kannst. | The jury is deliberating. Give them your best smile.
 {1}, c’est… | {1} ist… | {1} is…
 Coupable | Schuldig | Guilty
-Innocent | Unschuldig | Innocent
-Coupable ! | Schuldig! | Guilty!
-Innocent ! | Unschuldig! | Innocent!
-A voté ! On attend les autres jurés… | Abgestimmt! Warten auf den Rest der Jury… | Voted! Waiting for the other jurors…
 Pas trouvée | Nicht gefunden | Not found
 Trouvée en {1}e | Als Nr. {1} gefunden | Found {1#}
 Trouvée en premier ! | Als Erstes gefunden! | Found it first!
@@ -901,10 +840,6 @@ Un seul caquelon pour tout le monde, et une limite à ne pas dépasser. | Ein ei
 À ton tour, choisis un dé : 1 à 4, 1 à 6 ou 1 à 8. Il se verse dans le caquelon. | Wenn du dran bist, wähle einen Würfel: 1 bis 4, 1 bis 6 oder 1 bis 8. So viel kommt ins Caquelon. | On your turn, choose a die: 1 to 4, 1 to 6 or 1 to 8. That much goes into the pot.
 Trop risqué ? Ta louche en retire 4. Elle ne sert qu’une fois. | Zu riskant? Deine Kelle schöpft 4 heraus. Das geht nur einmal. | Too risky? Your ladle takes 4 out. It only works once.
 Qui fait déborder est éliminé. On recommence jusqu’à ce qu’il ne reste qu’une maison. | Wer es zum Überlaufen bringt, scheidet aus. Es geht weiter, bis nur ein Haus übrig ist. | Whoever makes it overflow is out. We go again until only one house is left.
-Une question tombe. Sur ton téléphone, accuse quelqu’un en secret. | Eine Frage erscheint. Klage auf deinem Handy heimlich jemanden an. | A question comes up. On your phone, secretly accuse someone.
-La maison la plus accusée a 25 secondes pour se défendre à voix haute. | Das meistbeschuldigte Haus hat 25 Sekunden, um sich laut zu verteidigen. | The most accused house has 25 seconds to defend itself out loud.
-Les autres votent : coupable ou innocent ? | Die anderen stimmen ab: schuldig oder unschuldig? | The others vote: guilty or innocent?
-Innocente, elle marque 3 points. Coupable, ses accusateurs en marquent 2 chacun. | Unschuldig: 3 Punkte für das Haus. Schuldig: je 2 Punkte für alle, die es angeklagt haben. | Innocent: the house scores 3 points. Guilty: its accusers score 2 each.
 La télé montre une constellation. Retiens bien sa forme. | Der Fernseher zeigt ein Sternbild. Merk dir seine Form gut. | The TV shows a constellation. Remember its shape.
 Sur ton téléphone, tu regardes dans une lunette. Glisse le doigt : elle bouge lentement. | Auf deinem Handy schaust du durch ein Fernrohr. Zieh mit dem Finger: Es bewegt sich langsam. | On your phone, you look through a telescope. Drag your finger: it moves slowly.
 Place la constellation au centre et garde-la une seconde. Attention, d’autres lui ressemblent. | Bring das Sternbild in die Mitte und halte es dort eine Sekunde. Achtung, andere sehen ihm ähnlich. | Bring the constellation to the centre and hold it there for a second. Careful, others look like it.
@@ -926,16 +861,687 @@ Le prendre | Nehmen | Take it
 Il reste 6 avant le bord. Quel dé oses-tu ? | Noch 6 bis zum Rand. Welchen Würfel wagst du? | 6 left before the brim. Which die do you dare?
 Tu verses {1} : ça déborde ! Tu serais éliminé. | Du gießt {1}: Es läuft über! Du wärst raus. | You pour {1}: it overflows! You would be out.
 Tu verses {1}. Aux autres de jouer… puis encore à toi. | Du gießt {1}. Jetzt sind die anderen dran… und dann wieder du. | You pour {1}. The others play… then it’s you again.
-Qui a renversé l’encre dans la bibliothèque ? | Wer hat in der Bibliothek die Tinte verschüttet? | Who spilled the ink in the library?
-Accuse quelqu’un. | Klage jemanden an. | Accuse someone.
 Le fantôme | Das Gespenst | The ghost
-La chouette | Die Eule | The owl
-Coupable : si tu l’avais accusé, tu gagnes 2 points. Innocent : c’est la défense qui en marque 3. | Schuldig: Hast du ihn angeklagt, bekommst du 2 Punkte. Unschuldig: Die Verteidigung bekommt 3. | Guilty: if you had accused them, you score 2 points. Innocent: the defense scores 3.
-« Je traverse les encriers, moi. Je ne les renverse pas. » | «Ich schwebe durch Tintenfässer. Ich werfe sie nicht um.» | “I pass through inkwells. I don’t knock them over.”
-« Hou. » | «Huhu.» | “Hoot.”
-Voilà sa défense. À toi de juger. | Das ist die Verteidigung. Jetzt urteilst du. | That’s the defense. Now you be the judge.
 Trouvée ! En jeu, le ciel est bien plus grand. | Gefunden! Im Spiel ist der Himmel viel größer. | Found it! In the game, the sky is much bigger.
 Trouve la cloche : elle est en bas à droite. | Finde die Glocke: Sie ist unten rechts. | Find the bell: it is at the bottom right.
+
+Soins aux créatures magiques | Pflege magischer Geschöpfe | Care of Magical Creatures
+Cours de soins aux créatures. Arrête-toi : plus de fondue, et une Ricola offerte. | Unterricht in Geschöpfpflege. Bleib stehen: kein Fondue mehr, und ein Ricola gratis. | Creature care class. Stop here: no more fondue, and a free Ricola.
+Deux contre deux | Zwei gegen zwei | Two against two
+Deux contre deux, en silence | Zwei gegen zwei, ohne Worte | Two against two, in silence
+Chacun pour soi, en mimant | Alle gegen alle, mit Pantomime | Every house for itself, miming
+Chacun pour soi, en dessinant | Alle gegen alle, mit Zeichnen | Every house for itself, drawing
+Le placard de Dufaux | Dufaux’ Vorratsschrank | Dufaux’s Cupboard
+« Trois bocaux, huit mains. Je connais la suite, et j’ai déjà sorti le balai. » | „Drei Gläser, acht Hände. Ich weiß, wie das endet, und habe den Besen schon geholt.“ | “Three jars, eight hands. I know how this ends, and I’ve already got the broom out.”
+Trois bocaux sur l’étagère. Choisis-en un en secret. | Drei Gläser stehen im Regal. Wähle heimlich eines. | Three jars on the shelf. Secretly choose one.
+Tu es seul dessus : il est à toi, avec ses points. | Nur du willst es: Es gehört dir, samt Punkten. | Only you want it: it’s yours, with its points.
+Vous êtes plusieurs : il se casse, et personne ne marque. La dernière étagère compte double. | Mehrere wollen es: Es zerbricht, und niemand punktet. Das letzte Regal zählt doppelt. | Several of you want it: it breaks, and nobody scores. The last shelf counts double.
+L’ombre captive | Der gefangene Schatten | The Captive Shadow
+« Une ombre s’est échappée. Elle ne fait pas de bruit, mais elle laisse toujours une trace. » | „Ein Schatten ist entwischt. Er macht keinen Lärm, aber er hinterlässt immer eine Spur.“ | “A shadow has escaped. It makes no noise, but it always leaves a trace.”
+Une équipe guide l’ombre en secret, l’autre la poursuit avec deux lanternes. | Ein Team lenkt heimlich den Schatten, das andere jagt ihn mit zwei Laternen. | One team secretly guides the shadow, the other chases it with two lanterns.
+À chaque pas, la télé montre si l’ombre a pris un couloir, un escalier ou un passage secret. Elle seule peut prendre les passages. | Bei jedem Schritt zeigt der Fernseher, ob der Schatten einen Gang, eine Treppe oder einen Geheimgang genommen hat. Nur er kann durch die Geheimgänge. | At each step, the TV shows whether the shadow took a corridor, a staircase or a secret passage. Only the shadow can use the passages.
+Puis on échange les rôles. L’ombre qui tient le plus longtemps gagne. | Dann werden die Rollen getauscht. Der Schatten, der am längsten durchhält, gewinnt. | Then the roles are swapped. The shadow that lasts longest wins.
+La bête muette | Das stumme Tier | The Silent Beast
+« Une bête ne ment jamais. Elle exagère, parfois. Souvent. Bon, presque toujours. » | „Ein Tier lügt nie. Es übertreibt, manchmal. Oft. Na gut, fast immer.“ | “A beast never lies. It exaggerates, sometimes. Often. Fine, nearly always.”
+La télé décrit une situation. Ton téléphone te donne en secret une intensité, de 1 à 5. | Der Fernseher beschreibt eine Situation. Dein Handy gibt dir heimlich eine Stärke von 1 bis 5. | The TV describes a situation. Your phone secretly gives you an intensity, from 1 to 5.
+Chacun mime à son tour la réaction de sa créature, sans dire son chiffre. | Alle spielen der Reihe nach die Reaktion ihres Geschöpfs vor, ohne die Zahl zu verraten. | Take turns miming your creature’s reaction, without saying your number.
+Range ensuite les autres, de la réaction la plus calme à la plus forte. Bien mimer rapporte aussi. | Ordne dann die anderen, von der ruhigsten bis zur stärksten Reaktion. Auch gutes Vorspielen bringt Punkte. | Then rank the others, from the calmest reaction to the strongest. Good miming earns points too.
+Avis de recherche | Steckbrief | Wanted
+« Quatre créatures en fuite, quatre témoins, et pas un seul qui ait vu la même chose. » | „Vier Geschöpfe auf der Flucht, vier Aussagen, und keine zwei stimmen überein.“ | “Four creatures on the run, four witnesses, and no two saw the same thing.”
+Un témoin décrit une créature, rien que pour toi. Dessine son portrait-robot. | Jemand beschreibt nur dir ein Geschöpf. Zeichne das Phantombild. | A witness describes a creature, just for you. Draw the police sketch.
+Chaque portrait passe à la télé. Retrouve le vrai témoignage parmi quatre. | Jedes Bild kommt auf den Fernseher. Finde unter vier Aussagen die richtige. | Each portrait appears on the TV. Find the true statement among four.
+Bonne réponse : 2 points. Et 1 point pour l’artiste à chaque fois qu’on le comprend. | Richtige Antwort: 2 Punkte. Und 1 Punkt fürs Zeichnen, jedes Mal, wenn jemand das Bild versteht. | Right answer: 2 points. And 1 point for the artist each time someone understands the drawing.
+Le grand caquelon | Das große Caquelon | The Great Fondue Pot
+« Deux cuisiniers, un caquelon, et pas un mot. C’est ainsi que naissent les grandes fondues. Et les grands divorces. » | „Zwei am Herd, ein Caquelon und kein Wort. So entstehen große Fondues. Und große Scheidungen.“ | “Two cooks, one pot, and not a word. That’s how great fondues are born. And great divorces.”
+La télé affiche une recette. Tu as six ingrédients : gardes-en un, le reste passe à ton partenaire. | Der Fernseher zeigt ein Rezept. Du hast sechs Zutaten: Behalte eine, der Rest geht an dein Teammitglied. | The TV shows a recipe. You have six ingredients: keep one, the rest goes to your partner.
+Après trois passages, les six ingrédients gardés à deux vont dans le caquelon. Les restes vont à la chèvre. | Nach drei Runden kommen die sechs Zutaten, die ihr zu zweit behalten habt, ins Caquelon. Die Reste bekommt die Ziege. | After three passes, the six ingredients the two of you kept go into the pot. The goat gets the leftovers.
+Chaque ligne de la recette réussie vaut 2 points, et la recette entière 3 de plus. Interdit de parler ! | Jede erfüllte Zeile des Rezepts bringt 2 Punkte, das ganze Rezept 3 mehr. Reden verboten! | Each line of the recipe you meet is worth 2 points, and the whole recipe 3 more. No talking!
+Racine banale | Gewöhnliche Wurzel | Ordinary root
+Bave d’escargot | Schneckenschleim | Snail slime
+Plume de corbeau | Rabenfeder | Raven feather
+Écaille de salamandre | Salamanderschuppe | Salamander scale
+Larme de dragon | Drachenträne | Dragon tear
+Tour nord | Nordturm | North Tower
+Serre | Gewächshaus | Greenhouse
+Dortoir | Schlafsaal | Dormitory
+Hall | Eingangshalle | Hall
+Cachots | Kerker | Dungeons
+Cour | Hof | Courtyard
+Trophées | Trophäen | Trophies
+Cave à fromage | Käsekeller | Cheese cellar
+un couloir | einen Gang | a corridor
+un escalier | eine Treppe | a staircase
+un passage secret | einen Geheimgang | a secret passage
+couloir | Gang | corridor
+escalier | Treppe | stairs
+passage secret | Geheimgang | secret passage
+vue | sichtbar | seen
+Équipe du Soleil | Team Sonne | Team Sun
+Équipe de la Lune | Team Mond | Team Moon
+☀ {1} | ☀ {1} | ☀ {1}
+☾ {1} | ☾ {1} | ☾ {1}
+Colère | Wut | Anger
+Elle s’en fiche | Ist ihm egal | It couldn’t care less
+Elle brûle la maison | Es brennt das Haus ab | It burns the house down
+Ta créature découvre un chat dans son panier. | Dein Geschöpf findet eine Katze in seinem Körbchen. | Your creature finds a cat in its basket.
+Quelqu’un a fini la fondue de ta créature. | Jemand hat das Fondue deines Geschöpfs aufgegessen. | Someone finished your creature’s fondue.
+Un élève marche sur la queue de ta créature. | Jemand tritt deinem Geschöpf auf den Schwanz. | Someone steps on your creature’s tail.
+Elle hausse un sourcil et se rendort. | Es hebt eine Augenbraue und schläft wieder ein. | It raises an eyebrow and goes back to sleep.
+Elle soupire très fort. | Es seufzt sehr laut. | It sighs very loudly.
+Elle tape de la patte et grogne. | Es stampft mit der Pfote und knurrt. | It stamps its paw and growls.
+Elle renverse sa gamelle et montre les dents. | Es wirft seinen Napf um und zeigt die Zähne. | It knocks over its bowl and bares its teeth.
+Elle hurle, crache du feu et mord la table. | Es brüllt, spuckt Feuer und beißt in den Tisch. | It howls, breathes fire and bites the table.
+Peur | Angst | Fear
+Même pas peur | Gar keine Angst | Not scared at all
+Elle s’évanouit | Es fällt in Ohnmacht | It faints
+Un fantôme sort de l’armoire. | Ein Gespenst kommt aus dem Schrank. | A ghost comes out of the wardrobe.
+Ta créature voit son reflet pour la première fois. | Dein Geschöpf sieht zum ersten Mal sein Spiegelbild. | Your creature sees its reflection for the first time.
+C’est l’heure du vétérinaire. | Es ist Zeit für den Tierarztbesuch. | It’s time to see the vet.
+Elle bâille. | Es gähnt. | It yawns.
+Elle cligne des yeux, un peu méfiante. | Es blinzelt, ein wenig misstrauisch. | It blinks, a little wary.
+Elle recule et se cache derrière ses pattes. | Es weicht zurück und versteckt sich hinter seinen Pfoten. | It backs away and hides behind its paws.
+Elle tremble de partout et claque des dents. | Es zittert am ganzen Körper und klappert mit den Zähnen. | It shakes all over and its teeth chatter.
+Elle pousse un cri et tombe raide. | Es stößt einen Schrei aus und kippt steif um. | It screams and falls over stiff.
+Joie | Freude | Joy
+Mouais | Na ja | Meh
+Elle explose de bonheur | Es platzt vor Glück | It bursts with happiness
+Tu rentres après une longue journée. | Du kommst nach einem langen Tag nach Hause. | You come home after a long day.
+Il neige pour la première fois. | Es schneit zum ersten Mal. | It’s snowing for the first time.
+On offre un bâton à ta créature. | Dein Geschöpf bekommt einen Stock geschenkt. | Your creature is given a stick.
+Elle remue une oreille. | Es wackelt mit einem Ohr. | It wiggles one ear.
+Elle sourit poliment. | Es lächelt höflich. | It smiles politely.
+Elle frétille et tape des pattes. | Es zappelt und klatscht in die Pfoten. | It wriggles and claps its paws.
+Elle saute partout en chantant. | Es hüpft singend herum. | It jumps around singing.
+Elle court en rond, pleure de joie et embrasse le mur. | Es rennt im Kreis, weint vor Freude und küsst die Wand. | It runs in circles, weeps with joy and kisses the wall.
+Tristesse | Traurigkeit | Sadness
+Elle a déjà oublié | Schon vergessen | Already forgotten
+C’est la fin du monde | Die Welt geht unter | It’s the end of the world
+Son jouet préféré est cassé. | Sein Lieblingsspielzeug ist kaputt. | Its favourite toy is broken.
+Tu pars en vacances sans ta créature. | Du fährst ohne dein Geschöpf in die Ferien. | You go on holiday without your creature.
+Le dernier biscuit est tombé dans le lac. | Der letzte Keks ist in den See gefallen. | The last biscuit fell into the lake.
+Elle regarde ailleurs. | Es schaut weg. | It looks away.
+Elle fait une petite moue. | Es zieht einen kleinen Schmollmund. | It pouts a little.
+Elle renifle et baisse la tête. | Es schnieft und lässt den Kopf hängen. | It sniffles and hangs its head.
+Elle pleure dans ses pattes. | Es weint in seine Pfoten. | It cries into its paws.
+Elle se roule par terre en sanglotant. | Es wälzt sich schluchzend am Boden. | It rolls on the floor, sobbing.
+Jalousie | Eifersucht | Jealousy
+Tant mieux pour eux | Schön für die anderen | Good for them
+Elle fait sa valise | Es packt seinen Koffer | It packs its suitcase
+Tu caresses le chien du voisin. | Du streichelst den Hund von nebenan. | You pet the neighbours’ dog.
+Une autre créature gagne le concours de beauté. | Ein anderes Geschöpf gewinnt den Schönheitswettbewerb. | Another creature wins the beauty contest.
+Ton balai reçoit plus de câlins que ta créature. | Dein Besen bekommt mehr Streicheleinheiten als dein Geschöpf. | Your broom gets more cuddles than your creature.
+Elle applaudit gentiment. | Es applaudiert freundlich. | It claps kindly.
+Elle regarde du coin de l’œil. | Es schaut aus dem Augenwinkel. | It watches out of the corner of its eye.
+Elle croise les pattes et tourne le dos. | Es verschränkt die Pfoten und dreht dir den Rücken zu. | It folds its paws and turns its back.
+Elle se glisse au milieu et pousse tout le monde. | Es drängt sich dazwischen und schubst alle weg. | It squeezes into the middle and pushes everyone.
+Elle jette tes affaires par la fenêtre. | Es wirft deine Sachen aus dem Fenster. | It throws your things out of the window.
+Dégoût | Ekel | Disgust
+Elle en reprend | Es nimmt noch mehr | It has seconds
+Elle quitte le pays | Es verlässt das Land | It leaves the country
+On sert à ta créature une soupe aux chaussettes. | Dein Geschöpf bekommt Sockensuppe serviert. | Your creature is served sock soup.
+Ta créature trouve un fromage oublié sous le lit. | Dein Geschöpf findet einen vergessenen Käse unter dem Bett. | Your creature finds a forgotten cheese under the bed.
+Un gobelin fait un bisou à ta créature. | Ein Kobold gibt deinem Geschöpf einen Kuss. | A goblin gives your creature a kiss.
+Elle se lèche les babines. | Es leckt sich das Maul. | It licks its chops.
+Elle renifle deux fois. | Es schnuppert zweimal. | It sniffs twice.
+Elle plisse le nez et recule. | Es rümpft die Nase und weicht zurück. | It wrinkles its nose and backs away.
+Elle tire la langue et se bouche le nez. | Es streckt die Zunge heraus und hält sich die Nase zu. | It sticks out its tongue and holds its nose.
+Elle se frotte la langue avec un tapis. | Es schrubbt sich die Zunge mit einem Teppich. | It scrubs its tongue with a rug.
+Fierté | Stolz | Pride
+Ce n’était rien | War doch nichts | It was nothing
+Elle veut sa statue | Es will eine Statue | It wants a statue
+Ta créature a attrapé sa propre queue. | Dein Geschöpf hat seinen eigenen Schwanz gefangen. | Your creature caught its own tail.
+Ta créature a gagné un caillou à la tombola. | Dein Geschöpf hat bei der Tombola einen Kieselstein gewonnen. | Your creature won a pebble in the raffle.
+Ta créature a réussi à ouvrir une porte. | Dein Geschöpf hat es geschafft, eine Tür zu öffnen. | Your creature managed to open a door.
+Elle hausse les épaules. | Es zuckt mit den Schultern. | It shrugs.
+Elle relève un peu le menton. | Es hebt ein wenig das Kinn. | It lifts its chin a little.
+Elle bombe le torse. | Es streckt die Brust heraus. | It puffs out its chest.
+Elle salue la foule des deux pattes. | Es winkt der Menge mit beiden Pfoten. | It waves to the crowd with both paws.
+Elle défile, envoie des baisers et signe des autographes. | Es stolziert umher, wirft Küsse und gibt Autogramme. | It parades around, blows kisses and signs autographs.
+Coup de foudre | Liebe auf den ersten Blick | Love at first sight
+Bonjour, bonsoir | Hallo und tschüss | Hello, goodbye
+Elle l’épouse ce soir | Heute Abend wird geheiratet | Wedding tonight
+Ta créature croise la licorne du professeur Gisler. | Dein Geschöpf begegnet Professor Gislers Einhorn. | Your creature meets Professor Gisler’s unicorn.
+Ta créature goûte sa première raclette. | Dein Geschöpf probiert sein erstes Raclette. | Your creature tastes its first raclette.
+Le facteur gratte la tête de ta créature. | Bei der Postzustellung wird dein Geschöpf am Kopf gekrault. | The mail carrier scratches your creature’s head.
+Elle hoche la tête. | Es nickt. | It nods.
+Elle bat des cils une fois. | Es klimpert einmal mit den Wimpern. | It bats its eyelashes once.
+Elle rougit et se recoiffe. | Es wird rot und richtet sich die Frisur. | It blushes and fixes its hair.
+Elle soupire, la patte sur le cœur. | Es seufzt, die Pfote auf dem Herzen. | It sighs, paw on heart.
+Elle tombe à genoux et chante une sérénade. | Es fällt auf die Knie und singt ein Ständchen. | It falls to its knees and sings a serenade.
+Surprise | Überraschung | Surprise
+Elle l’avait prévu | Es hat es geahnt | It saw it coming
+Elle saute au plafond | Es springt an die Decke | It hits the ceiling
+Un lapin sort de ton chapeau. | Ein Kaninchen kommt aus deinem Hut. | A rabbit comes out of your hat.
+La marmite dit bonjour à ta créature. | Der Kochtopf sagt deinem Geschöpf guten Tag. | The cooking pot says hello to your creature.
+Tout le château a préparé une fête pour ta créature. | Das ganze Schloss hat ein Fest für dein Geschöpf vorbereitet. | The whole castle has planned a party for your creature.
+Elle regarde sa montre. | Es schaut auf die Uhr. | It checks its watch.
+Elle lève un sourcil. | Es hebt eine Augenbraue. | It raises an eyebrow.
+Elle sursaute un peu. | Es zuckt ein wenig zusammen. | It jumps a little.
+Elle ouvre grand la bouche et recule. | Es reißt den Mund auf und weicht zurück. | Its mouth drops open and it backs away.
+Elle bondit au plafond et y reste. | Es springt an die Decke und bleibt dort. | It leaps to the ceiling and stays there.
+Honte | Scham | Shame
+Aucune honte | Kein bisschen | No shame at all
+Elle change de nom | Es ändert seinen Namen | It changes its name
+Ta créature a éternué sur la directrice. | Dein Geschöpf hat die Direktorin angeniest. | Your creature sneezed on the headmistress.
+Ta créature s’est trompée de salle de bain. | Dein Geschöpf hat sich im Badezimmer geirrt. | Your creature walked into the wrong bathroom.
+Son pantalon craque en plein défilé. | Seine Hose reißt mitten im Umzug. | Its trousers split in the middle of the parade.
+Elle sourit et continue. | Es lächelt und macht weiter. | It smiles and carries on.
+Elle toussote. | Es hüstelt. | It gives a little cough.
+Elle regarde ses pieds. | Es schaut auf seine Füße. | It looks at its feet.
+Elle cache son visage dans ses pattes. | Es verbirgt das Gesicht in den Pfoten. | It hides its face in its paws.
+Elle rampe vers la sortie sous un tapis. | Es kriecht unter einem Teppich zum Ausgang. | It crawls to the exit under a rug.
+Fatigue | Müdigkeit | Tiredness
+En pleine forme | Topfit | Full of energy
+Elle dort debout | Es schläft im Stehen | Asleep on its feet
+Le cours dure depuis trois heures. | Der Unterricht dauert schon drei Stunden. | The class has been going on for three hours.
+Ta créature a couru toute la nuit après un nuage. | Dein Geschöpf ist die ganze Nacht einer Wolke nachgelaufen. | Your creature chased a cloud all night.
+On lit le règlement de l’école à ta créature. | Deinem Geschöpf wird die Schulordnung vorgelesen. | Someone reads the school rules to your creature.
+Elle fait des pompes. | Es macht Liegestütze. | It does push-ups.
+Elle s’étire. | Es streckt sich. | It stretches.
+Elle bâille longuement. | Es gähnt ausgiebig. | It gives a long yawn.
+Elle s’appuie sur son voisin. | Es lehnt sich an die Schulter nebenan. | It leans on whoever is next to it.
+Elle ronfle, la tête dans la soupe. | Es schnarcht, den Kopf in der Suppe. | It snores with its head in the soup.
+Gourmandise | Naschlust | Greed
+Elle n’a pas faim | Es hat keinen Hunger | It isn’t hungry
+Elle mange aussi l’assiette | Es isst auch den Teller | It eats the plate too
+Un gâteau refroidit sur la fenêtre. | Ein Kuchen kühlt am Fenster ab. | A cake is cooling on the windowsill.
+Une meule de fromage roule vers ta créature. | Ein Käselaib rollt auf dein Geschöpf zu. | A wheel of cheese rolls towards your creature.
+Tu ouvres un paquet de chips en cachette. | Du öffnest heimlich eine Tüte Chips. | You secretly open a bag of crisps.
+Elle repousse l’assiette. | Es schiebt den Teller weg. | It pushes the plate away.
+Elle jette un petit coup d’œil. | Es wirft einen kurzen Blick darauf. | It takes a quick look.
+Elle se lèche les lèvres. | Es leckt sich die Lippen. | It licks its lips.
+Elle bave et tend les deux pattes. | Es sabbert und streckt beide Pfoten aus. | It drools and reaches out with both paws.
+Elle avale tout, nappe comprise. | Es verschlingt alles, samt Tischdecke. | It swallows everything, tablecloth included.
+Un corps rond comme un ballon | Ein Körper, rund wie ein Ball | A body as round as a ball
+Un corps long comme une saucisse | Ein Körper, lang wie eine Wurst | A body as long as a sausage
+Un corps carré comme une armoire | Ein Körper, eckig wie ein Schrank | A body as square as a wardrobe
+Un corps en forme de poire | Ein Körper wie eine Birne | A pear-shaped body
+Un corps en forme d’étoile | Ein Körper wie ein Stern | A star-shaped body
+Un seul œil, énorme | Ein einziges, riesiges Auge | A single, enormous eye
+Trois yeux | Drei Augen | Three eyes
+Des yeux au bout de deux tiges | Augen auf zwei Stielen | Eyes on two stalks
+Cinq petits yeux | Fünf kleine Augen | Five small eyes
+Des lunettes de soleil | Eine Sonnenbrille | Sunglasses
+Des cornes de chamois | Gämsenhörner | Chamois horns
+Des oreilles de lapin | Hasenohren | Rabbit ears
+Un chapeau pointu | Ein spitzer Hut | A pointed hat
+Un sapin sur la tête | Eine Tanne auf dem Kopf | A fir tree on its head
+Une grande crête | Ein großer Kamm | A big crest
+Huit pattes | Acht Beine | Eight legs
+Deux pattes à ressort | Zwei Sprungfeder-Beine | Two springy legs
+Des roulettes | Rollen | Little wheels
+Aucune patte : elle flotte | Keine Beine: Es schwebt | No legs: it floats
+Une seule grosse patte | Ein einziges dickes Bein | One big leg
+De toutes petites ailes | Winzige Flügel | Tiny wings
+Une queue en tire-bouchon | Ein Ringelschwanz | A corkscrew tail
+Des piquants partout | Überall Stacheln | Spikes all over
+Des taches | Flecken | Spots
+Une très longue moustache | Ein sehr langer Schnurrbart | A very long moustache
+L’affaire du bretzel volé | Der Fall der gestohlenen Brezel | The Case of the Stolen Pretzel
+Panique dans la cave à fromage | Panik im Käsekeller | Panic in the Cheese Cellar
+Le monstre du troisième étage | Das Monster vom dritten Stock | The Third-Floor Monster
+La chose qui a léché le buffet | Das Ding, das am Buffet geleckt hat | The Thing That Licked the Buffet
+Mystère à la buanderie | Rätsel in der Waschküche | Mystery in the Laundry Room
+Le hurleur de minuit | Der Mitternachtsheuler | The Midnight Howler
+L’inconnue du lac | Das Wesen aus dem See | The Stranger of the Lake
+Le voleur de pantoufles | Der Pantoffeldieb | The Slipper Thief
+Il y avait quelqu’un dans mon chaudron | Da war jemand in meinem Kessel | Someone Was in My Cauldron
+La bête qui dit bonjour | Das Tier, das guten Tag sagt | The Beast That Says Hello
+Terreur au rayon chocolat | Terror im Schokoladenregal | Terror in the Chocolate Aisle
+Elle a mangé mon devoir | Es hat meine Hausaufgaben gefressen | It Ate My Homework
+Fromage | Käse | Cheese
+Pain | Brot | Bread
+Ail | Knoblauch | Garlic
+Poivre | Pfeffer | Pepper
+Champignon | Pilz | Mushroom
+Pomme | Apfel | Apple
+Portrait-robot | Phantombild | Police sketch
+Feuille à dessin | Zeichenblatt | Drawing sheet
+Couleur {1} | Farbe {1} | Colour {1}
+Annuler | Rückgängig | Undo
+Tout effacer | Alles löschen | Clear all
+J’ai fini | Fertig | I’m done
+Montrer | Zeigen | Show
+Au moins {1} | Mindestens {1} | At least {1}
+Exactement {1} | Genau {1} | Exactly {1}
+Surtout pas | Auf keinen Fall | None at all
+Dernière étagère : tout compte double | Letztes Regal: Alles zählt doppelt | Last shelf: everything counts double
+Étagère {1} sur {2} | Regal {1} von {2} | Shelf {1} of {2}
+Crac ! À plusieurs sur un bocal, il se casse. | Krach! Mehrere wollten dasselbe Glas, und es zerbricht. | Crack! Too many hands on one jar, and it breaks.
+Chacun repart avec son bocal. | Alle bekommen ihr Glas. | Everyone gets their jar.
+Choisissez un bocal en secret. Seul dessus, il est à vous. | Wählt heimlich ein Glas. Will es sonst niemand, gehört es euch. | Secretly choose a jar. If nobody else wants it, it’s yours.
+rien pris | nichts genommen | took nothing
+cassé | zerbrochen | broken
+a choisi | hat gewählt | has chosen
+Fuite {1} sur {2} | Flucht {1} von {2} | Escape {1} of {2}
+guide l’ombre | lenkt den Schatten | guides the shadow
+tient les lanternes | hält die Laternen | holds the lanterns
+L’ombre est capturée après {1} pas ! | Der Schatten ist nach {1} {1|Schritt|Schritten} gefangen! | The shadow is caught after {1} {1|step|steps}!
+L’ombre s’est échappée ! | Der Schatten ist entkommen! | The shadow has escaped!
+{1} déplace l’ombre en secret… | {1} bewegt heimlich den Schatten… | {1} is secretly moving the shadow…
+L’ombre a pris {1}. Où est-elle ? | Der Schatten nahm {1}. Wo ist er? | The shadow took {1}. Where is it?
+ombre | Schatten | shadow
+lanterne | Laterne | lantern
+déplace l’ombre… | bewegt den Schatten… | moving the shadow…
+Situation {1} sur {2} | Situation {1} von {2} | Situation {1} of {2}
+Regardez votre chiffre secret sur votre téléphone. | Schaut auf dem Handy eure Geheimzahl an. | Look at your secret number on your phone.
+Sans un mot, et sans montrer son chiffre ! | Ohne ein Wort, und ohne die Zahl zu zeigen! | Without a word, and without showing the number!
+Rangez les autres, du plus calme au plus fort. | Ordnet die anderen, von ruhig bis heftig. | Rank the others, from calmest to strongest.
+lit son chiffre | liest die Zahl | reading the number
+mime… | spielt vor… | miming…
+a mimé | hat vorgespielt | has mimed
+a rangé | hat geordnet | has ranked
+Dessinez votre témoignage | Zeichnet eure Aussage | Draw your statement
+Portrait {1} sur {2} | Bild {1} von {2} | Portrait {1} of {2}
+Chaque téléphone a son témoin. Dessinez ce qu’il décrit. | Jedes Handy zeigt eine Beschreibung. Zeichnet, was dort steht. | Every phone has its witness. Draw what they describe.
+Portrait par {1} | Gezeichnet von {1} | Drawn by {1}
+a fini | ist fertig | is done
+dessine… | zeichnet… | drawing…
+incompris | nicht verstanden | misunderstood
+artiste | hat gezeichnet | artist
+enquête… | ermittelt… | investigating…
+Recette {1} sur {2} · passage {3} | Rezept {1} von {2} · Runde {3} | Recipe {1} of {2} · pass {3}
+Recette {1} sur {2} | Rezept {1} von {2} | Recipe {1} of {2}
+passage {1} | Runde {1} | pass {1}
+La chèvre a mangé les restes. | Die Ziege hat die Reste gefressen. | The goat ate the leftovers.
+Gardez un ingrédient, le reste passe à votre partenaire. Chut ! | Behaltet eine Zutat, der Rest geht im Team weiter. Pst! | Keep one ingredient, the rest goes to your partner. Shh!
+choisit… | wählt… | choosing…
+a gardé | hat gewählt | has kept one
+Il est à toi ! | Es gehört dir! | It’s yours!
+Trop tard | Zu spät | Too late
+Crac ! | Krach! | Crack!
+Vous étiez plusieurs sur ce bocal. | Dieses Glas wollten mehrere. | Several of you wanted this jar.
+Quel bocal ? | Welches Glas? | Which jar?
+Main tendue… | Die Hand greift zu… | Reaching out…
+Si quelqu’un choisit le même, il se casse. | Wählt noch jemand dasselbe, zerbricht es. | If someone else picks the same one, it breaks.
+L’ombre est prise ! | Der Schatten ist gefangen! | The shadow is caught!
+Capturée ! | Gefangen! | Captured!
+Elle s’est échappée ! | Er ist entkommen! | It got away!
+Elle a filé… | Er ist entwischt… | It slipped away…
+pas | Schritte | steps
+La chasse est finie. | Die Jagd ist vorbei. | The hunt is over.
+On échange les rôles. | Die Rollen werden getauscht. | The roles are swapped.
+Déplace l’ombre | Bewege den Schatten | Move the shadow
+{1} déplace l’ombre | {1} bewegt den Schatten | {1} is moving the shadow
+Les lanternes arrivent… | Die Laternen kommen… | The lanterns are coming…
+Où portes-tu ta lanterne ? | Wohin trägst du deine Laterne? | Where do you take your lantern?
+Lanterne en route… | Laterne unterwegs… | Lantern on its way…
+L’ombre se déplace… | Der Schatten bewegt sich… | The shadow is moving…
+En violet, là où l’équipe adverse te croit. | Violett: Dort vermutet dich das andere Team. | In purple: where the other team thinks you are.
+En violet, là où l’ombre peut être. | Violett: Dort kann der Schatten sein. | In purple: where the shadow could be.
+En violet, là où l’équipe adverse te croit. Elle se montre au 4e pas. | Violett: Dort vermutet dich das andere Team. Beim 4. Schritt wird der Schatten sichtbar. | In purple: where the other team thinks you are. The shadow shows itself on the 4th step.
+En violet, là où l’ombre peut être. Elle se montre au 4e pas. | Violett: Dort kann der Schatten sein. Beim 4. Schritt wird er sichtbar. | In purple: where the shadow could be. It shows itself on the 4th step.
+Ton chiffre secret | Deine Geheimzahl | Your secret number
+Prépare ta réaction. Garde ton chiffre pour toi. | Bereite deine Reaktion vor. Behalte die Zahl für dich. | Prepare your reaction. Keep your number to yourself.
+À toi de mimer ! | Du bist dran mit Vorspielen! | Your turn to mime!
+Regarde bien {1}. | Schau {1} gut zu. | Watch {1} closely.
+Rangé ! On attend les autres… | Geordnet! Warten auf die anderen… | Ranked! Waiting for the others…
+Du plus calme au plus fort | Von ruhig bis heftig | From calmest to strongest
+Touche les maisons dans l’ordre. Retouche pour annuler. | Tippe die Häuser der Reihe nach an. Nochmals tippen macht es rückgängig. | Tap the houses in order. Tap again to undo.
+Valider mon ordre | Reihenfolge bestätigen | Confirm my order
+Portrait terminé ! | Bild fertig! | Portrait finished!
+Les autres dessinent encore… | Die anderen zeichnen noch… | The others are still drawing…
+On t’a compris ! | Du wurdest verstanden! | They understood you!
+Personne n’a compris… | Niemand hat es verstanden… | Nobody understood…
+Bien vu ! | Gut gesehen! | Well spotted!
+C’est ton portrait ! | Das ist dein Bild! | That’s your portrait!
+Ne dis rien. Un point par bonne réponse. | Sag nichts. Ein Punkt pro richtige Antwort. | Say nothing. One point per right answer.
+Témoignage {1} | Aussage {1} | Statement {1}
+Quel est le vrai témoignage ? | Welche Aussage ist die richtige? | Which statement is the true one?
+Avec {1} | Mit {1} | With {1}
+Recette parfaite ! | Perfektes Rezept! | Perfect recipe!
+C’est servi | Es ist angerichtet | Dinner is served
+Garde un ingrédient | Behalte eine Zutat | Keep one ingredient
+Le reste part chez {1}. Chut ! | Der Rest geht an {1}. Pst! | The rest goes to {1}. Shh!
+Les restes partent chez la chèvre. | Die Reste gehen an die Ziege. | The leftovers go to the goat.
+Dans ton tablier | In deiner Schürze | In your apron
+Trois bocaux, de la racine banale à la larme de dragon. Plus c’est rare, plus ça rapporte. | Drei Gläser, von der gewöhnlichen Wurzel bis zur Drachenträne. Je seltener, desto mehr Punkte. | Three jars, from ordinary root to dragon tear. The rarer it is, the more it’s worth.
+Tout le monde choisit en même temps, en secret, sur son téléphone. | Alle wählen gleichzeitig und heimlich auf dem Handy. | Everyone chooses at the same time, in secret, on their phone.
+Seul sur un bocal, tu l’emportes. À plusieurs, il se casse et personne ne marque. | Willst nur du ein Glas, bekommst du es. Wollen es mehrere, zerbricht es und niemand punktet. | If only you want a jar, you get it. If several want it, it breaks and nobody scores.
+Six étagères. La dernière compte double, alors méfie-toi des autres. | Sechs Regale. Das letzte zählt doppelt, also nimm dich vor den anderen in Acht. | Six shelves. The last counts double, so beware of the others.
+Deux équipes de deux. La première guide l’ombre, chacun son tour, en secret. | Zwei Zweierteams. Das erste lenkt abwechselnd und heimlich den Schatten. | Two teams of two. The first guides the shadow, taking turns, in secret.
+La télé montre seulement le chemin pris : couloir, escalier ou passage secret. En violet, les salles possibles. | Der Fernseher zeigt nur den Weg: Gang, Treppe oder Geheimgang. Violett sind die möglichen Räume. | The TV only shows the way taken: corridor, stairs or secret passage. Possible rooms are in purple.
+Les deux lanternes avancent d’une salle. Elles ne connaissent pas les passages secrets. | Die beiden Laternen gehen einen Raum weiter. Die Geheimgänge kennen sie nicht. | The two lanterns move one room. They don’t know the secret passages.
+Une lanterne dans la même salle, et l’ombre est prise. Puis on échange. La plus longue fuite gagne. | Ist eine Laterne im selben Raum, ist der Schatten gefangen. Dann wird getauscht. Die längste Flucht gewinnt. | A lantern in the same room, and the shadow is caught. Then you swap. The longest escape wins.
+La télé décrit une situation. Ton téléphone te donne en secret un chiffre de 1 à 5. | Der Fernseher beschreibt eine Situation. Dein Handy gibt dir heimlich eine Zahl von 1 bis 5. | The TV describes a situation. Your phone secretly gives you a number from 1 to 5.
+À ton tour, mime la réaction de ta créature. 1, elle s’en fiche. 5, c’est la catastrophe. | Wenn du dran bist, spiel die Reaktion deines Geschöpfs vor. 1: Es ist ihm egal. 5: eine Katastrophe. | On your turn, mime your creature’s reaction. 1, it couldn’t care less. 5, it’s a disaster.
+Ensuite, range les autres sur ton téléphone, du plus calme au plus fort. | Ordne dann die anderen auf deinem Handy, von ruhig bis heftig. | Then rank the others on your phone, from calmest to strongest.
+Un point pour chaque paire dans le bon ordre, et un point quand on place bien ta créature. | Ein Punkt für jedes Paar in der richtigen Reihenfolge, und einer, wenn jemand dein Geschöpf richtig einordnet. | One point for each pair in the right order, and one when someone places your creature correctly.
+Ton téléphone te montre un témoignage bizarre. Tu as 75 secondes pour dessiner la créature. | Dein Handy zeigt dir eine seltsame Aussage. Du hast 75 Sekunden, um das Geschöpf zu zeichnen. | Your phone shows you a strange statement. You have 75 seconds to draw the creature.
+Chaque portrait passe à la télé, avec quatre témoignages qui se ressemblent. | Jedes Bild kommt auf den Fernseher, mit vier ähnlichen Aussagen. | Each portrait appears on the TV, with four similar statements.
+Trouve le vrai sur ton téléphone : 2 points. Regarde bien les pattes et les yeux. | Finde die richtige auf deinem Handy: 2 Punkte. Achte auf Beine und Augen. | Find the true one on your phone: 2 points. Look closely at the legs and the eyes.
+L’artiste gagne 1 point par bonne réponse. Pas besoin d’être doué, il faut être clair. | Wer gezeichnet hat, bekommt 1 Punkt pro richtige Antwort. Talent ist nicht nötig, Klarheit schon. | The artist earns 1 point per right answer. No need for talent, just be clear.
+Deux équipes, une même recette. Ici : au moins trois fromages, un seul ail et surtout pas de poivre. | Zwei Teams, ein Rezept. Hier: mindestens dreimal Käse, genau einmal Knoblauch und auf keinen Fall Pfeffer. | Two teams, one recipe. Here: at least three cheeses, just one garlic and no pepper at all.
+Garde un ingrédient sur ton téléphone. Le reste de ta main passe à ton partenaire, et tu reçois la sienne. | Behalte auf dem Handy eine Zutat. Die übrigen gehen an dein Teammitglied, und du bekommst dessen Rest. | Keep one ingredient on your phone. The rest of your hand goes to your partner, and you get theirs.
+Trois passages. Sans parler, devine ce que ton partenaire a déjà gardé. | Drei Runden. Errate ohne Worte, was dein Teammitglied schon behalten hat. | Three passes. Without talking, guess what your partner has already kept.
+Deux points par ligne réussie, et trois de plus pour la recette parfaite. | Zwei Punkte pro erfüllte Zeile, und drei mehr für das perfekte Rezept. | Two points per line you meet, and three more for the perfect recipe.
+Timo joue avec toi. Quel bocal prends-tu ? | Timo spielt mit dir. Welches Glas nimmst du? | Timo is playing with you. Which jar do you take?
+Crac ! Timo voulait le même. Personne ne marque. | Krach! Timo wollte dasselbe. Niemand punktet. | Crack! Timo wanted the same one. Nobody scores.
+Il est à toi, avec ses points. Timo a pris un autre bocal. | Es gehört dir, samt Punkten. Timo hat ein anderes Glas genommen. | It’s yours, with its points. Timo took another jar.
+Ta lanterne est dans la Grande salle. L’ombre a pris un escalier : elle est dans une salle violette. | Deine Laterne ist in der Großen Halle. Der Schatten nahm eine Treppe: Er ist in einem violetten Raum. | Your lantern is in the Great Hall. The shadow took a staircase: it’s in a purple room.
+Gagné ! L’ombre était dans la Cour. | Gewonnen! Der Schatten war im Hof. | You win! The shadow was in the Courtyard.
+Raté. Elle était dans la Cour, juste en dessous. | Daneben. Er war im Hof, direkt darunter. | Missed. It was in the Courtyard, just below.
+Parfait ! Elif 1, Kofi 3, Timo 4. | Perfekt! Elif 1, Kofi 3, Timo 4. | Perfect! Elif 1, Kofi 3, Timo 4.
+Presque. Le bon ordre : Elif, Kofi, puis Timo. | Fast. Richtig ist: Elif, Kofi, dann Timo. | Almost. The right order: Elif, Kofi, then Timo.
+Touche-les du plus calme au plus fort. | Tippe sie an, von ruhig bis heftig. | Tap them from calmest to strongest.
+Voilà ce que verront les autres. Chaque détail compte. | Das sehen dann die anderen. Jedes Detail zählt. | This is what the others will see. Every detail counts.
+Pour t’échauffer | Zum Aufwärmen | To warm up
+Garde un ingrédient utile à la recette. | Behalte eine Zutat, die dem Rezept hilft. | Keep an ingredient that helps the recipe.
+Bon choix : il faut au moins trois fromages à vous deux. | Gute Wahl: Ihr braucht zu zweit mindestens dreimal Käse. | Good choice: the two of you need at least three cheeses.
+Ni utile ni dangereux. Un fromage aurait mieux servi. | Weder nützlich noch gefährlich. Käse wäre besser gewesen. | Neither useful nor dangerous. A cheese would have been better.
+Bien, mais attention : si ton partenaire garde aussi un ail, c’est raté. | Gut, aber Vorsicht: Behält dein Teammitglied auch einen Knoblauch, geht es schief. | Good, but careful: if your partner keeps a garlic too, it fails.
+Aïe ! Un seul poivre, et cette ligne est perdue. | Autsch! Ein einziger Pfeffer, und diese Zeile ist verloren. | Ouch! A single pepper, and that line is lost.
+
+La clause interdite | Die verbotene Klausel | The Forbidden Clause
+« Chaque mot compte. Certains coûtent simplement plus cher que d’autres. » | „Jedes Wort zählt. Manche sind einfach teurer als andere.“ | “Every word counts. Some simply cost more than others.”
+Fais deviner le mot de ton téléphone à voix haute, sans jamais dire les trois mots interdits. | Lass laut das Wort auf deinem Handy erraten, ohne je die drei verbotenen Wörter zu sagen. | Get others to guess the word on your phone, out loud, without ever saying the three forbidden words.
+Un mot trouvé rapporte 1 point à toi et 1 point à la maison qui l’a crié en premier. | Ein erratenes Wort bringt dir 1 Punkt und dem Haus, das es zuerst gerufen hat, auch 1 Punkt. | A word found earns 1 point for you and 1 point for the house that shouted it first.
+L’huissier surveille ta carte. Un mot interdit, et il crie « Objection ! » : 1 point de moins pour toi. | Die Gerichtsaufsicht sieht deine Karte. Fällt ein verbotenes Wort, heißt es „Einspruch!“: 1 Punkt weniger für dich. | The bailiff watches your card. One forbidden word, and they shout “Objection!”: you lose 1 point.
+Tour {1} sur {2} · mot {3} sur 2 | Runde {1} von {2} · Wort {3} von 2 | Turn {1} of {2} · word {3} of 2
+mot {1} sur 2 | Wort {1} von 2 | word {1} of 2
+C’était : {1} | Es war: {1} | It was: {1}
+C’était… | Es war… | It was…
+Trouvez le mot sur votre téléphone. Un seul essai ! | Findet das Wort auf dem Handy. Nur ein Versuch! | Find the word on your phone. One try only!
+Tu vas faire deviner des mots, à voix haute. | Du lässt gleich laut Wörter erraten. | You’re about to make the others guess words, out loud.
+{1} surveille les mots interdits. | {1} achtet auf verbotene Wörter. | {1} is watching for forbidden words.
+Personne ne surveille : on compte sur ton honnêteté. | Niemand passt auf: Wir zählen auf deine Ehrlichkeit. | Nobody is watching: we’re counting on your honesty.
+trouvé | erraten | found
+trouvés | erraten | found
+Temps écoulé ! | Die Zeit ist um! | Time’s up!
+Criez votre réponse ! | Ruft eure Antwort! | Shout your answer!
+se prépare… | macht sich bereit… | getting ready…
+fait deviner | lässt raten | giving clues
+huissier | Aufsicht | bailiff
+a trouvé ! | hat es! | got it!
+devine | rät | guessing
+Mots interdits | Verbotene Wörter | Forbidden words
+Trouvé ! | Gefunden! | Found it!
+{1} a trouvé. | {1} hat es gefunden. | {1} got it.
+Un seul essai par mot. Regarde la télé. | Nur ein Versuch pro Wort. Schau auf den Fernseher. | One try per word. Watch the TV.
+Quel est le mot ? | Welches Wort ist es? | What’s the word?
+Les indices sont à la télé. Un seul essai ! | Die Hinweise sind auf dem Fernseher. Nur ein Versuch! | The clues are on the TV. One try only!
+À toi de parler ! | Du bist dran mit Reden! | Your turn to talk!
+Fais deviner le mot sans dire les trois mots interdits, ni un mot de la même famille. | Lass das Wort erraten, ohne die drei verbotenen Wörter oder verwandte Wörter zu sagen. | Get them to guess the word without saying the three forbidden words, or any related form of them.
+Je commence | Ich fange an | I’m starting
+Tu es l’huissier | Du hast die Aufsicht | You’re the bailiff
+Tu verras la même carte. Guette les mots interdits. | Du siehst dieselbe Karte. Achte auf verbotene Wörter. | You’ll see the same card. Listen for forbidden words.
+Prépare ta voix | Mach deine Stimme bereit | Warm up your voice
+{1} va parler. Crie ta réponse ! | {1} redet gleich. Ruf deine Antwort! | {1} is about to speak. Shout your answer!
+Qui a trouvé ? | Wer hat es erraten? | Who got it?
+Passer ce mot | Wort überspringen | Skip this word
+Passer, ou mot interdit | Weiter, oder verbotenes Wort | Skip, or forbidden word
+Objection ! | Einspruch! | Objection!
+Appuie si {1} dit un mot interdit. | Tippe, wenn {1} ein verbotenes Wort sagt. | Tap if {1} says a forbidden word.
+Écoute {1} | Hör {1} zu | Listen to {1}
+Crie ta réponse, le plus vite possible ! | Ruf deine Antwort, so schnell du kannst! | Shout your answer as fast as you can!
+Une personne parle. Son téléphone montre un mot à faire deviner, et trois mots interdits. | Eine Person redet. Ihr Handy zeigt ein Wort, das die anderen erraten, und drei verbotene Wörter. | One person talks. Their phone shows a word for the others to guess, and three forbidden words.
+Les autres crient leur réponse. Un mot trouvé : 1 point pour qui parle, 1 point pour qui trouve. | Die anderen rufen ihre Antwort. Pro erratenem Wort: 1 Punkt fürs Reden, 1 Punkt fürs Erraten. | The others shout their answer. For each word found: 1 point for the speaker, 1 point for the finder.
+L’huissier voit la même carte. Un mot interdit, et il crie « Objection ! ». La carte est perdue, avec un point. | Die Aufsicht sieht dieselbe Karte. Bei einem verbotenen Wort ruft sie „Einspruch!“. Karte und ein Punkt sind weg. | The bailiff sees the same card. One forbidden word, and they shout “Objection!”. The card is lost, and a point with it.
+Quand l’ordinateur parle, il écrit des indices à la télé. Réponds sur ton téléphone, un seul essai. | Ist der Computer dran, schreibt er Hinweise auf den Fernseher. Antworte auf dem Handy, du hast nur einen Versuch. | When the computer speaks, it writes clues on the TV. Answer on your phone, one try only.
+Quelle phrase as-tu le droit de dire ? | Welchen Satz darfst du sagen? | Which sentence are you allowed to say?
+« Ma grand-mère la frise, et la soupe y reste. » | „Opa zwirbelt ihn, und die Suppe bleibt darin hängen.“ | “Grandpa curls it, and the soup gets stuck in it.”
+« Ce sont des poils sous le nez. » | „Das sind Haare unter der Nase.“ | “It’s the hair under your nose.”
+Exact : aucun mot interdit, et tout le monde a compris. | Genau: kein verbotenes Wort, und alle haben es verstanden. | Exactly: no forbidden word, and everyone understood.
+Objection ! « Poils » et « nez » sont interdits : un point de moins. | Einspruch! „Haare“ und „Nase“ sind verboten: ein Punkt weniger. | Objection! “Hair” and “nose” are forbidden: one point less.
+Elle fait des fils. | Es zieht Fäden. | It gets stringy.
+On la mange à plusieurs, avec de longues fourchettes. | Man isst es gemeinsam, mit langen Gabeln. | You eat it together, with long forks.
+Perdre son morceau dedans coûte un gage. | Wer sein Stück darin verliert, muss etwas tun. | Lose your piece in it and you owe a forfeit.
+On le voit surtout la nuit. | Man sieht es vor allem nachts. | You mostly see it at night.
+Aucune porte ne l’arrête. | Keine Tür hält es auf. | No door can stop it.
+Il dit « hou ». | Es macht „buh“. | It says “boo”.
+Il dort sur son or. | Er schläft auf seinem Gold. | It sleeps on its gold.
+Les chevaliers le cherchent, puis le regrettent. | Ritter suchen ihn und bereuen es dann. | Knights look for it, then regret it.
+Son haleine fait fondre les armures. | Sein Atem lässt Rüstungen schmelzen. | Its breath melts armour.
+La Suisse en a beaucoup. | Die Schweiz hat viele davon. | Switzerland has a lot of them.
+On y monte lentement et on redescend fatigué. | Man geht langsam hinauf und kommt müde herunter. | You go up slowly and come down tired.
+Les chamois y habitent. | Dort wohnen die Gämsen. | Chamois live there.
+Elle mange toute la journée. | Sie frisst den ganzen Tag. | It eats all day.
+Elle regarde passer les trains. | Sie schaut den Zügen nach. | It watches the trains go by.
+Elle fait « meuh ». | Sie macht „muh“. | It goes “moo”.
+Il ne dure jamais longtemps. | Sie hält nie lange. | It never lasts long.
+Il fond dans la poche. | Sie schmilzt in der Hosentasche. | It melts in your pocket.
+Il se casse en carrés. | Man bricht sie in Stücke. | It breaks into squares.
+Personne ne l’aime vraiment. | Niemand mag ihn wirklich. | Nobody really likes it.
+Il est posé près du lit. | Er steht neben dem Bett. | It sits next to the bed.
+On le frappe pour gagner cinq minutes. | Man haut darauf und gewinnt fünf Minuten. | You hit it to get five more minutes.
+On l’oublie dans le bus. | Man vergisst ihn im Bus. | You leave it on the bus.
+Le vent le retourne. | Der Wind klappt ihn um. | The wind turns it inside out.
+Il sert quand le ciel est gris. | Man braucht ihn bei grauem Himmel. | You need it when the sky is grey.
+Il est souvent dans la salle de bain. | Er hängt oft im Badezimmer. | It’s often in the bathroom.
+Le casser porte malheur. | Ihn zu zerbrechen bringt Unglück. | Breaking it brings bad luck.
+Il te montre ton pire ennemi, ou ton meilleur ami. | Er zeigt dir deinen schlimmsten Feind, oder deinen besten Freund. | It shows you your worst enemy, or your best friend.
+Il sort quand il pleut. | Sie kommt bei Regen heraus. | It comes out when it rains.
+Il a des yeux au bout des cornes. | Sie hat Augen auf den Fühlern. | It has eyes on the ends of its horns.
+Il porte sa maison sur le dos. | Sie trägt ihr Haus auf dem Rücken. | It carries its house on its back.
+Elle est toujours trop petite. | Er ist immer zu klein. | It’s always too small.
+Il faut s’asseoir dessus pour la fermer. | Man muss sich daraufsetzen, um ihn zu schließen. | You have to sit on it to close it.
+On la perd à l’aéroport. | Man verliert ihn am Flughafen. | It gets lost at the airport.
+Il a parfois un perroquet. | Manchmal hat er einen Papagei. | Sometimes he has a parrot.
+Son drapeau est noir. | Seine Flagge ist schwarz. | His flag is black.
+Il lui manque un œil, ou une jambe. | Ihm fehlt ein Auge oder ein Bein. | He’s missing an eye, or a leg.
+Il ne bronze jamais. | Er wird nie braun. | He never gets a tan.
+Il dort dans une boîte. | Er schläft in einer Kiste. | He sleeps in a box.
+Il déteste l’ail. | Er hasst Knoblauch. | He hates garlic.
+On peut la friser. | Man kann ihn zwirbeln. | You can curl it.
+Elle trempe dans la soupe. | Er hängt in der Suppe. | It dips into the soup.
+Les chats en ont une aussi. | Katzen haben auch so etwas. | Cats have something like it too.
+En Suisse, il est à l’heure. | In der Schweiz ist er pünktlich. | In Switzerland, it’s on time.
+On y achète son billet avant. | Die Fahrkarte kauft man vorher. | You buy your ticket beforehand.
+Il aime les tunnels. | Er mag Tunnel. | It likes tunnels.
+On y va sans se presser. | Man geht ohne Eile hin. | Nobody is in a hurry to go there.
+On ne peut pas répondre à ses questions. | Auf die Fragen kann man nicht antworten. | You can’t answer their questions.
+Il faut ouvrir grand. | Man muss weit aufmachen. | You have to open wide.
+Il ne vit pas longtemps. | Er lebt nicht lange. | He doesn’t live long.
+Il a trois boules et un chapeau. | Er hat drei Kugeln und einen Hut. | He has three balls and a hat.
+Le soleil est son pire ennemi. | Die Sonne ist sein schlimmster Feind. | The sun is his worst enemy.
+On le retourne pour le côté frais. | Man dreht es um, für die kühle Seite. | You flip it for the cool side.
+Il est souvent plein de plumes. | Es ist oft voller Federn. | It’s often full of feathers.
+On en fait des batailles. | Man macht damit Schlachten. | People have fights with them.
+Fondue | Fondue | Fondue
+Caquelon | Topf | Pot
+Fantôme | Gespenst | Ghost
+Drap | Laken | Sheet
+Mort | Tod | Death
+Hanter | Spuken | Haunt
+Dragon | Drache | Dragon
+Feu | Feuer | Fire
+Ailes | Flügel | Wings
+Écailles | Schuppen | Scales
+Montagne | Berg | Mountain
+Sommet | Gipfel | Peak
+Neige | Schnee | Snow
+Alpes | Alpen | Alps
+Vache | Kuh | Cow
+Lait | Milch | Milk
+Cloche | Glocke | Bell
+Animal | Tier | Animal
+Chocolat | Schokolade | Chocolate
+Cacao | Kakao | Cocoa
+Sucré | Süß | Sweet
+Noir | Schwarz | Black
+Réveil | Wecker | Alarm clock
+Matin | Morgen | Morning
+Sonner | Klingeln | Ring
+Heure | Uhr | Time
+Parapluie | Regenschirm | Umbrella
+Pluie | Regen | Rain
+Mouillé | Nass | Wet
+Ouvrir | Öffnen | Open
+Miroir | Spiegel | Mirror
+Reflet | Spiegelbild | Reflection
+Verre | Glas | Glass
+Regarder | Schauen | Look
+Escargot | Schnecke | Snail
+Coquille | Schneckenhaus | Shell
+Lent | Langsam | Slow
+Bave | Schleim | Slime
+Valise | Koffer | Suitcase
+Voyage | Reise | Travel
+Vêtements | Kleider | Clothes
+Bagage | Gepäck | Luggage
+Pirate | Pirat | Pirate
+Bateau | Schiff | Ship
+Trésor | Schatz | Treasure
+Mer | Meer | Sea
+Vampire | Vampir | Vampire
+Sang | Blut | Blood
+Dents | Zähne | Teeth
+Nuit | Nacht | Night
+Moustache | Schnurrbart | Moustache
+Poils | Haare | Hair
+Nez | Nase | Nose
+Barbe | Bart | Beard
+Train | Zug | Train
+Gare | Bahnhof | Station
+Rails | Schienen | Tracks
+Wagon | Wagen | Carriage
+Dentiste | Zahnarztpraxis | Dentist
+Mal | Schmerzen | Pain
+Bouche | Mund | Mouth
+Bonhomme de neige | Schneemann | Snowman
+Froid | Kalt | Cold
+Carotte | Karotte | Carrot
+Hiver | Winter | Winter
+Oreiller | Kissen | Pillow
+Lit | Bett | Bed
+Tête | Kopf | Head
+Dormir | Schlafen | Sleep
+Balai | Besen | Broom
+Voler | Fliegen | Fly
+Sorcière | Hexe | Witch
+Poussière | Staub | Dust
+Baguette magique | Zauberstab | Magic wand
+Sort | Zauberspruch | Spell
+Bois | Holz | Wood
+Agiter | Schwingen | Wave
+Potion | Zaubertrank | Potion
+Boire | Trinken | Drink
+Chaudron | Kessel | Cauldron
+Mélanger | Mischen | Mix
+Cuire | Kochen | Cook
+Licorne | Einhorn | Unicorn
+Cheval | Pferd | Horse
+Corne | Horn | Horn
+Arc-en-ciel | Regenbogen | Rainbow
+Loup-garou | Werwolf | Werewolf
+Lune | Mond | Moon
+Se transformer | Sich verwandeln | Transform
+Chat noir | Schwarze Katze | Black cat
+Malheur | Unglück | Bad luck
+Hibou | Eule | Owl
+Oiseau | Vogel | Bird
+Plumes | Federn | Feathers
+Squelette | Skelett | Skeleton
+Os | Knochen | Bones
+Corps | Körper | Body
+Livres | Bücher | Books
+Lire | Lesen | Read
+Silence | Stille | Silence
+Cachot | Kerker | Dungeon
+Prison | Gefängnis | Prison
+Cave | Keller | Cellar
+Enfermer | Einsperren | Lock up
+Procès | Gerichtsprozess | Trial
+Juge | Richten | Judge
+Tribunal | Gericht | Court
+Secret | Geheimnis | Secret
+Dire | Sagen | Tell
+Garder | Behalten | Keep
+Savoir | Wissen | Know
+Tricher | Schummeln | Cheat
+Jeu | Spiel | Game
+Copier | Abschreiben | Copy
+Retard | Verspätung | Being late
+Attendre | Warten | Wait
+Tôt | Früh | Early
+Vacances | Ferien | Holidays
+École | Schule | School
+Été | Sommer | Summer
+Partir | Wegfahren | Leave
+Anniversaire | Geburtstag | Birthday
+Gâteau | Kuchen | Cake
+Bougies | Kerzen | Candles
+Âge | Alter | Age
+Ski | Ski | Skiing
+Piste | Piste | Slope
+Descendre | Hinunterfahren | Go down
+Marmotte | Murmeltier | Marmot
+Raclette | Raclette | Raclette
+Pommes de terre | Kartoffeln | Potatoes
+Fondre | Schmelzen | Melt
+Téléphone | Telefon | Phone
+Appeler | Anrufen | Call
+Écran | Bildschirm | Screen
+Parler | Sprechen | Talk
+Ascenseur | Aufzug | Lift
+Monter | Hochfahren | Go up
+Escalier | Treppe | Stairs
+Étage | Stockwerk | Floor
+Clown | Clown | Clown
+Cirque | Zirkus | Circus
+Rire | Lachen | Laugh
+Coiffeur | Friseursalon | Hairdresser
+Cheveux | Haare | Hair
+Couper | Schneiden | Cut
+Ciseaux | Schere | Scissors
+Camping | Camping | Camping
+Tente | Zelt | Tent
+Nature | Natur | Nature
+Pizza | Pizza | Pizza
+Italie | Italien | Italy
+Ronde | Rund | Round
+Zombie | Zombie | Zombie
+Cerveau | Gehirn | Brain
+Film | Film | Film
+Sucre | Zucker | Sugar
+Four | Ofen | Oven
+Dessert | Nachtisch | Dessert
+Moustique | Mücke | Mosquito
+Piquer | Stechen | Bite
+Insecte | Insekt | Insect
+Ronfler | Schnarchen | Snore
+Bruit | Lärm | Noise
+
+Le guichet du greffier | Am Kanzleischalter | The Clerk’s Counter
+« Le règlement a changé. Depuis quand ? Depuis maintenant. Au suivant ! » | „Die Vorschriften haben sich geändert. Seit wann? Seit jetzt. Weiter!“ | “The rules have changed. Since when? Since now. Next!”
+Des sorciers présentent leur permis de balai. Accepte ou refuse, le plus vite possible. | Hexen und Zauberer zeigen ihren Besenschein. Nimm an oder lehn ab, so schnell du kannst. | Witches and wizards show their broom licence. Accept or refuse, as fast as you can.
+Toutes les dix secondes, le greffier ajoute une règle. Les anciennes restent valables. | Alle zehn Sekunden kommt eine Regel dazu. Die alten gelten weiter. | Every ten seconds, the clerk adds a rule. The old ones still apply.
+Un bon tampon rapporte 1 point. Une erreur en coûte 1 et bloque ton guichet un instant. | Ein richtiger Stempel bringt 1 Punkt. Ein Fehler kostet 1 und sperrt kurz deinen Schalter. | A correct stamp earns 1 point. A mistake costs 1 and blocks your counter for a moment.
+Refuse : {1} | Ablehnen: {1} | Refuse: {1}
+Sauf avec : {1} | Außer mit: {1} | Except with: {1}
+Refuse aussi : {1} | Auch ablehnen: {1} | Also refuse: {1}
+Accepte toujours : {1} | Immer annehmen: {1} | Always accept: {1}
+Jour des contraires : tout est inversé ! | Tag des Gegenteils: Alles ist umgekehrt! | Opposite day: everything is reversed!
+un chapeau pointu | Spitzhut | a pointed hat
+un chapeau melon | Melone | a bowler hat
+un bonnet | Wollmütze | a woolly hat
+une barbe | Bart | a beard
+des lunettes | Brille | glasses
+un balai rouge | roter Besen | a red broom
+un balai bleu | blauer Besen | a blue broom
+un balai jaune | gelber Besen | a yellow broom
+un chat | Katze | a cat
+un hibou | Eule | an owl
+une chèvre | Ziege | a goat
+un permis sans signature | Schein ohne Unterschrift | an unsigned licence
+Permis de balai | Besenschein | Broom licence
+Signature | Unterschrift | Signature
+Refuser | Ablehnen | Refuse
+Accepter | Annehmen | Accept
+Accepté | Angenommen | Accepted
+Refusé | Abgelehnt | Refused
+Le guichet ferme | Der Schalter schließt | The counter is closing
+Décret {1} sur 5 | Erlass {1} von 5 | Decree {1} of 5
+Règlement du jour | Vorschriften des Tages | Rules of the day
+ferme | schließt | closing
+tamponne… | stempelt… | stamping…
+Un permis arrive sur ton téléphone. Regarde le règlement, puis accepte ou refuse. | Ein Schein kommt auf dein Handy. Lies die Vorschriften, dann nimm an oder lehn ab. | A licence arrives on your phone. Check the rules, then accept or refuse.
+Toutes les dix secondes, une règle s’ajoute. Ici, le balai rouge sauve le chapeau pointu. | Alle zehn Sekunden kommt eine Regel dazu. Hier rettet der rote Besen den Spitzhut. | Every ten seconds, a rule is added. Here, the red broom saves the pointed hat.
+Regarde tout : le chapeau, le balai, l’animal, et même la signature. | Schau alles an: den Hut, den Besen, das Tier und sogar die Unterschrift. | Check everything: the hat, the broom, the animal, and even the signature.
+À la fin, tout est inversé. Un bon tampon : 1 point. Une erreur : 1 point de moins, et une seconde perdue. | Am Schluss ist alles umgekehrt. Ein richtiger Stempel: 1 Punkt. Ein Fehler: 1 Punkt weniger und eine Sekunde verloren. | At the end, everything is reversed. A correct stamp: 1 point. A mistake: 1 point less, and a second lost.
+sur 7 | von 7 | out of 7
+Le greffier approuve. Il ne le montrera pas. | Die Kanzlei ist zufrieden. Zeigen wird sie es nicht. | The clerk approves. Not that you’d notice.
+Lis la dernière règle à voix haute, cela aide. | Lies die letzte Regel laut vor, das hilft. | Read the last rule out loud, it helps.
 `.trim().split('\n').filter(Boolean).map(l => l.split(' | '));
   // Objets de l'étagère : forme et couleur, combinées
   const FORMES = 'Fiole Flasche Flask|Livre Buch Book|Clé Schlüssel Key|Bougie Kerze Candle|Chapeau Hut Hat|Cloche Glocke Bell|Champignon Pilz Mushroom|Couronne Krone Crown|Lanterne Laterne Lantern|Tasse Tasse Cup|Sablier Sanduhr Hourglass|Boule_de_cristal Kristallkugel Crystal_ball', TEINTES = 'rouge rot red|jaune gelb yellow|vert grün green|bleu blau blue|violet violett purple', lit = t => t.split('|').map(l => l.split(' ').map(x => x.replace(/_/g, ' ')));
